@@ -1,4 +1,4 @@
 {
   "extends": "saastemlycrm-design-system/tsconfig.json",
-  "include": ["src", "features", "vite.config.ts"]
+  "include": ["payloadcms-config", "validators", "transformers", "test-features", "tour-features", "vite.config.ts"]
 }
