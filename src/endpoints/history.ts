@@ -1,5 +1,5 @@
 import { m } from "../i18n/paraglide/messages.js";
-import { IS_TEMP_MOCK, TempMockError } from "../flags.ts";
+import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 import { type Lang, intlLocale } from "./insights-shared.ts";
 
 function demoHistory() {

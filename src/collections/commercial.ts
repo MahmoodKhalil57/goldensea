@@ -19,7 +19,7 @@ import {
 import { words } from "./shared.ts";
 import { formats, tones, type CollectionSettings } from "saastemlycrm-design-system/contracts";
 import * as link from "../links.ts";
-import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "../flags.ts";
+import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastemlycrm-design-system/env";
 import { quotePreview } from "../pages/quote-preview.ts";
 import { APPROVAL_STATUS_AR, CASE_PLACEHOLDER, PO_STATUS_AR, arabic, labelled } from "./fulfilment.ts";
 

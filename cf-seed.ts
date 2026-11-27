@@ -4,13 +4,12 @@ import path from "node:path";
 import { loadEnv } from "vite-plus";
 import { seedSql } from "cf-runner/seed";
 import { seedsFromDir } from "mock-runner/node";
-import { readBuildEnv } from "./src/env.ts";
 
 const root = import.meta.dirname;
 const at = process.argv.indexOf("--mode");
 const mode = at > 0 ? (process.argv[at + 1] ?? "cf.local") : "cf.local";
 Object.assign(process.env, loadEnv(mode, root, ""));
-const { D1_TARGET } = readBuildEnv(process.env);
+const D1_TARGET = process.env.D1_TARGET === "remote" ? "remote" : "local";
 const reset = process.argv.includes("--reset");
 const { default: config } = await import("./src/config.ts");
 

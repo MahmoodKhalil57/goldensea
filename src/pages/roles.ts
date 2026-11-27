@@ -2,7 +2,7 @@ import { details, list, steps, text, widgets } from "saastemlycrm-design-system/
 import * as fmt from "../format/roles.ts";
 import * as link from "../links.ts";
 import { roles, routing } from "../queries/roles.ts";
-import { IS_TEMP_MOCK, TempMockError } from "../flags.ts";
+import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 import { m } from "../i18n/paraglide/messages.js";
 
 function simulatorStart(): string {

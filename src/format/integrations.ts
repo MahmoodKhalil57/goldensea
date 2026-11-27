@@ -1,6 +1,6 @@
 import { formatNumber, type KindData, type Tone, type WidgetScope } from "saastemlycrm-design-system/contracts";
 import type { IntegrationsView } from "../endpoints/platform.ts";
-import { IS_TEMP_MOCK, TempMockError } from "../flags.ts";
+import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 import { m } from "../i18n/paraglide/messages.js";
 import * as link from "../links.ts";
 import { count, formatDate } from "./index.ts";

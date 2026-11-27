@@ -2,7 +2,7 @@ import type { Action, PromptField } from "saastemlycrm-design-system/contracts";
 import type { ExtractionResult, InboxMessage } from "../endpoints/sourcing.ts";
 import { SIMULATED_FORWARD, SIMULATED_REPLY, SIMULATED_RFQ } from "../endpoints/sourcing-data.ts";
 import { m } from "../i18n/paraglide/messages.js";
-import { IS_MOCK } from "../flags.ts";
+import { IS_MOCK } from "saastemlycrm-design-system/env";
 
 export const path = (id: string, step: string) => `/inbox/${encodeURIComponent(id)}/${step}`;
 

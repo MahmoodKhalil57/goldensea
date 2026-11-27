@@ -3,7 +3,7 @@ import { reminderDraft } from "../collections/finance.ts";
 import { backorderOf, payableOf } from "../collections/fulfilment.ts";
 import { idOf, logActivity } from "../collections/shared.ts";
 import type { Doc } from "saastemlycrm-design-system/contracts";
-import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "../flags.ts";
+import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastemlycrm-design-system/env";
 import { DEMO_NOW } from "./home.ts";
 import { STAGE_STEP } from "./platform.ts";
 import * as link from "../links.ts";

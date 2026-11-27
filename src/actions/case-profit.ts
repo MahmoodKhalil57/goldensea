@@ -1,7 +1,7 @@
 import type { Action } from "saastemlycrm-design-system/contracts";
 import type { CaseProfit, CloseCheck } from "../endpoints/profit.ts";
 import { numberFormat } from "../format/index.ts";
-import { IS_MOCK } from "../flags.ts";
+import { IS_MOCK } from "saastemlycrm-design-system/env";
 import { egp, pct } from "../format/profit.ts";
 import { m } from "../i18n/paraglide/messages.js";
 

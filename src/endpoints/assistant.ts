@@ -32,7 +32,7 @@ import {
 } from "./insights-shared.ts";
 import { logAiCall } from "../collections/shared.ts";
 import { pendingApproval } from "../queries/aside.ts";
-import { IS_MOCK, NotConnectedError } from "../flags.ts";
+import { IS_MOCK, NotConnectedError } from "saastemlycrm-design-system/env";
 import * as link from "../links.ts";
 import { OUTSTANDING_RFQ_STATUSES, UNANSWERED_RFQ_STATUSES } from "../collections/shared.ts";
 

@@ -3,7 +3,7 @@ import { caseDeliveryPath, etaAction } from "../actions/case-delivery.ts";
 import { caseOrderPath, readPo } from "../actions/case-order.ts";
 import type { Check } from "../endpoints/operations.ts";
 import type { CaseOps, OpsDelivery, OpsPO } from "../endpoints/order-to-cash.ts";
-import { IS_MOCK } from "../flags.ts";
+import { IS_MOCK } from "saastemlycrm-design-system/env";
 import { m } from "../i18n/paraglide/messages.js";
 import { dayTime, person, statusTone } from "./index.ts";
 

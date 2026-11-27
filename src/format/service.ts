@@ -1,7 +1,7 @@
 import type { Figure, KindData } from "saastemlycrm-design-system/contracts";
 import type { UsageView } from "../endpoints/service.ts";
 import { m } from "../i18n/paraglide/messages.js";
-import { IS_TEMP_MOCK, TempMockError } from "../flags.ts";
+import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 import { money as amount, numberFormat } from "./index.ts";
 
 const count = (n: number) => numberFormat({ maximumFractionDigits: 1 }).format(n);

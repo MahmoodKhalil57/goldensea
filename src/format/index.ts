@@ -1,6 +1,6 @@
 import type { Tone } from "saastemlycrm-design-system/contracts";
 import { m } from "../i18n/paraglide/messages.js";
-import { IS_TEMP_MOCK, TempMockError } from "../flags.ts";
+import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 import { getLocale } from "../i18n/paraglide/runtime.js";
 
 export const numberLocale = () => (getLocale() === "ar" ? "ar-u-nu-latn" : "en-US");

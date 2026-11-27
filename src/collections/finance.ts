@@ -14,7 +14,7 @@ import {
   scalar,
 } from "./shared.ts";
 import { words } from "./shared.ts";
-import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "../flags.ts";
+import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastemlycrm-design-system/env";
 import { formats, tones, type CollectionAction, type CollectionSettings } from "saastemlycrm-design-system/contracts";
 import { CASE_PLACEHOLDER, FINANCE_ROLES, arabic, dayText, findAll, labelled, moneyText, once } from "./fulfilment.ts";
 

@@ -2,7 +2,7 @@ import { formatNumber, type KindData, type WidgetScope } from "saastemlycrm-desi
 import type { Pricing } from "../endpoints/commercial.ts";
 import type { Visuals } from "../endpoints/visuals.ts";
 import { m } from "../i18n/paraglide/messages.js";
-import { IS_TEMP_MOCK, TempMockError } from "../flags.ts";
+import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 import * as link from "../links.ts";
 import { count, money, numberFormat } from "./index.ts";
 

@@ -10,7 +10,7 @@ import {
   widgets,
   type WidgetScope,
 } from "saastemlycrm-design-system/contracts";
-import { IS_TEMP_MOCK, TempMockError } from "../flags.ts";
+import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 import * as shapes from "../format/visuals.ts";
 import { visuals } from "../queries/visuals.ts";
 import type { BankChange } from "../endpoints/cash.ts";

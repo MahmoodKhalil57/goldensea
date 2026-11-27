@@ -3,7 +3,7 @@ import type { Doc } from "saastemlycrm-design-system/contracts";
 import { idOf, logActivity, scalar } from "../collections/shared.ts";
 import { SOURCING_ROLES, urgencyOf } from "../collections/sourcing.ts";
 import { DEMO_NOW } from "./home.ts";
-import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "../flags.ts";
+import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastemlycrm-design-system/env";
 import {
   HISTORY_CUSTOMERS,
   HISTORY_DEDUP,

@@ -14,7 +14,7 @@ import type { InboxDetail, InboxMessage, InboxPayload } from "../endpoints/sourc
 import { m as t } from "../i18n/paraglide/messages.js";
 import * as link from "../links.ts";
 import { dateFormat } from "./index.ts";
-import { IS_TEMP_MOCK, TempMockError } from "../flags.ts";
+import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 
 export type Open = { d: InboxDetail };
 export type OpenWithPeople = Open & { users: { docs: { id: string; name?: unknown }[] } };

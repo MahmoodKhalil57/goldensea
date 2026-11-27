@@ -1,7 +1,7 @@
 import type { Endpoint, PayloadRequest } from "payload";
 import type { Doc } from "saastemlycrm-design-system/contracts";
 import { activeRate, type FxRate, logActivity } from "../collections/shared.ts";
-import { IS_MOCK, NotConnectedError } from "../flags.ts";
+import { IS_MOCK, NotConnectedError } from "saastemlycrm-design-system/env";
 import {
   FINANCE_ROLES,
   type Source,

@@ -2,7 +2,7 @@ import type { Endpoint, PayloadRequest } from "payload";
 import { payableOf } from "../collections/fulfilment.ts";
 import { idOf, related } from "../collections/shared.ts";
 import { withdrawal } from "./commercial.ts";
-import { IS_MOCK, NotConnectedError } from "../flags.ts";
+import { IS_MOCK, NotConnectedError } from "saastemlycrm-design-system/env";
 import { forward } from "./forward.ts";
 import { cash, collectionDraftFor, operationsEndpoints } from "./operations.ts";
 import * as link from "../links.ts";

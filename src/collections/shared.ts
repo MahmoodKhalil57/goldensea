@@ -1,5 +1,5 @@
 import type { Access, CollectionConfig, Field, PayloadRequest } from "payload";
-import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "../flags.ts";
+import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastemlycrm-design-system/env";
 
 export type Words = string | { en: string; ar: string };
 

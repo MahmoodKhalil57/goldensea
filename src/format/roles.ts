@@ -2,7 +2,7 @@ import type { KindData } from "saastemlycrm-design-system/contracts";
 import type { RolesView, Routing } from "../endpoints/platform.ts";
 import { m } from "../i18n/paraglide/messages.js";
 import { getLocale } from "../i18n/paraglide/runtime.js";
-import { IS_MOCK, IS_TEMP_MOCK, TempMockError } from "../flags.ts";
+import { IS_MOCK, IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 import * as link from "../links.ts";
 
 function presets() {

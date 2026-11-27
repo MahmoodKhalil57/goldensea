@@ -10,7 +10,7 @@ import {
   type Tone,
   type WidgetScope,
 } from "saastemlycrm-design-system/contracts";
-import { IS_TEMP_MOCK, TempMockError } from "../flags.ts";
+import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 import type {
   CmpLine,
   CmpOffer,

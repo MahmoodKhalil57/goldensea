@@ -3,7 +3,7 @@ import type { Doc } from "saastemlycrm-design-system/contracts";
 import { HANDOVER_ROLES, bucketOf, lineCounts, mayReassign, type LineBucket } from "../collections/cases.ts";
 import { CONTACT_RULE_OPTIONS, ROLE_OPTIONS, logAiCall } from "../collections/shared.ts";
 import { PERMISSIONS } from "../globals/index.ts";
-import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "../flags.ts";
+import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastemlycrm-design-system/env";
 import { DEMO_NOW } from "./home.ts";
 import * as link from "../links.ts";
 import { m } from "../i18n/paraglide/messages.js";
