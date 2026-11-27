@@ -11,7 +11,7 @@
     {
       "binding": "DB",
       "database_name": "golden-sea",
-      "migrations_dir": "../../runners/cf-runner/migrations",
+      "migrations_dir": "node_modules/cf-runner/migrations",
     },
   ],
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "golden-sea-files" }],
