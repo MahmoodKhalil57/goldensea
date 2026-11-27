@@ -34,6 +34,7 @@ const brandedPage: Plugin = {
 };
 
 const root = fileURLToPath(new URL(".", import.meta.url));
+const ownSource = new RegExp(`^${root.replaceAll("\\", "/").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}src/.*\\.ts$`);
 
 export default defineConfig(({ command, isPreview, mode }) => {
   const raw = loadEnv(mode, root, "");
@@ -47,7 +48,7 @@ export default defineConfig(({ command, isPreview, mode }) => {
     plugins: [
       ...designSystem(),
       i18n(root),
-      localeText(locale, ["en", "ar"], /\/golden-sea-payload-config\/src\/.*\.ts$/),
+      localeText(locale, ["en", "ar"], ownSource),
       ...(cf ? [cfBackend()] : mockBackend({ config: "./src/config.ts", seed: "./src/seed.ts", banner: license })),
       brandedPage,
     ],

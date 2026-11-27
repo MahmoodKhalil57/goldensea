@@ -3,11 +3,13 @@ import {
   copyFileSync,
   existsSync,
   lstatSync,
+  mkdirSync,
   readdirSync,
   readFileSync,
   rmSync,
   statSync,
   symlinkSync,
+  unlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -75,7 +77,38 @@ const repos = Object.entries(PACKAGES).map(([name, rel]) => ({
   at: path.join(tree, rel),
 }));
 
+const isLink = (p: string) => lstatSync(p, { throwIfNoEntry: false })?.isSymbolicLink() ?? false;
+const unlinkModules = (dir: string) => {
+  const modules = path.join(dir, "node_modules");
+  if (isLink(modules)) return unlinkSync(modules);
+  if (!existsSync(modules)) return;
+  for (const name of readdirSync(modules)) {
+    const p = path.join(modules, name);
+    if (isLink(p)) unlinkSync(p);
+    else if (name.startsWith("@") && statSync(p).isDirectory())
+      for (const child of readdirSync(p)) if (isLink(path.join(p, child))) unlinkSync(path.join(p, child));
+  }
+};
+const CACHES = /^\.(vite|vite-temp|cache|tmp)$/;
+const same = (a: string, b: string, file: string) =>
+  existsSync(path.join(a, file)) &&
+  existsSync(path.join(b, file)) &&
+  readFileSync(path.join(a, file)).equals(readFileSync(path.join(b, file)));
+const shareModules = (repo: string, dir: string) => {
+  run("bun", ["install", "--frozen-lockfile"], repo);
+  const live = path.join(repo, "node_modules");
+  const modules = path.join(dir, "node_modules");
+  mkdirSync(modules);
+  for (const name of readdirSync(live)) {
+    if (name in PACKAGES || CACHES.test(name)) continue;
+    const from = path.join(live, name);
+    if (statSync(from).isDirectory()) symlinkSync(from, path.join(modules, name), "junction");
+    else copyFileSync(from, path.join(modules, name));
+  }
+};
+
 const cleanup = () => {
+  for (const { at } of repos) unlinkModules(at);
   for (const { repo, at } of repos) {
     git(["worktree", "remove", "--force", at], { cwd: repo, allowFail: true });
     git(["worktree", "prune"], { cwd: repo, allowFail: true });
@@ -91,8 +124,14 @@ try {
     if (!existsSync(path.join(repo, "package.json"))) throw new Error(`${name} isn't checked out at ${repo}`);
     git(["worktree", "add", "--detach", at, "HEAD"], { cwd: repo });
   }
-  for (const { name: pkg, at: dir } of repos) {
-    run("bun", ["install"], dir);
+  for (const { name: pkg, repo, at: dir } of repos) {
+    if (same(repo, dir, "package.json") && same(repo, dir, "bun.lock")) {
+      shareModules(repo, dir);
+      console.log(`${pkg}: shares the installed node_modules of ${repo}`);
+    } else {
+      run("bun", ["install"], dir);
+      console.log(`${pkg}: package.json or bun.lock differs from HEAD, installed fresh`);
+    }
     const manifest = JSON.parse(readFileSync(path.join(dir, "package.json"), "utf8")) as {
       dependencies?: Record<string, string>;
       devDependencies?: Record<string, string>;
@@ -101,7 +140,8 @@ try {
     for (const { name: dep, at: target } of repos) {
       if (dep === pkg || !(dep in declared)) continue;
       const at = path.join(dir, "node_modules", dep);
-      if (existsSync(at) || lstatSync(at, { throwIfNoEntry: false })) rmSync(at, { recursive: true, force: true });
+      if (isLink(at)) unlinkSync(at);
+      else if (existsSync(at)) rmSync(at, { recursive: true, force: true });
       symlinkSync(target, at, "junction");
     }
   }
