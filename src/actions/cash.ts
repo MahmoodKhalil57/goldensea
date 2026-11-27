@@ -1,7 +1,7 @@
 import type { Action } from "saastemlycrm-design-system/contracts";
 import { m } from "../i18n/paraglide/messages.js";
 import type { BankChange, Decision } from "../endpoints/cash.ts";
-import { dayTime } from "../format/index.ts";
+import { dayTime } from "../transformers/intl.ts";
 
 export const decisionLines = (list: Decision[]) =>
   list

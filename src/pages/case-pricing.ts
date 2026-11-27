@@ -10,8 +10,8 @@ import {
   whatif,
   widgets,
 } from "saastemlycrm-design-system/contracts";
-import * as shapes from "../format/visuals.ts";
-import * as fmt from "../format/commercial.ts";
+import * as shapes from "../transformers/views/visuals.ts";
+import * as fmt from "../transformers/views/commercial.ts";
 import type { Pricing } from "../endpoints/commercial.ts";
 import { latestQuotation, pricing } from "../queries/commercial.ts";
 import { m } from "../i18n/paraglide/messages.js";

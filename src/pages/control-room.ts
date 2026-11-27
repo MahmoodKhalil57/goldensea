@@ -15,10 +15,10 @@ import {
   widgets,
   type CollectionViewSpec,
 } from "saastemlycrm-design-system/contracts";
-import * as shapes from "../format/visuals.ts";
+import * as shapes from "../transformers/views/visuals.ts";
 import { visuals } from "../queries/visuals.ts";
 import type { CrChart, CrRanked } from "../endpoints/control-room.ts";
-import * as fmt from "../format/control-room.ts";
+import * as fmt from "../transformers/views/control-room.ts";
 import { LIVE } from "../queries/cases.ts";
 import { briefing, room } from "../queries/control-room.ts";
 import { m } from "../i18n/paraglide/messages.js";

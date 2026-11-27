@@ -1,5 +1,5 @@
 import { custom, list, table, widgets } from "saastemlycrm-design-system/contracts";
-import * as fmt from "../format/growth.ts";
+import * as fmt from "../transformers/views/growth.ts";
 import * as link from "../links.ts";
 import { growth, nextSteps, openOpportunities, registrationsInProgress, funnelStages } from "../queries/growth.ts";
 import { m } from "../i18n/paraglide/messages.js";

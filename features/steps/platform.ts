@@ -12,13 +12,13 @@ import type {
   Routing,
 } from "../../src/endpoints/platform.ts";
 import type { Visuals } from "../../src/endpoints/visuals.ts";
-import { automationFigures, reviewQueue } from "../../src/format/automations.ts";
-import { briefing as roomBriefing, roomFigures, roomHeader } from "../../src/format/control-room.ts";
-import { agenda, briefing as homeBriefing, homeFigures, homeHeader } from "../../src/format/home.ts";
-import { backups, languages } from "../../src/format/integrations.ts";
-import { acceptance, acceptancePassing } from "../../src/format/project.ts";
-import { escalation, permissionChecks, routingSimulator } from "../../src/format/roles.ts";
-import { calendar, deadlines } from "../../src/format/visuals.ts";
+import { automationFigures, reviewQueue } from "../../src/transformers/views/automations.ts";
+import { briefing as roomBriefing, roomFigures, roomHeader } from "../../src/transformers/views/control-room.ts";
+import { agenda, briefing as homeBriefing, homeFigures, homeHeader } from "../../src/transformers/views/home.ts";
+import { backups, languages } from "../../src/transformers/views/integrations.ts";
+import { acceptance, acceptancePassing } from "../../src/transformers/views/project.ts";
+import { escalation, permissionChecks, routingSimulator } from "../../src/transformers/views/roles.ts";
+import { calendar, deadlines } from "../../src/transformers/views/visuals.ts";
 import { PERMISSIONS } from "../../src/globals/index.ts";
 import { ROLES } from "../../src/collections/shared.ts";
 import { myDecisions } from "../../src/queries/aside.ts";

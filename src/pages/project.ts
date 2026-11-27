@@ -1,5 +1,5 @@
 import { gantt, gauges, list, steps, table, tiles, widgets } from "saastemlycrm-design-system/contracts";
-import * as fmt from "../format/project.ts";
+import * as fmt from "../transformers/views/project.ts";
 import * as link from "../links.ts";
 import { plan } from "../queries/project.ts";
 import { m } from "../i18n/paraglide/messages.js";

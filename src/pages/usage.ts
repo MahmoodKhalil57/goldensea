@@ -1,5 +1,5 @@
 import { bullet, figures, widgets } from "saastemlycrm-design-system/contracts";
-import * as fmt from "../format/service.ts";
+import * as fmt from "../transformers/views/service.ts";
 import * as link from "../links.ts";
 import { usage } from "../queries/service.ts";
 import { m } from "../i18n/paraglide/messages.js";

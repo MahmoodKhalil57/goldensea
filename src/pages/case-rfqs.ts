@@ -1,7 +1,7 @@
 import { list, message, steps, text, timeline, widgets } from "saastemlycrm-design-system/contracts";
 import { replyActions } from "../actions/sourcing.ts";
 import type { CaseRfqRow, RfqDraft } from "../endpoints/sourcing.ts";
-import * as fmt from "../format/sourcing.ts";
+import * as fmt from "../transformers/views/sourcing.ts";
 import {
   caseSupplierRfqs,
   closedRfqs,

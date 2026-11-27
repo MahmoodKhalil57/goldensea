@@ -2,27 +2,39 @@ import {
   formatNumber,
   type Action,
   type Cell,
-  type Doc,
   type DocumentSpec,
   type Figure,
   type KindData,
   type Row,
   type Tone,
   type WidgetScope,
+  view,
+  viewWith,
 } from "saastemlycrm-design-system/contracts";
 import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
+import { z } from "zod";
 import type {
   CmpLine,
   CmpOffer,
   CmpPart,
   CompareWithDrafts,
   CorrectionDraft,
-  Pricing,
   QuoteView,
-} from "../endpoints/commercial.ts";
-import { m } from "../i18n/paraglide/messages.js";
-import * as link from "../links.ts";
-import { count, dateFormat, money, numberFormat } from "./index.ts";
+} from "../../endpoints/commercial.ts";
+import { m } from "../../i18n/paraglide/messages.js";
+import * as link from "../../links.ts";
+import {
+  cmpLine,
+  compareWithDrafts,
+  correction,
+  docs as docsInput,
+  pricing,
+  quoteView,
+  withId,
+} from "../../validators/commercial.ts";
+import { count, dateFormat, money, numberFormat } from "../intl.ts";
+
+const scoped = <T extends z.ZodType>(data: T) => z.object({ data, scope: z.custom<WidgetScope>() });
 
 export const egp = (n: number) => money(Math.round(n), "EGP");
 export const amount = (n: number, d = 2) =>
@@ -278,17 +290,24 @@ function recommendation(line: CmpLine) {
   return null;
 }
 
-export const compareBy = paramChoice<CompareWithDrafts>(
-  "by",
-  () => m.commercial_compare_by(),
-  () => [
-    { value: "unit", label: m.commercial_unit_price() },
-    { value: "landed", label: m.commercial_landed_cost() },
-  ],
-  "unit",
+export const compareByView = scoped(compareWithDrafts).pipe(
+  z.transform(({ data, scope }) =>
+    paramChoice<CompareWithDrafts>(
+      "by",
+      () => m.commercial_compare_by(),
+      () => [
+        { value: "unit", label: m.commercial_unit_price() },
+        { value: "landed", label: m.commercial_landed_cost() },
+      ],
+      "unit",
+    )(data, scope),
+  ),
 );
 
-export const lineOffers = (line: CmpLine, c: CompareWithDrafts, { params }: WidgetScope): KindData<"table"> => {
+export const compareBy = viewWith("compare by", compareByView);
+
+export const lineOffers = (data: CmpLine, c: CompareWithDrafts, { params }: WidgetScope): KindData<"table"> => {
+  const line = cmpLine.parse(data);
   const mode = modeOf(params);
   const base = `/commercial/cases/${encodeURIComponent(c.id)}`;
   const name = (id: string) => line.offers.find((o) => o.id === id)?.supplier ?? id;
@@ -350,42 +369,50 @@ export const lineOffers = (line: CmpLine, c: CompareWithDrafts, { params }: Widg
 
 export const currentOffers = (l: CmpLine) => l.offers.filter((o) => !o.superseded).slice(0, 6);
 
-export const offerCheck = (line: CmpLine): KindData<"custom"> => {
-  const offers = currentOffers(line);
-  return {
-    element: "ui-ai-check",
-    key: `L${line.lineNo}`,
-    props: {
-      label: m.commercial_check_offers(),
-      text: [
-        m.commercial_check_requested({ description: line.description, requested: line.requested, rules: line.rules }),
-        ...offers.map((o, i) =>
-          m.commercial_check_offer({
-            n: i + 1,
-            supplier: o.supplier,
-            offered: o.offered,
-            note: o.supplierNote || m.commercial_none(),
-          }),
-        ),
-      ].join("\n"),
-      questions: offers.map((o, i) => ({
-        id: `offer${i + 1}`,
-        prompt: m.commercial_check_question({ n: i + 1, supplier: o.supplier }),
-        yes: m.commercial_check_yes({ supplier: o.supplier }),
-        no: m.commercial_check_no({ supplier: o.supplier }),
-      })),
-    },
-  };
-};
+export const offerCheckView = cmpLine.pipe(
+  z.transform((line): KindData<"custom"> => {
+    const offers = currentOffers(line);
+    return {
+      element: "ui-ai-check",
+      key: `L${line.lineNo}`,
+      props: {
+        label: m.commercial_check_offers(),
+        text: [
+          m.commercial_check_requested({ description: line.description, requested: line.requested, rules: line.rules }),
+          ...offers.map((o, i) =>
+            m.commercial_check_offer({
+              n: i + 1,
+              supplier: o.supplier,
+              offered: o.offered,
+              note: o.supplierNote || m.commercial_none(),
+            }),
+          ),
+        ].join("\n"),
+        questions: offers.map((o, i) => ({
+          id: `offer${i + 1}`,
+          prompt: m.commercial_check_question({ n: i + 1, supplier: o.supplier }),
+          yes: m.commercial_check_yes({ supplier: o.supplier }),
+          no: m.commercial_check_no({ supplier: o.supplier }),
+        })),
+      },
+    };
+  }),
+);
 
-export const askedNoOffer = (line: CmpLine): KindData<"list"> => ({
-  items: line.others.map((o) => ({
-    headline: o.supplier,
-    supporting: o.note,
-    dot: o.tone,
-    tags: [{ label: o.status, tone: o.tone }],
+export const offerCheck = view("offer check", offerCheckView);
+
+export const askedNoOfferView = cmpLine.pipe(
+  z.transform((line): KindData<"list"> => ({
+    items: line.others.map((o) => ({
+      headline: o.supplier,
+      supporting: o.note,
+      dot: o.tone,
+      tags: [{ label: o.status, tone: o.tone }],
+    })),
   })),
-});
+);
+
+export const askedNoOffer = view("asked, no offer", askedNoOfferView);
 
 export type Correction = { offer: CmpOffer; draft: CorrectionDraft };
 
@@ -394,55 +421,66 @@ export const corrections = (c: CompareWithDrafts): Correction[] =>
     l.offers.flatMap((o) => (o.correctable && c.drafts[o.id] ? [{ offer: o, draft: c.drafts[o.id]! }] : [])),
   );
 
-export const correctionRequest = ({ offer: o, draft: d }: Correction, c: CompareWithDrafts): KindData<"message"> => ({
-  head: {
-    tags: [
-      { label: m.commercial_tag_ai_draft(), tone: "primary", icon: "sparkles" },
-      { label: d.status, tone: d.sent ? "success" : "warning" },
-    ],
-  },
-  note: m.commercial_correction_note(),
-  ...email(d.to, d.subject, d.body),
-  assist: true,
-  actions: d.sent
-    ? undefined
-    : [
-        {
-          label: m.commercial_send_to_supplier(),
-          main: true,
-          call: {
-            path: `/commercial/cases/${encodeURIComponent(c.id)}/correction`,
-            body: { offer: o.id, send: true },
-          },
-          confirm: {
-            heading: m.commercial_send_correction_heading(),
-            text: m.commercial_send_correction_text({ to: d.to, subject: d.subject }),
-            label: m.commercial_send_to_supplier(),
-          },
-          done: m.commercial_correction_sent(),
-        },
-      ],
-});
-
-export const toPricing = (c: { id: string }): KindData<"actions"> => ({
-  items: [{ label: m.commercial_continue_pricing(), main: true, href: link.doc("cases", c.id, "pricing") }],
-});
-
-export const howCompared = (c: CompareWithDrafts): KindData<"text"> => {
-  const selected = c.lines.filter((l) => l.selection.parts.length).length;
+export const correctionRequest = (data: Correction, c: CompareWithDrafts): KindData<"message"> => {
+  const { offer: o, draft: d } = correction.parse(data);
   return {
-    muted: true,
-    text: m.commercial_how_compared({ port: c.port }),
-    tags: [
-      { label: c.fxLabel, tone: "info" },
-      { label: m.commercial_eta_days({ day: shortDay(c.eta), days: c.daysToEta }) },
-      {
-        label: m.commercial_lines_selected({ selected, total: c.lines.length }),
-        tone: selected ? "success" : undefined,
-      },
-    ],
+    head: {
+      tags: [
+        { label: m.commercial_tag_ai_draft(), tone: "primary", icon: "sparkles" },
+        { label: d.status, tone: d.sent ? "success" : "warning" },
+      ],
+    },
+    note: m.commercial_correction_note(),
+    ...email(d.to, d.subject, d.body),
+    assist: true,
+    actions: d.sent
+      ? undefined
+      : [
+          {
+            label: m.commercial_send_to_supplier(),
+            main: true,
+            call: {
+              path: `/commercial/cases/${encodeURIComponent(c.id)}/correction`,
+              body: { offer: o.id, send: true },
+            },
+            confirm: {
+              heading: m.commercial_send_correction_heading(),
+              text: m.commercial_send_correction_text({ to: d.to, subject: d.subject }),
+              label: m.commercial_send_to_supplier(),
+            },
+            done: m.commercial_correction_sent(),
+          },
+        ],
   };
 };
+
+export const toPricingView = withId.pipe(
+  z.transform((c): KindData<"actions"> => ({
+    items: [{ label: m.commercial_continue_pricing(), main: true, href: link.doc("cases", c.id, "pricing") }],
+  })),
+);
+
+export const toPricing = view("continue to pricing", toPricingView);
+
+export const howComparedView = compareWithDrafts.pipe(
+  z.transform((c): KindData<"text"> => {
+    const selected = c.lines.filter((l) => l.selection.parts.length).length;
+    return {
+      muted: true,
+      text: m.commercial_how_compared({ port: c.port }),
+      tags: [
+        { label: c.fxLabel, tone: "info" },
+        { label: m.commercial_eta_days({ day: shortDay(c.eta), days: c.daysToEta }) },
+        {
+          label: m.commercial_lines_selected({ selected, total: c.lines.length }),
+          tone: selected ? "success" : undefined,
+        },
+      ],
+    };
+  }),
+);
+
+export const howCompared = view("how offers were compared", howComparedView);
 
 export const PRICING_FIGURES = [
   "Landed cost (priced lines)",
@@ -462,74 +500,82 @@ export const pricingFigureName = (key: PricingFigure): string =>
     "Lines priced": m.commercial_fig_lines_priced,
   })[key]();
 
-export const pricingFigures = (P: Pricing): Figure<PricingFigure>[] => {
-  const t = P.totals;
-  const estimates = P.charges.filter((c) => c.status === "Estimate").length;
-  const lines = P.rows.length + P.unpriced.length;
-  const linesPriced: Figure<"Lines priced"> = {
-    key: "Lines priced",
-    label: pricingFigureName("Lines priced"),
-    value: `${P.rows.length} / ${lines}`,
-    share: {
-      value: lines ? P.rows.length / lines : 0,
-      text: lines ? m.commercial_of_the_lines() : m.commercial_no_lines_yet(),
-    },
-    note: P.unpriced.length ? m.commercial_to_follow({ count: P.unpriced.length }) : m.commercial_all_lines_priced(),
-  };
-  if (!t.landedEGP) return [linesPriced];
-  const fx = amount(P.fx, 2);
-  return [
-    {
-      key: "Landed cost (priced lines)",
-      label: pricingFigureName("Landed cost (priced lines)"),
-      value: egp(t.landedEGP),
-      note: estimates
-        ? m.commercial_landed_note_estimates({ charges: egp(P.chargesEGP), count: estimates })
-        : m.commercial_landed_note_confirmed({ charges: egp(P.chargesEGP) }),
-      share: t.sellEGP ? { value: t.landedEGP / t.sellEGP, text: m.commercial_of_selling_price() } : undefined,
-    },
-    {
-      key: "Selling total (excl. VAT)",
-      label: pricingFigureName("Selling total (excl. VAT)"),
-      value: priced(t.sellQuote, P.currency, 0),
-      note: P.discountPct
-        ? m.commercial_sell_note_discount({
-            sell: egp(t.sellEGP),
-            currency: P.currency,
-            fx,
-            discount: P.discountPct,
-          })
-        : m.commercial_sell_note({ sell: egp(t.sellEGP), currency: P.currency, fx }),
-      share: t.sellEGP
-        ? { value: Math.max(0, t.profitEGP) / t.sellEGP, text: m.commercial_profit_share({ pct: pct(t.marginPct) }) }
-        : undefined,
-    },
-    {
-      key: "Expected gross profit",
-      label: pricingFigureName("Expected gross profit"),
-      value: egp(t.profitEGP),
-      note: m.commercial_margin_markup({ margin: pct(t.marginPct), markup: pct(t.markupPct) }),
-      tone: t.profitEGP < 0 ? "error" : t.marginPct < P.policy.minPct ? "warning" : "success",
+export const pricingFiguresView = pricing.pipe(
+  z.transform((P): Figure<PricingFigure>[] => {
+    const t = P.totals;
+    const estimates = P.charges.filter((c) => c.status === "Estimate").length;
+    const lines = P.rows.length + P.unpriced.length;
+    const linesPriced: Figure<"Lines priced"> = {
+      key: "Lines priced",
+      label: pricingFigureName("Lines priced"),
+      value: `${P.rows.length} / ${lines}`,
       share: {
-        value: Math.max(0, t.marginPct) / P.policy.targetPct,
-        text: m.commercial_margin_vs_target({ target: P.policy.targetPct }),
+        value: lines ? P.rows.length / lines : 0,
+        text: lines ? m.commercial_of_the_lines() : m.commercial_no_lines_yet(),
       },
-    },
-    {
-      key: "Recoverable input VAT",
-      label: pricingFigureName("Recoverable input VAT"),
-      value: egp(t.inputVatEGP),
-      note: m.commercial_vat_note(),
-      share: t.landedEGP ? { value: t.inputVatEGP / t.landedEGP, text: m.commercial_on_top_landed() } : undefined,
-    },
-    linesPriced,
-  ];
-};
+      note: P.unpriced.length ? m.commercial_to_follow({ count: P.unpriced.length }) : m.commercial_all_lines_priced(),
+    };
+    if (!t.landedEGP) return [linesPriced];
+    const fx = amount(P.fx, 2);
+    return [
+      {
+        key: "Landed cost (priced lines)",
+        label: pricingFigureName("Landed cost (priced lines)"),
+        value: egp(t.landedEGP),
+        note: estimates
+          ? m.commercial_landed_note_estimates({ charges: egp(P.chargesEGP), count: estimates })
+          : m.commercial_landed_note_confirmed({ charges: egp(P.chargesEGP) }),
+        share: t.sellEGP ? { value: t.landedEGP / t.sellEGP, text: m.commercial_of_selling_price() } : undefined,
+      },
+      {
+        key: "Selling total (excl. VAT)",
+        label: pricingFigureName("Selling total (excl. VAT)"),
+        value: priced(t.sellQuote, P.currency, 0),
+        note: P.discountPct
+          ? m.commercial_sell_note_discount({
+              sell: egp(t.sellEGP),
+              currency: P.currency,
+              fx,
+              discount: P.discountPct,
+            })
+          : m.commercial_sell_note({ sell: egp(t.sellEGP), currency: P.currency, fx }),
+        share: t.sellEGP
+          ? { value: Math.max(0, t.profitEGP) / t.sellEGP, text: m.commercial_profit_share({ pct: pct(t.marginPct) }) }
+          : undefined,
+      },
+      {
+        key: "Expected gross profit",
+        label: pricingFigureName("Expected gross profit"),
+        value: egp(t.profitEGP),
+        note: m.commercial_margin_markup({ margin: pct(t.marginPct), markup: pct(t.markupPct) }),
+        tone: t.profitEGP < 0 ? "error" : t.marginPct < P.policy.minPct ? "warning" : "success",
+        share: {
+          value: Math.max(0, t.marginPct) / P.policy.targetPct,
+          text: m.commercial_margin_vs_target({ target: P.policy.targetPct }),
+        },
+      },
+      {
+        key: "Recoverable input VAT",
+        label: pricingFigureName("Recoverable input VAT"),
+        value: egp(t.inputVatEGP),
+        note: m.commercial_vat_note(),
+        share: t.landedEGP ? { value: t.inputVatEGP / t.landedEGP, text: m.commercial_on_top_landed() } : undefined,
+      },
+      linesPriced,
+    ];
+  }),
+);
 
-export const pricingForSales = ({ docs }: { docs: Doc[] }): KindData<"actions"> => ({
-  note: m.commercial_sales_note(),
-  items: docs[0] ? [quoteLink(docs[0].id, m.commercial_view_quotation())] : [],
-});
+export const pricingFigures = view("pricing figures", pricingFiguresView);
+
+export const pricingForSalesView = docsInput.pipe(
+  z.transform(({ docs }): KindData<"actions"> => ({
+    note: m.commercial_sales_note(),
+    items: docs[0] ? [quoteLink(docs[0].id, m.commercial_view_quotation())] : [],
+  })),
+);
+
+export const pricingForSales = view("pricing for sales", pricingForSalesView);
 
 export const MARGIN_FIGURES = ["Margin = profit ÷ selling price", "Markup = profit ÷ landed cost"] as const;
 type MarginFigure = (typeof MARGIN_FIGURES)[number];
@@ -537,221 +583,249 @@ type MarginFigure = (typeof MARGIN_FIGURES)[number];
 export const marginFigureName = (key: MarginFigure): string =>
   key === "Margin = profit ÷ selling price" ? m.commercial_fig_margin() : m.commercial_fig_markup();
 
-export const marginVsMarkup = (P: Pricing): Figure<MarginFigure>[] => {
-  const t = P.totals;
-  if (!t.landedEGP) return [];
-  return [
-    {
-      key: "Margin = profit ÷ selling price",
-      label: marginFigureName("Margin = profit ÷ selling price"),
-      value: pct(t.marginPct),
-      note: m.commercial_margin_note({ profit: egp(t.profitEGP), sell: egp(t.sellEGP) }),
-      share: {
-        value: Math.max(0, t.marginPct) / 100,
-        text: m.commercial_policy_target({ target: P.policy.targetPct }),
+export const marginVsMarkupView = pricing.pipe(
+  z.transform((P): Figure<MarginFigure>[] => {
+    const t = P.totals;
+    if (!t.landedEGP) return [];
+    return [
+      {
+        key: "Margin = profit ÷ selling price",
+        label: marginFigureName("Margin = profit ÷ selling price"),
+        value: pct(t.marginPct),
+        note: m.commercial_margin_note({ profit: egp(t.profitEGP), sell: egp(t.sellEGP) }),
+        share: {
+          value: Math.max(0, t.marginPct) / 100,
+          text: m.commercial_policy_target({ target: P.policy.targetPct }),
+        },
       },
-    },
-    {
-      key: "Markup = profit ÷ landed cost",
-      label: marginFigureName("Markup = profit ÷ landed cost"),
-      value: pct(t.markupPct),
-      note: m.commercial_markup_note({ profit: egp(t.profitEGP), landed: egp(t.landedEGP) }),
-      share: { value: Math.max(0, t.markupPct) / 100, text: m.commercial_on_top_landed() },
-    },
-  ];
-};
+      {
+        key: "Markup = profit ÷ landed cost",
+        label: marginFigureName("Markup = profit ÷ landed cost"),
+        value: pct(t.markupPct),
+        note: m.commercial_markup_note({ profit: egp(t.profitEGP), landed: egp(t.landedEGP) }),
+        share: { value: Math.max(0, t.markupPct) / 100, text: m.commercial_on_top_landed() },
+      },
+    ];
+  }),
+);
+
+export const marginVsMarkup = view("margin vs markup", marginVsMarkupView);
 
 const flagTone = (x: string) => (/negative|expired|misses/i.test(x) ? ("error" as const) : ("warning" as const));
 
-export const policyChecks = (P: Pricing): KindData<"list"> => ({
-  items: P.exceptions.length
-    ? P.exceptions.map((x) => ({ headline: x, dot: flagTone(x) }))
-    : [{ headline: m.commercial_within_policy(), dot: "success" as const }],
-});
+export const policyChecksView = pricing.pipe(
+  z.transform((P): KindData<"list"> => ({
+    items: P.exceptions.length
+      ? P.exceptions.map((x) => ({ headline: x, dot: flagTone(x) }))
+      : [{ headline: m.commercial_within_policy(), dot: "success" as const }],
+  })),
+);
 
-export const pricingApproval = (P: Pricing): KindData<"actions"> => {
-  const q = P.quotation;
-  const a = P.approval;
-  const pending = Boolean(a && !["Approved", "Rejected"].includes(a.status));
-  const request: Action = {
-    label: m.commercial_request_approval(),
-    main: true,
-    disabled: pending || !P.rows.length,
-    call: { path: `/commercial/cases/${encodeURIComponent(P.id)}/request-approval` },
-    confirm: {
-      heading: m.commercial_request_approval(),
-      text: [
-        m.commercial_request_approval_text({
-          lines: P.rows.length,
-          sell: priced(P.totals.sellQuote, P.currency),
-          margin: pct(P.totals.marginPct),
-          type: P.approvalType,
-        }),
-        ...P.exceptions.map((x) => `• ${x}`),
-      ].join("\n"),
+export const policyChecks = view("pricing policy checks", policyChecksView);
+
+export const pricingApprovalView = pricing.pipe(
+  z.transform((P): KindData<"actions"> => {
+    const q = P.quotation;
+    const a = P.approval;
+    const pending = Boolean(a && !["Approved", "Rejected"].includes(a.status));
+    const request: Action = {
       label: m.commercial_request_approval(),
+      main: true,
+      disabled: pending || !P.rows.length,
+      call: { path: `/commercial/cases/${encodeURIComponent(P.id)}/request-approval` },
+      confirm: {
+        heading: m.commercial_request_approval(),
+        text: [
+          m.commercial_request_approval_text({
+            lines: P.rows.length,
+            sell: priced(P.totals.sellQuote, P.currency),
+            margin: pct(P.totals.marginPct),
+            type: P.approvalType,
+          }),
+          ...P.exceptions.map((x) => `• ${x}`),
+        ].join("\n"),
+        label: m.commercial_request_approval(),
+      },
+      fields: [
+        {
+          type: "textarea",
+          name: "note",
+          label: m.commercial_note_for_approver(),
+          admin: { placeholder: m.commercial_note_approver_placeholder() },
+        },
+      ],
+      done: m.commercial_approval_requested_done(),
+    };
+    return {
+      note: m.commercial_approval_rule({ max: P.policy.maxDiscountPct }),
+      alerts: [
+        P.exceptions.length
+          ? {
+              tone: "warning" as const,
+              text: m.commercial_exceptions({ count: P.exceptions.length, type: P.approvalType }),
+            }
+          : { tone: "success" as const, text: m.commercial_no_exceptions() },
+        ...(a?.status === "Approved"
+          ? [{ tone: "success" as const, text: m.commercial_quote_approved({ number: String(q?.number) }) }]
+          : a?.status === "Rejected"
+            ? [{ tone: "error" as const, text: m.commercial_quote_returned({ number: String(q?.number) }) }]
+            : pending
+              ? [{ tone: "info" as const, text: m.commercial_approval_pending({ title: a!.title, status: a!.status }) }]
+              : []),
+      ],
+      items: [
+        ...(q ? [quoteLink(q.id, m.commercial_preview_quote({ number: q.number }))] : []),
+        ...(pending ? [{ label: m.commercial_open_approvals(), href: "/approvals" }] : []),
+        request,
+      ],
+    };
+  }),
+);
+
+export const pricingApproval = view("pricing approval", pricingApprovalView);
+
+export const pricingLeversView = pricing.pipe(
+  z.transform((P): KindData<"form"> => ({
+    head: { actions: [{ label: m.commercial_pricing_policy(), href: link.global("pricing-policy") }] },
+    note: m.commercial_policy_note({
+      target: P.policy.targetPct,
+      min: P.policy.minPct,
+      max: P.policy.maxDiscountPct,
+      fx: P.fxLabel,
+    }),
+    save: { path: `/commercial/cases/${encodeURIComponent(P.id)}/pricing` },
+    value: {
+      allocation: P.allocation,
+      discountPct: P.discountPct,
+      margins: Object.fromEntries(P.rows.map((r) => [String(r.lineNo), r.marginPct])),
     },
     fields: [
       {
-        type: "textarea",
-        name: "note",
-        label: m.commercial_note_for_approver(),
-        admin: { placeholder: m.commercial_note_approver_placeholder() },
+        type: "row",
+        name: "settings",
+        fields: [
+          { type: "select", name: "allocation", label: m.commercial_shared_allocated(), options: allocation() },
+          { type: "number", name: "discountPct", label: m.commercial_customer_discount(), min: 0, max: 20 },
+        ],
+      },
+      {
+        type: "group",
+        name: "margins",
+        label: m.commercial_margin_per_line(),
+        fields: [
+          {
+            type: "row",
+            name: "lines",
+            fields: P.rows.map((r) => ({
+              type: "number",
+              name: String(r.lineNo),
+              label: m.commercial_margin_for_line({ line: r.lineNo }),
+              min: -50,
+              max: 90,
+              admin: { description: m.commercial_target_min({ target: r.targetPct, min: r.minPct }) },
+            })),
+          },
+        ],
       },
     ],
-    done: m.commercial_approval_requested_done(),
-  };
-  return {
-    note: m.commercial_approval_rule({ max: P.policy.maxDiscountPct }),
-    alerts: [
-      P.exceptions.length
-        ? {
-            tone: "warning" as const,
-            text: m.commercial_exceptions({ count: P.exceptions.length, type: P.approvalType }),
-          }
-        : { tone: "success" as const, text: m.commercial_no_exceptions() },
-      ...(a?.status === "Approved"
-        ? [{ tone: "success" as const, text: m.commercial_quote_approved({ number: String(q?.number) }) }]
-        : a?.status === "Rejected"
-          ? [{ tone: "error" as const, text: m.commercial_quote_returned({ number: String(q?.number) }) }]
-          : pending
-            ? [{ tone: "info" as const, text: m.commercial_approval_pending({ title: a!.title, status: a!.status }) }]
-            : []),
-    ],
-    items: [
-      ...(q ? [quoteLink(q.id, m.commercial_preview_quote({ number: q.number }))] : []),
-      ...(pending ? [{ label: m.commercial_open_approvals(), href: "/approvals" }] : []),
-      request,
-    ],
-  };
-};
+  })),
+);
 
-export const pricingLevers = (P: Pricing): KindData<"form"> => ({
-  head: { actions: [{ label: m.commercial_pricing_policy(), href: link.global("pricing-policy") }] },
-  note: m.commercial_policy_note({
-    target: P.policy.targetPct,
-    min: P.policy.minPct,
-    max: P.policy.maxDiscountPct,
-    fx: P.fxLabel,
-  }),
-  save: { path: `/commercial/cases/${encodeURIComponent(P.id)}/pricing` },
-  value: {
-    allocation: P.allocation,
-    discountPct: P.discountPct,
-    margins: Object.fromEntries(P.rows.map((r) => [String(r.lineNo), r.marginPct])),
-  },
-  fields: [
-    {
-      type: "row",
-      name: "settings",
-      fields: [
-        { type: "select", name: "allocation", label: m.commercial_shared_allocated(), options: allocation() },
-        { type: "number", name: "discountPct", label: m.commercial_customer_discount(), min: 0, max: 20 },
+export const pricingLevers = view("pricing levers", pricingLeversView);
+
+export const linePricingView = pricing.pipe(
+  z.transform((P): KindData<"table"> => {
+    const cur = P.currency;
+    return {
+      note: P.unpriced.length
+        ? P.unpriced
+            .map((u) => m.commercial_unpriced_line({ line: u.lineNo, description: u.description, status: u.status }))
+            .join("\n")
+        : undefined,
+      columns: [
+        { key: "lineNo", label: "#" },
+        { key: "description", label: m.commercial_col_line_supplier(), supporting: "sourcing" },
+        { key: "cost", label: m.commercial_supplier_cost(), align: "end" },
+        { key: "alloc", label: m.commercial_col_plus_shared(), align: "end" },
+        { key: "landed", label: m.commercial_col_landed(), align: "end" },
+        { key: "margin", label: m.commercial_col_margin_pct(), align: "end", supporting: "policy" },
+        { key: "markup", label: m.commercial_col_markup(), align: "end" },
+        { key: "sell", label: m.commercial_col_sell({ currency: cur }), align: "end", supporting: "sellEGP" },
+        { key: "unit", label: m.commercial_col_unit({ currency: cur }), align: "end", supporting: "qty" },
+        { key: "checks", label: m.commercial_col_checks() },
       ],
-    },
-    {
-      type: "group",
-      name: "margins",
-      label: m.commercial_margin_per_line(),
-      fields: [
-        {
-          type: "row",
-          name: "lines",
-          fields: P.rows.map((r) => ({
-            type: "number",
-            name: String(r.lineNo),
-            label: m.commercial_margin_for_line({ line: r.lineNo }),
-            min: -50,
-            max: 90,
-            admin: { description: m.commercial_target_min({ target: r.targetPct, min: r.minPct }) },
-          })),
+      rows: P.rows.map((r): Row => ({
+        lineNo: `L${r.lineNo}`,
+        description: { text: r.description, strong: true },
+        sourcing: r.sourcing,
+        cost: egp(r.costEGP),
+        alloc: egp(r.allocEGP),
+        landed: { text: egp(r.landedEGP), strong: true },
+        margin: pct(r.marginPct),
+        policy: {
+          text: m.commercial_target_min({ target: r.targetPct, min: r.minPct }),
+          tone: r.marginPct < r.minPct ? "warning" : undefined,
         },
+        markup: pct(r.markupPct),
+        sell: { text: priced(r.sellQuote, cur), strong: true },
+        sellEGP: egp(r.sellEGP),
+        unit: amount(r.unitQuote),
+        qty: `× ${r.quoteQty} ${r.quoteUnit}`,
+        checks: { text: "", marks: checkMarks(r.checks, m.commercial_ok()) },
+      })),
+    };
+  }),
+);
+
+export const linePricing = view("line pricing", linePricingView);
+
+export const priceBuildUpView = pricing.pipe(
+  z.transform((P): KindData<"chart"> => ({
+    label: m.commercial_price_build_up(),
+    chart: {
+      kind: "bars",
+      stacked: true,
+      labels: P.rows.map((r) => `L${r.lineNo}`),
+      series: [
+        { name: m.commercial_supplier_cost(), values: P.rows.map((r) => Math.round(r.costEGP)) },
+        { name: m.commercial_shared_charges(), values: P.rows.map((r) => Math.round(r.allocEGP)) },
+        { name: m.commercial_gross_profit(), values: P.rows.map((r) => Math.max(0, Math.round(r.profitEGP))) },
       ],
+      format: { unit: "money", currency: "EGP" },
     },
-  ],
-});
+  })),
+);
 
-export const linePricing = (P: Pricing): KindData<"table"> => {
-  const cur = P.currency;
-  return {
-    note: P.unpriced.length
-      ? P.unpriced
-          .map((u) => m.commercial_unpriced_line({ line: u.lineNo, description: u.description, status: u.status }))
-          .join("\n")
-      : undefined,
+export const priceBuildUp = view("price build-up", priceBuildUpView);
+
+export const sharedChargesView = pricing.pipe(
+  z.transform((P): KindData<"table"> => ({
+    note: [m.commercial_charges_allocated({ allocation: P.allocation }), m.commercial_charges_vat()].join("\n"),
+    totals: true,
     columns: [
-      { key: "lineNo", label: "#" },
-      { key: "description", label: m.commercial_col_line_supplier(), supporting: "sourcing" },
-      { key: "cost", label: m.commercial_supplier_cost(), align: "end" },
-      { key: "alloc", label: m.commercial_col_plus_shared(), align: "end" },
-      { key: "landed", label: m.commercial_col_landed(), align: "end" },
-      { key: "margin", label: m.commercial_col_margin_pct(), align: "end", supporting: "policy" },
-      { key: "markup", label: m.commercial_col_markup(), align: "end" },
-      { key: "sell", label: m.commercial_col_sell({ currency: cur }), align: "end", supporting: "sellEGP" },
-      { key: "unit", label: m.commercial_col_unit({ currency: cur }), align: "end", supporting: "qty" },
-      { key: "checks", label: m.commercial_col_checks() },
+      { key: "label", label: m.commercial_col_charge() },
+      { key: "status", label: m.commercial_col_status() },
+      { key: "amount", label: m.commercial_col_amount(), align: "end" },
     ],
-    rows: P.rows.map((r): Row => ({
-      lineNo: `L${r.lineNo}`,
-      description: { text: r.description, strong: true },
-      sourcing: r.sourcing,
-      cost: egp(r.costEGP),
-      alloc: egp(r.allocEGP),
-      landed: { text: egp(r.landedEGP), strong: true },
-      margin: pct(r.marginPct),
-      policy: {
-        text: m.commercial_target_min({ target: r.targetPct, min: r.minPct }),
-        tone: r.marginPct < r.minPct ? "warning" : undefined,
+    rows: [
+      ...P.charges.map((c): Row => ({
+        label: c.label,
+        status: {
+          text: CHARGE_STATUS[c.status]?.() ?? c.status,
+          tag: true,
+          tone: c.status === "Estimate" ? "warning" : c.status === "Confirmed" ? "success" : "neutral",
+        },
+        amount: { text: egp(c.amountEGP), strong: true },
+      })),
+      {
+        label: { text: m.commercial_total_shared(), strong: true },
+        amount: { text: egp(P.chargesEGP), strong: true },
       },
-      markup: pct(r.markupPct),
-      sell: { text: priced(r.sellQuote, cur), strong: true },
-      sellEGP: egp(r.sellEGP),
-      unit: amount(r.unitQuote),
-      qty: `× ${r.quoteQty} ${r.quoteUnit}`,
-      checks: { text: "", marks: checkMarks(r.checks, m.commercial_ok()) },
-    })),
-  };
-};
-
-export const priceBuildUp = (P: Pricing): KindData<"chart"> => ({
-  label: m.commercial_price_build_up(),
-  chart: {
-    kind: "bars",
-    stacked: true,
-    labels: P.rows.map((r) => `L${r.lineNo}`),
-    series: [
-      { name: m.commercial_supplier_cost(), values: P.rows.map((r) => Math.round(r.costEGP)) },
-      { name: m.commercial_shared_charges(), values: P.rows.map((r) => Math.round(r.allocEGP)) },
-      { name: m.commercial_gross_profit(), values: P.rows.map((r) => Math.max(0, Math.round(r.profitEGP))) },
     ],
-    format: { unit: "money", currency: "EGP" },
-  },
-});
+  })),
+);
 
-export const sharedCharges = (P: Pricing): KindData<"table"> => ({
-  note: [m.commercial_charges_allocated({ allocation: P.allocation }), m.commercial_charges_vat()].join("\n"),
-  totals: true,
-  columns: [
-    { key: "label", label: m.commercial_col_charge() },
-    { key: "status", label: m.commercial_col_status() },
-    { key: "amount", label: m.commercial_col_amount(), align: "end" },
-  ],
-  rows: [
-    ...P.charges.map((c): Row => ({
-      label: c.label,
-      status: {
-        text: CHARGE_STATUS[c.status]?.() ?? c.status,
-        tag: true,
-        tone: c.status === "Estimate" ? "warning" : c.status === "Confirmed" ? "success" : "neutral",
-      },
-      amount: { text: egp(c.amountEGP), strong: true },
-    })),
-    {
-      label: { text: m.commercial_total_shared(), strong: true },
-      amount: { text: egp(P.chargesEGP), strong: true },
-    },
-  ],
-});
+export const sharedCharges = view("shared charges", sharedChargesView);
 
 interface PortalRow {
   field: string;
@@ -762,55 +836,65 @@ interface PortalRow {
 
 export const portalRows = (v: QuoteView) => (v.quotation.submission?.portalCheck as PortalRow[] | undefined) ?? [];
 
-export const portalCheck = (v: QuoteView): KindData<"table"> => {
-  const rows = portalRows(v);
-  const diffs = rows.filter((r) => !r.matches);
-  return {
-    head: { tags: [{ label: m.commercial_tag_ai_check(), tone: "primary", icon: "sparkles" }] },
-    note: m.commercial_portal_note(),
-    alerts: rows.length
-      ? [
-          diffs.length
-            ? {
-                tone: "warning" as const,
-                text: m.commercial_portal_diffs({ fields: diffs.map((r) => r.field.toLowerCase()).join(", ") }),
-              }
-            : { tone: "success" as const, text: m.commercial_portal_all_match() },
-        ]
-      : undefined,
-    empty: m.commercial_portal_empty(),
-    columns: [
-      { key: "field", label: m.commercial_col_field() },
-      { key: "portal", label: m.commercial_col_portal() },
-      { key: "quote", label: m.commercial_col_approved_quote() },
-      { key: "matches", label: m.commercial_col_match(), hideLabel: true },
-    ],
-    rows: rows.map((r) => ({
-      field: r.field,
-      portal: r.portal,
-      quote: r.quote,
-      matches: r.matches
-        ? { text: m.commercial_match(), tone: "success" as const, tag: true as const }
-        : { text: m.commercial_difference(), tone: "error" as const, tag: true as const },
-    })),
-    actions: [
-      {
-        label: rows.length ? m.commercial_check_again() : m.commercial_upload_compare(),
-        call: { path: "/commercial/quotations/$doc.id/portal-check" },
-      },
-    ],
-  };
-};
-
-export const quoteCurrency = paramChoice<QuoteView>(
-  "currency",
-  () => m.commercial_currency(),
-  (v) => [
-    { value: "quote", label: String(v.quotation.currency) },
-    { value: "EGP", label: "EGP" },
-  ],
-  "quote",
+export const portalCheckView = quoteView.pipe(
+  z.transform((v): KindData<"table"> => {
+    const rows = portalRows(v);
+    const diffs = rows.filter((r) => !r.matches);
+    return {
+      head: { tags: [{ label: m.commercial_tag_ai_check(), tone: "primary", icon: "sparkles" }] },
+      note: m.commercial_portal_note(),
+      alerts: rows.length
+        ? [
+            diffs.length
+              ? {
+                  tone: "warning" as const,
+                  text: m.commercial_portal_diffs({ fields: diffs.map((r) => r.field.toLowerCase()).join(", ") }),
+                }
+              : { tone: "success" as const, text: m.commercial_portal_all_match() },
+          ]
+        : undefined,
+      empty: m.commercial_portal_empty(),
+      columns: [
+        { key: "field", label: m.commercial_col_field() },
+        { key: "portal", label: m.commercial_col_portal() },
+        { key: "quote", label: m.commercial_col_approved_quote() },
+        { key: "matches", label: m.commercial_col_match(), hideLabel: true },
+      ],
+      rows: rows.map((r) => ({
+        field: r.field,
+        portal: r.portal,
+        quote: r.quote,
+        matches: r.matches
+          ? { text: m.commercial_match(), tone: "success" as const, tag: true as const }
+          : { text: m.commercial_difference(), tone: "error" as const, tag: true as const },
+      })),
+      actions: [
+        {
+          label: rows.length ? m.commercial_check_again() : m.commercial_upload_compare(),
+          call: { path: "/commercial/quotations/$doc.id/portal-check" },
+        },
+      ],
+    };
+  }),
 );
+
+export const portalCheck = view("portal check", portalCheckView);
+
+export const quoteCurrencyView = scoped(quoteView).pipe(
+  z.transform(({ data, scope }) =>
+    paramChoice<QuoteView>(
+      "currency",
+      () => m.commercial_currency(),
+      (v) => [
+        { value: "quote", label: String(v.quotation.currency) },
+        { value: "EGP", label: "EGP" },
+      ],
+      "quote",
+    )(data, scope),
+  ),
+);
+
+export const quoteCurrency = viewWith("quote currency", quoteCurrencyView);
 
 const steps = () => [
   m.commercial_step_prepared(),
@@ -989,27 +1073,33 @@ function quoteActions(v: QuoteView, me: string): Action[] {
   return out;
 }
 
-export const quoteDecision = (v: QuoteView, { user }: WidgetScope): KindData<"steps"> => {
-  const q = v.quotation;
-  const sub = q.submission;
-  const said = [
-    q.decision ? decisionWords(q.decision) : "",
-    sub?.submittedAt ? m.commercial_sent_via({ when: shortDay(sub.submittedAt, true), method: sub.method ?? "" }) : "",
-  ]
-    .filter(Boolean)
-    .join(" · ");
-  const why = v.why.approve && v.approvalId && !v.can.approve ? v.why.approve : "";
-  return {
-    head: { actions: quoteActions(v, meOf(user)) },
-    tags: [{ label: q.number, tone: "primary" }, { label: q.status }],
-    note: [said, why].filter(Boolean).join("\n") || undefined,
-    current: v.step,
-    items: [
-      ...steps().map((label) => ({ label })),
-      { label: v.step === 4 ? v.stepLabel : m.commercial_customer_decision() },
-    ],
-  };
-};
+export const quoteDecisionView = scoped(quoteView).pipe(
+  z.transform(({ data: v, scope: { user } }): KindData<"steps"> => {
+    const q = v.quotation;
+    const sub = q.submission;
+    const said = [
+      q.decision ? decisionWords(q.decision) : "",
+      sub?.submittedAt
+        ? m.commercial_sent_via({ when: shortDay(sub.submittedAt, true), method: sub.method ?? "" })
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    const why = v.why.approve && v.approvalId && !v.can.approve ? v.why.approve : "";
+    return {
+      head: { actions: quoteActions(v, meOf(user)) },
+      tags: [{ label: q.number, tone: "primary" }, { label: q.status }],
+      note: [said, why].filter(Boolean).join("\n") || undefined,
+      current: v.step,
+      items: [
+        ...steps().map((label) => ({ label })),
+        { label: v.step === 4 ? v.stepLabel : m.commercial_customer_decision() },
+      ],
+    };
+  }),
+);
+
+export const quoteDecision = viewWith("quote decision", quoteDecisionView);
 
 type Lang = "en" | "ar";
 interface QuoteLine {
@@ -1136,21 +1226,25 @@ function paper(v: QuoteView, lang: Lang, egpOn: boolean): DocumentSpec {
   };
 }
 
-export const customerCopy = (v: QuoteView, { params }: WidgetScope): KindData<"document"> => {
-  const lang: Lang = params.lang === "ar" ? "ar" : "en";
-  return {
-    choice: {
-      param: "lang",
-      label: m.commercial_language(),
-      value: lang,
-      options: [
-        { value: "en", label: "English" },
-        { value: "ar", label: "العربية" },
-      ],
-    },
-    ...paper(v, lang, params.currency === "EGP"),
-  };
-};
+export const customerCopyView = scoped(quoteView).pipe(
+  z.transform(({ data: v, scope: { params } }): KindData<"document"> => {
+    const lang: Lang = params.lang === "ar" ? "ar" : "en";
+    return {
+      choice: {
+        param: "lang",
+        label: m.commercial_language(),
+        value: lang,
+        options: [
+          { value: "en", label: "English" },
+          { value: "ar", label: "العربية" },
+        ],
+      },
+      ...paper(v, lang, params.currency === "EGP"),
+    };
+  }),
+);
+
+export const customerCopy = viewWith("customer copy", customerCopyView);
 
 function unsavedQuoteDate(): string {
   if (IS_TEMP_MOCK) {

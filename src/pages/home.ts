@@ -13,10 +13,10 @@ import {
   type Widget,
   type WidgetScope,
 } from "saastemlycrm-design-system/contracts";
-import * as shapes from "../format/visuals.ts";
+import * as shapes from "../transformers/views/visuals.ts";
 import { visuals } from "../queries/visuals.ts";
 import type { Home, HomeChart } from "../endpoints/home.ts";
-import * as fmt from "../format/home.ts";
+import * as fmt from "../transformers/views/home.ts";
 import { myDecisions, ROLES, toCollect } from "../queries/aside.ts";
 import { BY_RISK, LIVE, mine, type Where } from "../queries/cases.ts";
 import { home, unread } from "../queries/home.ts";

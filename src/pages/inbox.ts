@@ -1,6 +1,6 @@
 import { actions, assists, details, message, table, text, tiles, widgets } from "saastemlycrm-design-system/contracts";
 import { simulations } from "../actions/inbox.ts";
-import * as fmt from "../format/inbox.ts";
+import * as fmt from "../transformers/views/inbox.ts";
 import { RFQ_KINDS, inbox, liveMessages, messagesToReview, message as open, openMessage } from "../queries/inbox.ts";
 import { m } from "../i18n/paraglide/messages.js";
 

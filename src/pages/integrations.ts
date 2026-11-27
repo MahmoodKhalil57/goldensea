@@ -1,5 +1,5 @@
 import { details, gauges, message, settings, widgets } from "saastemlycrm-design-system/contracts";
-import * as fmt from "../format/integrations.ts";
+import * as fmt from "../transformers/views/integrations.ts";
 import * as link from "../links.ts";
 import { integrations, integrationsGlobal } from "../queries/integrations.ts";
 import { m } from "../i18n/paraglide/messages.js";

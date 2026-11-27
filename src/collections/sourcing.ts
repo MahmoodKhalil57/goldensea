@@ -1,3 +1,5 @@
+import { field } from "saastemlycrm-design-system/payload";
+import * as fields from "../validators/fields.ts";
 import type { CollectionConfig, Field, PayloadRequest } from "payload";
 import {
   CURRENCIES,
@@ -1698,7 +1700,7 @@ export const SupplierRfqs: CollectionConfig = {
           ar: "مفعّل دائمًا. لا يرى المورّد هوية العميل أبدًا.",
         },
       },
-      validate: (v: unknown) => v === true || "Supplier RFQs never carry the client's identity.",
+      validate: field(fields.clientHidden),
     },
     {
       name: "status",

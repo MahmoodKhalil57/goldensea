@@ -1,5 +1,5 @@
 import { actions, document, steps, table, widgets } from "saastemlycrm-design-system/contracts";
-import * as fmt from "../format/commercial.ts";
+import * as fmt from "../transformers/views/commercial.ts";
 import { quotation } from "../queries/commercial.ts";
 import { m } from "../i18n/paraglide/messages.js";
 

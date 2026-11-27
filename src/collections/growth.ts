@@ -1,3 +1,5 @@
+import { field } from "saastemlycrm-design-system/payload";
+import * as fields from "../validators/fields.ts";
 import type { CollectionConfig } from "payload";
 import { DAY, TODAY, choices, computed, deskAccess, inLanguage, management, related, scalar, words } from "./shared.ts";
 import { tones, type CollectionAction, type CollectionSettings } from "saastemlycrm-design-system/contracts";
@@ -320,11 +322,7 @@ export const Opportunities: CollectionConfig = {
                 },
                 placeholder: { en: "e.g. 9811204", ar: "مثال: 9811204" },
               },
-              validate: (value: unknown) =>
-                value == null ||
-                value === "" ||
-                (typeof value === "string" && /^\d{7}$/.test(value)) ||
-                "IMO numbers have 7 digits.",
+              validate: field(fields.imo),
             },
             {
               name: "vesselType",

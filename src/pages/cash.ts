@@ -11,11 +11,11 @@ import {
   type WidgetScope,
 } from "saastemlycrm-design-system/contracts";
 import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
-import * as shapes from "../format/visuals.ts";
+import * as shapes from "../transformers/views/visuals.ts";
 import { visuals } from "../queries/visuals.ts";
 import type { BankChange } from "../endpoints/cash.ts";
-import * as fmt from "../format/cash.ts";
-import { dateFormat } from "../format/index.ts";
+import * as fmt from "../transformers/views/cash.ts";
+import { dateFormat } from "../transformers/intl.ts";
 import * as link from "../links.ts";
 import { paymentApprovals } from "../queries/approvals.ts";
 import {

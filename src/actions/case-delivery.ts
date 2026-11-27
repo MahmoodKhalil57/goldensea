@@ -1,6 +1,6 @@
 import type { Action } from "saastemlycrm-design-system/contracts";
 import { m } from "../i18n/paraglide/messages.js";
-import { day, dayTime, person } from "../format/index.ts";
+import { day, dayTime, person } from "../transformers/intl.ts";
 import type { CaseOps } from "../endpoints/order-to-cash.ts";
 import { IS_MOCK } from "saastemlycrm-design-system/env";
 

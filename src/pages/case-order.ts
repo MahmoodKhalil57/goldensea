@@ -1,6 +1,6 @@
 import { attach, custom, figures, list, table, widgets } from "saastemlycrm-design-system/contracts";
 import type { OpsPO } from "../endpoints/order-to-cash.ts";
-import * as fmt from "../format/order-to-cash.ts";
+import * as fmt from "../transformers/views/order-to-cash.ts";
 import { caseOps, ofCase } from "../queries/case-ops.ts";
 import { m } from "../i18n/paraglide/messages.js";
 

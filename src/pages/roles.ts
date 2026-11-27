@@ -1,5 +1,5 @@
 import { details, list, steps, text, widgets } from "saastemlycrm-design-system/contracts";
-import * as fmt from "../format/roles.ts";
+import * as fmt from "../transformers/views/roles.ts";
 import * as link from "../links.ts";
 import { roles, routing } from "../queries/roles.ts";
 import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";

@@ -1,5 +1,5 @@
 import { chart, figures, gauges, header, steps, table, text, widgets } from "saastemlycrm-design-system/contracts";
-import * as fmt from "../format/inbox-history.ts";
+import * as fmt from "../transformers/views/inbox-history.ts";
 import { history } from "../queries/inbox-history.ts";
 import { m } from "../i18n/paraglide/messages.js";
 

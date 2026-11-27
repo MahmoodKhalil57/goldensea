@@ -1,3 +1,5 @@
+import { field } from "saastemlycrm-design-system/payload";
+import * as fields from "../validators/fields.ts";
 import type { CollectionConfig, PayloadRequest } from "payload";
 import { formats, tones } from "saastemlycrm-design-system/contracts";
 import {
@@ -580,11 +582,7 @@ export const Vessels: CollectionConfig = {
             },
             placeholder: { en: "e.g. 9811204", ar: "مثال: 9811204" },
           },
-          validate: (value: unknown) =>
-            value == null ||
-            value === "" ||
-            (typeof value === "string" && /^\d{7}$/.test(value)) ||
-            "IMO numbers have 7 digits.",
+          validate: field(fields.imo),
         },
       ],
     },
