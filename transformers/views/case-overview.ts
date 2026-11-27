@@ -1,6 +1,6 @@
 import { view, type KindData, type Tone } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
-import { m } from "../../payloadcms-config/i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { caseOverview } from "../../validators/case-overview.ts";
 import { formatDate } from "../intl.ts";
 

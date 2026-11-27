@@ -1,6 +1,6 @@
 import { view, type Action, type Figure, type IconName, type KindData } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
-import { m } from "../../payloadcms-config/i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { automationsView } from "../../validators/automations.ts";
 
 export const AUTOMATION_FIGURES = ["Rules enabled", "AI-assisted"] as const;

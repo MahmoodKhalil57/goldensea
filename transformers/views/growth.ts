@@ -1,6 +1,6 @@
 import { view, type KindData } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
-import { m } from "../../payloadcms-config/i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { growth } from "../../validators/growth.ts";
 
 export const registrationExtract = () => ({

@@ -12,7 +12,7 @@ import { formatNumber, view, viewWith } from "saastemlycrm-design-system/contrac
 import { z } from "zod";
 import { createAction, notRelated, path } from "../../payloadcms-config/actions/inbox.ts";
 import type { InboxDetail, InboxMessage } from "../../payloadcms-config/endpoints/sourcing.ts";
-import { m as t } from "../../payloadcms-config/i18n/paraglide/messages.js";
+import { m as t } from "#i18n/messages.js";
 import * as link from "../../payloadcms-config/links.ts";
 import { inboxDetail, inboxMessage, inboxPayload, open, openWithPeople } from "../../validators/inbox.ts";
 import { dateFormat } from "../intl.ts";

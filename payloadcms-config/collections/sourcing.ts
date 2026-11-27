@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.ts";
 import { field } from "saastemlycrm-design-system/payload";
 import * as fields from "../../validators/fields.ts";
 import type { CollectionConfig, Field, PayloadRequest } from "payload";
@@ -48,9 +49,9 @@ export function urgencyOf(m: Record<string, unknown>): number {
 }
 
 const CHANNEL_WORDS: Record<string, { en: string; ar: string }> = {
-  WhatsApp: { en: "WhatsApp", ar: "WhatsApp" },
-  Phone: { en: "Phone", ar: "الهاتف" },
-  "Customer portal": { en: "Customer portal", ar: "بوابة العميل" },
+  WhatsApp: t("collections_sourcing_channel_words_whats_app"),
+  Phone: t("collections_sourcing_channel_words_phone"),
+  "Customer portal": t("collections_sourcing_channel_words_customer_portal"),
 };
 
 const RFQ_STATUS_AR: Record<string, string> = Object.fromEntries(
@@ -59,14 +60,14 @@ const RFQ_STATUS_AR: Record<string, string> = Object.fromEntries(
 
 const SURE = 85;
 
-const percentOf = (tonePath?: string, label: Words = { en: "Confidence", ar: "الثقة" }): Field => ({
+const percentOf = (tonePath?: string, label: Words = t("collections_sourcing_percent_of")): Field => ({
   name: "confidencePct",
   type: "number",
   label,
   virtual: true,
   admin: {
     readOnly: true,
-    description: { en: "The same confidence as a whole percentage.", ar: "الثقة نفسها كنسبة مئوية كاملة." },
+    description: t("collections_sourcing_percent_of_description"),
   },
   custom: {
     ...formats.percent(0),
@@ -91,10 +92,10 @@ const percentOf = (tonePath?: string, label: Words = { en: "Confidence", ar: "ا
 const confidenceField = (hint: Words): Field => ({
   name: "confidence",
   type: "number",
-  label: { en: "Confidence", ar: "الثقة" },
+  label: t("collections_sourcing_confidence_field_label"),
   min: 0,
   max: 1,
-  admin: { description: hint, placeholder: { en: "e.g. 0.92", ar: "مثال: 0.92" } },
+  admin: { description: hint, placeholder: t("collections_sourcing_confidence_field_placeholder") },
 });
 
 async function historyApproved(req: PayloadRequest): Promise<boolean> {
@@ -121,76 +122,70 @@ const HISTORY = (decision: "confirm" | "reject") => ({
   call: { path: "/inbox-history/review/$row.id", body: { decision } },
   done:
     decision === "confirm"
-      ? words({ en: "Proposal confirmed", ar: "تم تأكيد الاقتراح" })
-      : words({ en: "Proposal rejected — left out of the import", ar: "رُفض الاقتراح — استُبعد من الاستيراد" }),
+      ? words(t("collections_sourcing_history_done"))
+      : words(t("collections_sourcing_history_done_2")),
 });
 const CHANGEABLE = { source: { equals: "History import" }, "history.locked": { not_equals: true } };
 
 export const IntakeMessages: CollectionConfig = {
   slug: "intake-messages",
   labels: {
-    singular: { en: "Intake message", ar: "رسالة واردة" },
-    plural: { en: "Intake messages", ar: "الرسائل الواردة" },
+    singular: t("collections_sourcing_intake_messages_labels_singular"),
+    plural: t("collections_sourcing_intake_messages_labels_plural"),
   },
   custom: {
     actions: [
       {
-        label: words({ en: "Confirm offer", ar: "تأكيد العرض" }),
+        label: words(t("collections_sourcing_intake_messages_custom_actions_0_label")),
         main: true,
         roles: SOURCING_ROLES,
         when: { ...NEEDS_REVIEW, "match.case": { exists: true } },
         call: review("link", "$row.match.case.id"),
-        done: words({
-          en: "Confirmed — your decision is in the audit log",
-          ar: "تم التأكيد — قرارك مسجّل في سجل التدقيق",
-        }),
+        done: words(t("collections_sourcing_intake_messages_custom_actions_0_done")),
       },
       {
-        label: words({
-          en: "Link to $item.case.caseId ($item.confidencePct%)",
-          ar: "ربط بـ $item.case.caseId ($item.confidencePct%)",
-        }),
+        label: words(t("collections_sourcing_intake_messages_custom_actions_1_label")),
         roles: SOURCING_ROLES,
         when: NEEDS_REVIEW,
         each: "candidates",
         call: review("link", "$item.case.id"),
-        done: words({ en: "Linked — your decision is in the audit log", ar: "تم الربط — قرارك مسجّل في سجل التدقيق" }),
+        done: words(t("collections_sourcing_intake_messages_custom_actions_1_done")),
       },
       {
-        label: words({ en: "Not related", ar: "غير مرتبطة" }),
+        label: words(t("collections_sourcing_intake_messages_custom_actions_2_label")),
         roles: SOURCING_ROLES,
         when: NEEDS_REVIEW,
         call: review("not-related"),
-        done: words({ en: "Marked not related", ar: "عُلّمت غير مرتبطة" }),
+        done: words(t("collections_sourcing_intake_messages_custom_actions_2_done")),
       },
       {
-        label: words({ en: "Supplier RFQs", ar: "طلبات عروض الموردين" }),
+        label: words(t("collections_sourcing_intake_messages_custom_actions_3_label")),
         when: { ...LINKED, classification: { equals: "Supplier reply" } },
         href: link.doc("cases", "$row.match.case", "rfqs"),
       },
       {
-        label: words({ en: "Open $row.match.case.caseId", ar: "فتح $row.match.case.caseId" }),
+        label: words(t("collections_sourcing_intake_messages_custom_actions_4_label")),
         main: true,
         when: LINKED,
         href: link.doc("cases", "$row.match.case"),
       },
       {
-        label: words({ en: "Confirm", ar: "تأكيد" }),
+        label: words(t("collections_sourcing_intake_messages_custom_actions_5_label")),
         when: { ...CHANGEABLE, "history.decision": { exists: false } },
         ...HISTORY("confirm"),
       },
       {
-        label: words({ en: "Reject", ar: "رفض" }),
+        label: words(t("collections_sourcing_intake_messages_custom_actions_6_label")),
         when: { ...CHANGEABLE, "history.decision": { exists: false } },
         ...HISTORY("reject"),
       },
       {
-        label: words({ en: "Change", ar: "تغيير" }),
+        label: words(t("collections_sourcing_intake_messages_custom_actions_7_label")),
         when: { ...CHANGEABLE, "history.decision": { equals: "Confirmed" } },
         ...HISTORY("reject"),
       },
       {
-        label: words({ en: "Change", ar: "تغيير" }),
+        label: words(t("collections_sourcing_intake_messages_custom_actions_8_label")),
         when: { ...CHANGEABLE, "history.decision": { equals: "Rejected" } },
         ...HISTORY("confirm"),
       },
@@ -199,7 +194,7 @@ export const IntakeMessages: CollectionConfig = {
   admin: {
     useAsTitle: "subject",
     defaultColumns: ["subject", "fromName", "channel", "classification", "status", "receivedAt"],
-    group: { en: "Sourcing desk", ar: "مكتب التوريد" },
+    group: t("collections_sourcing_intake_messages_group"),
   },
   defaultSort: "-receivedAt",
   access: { ...deskAccess, read: ({ req }) => Boolean(req.user) },
@@ -216,7 +211,7 @@ export const IntakeMessages: CollectionConfig = {
       type: "tabs",
       tabs: [
         {
-          label: { en: "Message", ar: "الرسالة" },
+          label: t("collections_sourcing_intake_messages_0_0_label"),
           fields: [
             {
               type: "row",
@@ -224,42 +219,51 @@ export const IntakeMessages: CollectionConfig = {
                 {
                   name: "channel",
                   type: "select",
-                  label: { en: "Channel", ar: "القناة" },
+                  label: t("collections_sourcing_intake_messages_0_0_0_channel_label"),
                   required: true,
                   options: [
-                    { value: "Email", label: { en: "Email", ar: "البريد الإلكتروني" } },
-                    { value: "Website form", label: { en: "Website form", ar: "نموذج الموقع" } },
-                    { value: "WhatsApp", label: { en: "WhatsApp", ar: "WhatsApp" } },
-                    { value: "Phone", label: { en: "Phone", ar: "الهاتف" } },
-                    { value: "Customer portal", label: { en: "Customer portal", ar: "بوابة العميل" } },
+                    {
+                      value: "Email",
+                      label: t("collections_sourcing_intake_messages_0_0_0_channel_options_email_label"),
+                    },
+                    {
+                      value: "Website form",
+                      label: t("collections_sourcing_intake_messages_0_0_0_channel_options_website_form_label"),
+                    },
+                    {
+                      value: "WhatsApp",
+                      label: t("collections_sourcing_intake_messages_0_0_0_channel_options_whats_app_label"),
+                    },
+                    {
+                      value: "Phone",
+                      label: t("collections_sourcing_intake_messages_0_0_0_channel_options_phone_label"),
+                    },
+                    {
+                      value: "Customer portal",
+                      label: t("collections_sourcing_intake_messages_0_0_0_channel_options_customer_portal_label"),
+                    },
                   ],
                   admin: {
-                    description: { en: "How the message reached us.", ar: "كيف وصلتنا الرسالة." },
-                    placeholder: words({ en: "Pick a channel", ar: "اختر قناة" }),
+                    description: t("collections_sourcing_intake_messages_0_0_0_channel_description"),
+                    placeholder: words(t("collections_sourcing_intake_messages_0_0_0_channel_placeholder")),
                   },
                 },
                 {
                   name: "mailbox",
                   type: "text",
-                  label: { en: "Mailbox", ar: "صندوق البريد" },
+                  label: t("collections_sourcing_intake_messages_0_0_0_mailbox_label"),
                   admin: {
-                    description: {
-                      en: "The shared mailbox that received it, for email.",
-                      ar: "صندوق البريد المشترك الذي استلمها، للبريد الإلكتروني.",
-                    },
-                    placeholder: { en: "sales@ / purchasing@", ar: "sales@ / purchasing@" },
+                    description: t("collections_sourcing_intake_messages_0_0_0_mailbox_description"),
+                    placeholder: t("collections_sourcing_intake_messages_0_0_0_mailbox_placeholder"),
                   },
                 },
                 {
                   name: "receivedAt",
                   type: "date",
-                  label: { en: "Received At", ar: "تاريخ الاستلام" },
+                  label: t("collections_sourcing_intake_messages_0_0_0_received_at_label"),
                   required: true,
                   admin: {
-                    description: {
-                      en: "When it arrived. The inbox sorts newest first.",
-                      ar: "وقت وصولها. يرتّب صندوق الوارد الأحدث أولًا.",
-                    },
+                    description: t("collections_sourcing_intake_messages_0_0_0_received_at_description"),
                     date: { pickerAppearance: "dayAndTime" },
                   },
                 },
@@ -271,23 +275,20 @@ export const IntakeMessages: CollectionConfig = {
                 {
                   name: "from",
                   type: "text",
-                  label: { en: "From", ar: "من" },
+                  label: t("collections_sourcing_intake_messages_0_0_1_from_label"),
                   required: true,
                   admin: {
-                    description: { en: "Sender's email address or phone number.", ar: "بريد المرسل أو رقم هاتفه." },
-                    placeholder: { en: "e.g. ops@nordictern.com", ar: "مثال: ops@nordictern.com" },
+                    description: t("collections_sourcing_intake_messages_0_0_1_from_description"),
+                    placeholder: t("collections_sourcing_intake_messages_0_0_1_from_placeholder"),
                   },
                 },
                 {
                   name: "fromName",
                   type: "text",
-                  label: { en: "From Name", ar: "اسم المرسل" },
+                  label: t("collections_sourcing_intake_messages_0_0_1_from_name_label"),
                   admin: {
-                    description: {
-                      en: "Sender's display name, as shown in the mailbox.",
-                      ar: "الاسم الظاهر للمرسل كما في صندوق البريد.",
-                    },
-                    placeholder: { en: "e.g. Anders Holm", ar: "مثال: Anders Holm" },
+                    description: t("collections_sourcing_intake_messages_0_0_1_from_name_description"),
+                    placeholder: t("collections_sourcing_intake_messages_0_0_1_from_name_placeholder"),
                   },
                 },
               ],
@@ -295,57 +296,42 @@ export const IntakeMessages: CollectionConfig = {
             {
               name: "subject",
               type: "text",
-              label: { en: "Subject", ar: "الموضوع" },
+              label: t("collections_sourcing_intake_messages_0_0_subject_label"),
               required: true,
               admin: {
-                description: {
-                  en: "The email subject or the first line of the message.",
-                  ar: "موضوع البريد أو السطر الأول من الرسالة.",
-                },
-                placeholder: {
-                  en: "e.g. RFQ provisions for MV Nordic Tern, Port Said",
-                  ar: "مثال: طلب عرض أسعار مؤن للسفينة MV Nordic Tern، بورسعيد",
-                },
+                description: t("collections_sourcing_intake_messages_0_0_subject_description"),
+                placeholder: t("collections_sourcing_intake_messages_0_0_subject_placeholder"),
               },
             },
             {
               name: "body",
               type: "textarea",
-              label: { en: "Body", ar: "النص" },
+              label: t("collections_sourcing_intake_messages_0_0_body_label"),
               admin: {
-                description: { en: "The message text, kept as received.", ar: "نص الرسالة كما ورد." },
-                placeholder: {
-                  en: "e.g. Please quote the attached list, delivery Port Said 14 Dec.",
-                  ar: "مثال: يرجى تسعير القائمة المرفقة، التسليم في بورسعيد 14 ديسمبر.",
-                },
+                description: t("collections_sourcing_intake_messages_0_0_body_description"),
+                placeholder: t("collections_sourcing_intake_messages_0_0_body_placeholder"),
               },
             },
             {
               name: "attachments",
               type: "upload",
-              label: { en: "Attachments", ar: "المرفقات" },
+              label: t("collections_sourcing_intake_messages_0_0_attachments_label"),
               relationTo: "media",
               hasMany: true,
               admin: {
-                description: {
-                  en: "Files that came with the message, stored in the media library.",
-                  ar: "الملفات المرفقة بالرسالة، محفوظة في مكتبة الوسائط.",
-                },
+                description: t("collections_sourcing_intake_messages_0_0_attachments_description"),
               },
             },
             {
               name: "files",
               type: "array",
-              label: { en: "Files", ar: "الملفات" },
+              label: t("collections_sourcing_intake_messages_0_0_files_label"),
               labels: {
-                singular: { en: "Attachment", ar: "مرفق" },
-                plural: { en: "Attachments (as received)", ar: "المرفقات (كما وردت)" },
+                singular: t("collections_sourcing_intake_messages_0_0_files_labels_singular"),
+                plural: t("collections_sourcing_intake_messages_0_0_files_labels_plural"),
               },
               admin: {
-                description: {
-                  en: "The original attachments, kept with the message.",
-                  ar: "المرفقات الأصلية، محفوظة مع الرسالة.",
-                },
+                description: t("collections_sourcing_intake_messages_0_0_files_description"),
               },
               fields: [
                 {
@@ -354,45 +340,51 @@ export const IntakeMessages: CollectionConfig = {
                     {
                       name: "name",
                       type: "text",
-                      label: { en: "Name", ar: "الاسم" },
+                      label: t("collections_sourcing_intake_messages_0_0_files_name_label"),
                       required: true,
                       admin: {
-                        description: { en: "The file name as received.", ar: "اسم الملف كما ورد." },
-                        placeholder: { en: "e.g. provisions-list.xlsx", ar: "مثال: provisions-list.xlsx" },
+                        description: t("collections_sourcing_intake_messages_0_0_files_name_description"),
+                        placeholder: t("collections_sourcing_intake_messages_0_0_files_name_placeholder"),
                       },
                     },
                     {
                       name: "kind",
                       type: "select",
-                      label: { en: "Kind", ar: "النوع" },
+                      label: t("collections_sourcing_intake_messages_0_0_files_kind_label"),
                       options: [
-                        { value: "Excel", label: { en: "Excel", ar: "Excel" } },
-                        { value: "PDF", label: { en: "PDF", ar: "PDF" } },
-                        { value: "Word", label: { en: "Word", ar: "Word" } },
-                        { value: "Image", label: { en: "Image", ar: "صورة" } },
-                        { value: "Other", label: { en: "Other", ar: "أخرى" } },
+                        {
+                          value: "Excel",
+                          label: t("collections_sourcing_intake_messages_0_0_files_kind_options_excel_label"),
+                        },
+                        {
+                          value: "PDF",
+                          label: t("collections_sourcing_intake_messages_0_0_files_kind_options_pdf_label"),
+                        },
+                        {
+                          value: "Word",
+                          label: t("collections_sourcing_intake_messages_0_0_files_kind_options_word_label"),
+                        },
+                        {
+                          value: "Image",
+                          label: t("collections_sourcing_intake_messages_0_0_files_kind_options_image_label"),
+                        },
+                        {
+                          value: "Other",
+                          label: t("collections_sourcing_intake_messages_0_0_files_kind_options_other_label"),
+                        },
                       ],
                       admin: {
-                        description: {
-                          en: "The kind of file, so the AI reads it the right way.",
-                          ar: "نوع الملف، ليقرأه الذكاء الاصطناعي بالطريقة الصحيحة.",
-                        },
-                        placeholder: words({ en: "Pick a type", ar: "اختر نوعًا" }),
+                        description: t("collections_sourcing_intake_messages_0_0_files_kind_description"),
+                        placeholder: words(t("collections_sourcing_intake_messages_0_0_files_kind_placeholder")),
                       },
                     },
                     {
                       name: "note",
                       type: "text",
-                      label: { en: "Note", ar: "ملاحظة" },
+                      label: t("collections_sourcing_intake_messages_0_0_files_note_label"),
                       admin: {
-                        description: {
-                          en: "Anything worth knowing about this file.",
-                          ar: "أي شيء يستحق المعرفة عن هذا الملف.",
-                        },
-                        placeholder: {
-                          en: "e.g. Second sheet is deck stores",
-                          ar: "مثال: الورقة الثانية لمستلزمات سطح السفينة",
-                        },
+                        description: t("collections_sourcing_intake_messages_0_0_files_note_description"),
+                        placeholder: t("collections_sourcing_intake_messages_0_0_files_note_placeholder"),
                       },
                     },
                   ],
@@ -402,26 +394,20 @@ export const IntakeMessages: CollectionConfig = {
             {
               name: "messageId",
               type: "text",
-              label: { en: "Message Id", ar: "معرّف الرسالة" },
+              label: t("collections_sourcing_intake_messages_0_0_message_id_label"),
               unique: true,
               admin: {
                 readOnly: true,
-                description: {
-                  en: "Mailbox message-id or form submission id. Processing the same message twice does nothing.",
-                  ar: "معرّف الرسالة في صندوق البريد أو معرّف إرسال النموذج. معالجة الرسالة نفسها مرتين لا تفعل شيئًا.",
-                },
+                description: t("collections_sourcing_intake_messages_0_0_message_id_description"),
               },
             },
             {
               name: "attachmentHash",
               type: "text",
-              label: { en: "Attachment Hash", ar: "بصمة المرفقات" },
+              label: t("collections_sourcing_intake_messages_0_0_attachment_hash_label"),
               admin: {
                 readOnly: true,
-                description: {
-                  en: "Fingerprint of the attachments, to spot the same files sent twice.",
-                  ar: "بصمة المرفقات، لاكتشاف الملفات نفسها المرسلة مرتين.",
-                },
+                description: t("collections_sourcing_intake_messages_0_0_attachment_hash_description"),
               },
             },
             {
@@ -429,41 +415,32 @@ export const IntakeMessages: CollectionConfig = {
               type: "text",
               admin: {
                 hidden: true,
-                description: {
-                  en: "Demo: which canned AI result this message gets.",
-                  ar: "عرض تجريبي: نتيجة الذكاء الاصطناعي الجاهزة لهذه الرسالة.",
-                },
+                description: t("collections_sourcing_intake_messages_0_0_scenario_description"),
               },
             },
           ],
         },
         {
-          label: { en: "Extraction", ar: "الاستخراج" },
+          label: t("collections_sourcing_intake_messages_0_1_label"),
           fields: [
             {
               name: "extraction",
               type: "group",
-              label: {
-                en: "AI draft (never applied automatically when confidence is low)",
-                ar: "مسودة الذكاء الاصطناعي (لا تُطبَّق تلقائيًا عند انخفاض الثقة)",
-              },
+              label: t("collections_sourcing_intake_messages_0_1_extraction_label"),
               admin: {
-                description: {
-                  en: "What the AI read from the message. A person checks it before a case is built.",
-                  ar: "ما قرأه الذكاء الاصطناعي من الرسالة. يراجعه شخص قبل إنشاء الملف.",
-                },
+                description: t("collections_sourcing_intake_messages_0_1_extraction_description"),
               },
               fields: [
                 {
                   name: "header",
                   type: "array",
-                  label: { en: "Header", ar: "الترويسة" },
-                  labels: { singular: { en: "Field", ar: "حقل" }, plural: { en: "Fields", ar: "الحقول" } },
+                  label: t("collections_sourcing_intake_messages_0_1_extraction_header_label"),
+                  labels: {
+                    singular: t("collections_sourcing_intake_messages_0_1_extraction_header_labels_singular"),
+                    plural: t("collections_sourcing_intake_messages_0_1_extraction_header_labels_plural"),
+                  },
                   admin: {
-                    description: {
-                      en: "Case details the AI found, such as vessel, port and ETA.",
-                      ar: "تفاصيل الملف التي وجدها الذكاء الاصطناعي، مثل السفينة والميناء وموعد الوصول.",
-                    },
+                    description: t("collections_sourcing_intake_messages_0_1_extraction_header_description"),
                   },
                   fields: [
                     {
@@ -472,29 +449,31 @@ export const IntakeMessages: CollectionConfig = {
                         {
                           name: "field",
                           type: "text",
-                          label: { en: "Field", ar: "الحقل" },
+                          label: t("collections_sourcing_intake_messages_0_1_extraction_header_field_label"),
                           required: true,
                           admin: {
-                            description: { en: "Which case detail this is.", ar: "أي تفصيل من تفاصيل الملف هذا." },
-                            placeholder: { en: "e.g. Vessel", ar: "مثال: السفينة" },
+                            description: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_header_field_description",
+                            ),
+                            placeholder: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_header_field_placeholder",
+                            ),
                           },
                         },
                         {
                           name: "value",
                           type: "text",
-                          label: { en: "Value", ar: "القيمة" },
+                          label: t("collections_sourcing_intake_messages_0_1_extraction_header_value_label"),
                           admin: {
-                            description: {
-                              en: "What the AI read for it.",
-                              ar: "ما قرأه الذكاء الاصطناعي لهذا التفصيل.",
-                            },
-                            placeholder: { en: "e.g. MV Nordic Tern", ar: "مثال: MV Nordic Tern" },
+                            description: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_header_value_description",
+                            ),
+                            placeholder: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_header_value_placeholder",
+                            ),
                           },
                         },
-                        confidenceField({
-                          en: "How sure the AI is, from 0 to 1.",
-                          ar: "مدى ثقة الذكاء الاصطناعي، من 0 إلى 1.",
-                        }),
+                        confidenceField(t("collections_sourcing_intake_messages_0_1_extraction_header_2")),
                       ],
                     },
                   ],
@@ -502,23 +481,27 @@ export const IntakeMessages: CollectionConfig = {
                 {
                   name: "lines",
                   type: "array",
-                  label: { en: "Lines", ar: "البنود" },
-                  labels: { singular: { en: "Line", ar: "بند" }, plural: { en: "Lines", ar: "البنود" } },
+                  label: t("collections_sourcing_intake_messages_0_1_extraction_lines_label"),
+                  labels: {
+                    singular: t("collections_sourcing_intake_messages_0_1_extraction_lines_labels_singular"),
+                    plural: t("collections_sourcing_intake_messages_0_1_extraction_lines_labels_plural"),
+                  },
                   admin: {
-                    description: {
-                      en: "The requested items the AI found, one line each.",
-                      ar: "الأصناف المطلوبة التي وجدها الذكاء الاصطناعي، بند لكل صنف.",
-                    },
+                    description: t("collections_sourcing_intake_messages_0_1_extraction_lines_description"),
                   },
                   fields: [
                     {
                       name: "description",
                       type: "text",
-                      label: { en: "Description", ar: "الوصف" },
+                      label: t("collections_sourcing_intake_messages_0_1_extraction_lines_description_label"),
                       required: true,
                       admin: {
-                        description: { en: "What the customer asked for.", ar: "ما طلبه العميل." },
-                        placeholder: { en: "e.g. Fresh water hose 25 mm", ar: "مثال: خرطوم مياه عذبة 25 مم" },
+                        description: t(
+                          "collections_sourcing_intake_messages_0_1_extraction_lines_description_description",
+                        ),
+                        placeholder: t(
+                          "collections_sourcing_intake_messages_0_1_extraction_lines_description_placeholder",
+                        ),
                       },
                     },
                     {
@@ -527,96 +510,120 @@ export const IntakeMessages: CollectionConfig = {
                         {
                           name: "brand",
                           type: "text",
-                          label: { en: "Brand", ar: "العلامة التجارية" },
+                          label: t("collections_sourcing_intake_messages_0_1_extraction_lines_1_brand_label"),
                           admin: {
-                            description: {
-                              en: "Brand named in the request.",
-                              ar: "العلامة التجارية المذكورة في الطلب.",
-                            },
-                            placeholder: { en: "e.g. Gates", ar: "مثال: Gates" },
+                            description: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_1_brand_description",
+                            ),
+                            placeholder: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_1_brand_placeholder",
+                            ),
                           },
                         },
                         {
                           name: "partNo",
                           type: "text",
-                          label: { en: "Part No", ar: "رقم القطعة" },
+                          label: t("collections_sourcing_intake_messages_0_1_extraction_lines_1_part_no_label"),
                           admin: {
-                            description: { en: "Maker's part number, if given.", ar: "رقم قطعة المصنّع، إن ذُكر." },
-                            placeholder: { en: "e.g. 7-11-10-8", ar: "مثال: 7-11-10-8" },
+                            description: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_1_part_no_description",
+                            ),
+                            placeholder: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_1_part_no_placeholder",
+                            ),
                           },
                         },
                         {
                           name: "impa",
                           type: "text",
-                          label: { en: "Impa", ar: "رمز IMPA" },
+                          label: t("collections_sourcing_intake_messages_0_1_extraction_lines_1_impa_label"),
                           admin: {
-                            description: {
-                              en: "IMPA code, the marine stores catalogue number.",
-                              ar: "رمز IMPA، رقم كتالوج مستلزمات السفن.",
-                            },
-                            placeholder: { en: "e.g. 590312", ar: "مثال: 590312" },
+                            description: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_1_impa_description",
+                            ),
+                            placeholder: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_1_impa_placeholder",
+                            ),
                           },
                         },
                         {
                           name: "issa",
                           type: "text",
-                          label: { en: "Issa", ar: "رمز ISSA" },
+                          label: t("collections_sourcing_intake_messages_0_1_extraction_lines_1_issa_label"),
                           admin: {
-                            description: {
-                              en: "ISSA code, used for ship cleaning and chemicals.",
-                              ar: "رمز ISSA، يُستخدم لمواد تنظيف السفن والكيماويات.",
-                            },
-                            placeholder: { en: "e.g. 75.110.01", ar: "مثال: 75.110.01" },
+                            description: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_1_issa_description",
+                            ),
+                            placeholder: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_1_issa_placeholder",
+                            ),
                           },
                         },
                         {
                           name: "qty",
                           type: "text",
-                          label: { en: "Qty", ar: "الكمية" },
+                          label: t("collections_sourcing_intake_messages_0_1_extraction_lines_1_qty_label"),
                           admin: {
-                            description: {
-                              en: "Quantity as written, before it is cleaned up.",
-                              ar: "الكمية كما كُتبت، قبل تنقيحها.",
-                            },
-                            placeholder: { en: "e.g. 12", ar: "مثال: 12" },
+                            description: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_1_qty_description",
+                            ),
+                            placeholder: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_1_qty_placeholder",
+                            ),
                           },
                         },
                         {
                           name: "unit",
                           type: "text",
-                          label: { en: "Unit", ar: "الوحدة" },
+                          label: t("collections_sourcing_intake_messages_0_1_extraction_lines_1_unit_label"),
                           admin: {
-                            description: { en: "Unit as written in the request.", ar: "الوحدة كما كُتبت في الطلب." },
-                            placeholder: { en: "e.g. pcs", ar: "مثال: قطعة" },
+                            description: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_1_unit_description",
+                            ),
+                            placeholder: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_1_unit_placeholder",
+                            ),
                           },
                         },
                         {
                           name: "brandRule",
                           type: "select",
-                          label: { en: "Brand Rule", ar: "قاعدة العلامة" },
+                          label: t("collections_sourcing_intake_messages_0_1_extraction_lines_1_brand_rule_label"),
                           options: [
-                            { value: "Any", label: { en: "Any", ar: "أي علامة" } },
-                            { value: "Preferred brand", label: { en: "Preferred brand", ar: "علامة مفضلة" } },
-                            { value: "Exact brand", label: { en: "Exact brand", ar: "العلامة نفسها" } },
+                            {
+                              value: "Any",
+                              label: t(
+                                "collections_sourcing_intake_messages_0_1_extraction_lines_1_brand_rule_options_any_label",
+                              ),
+                            },
+                            {
+                              value: "Preferred brand",
+                              label: t(
+                                "collections_sourcing_intake_messages_0_1_extraction_lines_1_brand_rule_options_preferred_brand_label",
+                              ),
+                            },
+                            {
+                              value: "Exact brand",
+                              label: t(
+                                "collections_sourcing_intake_messages_0_1_extraction_lines_1_brand_rule_options_exact_brand_label",
+                              ),
+                            },
                           ],
                           admin: {
-                            description: {
-                              en: "How strictly the customer wants the brand.",
-                              ar: "مدى تشدد العميل في العلامة التجارية.",
-                            },
-                            placeholder: words({ en: "Pick a rule", ar: "اختر قاعدة" }),
+                            description: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_1_brand_rule_description",
+                            ),
+                            placeholder: words(
+                              t("collections_sourcing_intake_messages_0_1_extraction_lines_1_brand_rule_placeholder"),
+                            ),
                           },
                           custom: {
-                            about: {
-                              en: "Exact brand means a different brand is a deviation the customer must accept.",
-                              ar: "«العلامة نفسها» تعني أن أي علامة أخرى انحراف يجب أن يقبله العميل.",
-                            },
+                            about: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_1_brand_rule_custom_about",
+                            ),
                           },
                         },
-                        confidenceField({
-                          en: "How sure the AI is about this line, from 0 to 1.",
-                          ar: "مدى ثقة الذكاء الاصطناعي بهذا البند، من 0 إلى 1.",
-                        }),
+                        confidenceField(t("collections_sourcing_intake_messages_0_1_extraction_lines_1_7")),
                       ],
                     },
                     {
@@ -625,37 +632,40 @@ export const IntakeMessages: CollectionConfig = {
                         {
                           name: "store",
                           type: "text",
-                          label: { en: "Store", ar: "القسم" },
+                          label: t("collections_sourcing_intake_messages_0_1_extraction_lines_2_store_label"),
                           admin: {
-                            description: {
-                              en: "Ship store this item belongs to.",
-                              ar: "قسم مستلزمات السفينة الذي ينتمي إليه الصنف.",
-                            },
-                            placeholder: { en: "e.g. Deck stores", ar: "مثال: مستلزمات سطح السفينة" },
+                            description: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_2_store_description",
+                            ),
+                            placeholder: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_2_store_placeholder",
+                            ),
                           },
                         },
                         {
                           name: "source",
                           type: "text",
-                          label: { en: "Source attachment", ar: "المرفق المصدر" },
+                          label: t("collections_sourcing_intake_messages_0_1_extraction_lines_2_source_label"),
                           admin: {
-                            description: {
-                              en: "The attachment this line came from.",
-                              ar: "المرفق الذي جاء منه هذا البند.",
-                            },
-                            placeholder: { en: "e.g. provisions-list.xlsx", ar: "مثال: provisions-list.xlsx" },
+                            description: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_2_source_description",
+                            ),
+                            placeholder: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_2_source_placeholder",
+                            ),
                           },
                         },
                         {
                           name: "flag",
                           type: "text",
-                          label: { en: "Missing / unclear", ar: "ناقص / غير واضح" },
+                          label: t("collections_sourcing_intake_messages_0_1_extraction_lines_2_flag_label"),
                           admin: {
-                            description: {
-                              en: "What is missing or unclear on this line.",
-                              ar: "ما هو ناقص أو غير واضح في هذا البند.",
-                            },
-                            placeholder: { en: "e.g. No quantity given", ar: "مثال: لم تُذكر الكمية" },
+                            description: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_2_flag_description",
+                            ),
+                            placeholder: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_lines_2_flag_placeholder",
+                            ),
                           },
                         },
                       ],
@@ -663,13 +673,14 @@ export const IntakeMessages: CollectionConfig = {
                     {
                       name: "originalText",
                       type: "text",
-                      label: { en: "Original Text", ar: "النص الأصلي" },
+                      label: t("collections_sourcing_intake_messages_0_1_extraction_lines_original_text_label"),
                       admin: {
-                        description: {
-                          en: "The line exactly as the customer wrote it.",
-                          ar: "البند كما كتبه العميل حرفيًا.",
-                        },
-                        placeholder: { en: "e.g. 12x hose 25mm gates", ar: "مثال: 12x hose 25mm gates" },
+                        description: t(
+                          "collections_sourcing_intake_messages_0_1_extraction_lines_original_text_description",
+                        ),
+                        placeholder: t(
+                          "collections_sourcing_intake_messages_0_1_extraction_lines_original_text_placeholder",
+                        ),
                       },
                     },
                   ],
@@ -677,23 +688,20 @@ export const IntakeMessages: CollectionConfig = {
                 {
                   name: "missing",
                   type: "array",
-                  label: { en: "Missing", ar: "الناقص" },
+                  label: t("collections_sourcing_intake_messages_0_1_extraction_missing_label"),
                   admin: {
-                    description: {
-                      en: "Details still needed from the customer before pricing.",
-                      ar: "تفاصيل لا تزال مطلوبة من العميل قبل التسعير.",
-                    },
+                    description: t("collections_sourcing_intake_messages_0_1_extraction_missing_description"),
                   },
                   fields: [
                     {
                       name: "item",
                       type: "text",
-                      label: { en: "Item", ar: "البند" },
+                      label: t("collections_sourcing_intake_messages_0_1_extraction_missing_item_label"),
                       localized: true,
                       required: true,
                       admin: {
-                        description: { en: "One missing detail.", ar: "تفصيل واحد ناقص." },
-                        placeholder: { en: "e.g. Vessel ETA", ar: "مثال: موعد وصول السفينة" },
+                        description: t("collections_sourcing_intake_messages_0_1_extraction_missing_item_description"),
+                        placeholder: t("collections_sourcing_intake_messages_0_1_extraction_missing_item_placeholder"),
                       },
                     },
                   ],
@@ -702,27 +710,18 @@ export const IntakeMessages: CollectionConfig = {
                   name: "clarification",
                   type: "textarea",
                   localized: true,
-                  label: { en: "Drafted clarification request (not sent)", ar: "مسودة طلب توضيح (لم تُرسل)" },
+                  label: t("collections_sourcing_intake_messages_0_1_extraction_clarification_label"),
                   admin: {
-                    description: {
-                      en: "A reply asking for the missing details. A person sends it.",
-                      ar: "رد يطلب التفاصيل الناقصة. يرسله شخص.",
-                    },
-                    placeholder: {
-                      en: "e.g. Could you confirm the vessel ETA and quantities?",
-                      ar: "مثال: هل يمكنكم تأكيد موعد وصول السفينة والكميات؟",
-                    },
+                    description: t("collections_sourcing_intake_messages_0_1_extraction_clarification_description"),
+                    placeholder: t("collections_sourcing_intake_messages_0_1_extraction_clarification_placeholder"),
                   },
                 },
                 {
                   name: "assignment",
                   type: "group",
-                  label: { en: "Suggested by the assignment rules", ar: "مقترح من قواعد الإسناد" },
+                  label: t("collections_sourcing_intake_messages_0_1_extraction_assignment_label"),
                   admin: {
-                    description: {
-                      en: "Who should handle the case, by the assignment rules.",
-                      ar: "من يجب أن يتولى الملف، حسب قواعد الإسناد.",
-                    },
+                    description: t("collections_sourcing_intake_messages_0_1_extraction_assignment_description"),
                   },
                   fields: [
                     {
@@ -731,32 +730,39 @@ export const IntakeMessages: CollectionConfig = {
                         {
                           name: "owner",
                           type: "relationship",
-                          label: { en: "Owner", ar: "المسؤول" },
+                          label: t("collections_sourcing_intake_messages_0_1_extraction_assignment_0_owner_label"),
                           relationTo: "users",
                           admin: {
-                            description: { en: "Suggested case owner.", ar: "مالك الملف المقترح." },
-                            placeholder: words({ en: "e.g. Karim Youssef", ar: "مثال: كريم يوسف" }),
+                            description: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_assignment_0_owner_description",
+                            ),
+                            placeholder: words(
+                              t("collections_sourcing_intake_messages_0_1_extraction_assignment_0_owner_placeholder"),
+                            ),
                           },
                         },
                         {
                           name: "backup",
                           type: "relationship",
-                          label: { en: "Backup", ar: "البديل" },
+                          label: t("collections_sourcing_intake_messages_0_1_extraction_assignment_0_backup_label"),
                           relationTo: "users",
                           admin: {
-                            description: { en: "Covers when the owner is away.", ar: "يغطي عند غياب المالك." },
-                            placeholder: words({ en: "e.g. Mona Adel", ar: "مثال: منى عادل" }),
+                            description: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_assignment_0_backup_description",
+                            ),
+                            placeholder: words(
+                              t("collections_sourcing_intake_messages_0_1_extraction_assignment_0_backup_placeholder"),
+                            ),
                           },
                         },
                         {
                           name: "deadline",
                           type: "date",
-                          label: { en: "Deadline", ar: "الموعد النهائي" },
+                          label: t("collections_sourcing_intake_messages_0_1_extraction_assignment_0_deadline_label"),
                           admin: {
-                            description: {
-                              en: "When the quote should go out, by the rules.",
-                              ar: "موعد إرسال العرض، حسب القواعد.",
-                            },
+                            description: t(
+                              "collections_sourcing_intake_messages_0_1_extraction_assignment_0_deadline_description",
+                            ),
                           },
                         },
                       ],
@@ -764,10 +770,14 @@ export const IntakeMessages: CollectionConfig = {
                     {
                       name: "rule",
                       type: "text",
-                      label: { en: "Rule", ar: "القاعدة" },
+                      label: t("collections_sourcing_intake_messages_0_1_extraction_assignment_rule_label"),
                       admin: {
-                        description: { en: "The assignment rule that picked them.", ar: "قاعدة الإسناد التي اختارتهم." },
-                        placeholder: { en: "e.g. Port Said vessels", ar: "مثال: سفن بورسعيد" },
+                        description: t(
+                          "collections_sourcing_intake_messages_0_1_extraction_assignment_rule_description",
+                        ),
+                        placeholder: t(
+                          "collections_sourcing_intake_messages_0_1_extraction_assignment_rule_placeholder",
+                        ),
                       },
                     },
                   ],
@@ -775,52 +785,47 @@ export const IntakeMessages: CollectionConfig = {
                 {
                   name: "acknowledgement",
                   type: "group",
-                  label: { en: "Acknowledgement draft", ar: "مسودة الإشعار بالاستلام" },
+                  label: t("collections_sourcing_intake_messages_0_1_extraction_acknowledgement_label"),
                   admin: {
-                    description: {
-                      en: "A short receipt reply for the customer. Never sent without a person.",
-                      ar: "رد قصير بالاستلام للعميل. لا يُرسل أبدًا دون شخص.",
-                    },
+                    description: t("collections_sourcing_intake_messages_0_1_extraction_acknowledgement_description"),
                   },
                   fields: [
                     {
                       name: "subject",
                       type: "text",
-                      label: { en: "Subject", ar: "الموضوع" },
+                      label: t("collections_sourcing_intake_messages_0_1_extraction_acknowledgement_subject_label"),
                       localized: true,
                       admin: {
-                        description: { en: "Subject of the receipt reply.", ar: "موضوع رد الاستلام." },
-                        placeholder: {
-                          en: "e.g. RE: RFQ for MV Nordic Tern",
-                          ar: "مثال: RE: طلب عرض أسعار للسفينة MV Nordic Tern",
-                        },
+                        description: t(
+                          "collections_sourcing_intake_messages_0_1_extraction_acknowledgement_subject_description",
+                        ),
+                        placeholder: t(
+                          "collections_sourcing_intake_messages_0_1_extraction_acknowledgement_subject_placeholder",
+                        ),
                       },
                     },
                     {
                       name: "body",
                       type: "textarea",
-                      label: { en: "Body", ar: "النص" },
+                      label: t("collections_sourcing_intake_messages_0_1_extraction_acknowledgement_body_label"),
                       localized: true,
                       admin: {
-                        description: { en: "Text of the receipt reply.", ar: "نص رد الاستلام." },
-                        placeholder: {
-                          en: "e.g. Thank you, we received your request and will quote shortly.",
-                          ar: "مثال: شكرًا لكم، استلمنا طلبكم وسنرسل العرض قريبًا.",
-                        },
+                        description: t(
+                          "collections_sourcing_intake_messages_0_1_extraction_acknowledgement_body_description",
+                        ),
+                        placeholder: t(
+                          "collections_sourcing_intake_messages_0_1_extraction_acknowledgement_body_placeholder",
+                        ),
                       },
                     },
                     {
                       name: "manual",
                       type: "checkbox",
-                      label: {
-                        en: "Owner sends it by hand (WhatsApp / phone)",
-                        ar: "يرسله المالك يدويًا (واتساب / هاتف)",
-                      },
+                      label: t("collections_sourcing_intake_messages_0_1_extraction_acknowledgement_manual_label"),
                       admin: {
-                        description: {
-                          en: "Tick when the message came by WhatsApp or phone, so no email goes out.",
-                          ar: "حدّد عندما تصل الرسالة عبر واتساب أو الهاتف، فلا يُرسل بريد.",
-                        },
+                        description: t(
+                          "collections_sourcing_intake_messages_0_1_extraction_acknowledgement_manual_description",
+                        ),
                       },
                     },
                   ],
@@ -828,22 +833,19 @@ export const IntakeMessages: CollectionConfig = {
                 {
                   name: "model",
                   type: "text",
-                  label: { en: "Model", ar: "الموديل" },
+                  label: t("collections_sourcing_intake_messages_0_1_extraction_model_label"),
                   admin: {
                     readOnly: true,
-                    description: { en: "Model and version used.", ar: "النموذج والإصدار المستخدمان." },
+                    description: t("collections_sourcing_intake_messages_0_1_extraction_model_description"),
                   },
                 },
                 {
                   name: "extractedAt",
                   type: "date",
-                  label: { en: "Extracted At", ar: "تاريخ الاستخراج" },
+                  label: t("collections_sourcing_intake_messages_0_1_extraction_extracted_at_label"),
                   admin: {
                     readOnly: true,
-                    description: {
-                      en: "When the AI last read this message.",
-                      ar: "آخر مرة قرأ فيها الذكاء الاصطناعي هذه الرسالة.",
-                    },
+                    description: t("collections_sourcing_intake_messages_0_1_extraction_extracted_at_description"),
                   },
                 },
               ],
@@ -855,33 +857,45 @@ export const IntakeMessages: CollectionConfig = {
     {
       name: "classification",
       type: "select",
-      label: { en: "Classification", ar: "التصنيف" },
+      label: t("collections_sourcing_intake_messages_classification_label"),
       options: [
-        { value: "New RFQ", label: { en: "New RFQ", ar: "طلب عرض جديد" } },
-        { value: "Supplier reply", label: { en: "Supplier reply", ar: "رد مورّد" } },
-        { value: "Service request", label: { en: "Service request", ar: "طلب خدمة" } },
-        { value: "Duplicate", label: { en: "Duplicate", ar: "مكرر" } },
-        { value: "Customer reply", label: { en: "Customer reply", ar: "رد عميل" } },
-        { value: "Not an RFQ", label: { en: "Not an RFQ", ar: "ليس طلب عرض" } },
+        { value: "New RFQ", label: t("collections_sourcing_intake_messages_classification_options_new_rfq_label") },
+        {
+          value: "Supplier reply",
+          label: t("collections_sourcing_intake_messages_classification_options_supplier_reply_label"),
+        },
+        {
+          value: "Service request",
+          label: t("collections_sourcing_intake_messages_classification_options_service_request_label"),
+        },
+        { value: "Duplicate", label: t("collections_sourcing_intake_messages_classification_options_duplicate_label") },
+        {
+          value: "Customer reply",
+          label: t("collections_sourcing_intake_messages_classification_options_customer_reply_label"),
+        },
+        {
+          value: "Not an RFQ",
+          label: t("collections_sourcing_intake_messages_classification_options_not_an_rfq_label"),
+        },
       ],
       admin: {
         position: "sidebar",
-        description: { en: "What the AI decided this message is.", ar: "ما صنّف به الذكاء الاصطناعي هذه الرسالة." },
-        placeholder: words({ en: "Pick a class", ar: "اختر تصنيفًا" }),
+        description: t("collections_sourcing_intake_messages_classification_description"),
+        placeholder: words(t("collections_sourcing_intake_messages_classification_placeholder")),
       },
     },
     {
       name: "status",
       type: "select",
-      label: { en: "Status", ar: "الحالة" },
+      label: t("collections_sourcing_intake_messages_status_label"),
       required: true,
       defaultValue: "New",
       options: [
-        { value: "New", label: { en: "New", ar: "جديد" } },
-        { value: "Needs review", label: { en: "Needs review", ar: "يحتاج مراجعة" } },
-        { value: "Linked", label: { en: "Linked", ar: "مرتبطة" } },
-        { label: { en: "Linked · case created", ar: "مرتبطة · أُنشئ ملف" }, value: "Case created" },
-        { label: { en: "Not related", ar: "غير مرتبطة" }, value: "Ignored" },
+        { value: "New", label: t("collections_sourcing_intake_messages_status_options_new_label") },
+        { value: "Needs review", label: t("collections_sourcing_intake_messages_status_options_needs_review_label") },
+        { value: "Linked", label: t("collections_sourcing_intake_messages_status_options_linked_label") },
+        { label: t("collections_sourcing_intake_messages_status_options_case_created_label"), value: "Case created" },
+        { label: t("collections_sourcing_intake_messages_status_options_ignored_label"), value: "Ignored" },
       ],
       custom: tones({
         New: "info",
@@ -892,112 +906,91 @@ export const IntakeMessages: CollectionConfig = {
       }),
       admin: {
         position: "sidebar",
-        description: { en: "Where the message is in triage.", ar: "موقع الرسالة في الفرز." },
-        placeholder: words({ en: "Pick a status", ar: "اختر حالة" }),
+        description: t("collections_sourcing_intake_messages_status_description"),
+        placeholder: words(t("collections_sourcing_intake_messages_status_placeholder")),
       },
     },
     {
       name: "match",
       type: "group",
-      label: { en: "Match", ar: "المطابقة" },
+      label: t("collections_sourcing_intake_messages_match_label"),
       admin: {
         position: "sidebar",
-        description: {
-          en: "Which case and supplier RFQ this message belongs to.",
-          ar: "الملف وطلب عرض المورّد اللذان تخصهما هذه الرسالة.",
-        },
+        description: t("collections_sourcing_intake_messages_match_description"),
       },
       fields: [
         {
           name: "case",
           type: "relationship",
-          label: { en: "Case", ar: "الملف" },
+          label: t("collections_sourcing_intake_messages_match_case_label"),
           relationTo: "cases",
           admin: {
-            description: { en: "The case the message was linked to.", ar: "الملف الذي رُبطت به الرسالة." },
-            placeholder: words({ en: "e.g. GS-RFQ-0142", ar: "مثال: GS-RFQ-0142" }),
+            description: t("collections_sourcing_intake_messages_match_case_description"),
+            placeholder: words(t("collections_sourcing_intake_messages_match_case_placeholder")),
           },
         },
         {
           name: "supplierRfq",
           type: "relationship",
-          label: { en: "Supplier Rfq", ar: "طلب عرض المورّد" },
+          label: t("collections_sourcing_intake_messages_match_supplier_rfq_label"),
           relationTo: "supplier-rfqs",
           admin: {
-            description: { en: "The supplier RFQ a reply answers.", ar: "طلب عرض المورّد الذي يجيب عنه الرد." },
-            placeholder: words({ en: "e.g. GS-SRFQ-0142-A", ar: "مثال: GS-SRFQ-0142-A" }),
+            description: t("collections_sourcing_intake_messages_match_supplier_rfq_description"),
+            placeholder: words(t("collections_sourcing_intake_messages_match_supplier_rfq_placeholder")),
           },
         },
         {
           name: "reference",
           type: "text",
-          label: { en: "Reference found", ar: "المرجع الموجود" },
+          label: t("collections_sourcing_intake_messages_match_reference_label"),
           admin: {
-            description: {
-              en: "A case or RFQ reference quoted in the message.",
-              ar: "مرجع ملف أو طلب عرض مذكور في الرسالة.",
-            },
-            placeholder: { en: "e.g. GS-SRFQ-0142-A", ar: "مثال: GS-SRFQ-0142-A" },
+            description: t("collections_sourcing_intake_messages_match_reference_description"),
+            placeholder: t("collections_sourcing_intake_messages_match_reference_placeholder"),
           },
         },
-        confidenceField({
-          en: "How sure the AI is about the match, from 0 to 1.",
-          ar: "مدى ثقة الذكاء الاصطناعي بالمطابقة، من 0 إلى 1.",
-        }),
-        percentOf("match.confidencePct", { en: "Match confidence", ar: "ثقة المطابقة" }),
+        confidenceField(t("collections_sourcing_intake_messages_match_3")),
+        percentOf("match.confidencePct", t("collections_sourcing_intake_messages_match_4")),
         {
           name: "basis",
           type: "textarea",
           localized: true,
-          label: { en: "Why it matched", ar: "سبب المطابقة" },
+          label: t("collections_sourcing_intake_messages_match_basis_label"),
           admin: {
-            description: {
-              en: "The reason the AI gave for the match.",
-              ar: "السبب الذي قدّمه الذكاء الاصطناعي للمطابقة.",
-            },
-            placeholder: { en: "e.g. Subject quotes GS-SRFQ-0142-A.", ar: "مثال: الموضوع يذكر GS-SRFQ-0142-A." },
+            description: t("collections_sourcing_intake_messages_match_basis_description"),
+            placeholder: t("collections_sourcing_intake_messages_match_basis_placeholder"),
           },
         },
         {
           name: "candidates",
           type: "array",
-          label: { en: "Candidates", ar: "المرشحون" },
+          label: t("collections_sourcing_intake_messages_match_candidates_label"),
           admin: {
-            description: {
-              en: "Cases it might belong to, when the match is unsure.",
-              ar: "الملفات التي قد تتبعها، عندما تكون المطابقة غير مؤكدة.",
-            },
+            description: t("collections_sourcing_intake_messages_match_candidates_description"),
           },
           custom: {
-            about: {
-              en: "Below 85% confidence nothing is linked by itself. A person picks the case in the review queue.",
-              ar: "تحت ثقة 85% لا يُربط شيء تلقائيًا. يختار شخص الملف في قائمة المراجعة.",
-            },
+            about: t("collections_sourcing_intake_messages_match_candidates_custom_about"),
           },
           fields: [
             {
               name: "case",
               type: "relationship",
-              label: { en: "Case", ar: "الملف" },
+              label: t("collections_sourcing_intake_messages_match_candidates_case_label"),
               relationTo: "cases",
               required: true,
               admin: {
-                description: { en: "A case this message could belong to.", ar: "ملف قد تتبعه هذه الرسالة." },
-                placeholder: words({ en: "e.g. GS-RFQ-0142", ar: "مثال: GS-RFQ-0142" }),
+                description: t("collections_sourcing_intake_messages_match_candidates_case_description"),
+                placeholder: words(t("collections_sourcing_intake_messages_match_candidates_case_placeholder")),
               },
             },
-            confidenceField({
-              en: "How sure the AI is about this case, from 0 to 1.",
-              ar: "مدى ثقة الذكاء الاصطناعي بهذا الملف، من 0 إلى 1.",
-            }),
+            confidenceField(t("collections_sourcing_intake_messages_match_candidates_1")),
             {
               name: "reason",
               type: "text",
-              label: { en: "Reason", ar: "السبب" },
+              label: t("collections_sourcing_intake_messages_match_candidates_reason_label"),
               localized: true,
               admin: {
-                description: { en: "Why this case is a candidate.", ar: "سبب ترشيح هذا الملف." },
-                placeholder: { en: "e.g. Same vessel and port", ar: "مثال: السفينة والميناء نفسهما" },
+                description: t("collections_sourcing_intake_messages_match_candidates_reason_description"),
+                placeholder: t("collections_sourcing_intake_messages_match_candidates_reason_placeholder"),
               },
             },
           ],
@@ -1005,18 +998,18 @@ export const IntakeMessages: CollectionConfig = {
         {
           name: "reviewedBy",
           type: "relationship",
-          label: { en: "Reviewed By", ar: "راجعه" },
+          label: t("collections_sourcing_intake_messages_match_reviewed_by_label"),
           relationTo: "users",
           admin: {
-            description: { en: "Who made the review decision.", ar: "من اتخذ قرار المراجعة." },
-            placeholder: words({ en: "e.g. Karim Youssef", ar: "مثال: كريم يوسف" }),
+            description: t("collections_sourcing_intake_messages_match_reviewed_by_description"),
+            placeholder: words(t("collections_sourcing_intake_messages_match_reviewed_by_placeholder")),
           },
         },
         {
           name: "reviewedAt",
           type: "date",
-          label: { en: "Reviewed At", ar: "تاريخ المراجعة" },
-          admin: { description: { en: "When the review decision was made.", ar: "وقت اتخاذ قرار المراجعة." } },
+          label: t("collections_sourcing_intake_messages_match_reviewed_at_label"),
+          admin: { description: t("collections_sourcing_intake_messages_match_reviewed_at_description") },
         },
       ],
     },
@@ -1024,56 +1017,50 @@ export const IntakeMessages: CollectionConfig = {
       {
         name: "candidates",
         type: "array",
-        label: { en: "Candidate cases", ar: "الملفات المرشحة" },
+        label: t("collections_sourcing_intake_messages_4_label"),
         admin: {
           position: "sidebar",
-          description: {
-            en: "Cases to link the message to, each with its confidence.",
-            ar: "ملفات يمكن ربط الرسالة بها، مع ثقة كل منها.",
-          },
+          description: t("collections_sourcing_intake_messages_4_description"),
           condition: (data) => Boolean(data?.match?.candidates?.length),
         },
         fields: [
           {
             name: "case",
             type: "relationship",
-            label: { en: "Case", ar: "الملف" },
+            label: t("collections_sourcing_intake_messages_4_case_label"),
             relationTo: "cases",
             admin: {
-              description: { en: "A case this message could belong to.", ar: "ملف قد تتبعه هذه الرسالة." },
-              placeholder: words({ en: "e.g. GS-RFQ-0142", ar: "مثال: GS-RFQ-0142" }),
+              description: t("collections_sourcing_intake_messages_4_case_description"),
+              placeholder: words(t("collections_sourcing_intake_messages_4_case_placeholder")),
             },
           },
           {
             name: "confidence",
             type: "number",
-            label: { en: "Confidence", ar: "الثقة" },
+            label: t("collections_sourcing_intake_messages_4_confidence_label"),
             admin: {
-              description: {
-                en: "How sure the AI is about this case, from 0 to 1.",
-                ar: "مدى ثقة الذكاء الاصطناعي بهذا الملف، من 0 إلى 1.",
-              },
-              placeholder: { en: "e.g. 0.72", ar: "مثال: 0.72" },
+              description: t("collections_sourcing_intake_messages_4_confidence_description"),
+              placeholder: t("collections_sourcing_intake_messages_4_confidence_placeholder"),
             },
           },
           {
             name: "confidencePct",
             type: "number",
-            label: { en: "Confidence", ar: "الثقة" },
+            label: t("collections_sourcing_intake_messages_4_confidence_pct_label"),
             admin: {
-              description: { en: "The same confidence as a percentage.", ar: "الثقة نفسها كنسبة مئوية." },
-              placeholder: { en: "e.g. 72", ar: "مثال: 72" },
+              description: t("collections_sourcing_intake_messages_4_confidence_pct_description"),
+              placeholder: t("collections_sourcing_intake_messages_4_confidence_pct_placeholder"),
             },
             custom: formats.percent(0),
           },
           {
             name: "reason",
             type: "text",
-            label: { en: "Reason", ar: "السبب" },
+            label: t("collections_sourcing_intake_messages_4_reason_label"),
             localized: true,
             admin: {
-              description: { en: "Why this case is a candidate.", ar: "سبب ترشيح هذا الملف." },
-              placeholder: { en: "e.g. Same vessel and port", ar: "مثال: السفينة والميناء نفسهما" },
+              description: t("collections_sourcing_intake_messages_4_reason_description"),
+              placeholder: t("collections_sourcing_intake_messages_4_reason_placeholder"),
             },
           },
         ],
@@ -1090,13 +1077,10 @@ export const IntakeMessages: CollectionConfig = {
       {
         name: "uncertain",
         type: "textarea",
-        label: { en: "To confirm", ar: "للتأكيد" },
+        label: t("collections_sourcing_intake_messages_5_label"),
         admin: {
           position: "sidebar",
-          description: {
-            en: "What a person should confirm in the offer read from the reply.",
-            ar: "ما يجب أن يؤكده شخص في العرض المقروء من الرد.",
-          },
+          description: t("collections_sourcing_intake_messages_5_description"),
         },
         custom: { toneWhen: [{ when: {}, tone: "warning" }] },
       },
@@ -1109,17 +1093,14 @@ export const IntakeMessages: CollectionConfig = {
     {
       name: "offerDraft",
       type: "array",
-      label: { en: "Offer Draft", ar: "مسودة العرض" },
+      label: t("collections_sourcing_intake_messages_offer_draft_label"),
       labels: {
-        singular: { en: "Offer line", ar: "بند العرض" },
-        plural: { en: "Offer read from the reply", ar: "العرض المقروء من الرد" },
+        singular: t("collections_sourcing_intake_messages_offer_draft_labels_singular"),
+        plural: t("collections_sourcing_intake_messages_offer_draft_labels_plural"),
       },
       admin: {
         position: "sidebar",
-        description: {
-          en: "Supplier offer lines read from a reply, saved as offers once matched.",
-          ar: "بنود عرض المورّد المقروءة من الرد، تُحفظ كعروض بعد مطابقتها.",
-        },
+        description: t("collections_sourcing_intake_messages_offer_draft_description"),
       },
       fields: [
         {
@@ -1128,34 +1109,34 @@ export const IntakeMessages: CollectionConfig = {
             {
               name: "lineNo",
               type: "number",
-              label: { en: "Line No", ar: "رقم البند" },
+              label: t("collections_sourcing_intake_messages_offer_draft_0_line_no_label"),
               required: true,
               min: 1,
               admin: {
-                description: { en: "The RFQ line this price answers.", ar: "بند طلب العرض الذي يجيب عنه هذا السعر." },
-                placeholder: { en: "e.g. 3", ar: "مثال: 3" },
+                description: t("collections_sourcing_intake_messages_offer_draft_0_line_no_description"),
+                placeholder: t("collections_sourcing_intake_messages_offer_draft_0_line_no_placeholder"),
               },
             },
             {
               name: "price",
               type: "number",
-              label: { en: "Price", ar: "السعر" },
+              label: t("collections_sourcing_intake_messages_offer_draft_0_price_label"),
               min: 0,
               access: { read: costVisible },
               admin: {
-                description: { en: "The supplier's price per pack, as read.", ar: "سعر المورّد للعبوة، كما قُرئ." },
-                placeholder: { en: "e.g. 1250", ar: "مثال: 1250" },
+                description: t("collections_sourcing_intake_messages_offer_draft_0_price_description"),
+                placeholder: t("collections_sourcing_intake_messages_offer_draft_0_price_placeholder"),
               },
             },
             {
               name: "currency",
               type: "select",
-              label: { en: "Currency", ar: "العملة" },
+              label: t("collections_sourcing_intake_messages_offer_draft_0_currency_label"),
               options: CURRENCIES,
               defaultValue: "EGP",
               admin: {
-                description: { en: "Currency the supplier quoted in.", ar: "العملة التي سعّر بها المورّد." },
-                placeholder: words({ en: "Pick a currency", ar: "اختر عملة" }),
+                description: t("collections_sourcing_intake_messages_offer_draft_0_currency_description"),
+                placeholder: words(t("collections_sourcing_intake_messages_offer_draft_0_currency_placeholder")),
               },
             },
           ],
@@ -1166,50 +1147,50 @@ export const IntakeMessages: CollectionConfig = {
             {
               name: "packs",
               type: "number",
-              label: { en: "Packs", ar: "العبوات" },
+              label: t("collections_sourcing_intake_messages_offer_draft_1_packs_label"),
               min: 0,
               admin: {
-                description: { en: "How many packs the supplier offers.", ar: "عدد العبوات التي يعرضها المورّد." },
-                placeholder: { en: "e.g. 12", ar: "مثال: 12" },
+                description: t("collections_sourcing_intake_messages_offer_draft_1_packs_description"),
+                placeholder: t("collections_sourcing_intake_messages_offer_draft_1_packs_placeholder"),
               },
             },
             {
               name: "packSize",
               type: "number",
-              label: { en: "Pack Size", ar: "حجم العبوة" },
+              label: t("collections_sourcing_intake_messages_offer_draft_1_pack_size_label"),
               min: 0,
               admin: {
-                description: { en: "Base units in one pack.", ar: "الوحدات الأساسية في العبوة الواحدة." },
-                placeholder: { en: "e.g. 100", ar: "مثال: 100" },
+                description: t("collections_sourcing_intake_messages_offer_draft_1_pack_size_description"),
+                placeholder: t("collections_sourcing_intake_messages_offer_draft_1_pack_size_placeholder"),
               },
             },
             {
               name: "packLabel",
               type: "text",
-              label: { en: "Pack Label", ar: "وصف العبوة" },
+              label: t("collections_sourcing_intake_messages_offer_draft_1_pack_label_label"),
               admin: {
-                description: { en: "How the pack is described.", ar: "وصف العبوة." },
-                placeholder: { en: "e.g. 100 × 500 ml", ar: "مثال: 100 × 500 مل" },
+                description: t("collections_sourcing_intake_messages_offer_draft_1_pack_label_description"),
+                placeholder: t("collections_sourcing_intake_messages_offer_draft_1_pack_label_placeholder"),
               },
             },
             {
               name: "leadDays",
               type: "number",
-              label: { en: "Lead Days", ar: "مدة التوريد (أيام)" },
+              label: t("collections_sourcing_intake_messages_offer_draft_1_lead_days_label"),
               min: 0,
               admin: {
-                description: { en: "Days from order to delivery.", ar: "الأيام من الطلب حتى التسليم." },
-                placeholder: { en: "e.g. 5", ar: "مثال: 5" },
+                description: t("collections_sourcing_intake_messages_offer_draft_1_lead_days_description"),
+                placeholder: t("collections_sourcing_intake_messages_offer_draft_1_lead_days_placeholder"),
               },
             },
             {
               name: "validDays",
               type: "number",
-              label: { en: "Valid Days", ar: "مدة الصلاحية (أيام)" },
+              label: t("collections_sourcing_intake_messages_offer_draft_1_valid_days_label"),
               min: 0,
               admin: {
-                description: { en: "Days the price stays valid.", ar: "أيام صلاحية السعر." },
-                placeholder: { en: "e.g. 14", ar: "مثال: 14" },
+                description: t("collections_sourcing_intake_messages_offer_draft_1_valid_days_description"),
+                placeholder: t("collections_sourcing_intake_messages_offer_draft_1_valid_days_placeholder"),
               },
             },
           ],
@@ -1217,75 +1198,69 @@ export const IntakeMessages: CollectionConfig = {
         {
           name: "offeredDescription",
           type: "text",
-          label: { en: "Offered Description", ar: "الوصف المعروض" },
+          label: t("collections_sourcing_intake_messages_offer_draft_offered_description_label"),
           admin: {
-            description: { en: "The item as the supplier describes it.", ar: "الصنف كما يصفه المورّد." },
-            placeholder: { en: "e.g. Gates hose 25 mm, 10 m", ar: "مثال: خرطوم Gates 25 مم، 10 م" },
+            description: t("collections_sourcing_intake_messages_offer_draft_offered_description_description"),
+            placeholder: t("collections_sourcing_intake_messages_offer_draft_offered_description_placeholder"),
           },
         },
         {
           name: "uncertain",
           type: "text",
-          label: { en: "What a person should confirm", ar: "ما يجب أن يؤكده شخص" },
+          label: t("collections_sourcing_intake_messages_offer_draft_uncertain_label"),
           admin: {
-            description: {
-              en: "What the AI was unsure about on this line.",
-              ar: "ما لم يكن الذكاء الاصطناعي متأكدًا منه في هذا البند.",
-            },
-            placeholder: { en: "e.g. Is the price per pack or per unit?", ar: "مثال: هل السعر للعبوة أم للوحدة؟" },
+            description: t("collections_sourcing_intake_messages_offer_draft_uncertain_description"),
+            placeholder: t("collections_sourcing_intake_messages_offer_draft_uncertain_placeholder"),
           },
         },
-        confidenceField({
-          en: "How sure the AI is about this line, from 0 to 1.",
-          ar: "مدى ثقة الذكاء الاصطناعي بهذا البند، من 0 إلى 1.",
-        }),
+        confidenceField(t("collections_sourcing_intake_messages_offer_draft_4")),
       ],
     },
     {
       name: "source",
       type: "select",
-      label: { en: "Source", ar: "المصدر" },
+      label: t("collections_sourcing_intake_messages_source_label"),
       defaultValue: "Live",
       options: [
-        { value: "Live", label: { en: "Live", ar: "مباشر" } },
-        { value: "History import", label: { en: "History import", ar: "استيراد السجل" } },
+        { value: "Live", label: t("collections_sourcing_intake_messages_source_options_live_label") },
+        {
+          value: "History import",
+          label: t("collections_sourcing_intake_messages_source_options_history_import_label"),
+        },
       ],
       admin: {
         position: "sidebar",
-        description: {
-          en: "History import means a past email organised by the inbox-history import.",
-          ar: "«استيراد السجل» يعني بريدًا سابقًا نظّمه استيراد سجل الوارد.",
-        },
-        placeholder: words({ en: "Pick a source", ar: "اختر مصدرًا" }),
+        description: t("collections_sourcing_intake_messages_source_description"),
+        placeholder: words(t("collections_sourcing_intake_messages_source_placeholder")),
       },
     },
     {
       name: "history",
       type: "group",
-      label: { en: "History import review", ar: "مراجعة استيراد السجل" },
+      label: t("collections_sourcing_intake_messages_history_label"),
       admin: {
         position: "sidebar",
-        description: {
-          en: "What the import found in a past email, for a person to confirm.",
-          ar: "ما وجده الاستيراد في بريد سابق، ليؤكده شخص.",
-        },
+        description: t("collections_sourcing_intake_messages_history_description"),
         condition: (data) => data?.source === "History import",
       },
       fields: [
         {
           name: "kind",
           type: "select",
-          label: { en: "Kind", ar: "النوع" },
+          label: t("collections_sourcing_intake_messages_history_kind_label"),
           options: [
-            { value: "Customer", label: { en: "Customer", ar: "العميل" } },
-            { value: "Vessel", label: { en: "Vessel", ar: "السفينة" } },
-            { value: "Supplier", label: { en: "Supplier", ar: "المورّد" } },
-            { value: "Price", label: { en: "Price", ar: "السعر" } },
-            { value: "Confidential", label: { en: "Confidential", ar: "سري" } },
+            { value: "Customer", label: t("collections_sourcing_intake_messages_history_kind_options_customer_label") },
+            { value: "Vessel", label: t("collections_sourcing_intake_messages_history_kind_options_vessel_label") },
+            { value: "Supplier", label: t("collections_sourcing_intake_messages_history_kind_options_supplier_label") },
+            { value: "Price", label: t("collections_sourcing_intake_messages_history_kind_options_price_label") },
+            {
+              value: "Confidential",
+              label: t("collections_sourcing_intake_messages_history_kind_options_confidential_label"),
+            },
           ],
           admin: {
-            description: { en: "What kind of fact the import found.", ar: "نوع المعلومة التي وجدها الاستيراد." },
-            placeholder: words({ en: "Pick a kind", ar: "اختر نوعًا" }),
+            description: t("collections_sourcing_intake_messages_history_kind_description"),
+            placeholder: words(t("collections_sourcing_intake_messages_history_kind_placeholder")),
           },
           custom: tones({
             Customer: "neutral",
@@ -1298,56 +1273,53 @@ export const IntakeMessages: CollectionConfig = {
         {
           name: "question",
           type: "text",
-          label: { en: "Question", ar: "السؤال" },
+          label: t("collections_sourcing_intake_messages_history_question_label"),
           localized: true,
           admin: {
-            description: {
-              en: "What the import is asking a person to check.",
-              ar: "ما يطلب الاستيراد من شخص التحقق منه.",
-            },
-            placeholder: { en: "e.g. Is Delta Marine Stores a supplier?", ar: "مثال: هل Delta Marine Stores مورّد؟" },
+            description: t("collections_sourcing_intake_messages_history_question_description"),
+            placeholder: t("collections_sourcing_intake_messages_history_question_placeholder"),
           },
         },
         {
           name: "proposal",
           type: "text",
-          label: { en: "Proposal", ar: "الاقتراح" },
+          label: t("collections_sourcing_intake_messages_history_proposal_label"),
           localized: true,
           admin: {
-            description: { en: "What the import proposes to record.", ar: "ما يقترح الاستيراد تسجيله." },
-            placeholder: {
-              en: "e.g. Add Delta Marine Stores as supplier",
-              ar: "مثال: إضافة Delta Marine Stores كمورّد",
-            },
+            description: t("collections_sourcing_intake_messages_history_proposal_description"),
+            placeholder: t("collections_sourcing_intake_messages_history_proposal_placeholder"),
           },
         },
-        confidenceField({ en: "How sure the import is, from 0 to 1.", ar: "مدى ثقة الاستيراد، من 0 إلى 1." }),
+        confidenceField(t("collections_sourcing_intake_messages_history_3")),
         percentOf(),
         {
           name: "decision",
           type: "select",
-          label: { en: "Decision", ar: "القرار" },
+          label: t("collections_sourcing_intake_messages_history_decision_label"),
           options: [
-            { value: "Confirmed", label: { en: "Confirmed", ar: "مؤكد" } },
-            { value: "Rejected", label: { en: "Rejected", ar: "مرفوض" } },
+            {
+              value: "Confirmed",
+              label: t("collections_sourcing_intake_messages_history_decision_options_confirmed_label"),
+            },
+            {
+              value: "Rejected",
+              label: t("collections_sourcing_intake_messages_history_decision_options_rejected_label"),
+            },
           ],
           admin: {
-            description: { en: "A person's decision on the proposal.", ar: "قرار شخص بشأن الاقتراح." },
-            placeholder: words({ en: "Pick a decision", ar: "اختر قرارًا" }),
+            description: t("collections_sourcing_intake_messages_history_decision_description"),
+            placeholder: words(t("collections_sourcing_intake_messages_history_decision_placeholder")),
           },
           custom: tones({ Confirmed: "success", Rejected: "neutral" }),
         },
         {
           name: "locked",
           type: "checkbox",
-          label: { en: "Import approved", ar: "تمت الموافقة على الاستيراد" },
+          label: t("collections_sourcing_intake_messages_history_locked_label"),
           virtual: true,
           admin: {
             readOnly: true,
-            description: {
-              en: "Once management approves the import, decisions are final.",
-              ar: "بعد موافقة الإدارة على الاستيراد، تصبح القرارات نهائية.",
-            },
+            description: t("collections_sourcing_intake_messages_history_locked_description"),
           },
           hooks: { afterRead: [({ req }: { req: PayloadRequest }) => historyApproved(req)] },
         },
@@ -1357,14 +1329,13 @@ export const IntakeMessages: CollectionConfig = {
       {
         name: "via",
         type: "text",
-        label: { en: "Channel", ar: "القناة" },
-        admin: { position: "sidebar", description: { en: "Where the message came from.", ar: "مصدر الرسالة." } },
+        label: t("collections_sourcing_intake_messages_9_label"),
+        admin: { position: "sidebar", description: t("collections_sourcing_intake_messages_9_description") },
       },
       (m, req) => {
         const mailbox = scalar(m.mailbox);
         if (m.channel === "Email") return mailbox.startsWith("Gmail") ? mailbox : `Outlook · ${mailbox || "sales@"}`;
-        if (m.channel === "Website form")
-          return inLanguage(req, { en: "Website quick-quote form", ar: "نموذج طلب عرض سريع على الموقع" });
+        if (m.channel === "Website form") return inLanguage(req, t("collections_sourcing_intake_messages_9"));
         return inLanguage(req, CHANNEL_WORDS[scalar(m.channel)] ?? { en: scalar(m.channel), ar: scalar(m.channel) });
       },
     ),
@@ -1372,10 +1343,10 @@ export const IntakeMessages: CollectionConfig = {
       {
         name: "fileCount",
         type: "text",
-        label: { en: "Files", ar: "الملفات" },
+        label: t("collections_sourcing_intake_messages_10_label"),
         admin: {
           position: "sidebar",
-          description: { en: "How many files came with it.", ar: "عدد الملفات المرفقة بها." },
+          description: t("collections_sourcing_intake_messages_10_description"),
         },
       },
       (m, req) => {
@@ -1387,53 +1358,47 @@ export const IntakeMessages: CollectionConfig = {
     {
       name: "urgency",
       type: "number",
-      label: { en: "Urgency", ar: "الأولوية" },
+      label: t("collections_sourcing_intake_messages_urgency_label"),
       min: 1,
       max: 5,
       admin: {
         position: "sidebar",
         readOnly: true,
-        description: {
-          en: "How urgent it reads, from 1 to 5, by its words and status.",
-          ar: "درجة استعجالها، من 1 إلى 5، حسب كلماتها وحالتها.",
-        },
+        description: t("collections_sourcing_intake_messages_urgency_description"),
       },
     },
     computed(
       {
         name: "urgencyTag",
         type: "text",
-        label: { en: "Urgency", ar: "الاستعجال" },
+        label: t("collections_sourcing_intake_messages_12_label"),
         admin: { hidden: true },
         custom: { toneWhen: [{ when: { urgency: { greater_than_equal: 4 } }, tone: "warning" }] },
       },
       (m, req) =>
         Number(m.urgency) >= 3
-          ? inLanguage(req, { en: `Urgency ${Number(m.urgency)}/5`, ar: `الاستعجال ${Number(m.urgency)}/5` })
+          ? inLanguage(req, t("collections_sourcing_intake_messages", { urgency: Number(m.urgency) }))
           : "",
     ),
     {
       name: "createdCase",
       type: "relationship",
-      label: { en: "Created Case", ar: "الملف المُنشأ" },
+      label: t("collections_sourcing_intake_messages_created_case_label"),
       relationTo: "cases",
       admin: {
         position: "sidebar",
         readOnly: true,
-        description: { en: "The case built from this message, if any.", ar: "الملف المنشأ من هذه الرسالة، إن وُجد." },
+        description: t("collections_sourcing_intake_messages_created_case_description"),
       },
     },
     {
       name: "acknowledgedAt",
       type: "date",
-      label: { en: "Acknowledged At", ar: "تاريخ الإقرار" },
+      label: t("collections_sourcing_intake_messages_acknowledged_at_label"),
       admin: {
         position: "sidebar",
         readOnly: true,
-        description: {
-          en: "Set once, so a customer is never acknowledged twice.",
-          ar: "يُضبط مرة واحدة، فلا يُشعَر العميل بالاستلام مرتين.",
-        },
+        description: t("collections_sourcing_intake_messages_acknowledged_at_description"),
       },
     },
   ],
@@ -1442,13 +1407,13 @@ export const IntakeMessages: CollectionConfig = {
 export const SupplierRfqs: CollectionConfig = {
   slug: "supplier-rfqs",
   labels: {
-    singular: { en: "Supplier RFQ", ar: "طلب عرض مورّد" },
-    plural: { en: "Supplier RFQs", ar: "طلبات عروض الموردين" },
+    singular: t("collections_sourcing_supplier_rfqs_labels_singular"),
+    plural: t("collections_sourcing_supplier_rfqs_labels_plural"),
   },
   custom: {
     actions: [
       {
-        label: words({ en: "Remind now", ar: "ذكّر الآن" }),
+        label: words(t("collections_sourcing_supplier_rfqs_custom_actions_0_label")),
         roles: SOURCING_ROLES,
         when: {
           status: { in: OPEN_RFQ_STATUSES },
@@ -1456,17 +1421,14 @@ export const SupplierRfqs: CollectionConfig = {
         },
         call: { path: "/sourcing/rfqs/$row.id/remind" },
         confirm: {
-          heading: words({ en: "Send a reminder to $row.supplier.name?", ar: "إرسال تذكير إلى $row.supplier.name؟" }),
-          text: words({
-            en: "Reminder 1 for $row.reference goes to the supplier now, from the approved template (client hidden).",
-            ar: "يُرسل التذكير 1 لـ $row.reference إلى المورّد الآن، من القالب المعتمد (مع إخفاء العميل).",
-          }),
-          label: words({ en: "Send reminder", ar: "إرسال التذكير" }),
+          heading: words(t("collections_sourcing_supplier_rfqs_custom_actions_0_confirm_heading")),
+          text: words(t("collections_sourcing_supplier_rfqs_custom_actions_0_confirm_text")),
+          label: words(t("collections_sourcing_supplier_rfqs_custom_actions_0_confirm_label")),
         },
-        done: words({ en: "$row.reference: Reminder 1 sent", ar: "$row.reference: أُرسل التذكير 1" }),
+        done: words(t("collections_sourcing_supplier_rfqs_custom_actions_0_done")),
       },
       {
-        label: words({ en: "Remind now", ar: "ذكّر الآن" }),
+        label: words(t("collections_sourcing_supplier_rfqs_custom_actions_1_label")),
         roles: SOURCING_ROLES,
         when: {
           status: { in: OPEN_RFQ_STATUSES },
@@ -1474,14 +1436,14 @@ export const SupplierRfqs: CollectionConfig = {
           or: [{ escalated: { not_equals: true } }, { reminders: { less_than: REMINDERS } }],
         },
         call: { path: "/sourcing/rfqs/$row.id/remind" },
-        done: words({ en: "$row.reference: escalated to the case owner", ar: "$row.reference: صُعّد إلى مالك الملف" }),
+        done: words(t("collections_sourcing_supplier_rfqs_custom_actions_1_done")),
       },
     ],
   } satisfies CollectionSettings,
   admin: {
     useAsTitle: "reference",
     defaultColumns: ["reference", "case", "supplier", "status", "dueAt", "reminders"],
-    group: { en: "Sourcing desk", ar: "مكتب التوريد" },
+    group: t("collections_sourcing_supplier_rfqs_group"),
   },
   defaultSort: "dueAt",
   access: deskAccess,
@@ -1533,25 +1495,25 @@ export const SupplierRfqs: CollectionConfig = {
         {
           name: "reference",
           type: "text",
-          label: { en: "Reference", ar: "المرجع" },
+          label: t("collections_sourcing_supplier_rfqs_0_reference_label"),
           unique: true,
           admin: {
             readOnly: true,
-            description: { en: "Numbered per case, such as GS-SRFQ-0142-A.", ar: "مرقّم لكل ملف، مثل GS-SRFQ-0142-A." },
+            description: t("collections_sourcing_supplier_rfqs_0_reference_description"),
           },
         },
         caseRef(true, {
-          hint: { en: "The customer case this supplier request is for.", ar: "ملف العميل الذي يخصه طلب المورّد هذا." },
+          hint: t("collections_sourcing_supplier_rfqs_0_1_hint"),
         }),
         {
           name: "supplier",
           type: "relationship",
-          label: { en: "Supplier", ar: "المورّد" },
+          label: t("collections_sourcing_supplier_rfqs_0_supplier_label"),
           relationTo: "suppliers",
           required: true,
           admin: {
-            description: { en: "The supplier asked to quote.", ar: "المورّد المطلوب منه التسعير." },
-            placeholder: words({ en: "e.g. Delta Marine Stores", ar: "مثال: Delta Marine Stores" }),
+            description: t("collections_sourcing_supplier_rfqs_0_supplier_description"),
+            placeholder: words(t("collections_sourcing_supplier_rfqs_0_supplier_placeholder")),
           },
         },
       ],
@@ -1560,11 +1522,11 @@ export const SupplierRfqs: CollectionConfig = {
       name: "lineNos",
       type: "number",
       hasMany: true,
-      label: { en: "Lines included", ar: "البنود المشمولة" },
+      label: t("collections_sourcing_supplier_rfqs_line_nos_label"),
       required: true,
       admin: {
-        description: { en: "Case line numbers sent to this supplier.", ar: "أرقام بنود الملف المرسلة إلى هذا المورّد." },
-        placeholder: { en: "e.g. 1, 2, 5", ar: "مثال: 1، 2، 5" },
+        description: t("collections_sourcing_supplier_rfqs_line_nos_description"),
+        placeholder: t("collections_sourcing_supplier_rfqs_line_nos_placeholder"),
       },
     },
     {
@@ -1573,19 +1535,19 @@ export const SupplierRfqs: CollectionConfig = {
         {
           name: "sentAt",
           type: "date",
-          label: { en: "Sent At", ar: "تاريخ الإرسال" },
+          label: t("collections_sourcing_supplier_rfqs_2_sent_at_label"),
           admin: {
-            description: { en: "When the request went to the supplier.", ar: "وقت إرسال الطلب إلى المورّد." },
+            description: t("collections_sourcing_supplier_rfqs_2_sent_at_description"),
             date: { pickerAppearance: "dayAndTime" },
           },
         },
         {
           name: "dueAt",
           type: "date",
-          label: { en: "Due At", ar: "موعد الاستحقاق" },
+          label: t("collections_sourcing_supplier_rfqs_2_due_at_label"),
           required: true,
           admin: {
-            description: { en: "When we need the supplier's answer by.", ar: "الموعد الذي نحتاج فيه رد المورّد." },
+            description: t("collections_sourcing_supplier_rfqs_2_due_at_description"),
             date: { pickerAppearance: "dayAndTime" },
           },
         },
@@ -1597,41 +1559,38 @@ export const SupplierRfqs: CollectionConfig = {
         {
           name: "reminders",
           type: "number",
-          label: { en: "Reminders", ar: "التذكيرات" },
+          label: t("collections_sourcing_supplier_rfqs_3_reminders_label"),
           min: 0,
           defaultValue: 0,
           admin: {
-            description: { en: "How many reminders went to the supplier.", ar: "عدد التذكيرات المرسلة إلى المورّد." },
-            placeholder: { en: "e.g. 1", ar: "مثال: 1" },
+            description: t("collections_sourcing_supplier_rfqs_3_reminders_description"),
+            placeholder: t("collections_sourcing_supplier_rfqs_3_reminders_placeholder"),
           },
           custom: {
-            about: {
-              en: "Two reminders go out. After that the case owner is alerted.",
-              ar: "يُرسل تذكيران. بعد ذلك يُنبَّه مالك الملف.",
-            },
+            about: t("collections_sourcing_supplier_rfqs_3_reminders_custom_about"),
           },
         },
         {
           name: "nextReminderAt",
           type: "date",
-          label: { en: "Next Reminder At", ar: "موعد التذكير التالي" },
-          admin: { description: { en: "When the next reminder is due.", ar: "موعد التذكير التالي." } },
+          label: t("collections_sourcing_supplier_rfqs_3_next_reminder_at_label"),
+          admin: { description: t("collections_sourcing_supplier_rfqs_3_next_reminder_at_description") },
         },
         {
           name: "escalated",
           type: "checkbox",
-          label: { en: "Escalated", ar: "مُصعَّد" },
+          label: t("collections_sourcing_supplier_rfqs_3_escalated_label"),
           defaultValue: false,
           admin: {
-            description: { en: "Ticked once the case owner has been alerted.", ar: "يُحدَّد بعد تنبيه مالك الملف." },
+            description: t("collections_sourcing_supplier_rfqs_3_escalated_description"),
           },
         },
         computed(
           {
             name: "reminderState",
             type: "text",
-            label: { en: "Reminders", ar: "التذكيرات" },
-            admin: { description: { en: "Reminders sent and what comes next.", ar: "التذكيرات المرسلة وما يليها." } },
+            label: t("collections_sourcing_supplier_rfqs_3_3_label"),
+            admin: { description: t("collections_sourcing_supplier_rfqs_3_3_description") },
           },
           reminderState,
         ),
@@ -1641,10 +1600,10 @@ export const SupplierRfqs: CollectionConfig = {
       name: "lastEvent",
       type: "text",
       localized: true,
-      label: { en: "Latest", ar: "الأحدث" },
+      label: t("collections_sourcing_supplier_rfqs_last_event_label"),
       admin: {
-        description: { en: "The most recent thing that happened on this request.", ar: "آخر ما حدث في هذا الطلب." },
-        placeholder: { en: "e.g. Supplier replied by email", ar: "مثال: ردّ المورّد بالبريد" },
+        description: t("collections_sourcing_supplier_rfqs_last_event_description"),
+        placeholder: t("collections_sourcing_supplier_rfqs_last_event_placeholder"),
       },
     },
     {
@@ -1653,27 +1612,27 @@ export const SupplierRfqs: CollectionConfig = {
         {
           name: "mode",
           type: "select",
-          label: { en: "Mode", ar: "الوضع" },
+          label: t("collections_sourcing_supplier_rfqs_5_mode_label"),
           options: [
-            { value: "Split by category", label: { en: "Split by category", ar: "مقسّم حسب الفئة" } },
-            { value: "Full list", label: { en: "Full list", ar: "القائمة كاملة" } },
+            {
+              value: "Split by category",
+              label: t("collections_sourcing_supplier_rfqs_5_mode_options_split_by_category_label"),
+            },
+            { value: "Full list", label: t("collections_sourcing_supplier_rfqs_5_mode_options_full_list_label") },
           ],
           defaultValue: "Split by category",
           admin: {
-            description: {
-              en: "Whether the supplier gets the whole list or only their category.",
-              ar: "هل يستلم المورّد القائمة كاملة أم فئته فقط.",
-            },
-            placeholder: words({ en: "Pick a mode", ar: "اختر طريقة" }),
+            description: t("collections_sourcing_supplier_rfqs_5_mode_description"),
+            placeholder: words(t("collections_sourcing_supplier_rfqs_5_mode_placeholder")),
           },
         },
         {
           name: "category",
           type: "text",
-          label: { en: "Category", ar: "الفئة" },
+          label: t("collections_sourcing_supplier_rfqs_5_category_label"),
           admin: {
-            description: { en: "The category this supplier was asked for.", ar: "الفئة المطلوبة من هذا المورّد." },
-            placeholder: { en: "e.g. Deck stores", ar: "مثال: مستلزمات سطح السفينة" },
+            description: t("collections_sourcing_supplier_rfqs_5_category_description"),
+            placeholder: t("collections_sourcing_supplier_rfqs_5_category_placeholder"),
           },
         },
       ],
@@ -1681,31 +1640,28 @@ export const SupplierRfqs: CollectionConfig = {
     {
       name: "supplierQuestion",
       type: "textarea",
-      label: { en: "Supplier Question", ar: "سؤال المورّد" },
+      label: t("collections_sourcing_supplier_rfqs_supplier_question_label"),
       localized: true,
       admin: {
-        description: { en: "What the supplier asked us to clarify.", ar: "ما طلب المورّد منا توضيحه." },
-        placeholder: { en: "e.g. Is the hose with or without couplings?", ar: "مثال: هل الخرطوم مع الوصلات أم بدونها؟" },
+        description: t("collections_sourcing_supplier_rfqs_supplier_question_description"),
+        placeholder: t("collections_sourcing_supplier_rfqs_supplier_question_placeholder"),
         condition: (_, s) => s?.status === "Clarification needed",
       },
     },
     {
       name: "anonymised",
       type: "checkbox",
-      label: { en: "Client identity & attachments removed", ar: "حُذفت هوية العميل والمرفقات" },
+      label: t("collections_sourcing_supplier_rfqs_anonymised_label"),
       defaultValue: true,
       admin: {
-        description: {
-          en: "Always on. The supplier never sees who the customer is.",
-          ar: "مفعّل دائمًا. لا يرى المورّد هوية العميل أبدًا.",
-        },
+        description: t("collections_sourcing_supplier_rfqs_anonymised_description"),
       },
       validate: field(fields.clientHidden),
     },
     {
       name: "status",
       type: "select",
-      label: { en: "Status", ar: "الحالة" },
+      label: t("collections_sourcing_supplier_rfqs_status_label"),
       required: true,
       defaultValue: "Draft",
       options: SUPPLIER_RFQ_STATUS_OPTIONS,
@@ -1723,19 +1679,19 @@ export const SupplierRfqs: CollectionConfig = {
       }),
       admin: {
         position: "sidebar",
-        description: { en: "Where the request stands with the supplier.", ar: "موقف الطلب لدى المورّد." },
-        placeholder: words({ en: "Pick a status", ar: "اختر حالة" }),
+        description: t("collections_sourcing_supplier_rfqs_status_description"),
+        placeholder: words(t("collections_sourcing_supplier_rfqs_status_placeholder")),
       },
     },
     {
       name: "sentBy",
       type: "relationship",
-      label: { en: "Sent By", ar: "أرسله" },
+      label: t("collections_sourcing_supplier_rfqs_sent_by_label"),
       relationTo: "users",
       admin: {
         position: "sidebar",
-        description: { en: "Who sent the request.", ar: "من أرسل الطلب." },
-        placeholder: words({ en: "e.g. Karim Youssef", ar: "مثال: كريم يوسف" }),
+        description: t("collections_sourcing_supplier_rfqs_sent_by_description"),
+        placeholder: words(t("collections_sourcing_supplier_rfqs_sent_by_placeholder")),
       },
     },
   ],
@@ -1743,11 +1699,14 @@ export const SupplierRfqs: CollectionConfig = {
 
 export const Offers: CollectionConfig = {
   slug: "offers",
-  labels: { singular: { en: "Offer", ar: "عرض" }, plural: { en: "Offers", ar: "العروض" } },
+  labels: {
+    singular: t("collections_sourcing_offers_labels_singular"),
+    plural: t("collections_sourcing_offers_labels_plural"),
+  },
   admin: {
     useAsTitle: "label",
     defaultColumns: ["label", "case", "lineNo", "supplier", "price", "currency", "leadDays", "compliance"],
-    group: { en: "Sourcing desk", ar: "مكتب التوريد" },
+    group: t("collections_sourcing_offers_group"),
   },
   access: { ...deskAccess, read: ({ req }) => Boolean(req.user) },
   hooks: {
@@ -1801,33 +1760,30 @@ export const Offers: CollectionConfig = {
     ],
   },
   fields: [
-    { name: "label", type: "text", label: { en: "Label", ar: "التسمية" }, admin: { hidden: true } },
+    { name: "label", type: "text", label: t("collections_sourcing_offers_label_label"), admin: { hidden: true } },
     {
       type: "row",
       fields: [
-        caseRef(true, { hint: { en: "The customer case this offer prices.", ar: "ملف العميل الذي يسعّره هذا العرض." } }),
+        caseRef(true, { hint: t("collections_sourcing_offers_1_0_hint") }),
         {
           name: "lineNo",
           type: "number",
           required: true,
           min: 1,
-          label: { en: "Line #", ar: "رقم البند" },
+          label: t("collections_sourcing_offers_1_line_no_label"),
           admin: {
-            description: { en: "The case line this offer answers.", ar: "بند الملف الذي يجيب عنه هذا العرض." },
-            placeholder: { en: "e.g. 3", ar: "مثال: 3" },
+            description: t("collections_sourcing_offers_1_line_no_description"),
+            placeholder: t("collections_sourcing_offers_1_line_no_placeholder"),
           },
         },
         {
           name: "supplierRfq",
           type: "relationship",
-          label: { en: "Supplier Rfq", ar: "طلب عرض المورّد" },
+          label: t("collections_sourcing_offers_1_supplier_rfq_label"),
           relationTo: "supplier-rfqs",
           admin: {
-            description: {
-              en: "The supplier request this offer replies to.",
-              ar: "طلب المورّد الذي يردّ عليه هذا العرض.",
-            },
-            placeholder: words({ en: "e.g. GS-SRFQ-0142-A", ar: "مثال: GS-SRFQ-0142-A" }),
+            description: t("collections_sourcing_offers_1_supplier_rfq_description"),
+            placeholder: words(t("collections_sourcing_offers_1_supplier_rfq_placeholder")),
           },
         },
       ],
@@ -1838,55 +1794,46 @@ export const Offers: CollectionConfig = {
         {
           name: "supplier",
           type: "relationship",
-          label: { en: "Supplier", ar: "المورّد" },
+          label: t("collections_sourcing_offers_2_supplier_label"),
           relationTo: "suppliers",
           required: true,
           admin: {
-            description: { en: "Who made the offer.", ar: "من قدّم العرض." },
-            placeholder: words({ en: "e.g. Delta Marine Stores", ar: "مثال: Delta Marine Stores" }),
+            description: t("collections_sourcing_offers_2_supplier_description"),
+            placeholder: words(t("collections_sourcing_offers_2_supplier_placeholder")),
           },
         },
         {
           name: "product",
           type: "relationship",
-          label: { en: "Product", ar: "المنتج" },
+          label: t("collections_sourcing_offers_2_product_label"),
           relationTo: "products",
           admin: {
-            description: {
-              en: "The catalogue product this matches, if known.",
-              ar: "منتج الكتالوج المطابق، إن كان معروفًا.",
-            },
-            placeholder: words({ en: "Search products", ar: "ابحث في المنتجات" }),
+            description: t("collections_sourcing_offers_2_product_description"),
+            placeholder: words(t("collections_sourcing_offers_2_product_placeholder")),
           },
         },
         {
           name: "version",
           type: "number",
-          label: { en: "Version", ar: "الإصدار" },
+          label: t("collections_sourcing_offers_2_version_label"),
           min: 1,
           defaultValue: 1,
           admin: {
-            description: { en: "Revision number, 1 for the first offer.", ar: "رقم المراجعة، 1 للعرض الأول." },
-            placeholder: { en: "e.g. 1", ar: "مثال: 1" },
+            description: t("collections_sourcing_offers_2_version_description"),
+            placeholder: t("collections_sourcing_offers_2_version_placeholder"),
           },
         },
         {
           name: "supersedes",
           type: "relationship",
-          label: { en: "Supersedes", ar: "يحل محل" },
+          label: t("collections_sourcing_offers_2_supersedes_label"),
           relationTo: "offers",
           admin: {
-            description: {
-              en: "The earlier offer this revision replaces.",
-              ar: "العرض السابق الذي تحل محله هذه المراجعة.",
-            },
-            placeholder: words({ en: "Search offers", ar: "ابحث في العروض" }),
+            description: t("collections_sourcing_offers_2_supersedes_description"),
+            placeholder: words(t("collections_sourcing_offers_2_supersedes_placeholder")),
           },
           custom: {
-            about: {
-              en: "A revision replaces the earlier offer, which is kept for audit and marked superseded.",
-              ar: "تحل المراجعة محل العرض السابق، الذي يُحفظ للتدقيق ويُعلَّم بأنه مُستبدَل.",
-            },
+            about: t("collections_sourcing_offers_2_supersedes_custom_about"),
           },
         },
       ],
@@ -1894,10 +1841,10 @@ export const Offers: CollectionConfig = {
     {
       name: "offeredDescription",
       type: "text",
-      label: { en: "As offered (brand / part / spec)", ar: "كما عُرض (العلامة / القطعة / المواصفات)" },
+      label: t("collections_sourcing_offers_offered_description_label"),
       admin: {
-        description: { en: "The item as the supplier describes it.", ar: "الصنف كما يصفه المورّد." },
-        placeholder: { en: "e.g. Gates hose 25 mm, 10 m", ar: "مثال: خرطوم Gates 25 مم، 10 م" },
+        description: t("collections_sourcing_offers_offered_description_description"),
+        placeholder: t("collections_sourcing_offers_offered_description_placeholder"),
       },
     },
     {
@@ -1908,40 +1855,34 @@ export const Offers: CollectionConfig = {
           type: "number",
           required: true,
           min: 0,
-          label: { en: "Price per pack", ar: "سعر العبوة" },
+          label: t("collections_sourcing_offers_4_price_label"),
           access: { read: costVisible },
           admin: {
-            description: {
-              en: "The supplier's price for one pack, before freight.",
-              ar: "سعر المورّد للعبوة الواحدة، قبل الشحن.",
-            },
-            placeholder: { en: "e.g. 1250", ar: "مثال: 1250" },
+            description: t("collections_sourcing_offers_4_price_description"),
+            placeholder: t("collections_sourcing_offers_4_price_placeholder"),
           },
         },
         {
           name: "currency",
           type: "select",
-          label: { en: "Currency", ar: "العملة" },
+          label: t("collections_sourcing_offers_4_currency_label"),
           options: CURRENCIES,
           required: true,
           defaultValue: "EGP",
           admin: {
-            description: { en: "Currency the supplier quoted in.", ar: "العملة التي سعّر بها المورّد." },
-            placeholder: words({ en: "Pick a currency", ar: "اختر عملة" }),
+            description: t("collections_sourcing_offers_4_currency_description"),
+            placeholder: words(t("collections_sourcing_offers_4_currency_placeholder")),
           },
         },
         {
           name: "discountPct",
           type: "number",
-          label: { en: "Discount Pct", ar: "نسبة الخصم" },
+          label: t("collections_sourcing_offers_4_discount_pct_label"),
           min: 0,
           max: 100,
           admin: {
-            description: {
-              en: "Discount the supplier gave, in percent.",
-              ar: "الخصم الذي منحه المورّد، بالنسبة المئوية.",
-            },
-            placeholder: { en: "e.g. 5", ar: "مثال: 5" },
+            description: t("collections_sourcing_offers_4_discount_pct_description"),
+            placeholder: t("collections_sourcing_offers_4_discount_pct_placeholder"),
           },
         },
       ],
@@ -1954,13 +1895,10 @@ export const Offers: CollectionConfig = {
           type: "number",
           required: true,
           min: 0,
-          label: { en: "Packs offered", ar: "العبوات المعروضة" },
+          label: t("collections_sourcing_offers_5_packs_label"),
           admin: {
-            description: {
-              en: "How many packs the supplier can supply.",
-              ar: "عدد العبوات التي يستطيع المورّد توريدها.",
-            },
-            placeholder: { en: "e.g. 12", ar: "مثال: 12" },
+            description: t("collections_sourcing_offers_5_packs_description"),
+            placeholder: t("collections_sourcing_offers_5_packs_placeholder"),
           },
         },
         {
@@ -1968,22 +1906,19 @@ export const Offers: CollectionConfig = {
           type: "number",
           min: 0,
           defaultValue: 1,
-          label: { en: "Base units per pack", ar: "الوحدات الأساسية في كل عبوة" },
+          label: t("collections_sourcing_offers_5_pack_size_label"),
           admin: {
-            description: {
-              en: "Units in one pack, to compare with the quantity asked.",
-              ar: "الوحدات في العبوة الواحدة، للمقارنة بالكمية المطلوبة.",
-            },
-            placeholder: { en: "e.g. 100", ar: "مثال: 100" },
+            description: t("collections_sourcing_offers_5_pack_size_description"),
+            placeholder: t("collections_sourcing_offers_5_pack_size_placeholder"),
           },
         },
         {
           name: "packLabel",
           type: "text",
-          label: { en: "Pack Label", ar: "وصف العبوة" },
+          label: t("collections_sourcing_offers_5_pack_label_label"),
           admin: {
-            description: { en: "How the pack is described by the supplier.", ar: "وصف المورّد للعبوة." },
-            placeholder: { en: "100 × 500 ml", ar: "100 × 500 مل" },
+            description: t("collections_sourcing_offers_5_pack_label_description"),
+            placeholder: t("collections_sourcing_offers_5_pack_label_placeholder"),
           },
         },
       ],
@@ -1996,31 +1931,25 @@ export const Offers: CollectionConfig = {
           type: "number",
           min: 0,
           required: true,
-          label: { en: "Lead time (days)", ar: "مدة التوريد (أيام)" },
+          label: t("collections_sourcing_offers_6_lead_days_label"),
           admin: {
-            description: {
-              en: "Days from order to delivery. Checked against the vessel ETA.",
-              ar: "الأيام من الطلب حتى التسليم. تُقارن بموعد وصول السفينة.",
-            },
-            placeholder: { en: "e.g. 5", ar: "مثال: 5" },
+            description: t("collections_sourcing_offers_6_lead_days_description"),
+            placeholder: t("collections_sourcing_offers_6_lead_days_placeholder"),
           },
         },
         {
           name: "validUntil",
           type: "date",
-          label: { en: "Valid Until", ar: "ساري حتى" },
-          admin: { description: { en: "The last day the price holds.", ar: "آخر يوم يسري فيه السعر." } },
+          label: t("collections_sourcing_offers_6_valid_until_label"),
+          admin: { description: t("collections_sourcing_offers_6_valid_until_description") },
         },
         {
           name: "expiry",
           type: "text",
-          label: { en: "Batch expiry (YYYY-MM)", ar: "انتهاء الدفعة (YYYY-MM)" },
+          label: t("collections_sourcing_offers_6_expiry_label"),
           admin: {
-            description: {
-              en: "Expiry of the batch offered, for shelf life checks.",
-              ar: "انتهاء صلاحية الدفعة المعروضة، لفحص مدة الصلاحية.",
-            },
-            placeholder: { en: "e.g. 2027-06", ar: "مثال: 2027-06" },
+            description: t("collections_sourcing_offers_6_expiry_description"),
+            placeholder: t("collections_sourcing_offers_6_expiry_placeholder"),
           },
         },
       ],
@@ -2031,32 +1960,29 @@ export const Offers: CollectionConfig = {
         {
           name: "paymentTerms",
           type: "text",
-          label: { en: "Payment Terms", ar: "شروط الدفع" },
+          label: t("collections_sourcing_offers_7_payment_terms_label"),
           admin: {
-            description: { en: "When the supplier wants to be paid.", ar: "متى يريد المورّد أن يُدفع له." },
-            placeholder: { en: "e.g. 30 days from invoice", ar: "مثال: 30 يومًا من الفاتورة" },
+            description: t("collections_sourcing_offers_7_payment_terms_description"),
+            placeholder: t("collections_sourcing_offers_7_payment_terms_placeholder"),
           },
         },
         {
           name: "deliveryBasis",
           type: "text",
-          label: { en: "Delivery Basis", ar: "أساس التسليم" },
+          label: t("collections_sourcing_offers_7_delivery_basis_label"),
           admin: {
-            description: { en: "Where the supplier delivers to.", ar: "مكان تسليم المورّد." },
-            placeholder: { en: "e.g. Ex warehouse Port Said", ar: "مثال: تسليم مستودع بورسعيد" },
+            description: t("collections_sourcing_offers_7_delivery_basis_description"),
+            placeholder: t("collections_sourcing_offers_7_delivery_basis_placeholder"),
           },
         },
         {
           name: "freightEGP",
           type: "number",
           min: 0,
-          label: { en: "Freight (EGP)", ar: "الشحن (EGP)" },
+          label: t("collections_sourcing_offers_7_freight_egp_label"),
           admin: {
-            description: {
-              en: "Freight the supplier charges on top, in EGP.",
-              ar: "الشحن الذي يضيفه المورّد، بالجنيه.",
-            },
-            placeholder: { en: "e.g. 800", ar: "مثال: 800" },
+            description: t("collections_sourcing_offers_7_freight_egp_description"),
+            placeholder: t("collections_sourcing_offers_7_freight_egp_placeholder"),
           },
         },
       ],
@@ -2064,19 +1990,16 @@ export const Offers: CollectionConfig = {
     {
       name: "deviations",
       type: "array",
-      label: { en: "Deviations", ar: "الانحرافات" },
-      labels: { singular: { en: "Deviation", ar: "انحراف" }, plural: { en: "Deviations", ar: "الانحرافات" } },
+      label: t("collections_sourcing_offers_deviations_label"),
+      labels: {
+        singular: t("collections_sourcing_offers_deviations_labels_singular"),
+        plural: t("collections_sourcing_offers_deviations_labels_plural"),
+      },
       admin: {
-        description: {
-          en: "Where the offer differs from what the customer asked.",
-          ar: "مواضع اختلاف العرض عمّا طلبه العميل.",
-        },
+        description: t("collections_sourcing_offers_deviations_description"),
       },
       custom: {
-        about: {
-          en: "Wrong brand or part, missing item, quantity shortfall, spec, unit, pack size, expired validity, lead time vs ETA, shelf life. Some block use, others need the customer's acceptance.",
-          ar: "علامة أو قطعة خاطئة، صنف ناقص، نقص في الكمية، المواصفات، الوحدة، حجم العبوة، صلاحية منتهية، مدة التوريد مقابل موعد الوصول، مدة الصلاحية. بعضها يمنع الاستخدام، وبعضها يحتاج قبول العميل.",
-        },
+        about: t("collections_sourcing_offers_deviations_custom_about"),
       },
       fields: [
         {
@@ -2085,40 +2008,70 @@ export const Offers: CollectionConfig = {
             {
               name: "type",
               type: "select",
-              label: { en: "Type", ar: "النوع" },
+              label: t("collections_sourcing_offers_deviations_0_type_label"),
               required: true,
               options: [
-                { value: "Wrong brand / part", label: { en: "Wrong brand / part", ar: "علامة / قطعة خاطئة" } },
-                { value: "Missing item", label: { en: "Missing item", ar: "صنف ناقص" } },
-                { value: "Quantity shortfall", label: { en: "Quantity shortfall", ar: "نقص في الكمية" } },
-                { value: "Specification", label: { en: "Specification", ar: "المواصفات" } },
-                { value: "Unit", label: { en: "Unit", ar: "الوحدة" } },
-                { value: "Pack size", label: { en: "Pack size", ar: "حجم العبوة" } },
-                { value: "Expired validity", label: { en: "Expired validity", ar: "صلاحية منتهية" } },
-                { value: "Lead time vs ETA", label: { en: "Lead time vs ETA", ar: "مدة التوريد مقابل موعد الوصول" } },
-                { value: "Shelf life", label: { en: "Shelf life", ar: "مدة الصلاحية" } },
+                {
+                  value: "Wrong brand / part",
+                  label: t("collections_sourcing_offers_deviations_0_type_options_wrong_brand_part_label"),
+                },
+                {
+                  value: "Missing item",
+                  label: t("collections_sourcing_offers_deviations_0_type_options_missing_item_label"),
+                },
+                {
+                  value: "Quantity shortfall",
+                  label: t("collections_sourcing_offers_deviations_0_type_options_quantity_shortfall_label"),
+                },
+                {
+                  value: "Specification",
+                  label: t("collections_sourcing_offers_deviations_0_type_options_specification_label"),
+                },
+                { value: "Unit", label: t("collections_sourcing_offers_deviations_0_type_options_unit_label") },
+                {
+                  value: "Pack size",
+                  label: t("collections_sourcing_offers_deviations_0_type_options_pack_size_label"),
+                },
+                {
+                  value: "Expired validity",
+                  label: t("collections_sourcing_offers_deviations_0_type_options_expired_validity_label"),
+                },
+                {
+                  value: "Lead time vs ETA",
+                  label: t("collections_sourcing_offers_deviations_0_type_options_lead_time_vs_eta_label"),
+                },
+                {
+                  value: "Shelf life",
+                  label: t("collections_sourcing_offers_deviations_0_type_options_shelf_life_label"),
+                },
               ],
               admin: {
-                description: { en: "What kind of difference it is.", ar: "نوع الاختلاف." },
-                placeholder: words({ en: "Pick a type", ar: "اختر نوعًا" }),
+                description: t("collections_sourcing_offers_deviations_0_type_description"),
+                placeholder: words(t("collections_sourcing_offers_deviations_0_type_placeholder")),
               },
             },
             {
               name: "severity",
               type: "select",
-              label: { en: "Severity", ar: "الخطورة" },
+              label: t("collections_sourcing_offers_deviations_0_severity_label"),
               options: [
-                { value: "Blocks use", label: { en: "Blocks use", ar: "يمنع الاستخدام" } },
+                {
+                  value: "Blocks use",
+                  label: t("collections_sourcing_offers_deviations_0_severity_options_blocks_use_label"),
+                },
                 {
                   value: "Needs customer acceptance",
-                  label: { en: "Needs customer acceptance", ar: "يحتاج قبول العميل" },
+                  label: t("collections_sourcing_offers_deviations_0_severity_options_needs_customer_acceptance_label"),
                 },
-                { value: "Warning", label: { en: "Warning", ar: "تحذير" } },
+                {
+                  value: "Warning",
+                  label: t("collections_sourcing_offers_deviations_0_severity_options_warning_label"),
+                },
               ],
               defaultValue: "Warning",
               admin: {
-                description: { en: "How much it matters for the quote.", ar: "مدى تأثيره على العرض." },
-                placeholder: words({ en: "Pick a severity", ar: "اختر درجة الخطورة" }),
+                description: t("collections_sourcing_offers_deviations_0_severity_description"),
+                placeholder: words(t("collections_sourcing_offers_deviations_0_severity_placeholder")),
               },
             },
           ],
@@ -2126,102 +2079,93 @@ export const Offers: CollectionConfig = {
         {
           name: "detail",
           type: "text",
-          label: { en: "Detail", ar: "التفاصيل" },
+          label: t("collections_sourcing_offers_deviations_detail_label"),
           localized: true,
           admin: {
-            description: { en: "What exactly differs.", ar: "ما الذي يختلف بالضبط." },
-            placeholder: { en: "e.g. Offered 20 mm, asked 25 mm", ar: "مثال: عُرض 20 مم، والمطلوب 25 مم" },
+            description: t("collections_sourcing_offers_deviations_detail_description"),
+            placeholder: t("collections_sourcing_offers_deviations_detail_placeholder"),
           },
         },
         {
           name: "detectedBy",
           type: "select",
-          label: { en: "Detected By", ar: "اكتشفه" },
+          label: t("collections_sourcing_offers_deviations_detected_by_label"),
           options: [
-            { value: "Rules", label: { en: "Rules", ar: "القواعد" } },
-            { value: "AI", label: { en: "AI", ar: "الذكاء الاصطناعي" } },
-            { value: "Person", label: { en: "Person", ar: "شخص" } },
+            { value: "Rules", label: t("collections_sourcing_offers_deviations_detected_by_options_rules_label") },
+            { value: "AI", label: t("collections_sourcing_offers_deviations_detected_by_options_ai_label") },
+            { value: "Person", label: t("collections_sourcing_offers_deviations_detected_by_options_person_label") },
           ],
           defaultValue: "Rules",
           admin: {
-            description: { en: "Who spotted it.", ar: "من اكتشفه." },
-            placeholder: words({ en: "Pick a source", ar: "اختر مصدرًا" }),
+            description: t("collections_sourcing_offers_deviations_detected_by_description"),
+            placeholder: words(t("collections_sourcing_offers_deviations_detected_by_placeholder")),
           },
         },
       ],
     },
-    evidence("evidence", {
-      en: "Source (email, PDF, WhatsApp screenshot)",
-      ar: "المصدر (بريد، PDF، لقطة شاشة واتساب)",
-    }),
+    evidence("evidence", t("collections_sourcing_offers_9")),
     {
       name: "source",
       type: "select",
-      label: { en: "Source", ar: "المصدر" },
+      label: t("collections_sourcing_offers_source_label"),
       required: true,
       defaultValue: "Email",
       options: [
-        { value: "Email", label: { en: "Email", ar: "البريد الإلكتروني" } },
-        { value: "WhatsApp / phone", label: { en: "WhatsApp / phone", ar: "WhatsApp / هاتف" } },
-        { value: "Supplier portal", label: { en: "Supplier portal", ar: "بوابة المورّد" } },
-        { value: "Agency pricelist", label: { en: "Agency pricelist", ar: "قائمة أسعار وكالة" } },
-        { value: "Own stock", label: { en: "Own stock", ar: "مخزوننا" } },
+        { value: "Email", label: t("collections_sourcing_offers_source_options_email_label") },
+        { value: "WhatsApp / phone", label: t("collections_sourcing_offers_source_options_whats_app_phone_label") },
+        { value: "Supplier portal", label: t("collections_sourcing_offers_source_options_supplier_portal_label") },
+        { value: "Agency pricelist", label: t("collections_sourcing_offers_source_options_agency_pricelist_label") },
+        { value: "Own stock", label: t("collections_sourcing_offers_source_options_own_stock_label") },
       ],
       admin: {
         position: "sidebar",
-        description: { en: "Where the price came from.", ar: "مصدر السعر." },
-        placeholder: words({ en: "Pick a source", ar: "اختر مصدرًا" }),
+        description: t("collections_sourcing_offers_source_description"),
+        placeholder: words(t("collections_sourcing_offers_source_placeholder")),
       },
     },
     {
       name: "compliance",
       type: "select",
-      label: { en: "Compliance", ar: "المطابقة" },
+      label: t("collections_sourcing_offers_compliance_label"),
       defaultValue: "Pending",
       options: [
-        { value: "Pending", label: { en: "Pending", ar: "معلّق" } },
-        { value: "Confirmed", label: { en: "Confirmed", ar: "مؤكد" } },
-        { value: "Rejected", label: { en: "Rejected", ar: "مرفوض" } },
-        { value: "Awaiting corrected offer", label: { en: "Awaiting corrected offer", ar: "بانتظار عرض مصحَّح" } },
+        { value: "Pending", label: t("collections_sourcing_offers_compliance_options_pending_label") },
+        { value: "Confirmed", label: t("collections_sourcing_offers_compliance_options_confirmed_label") },
+        { value: "Rejected", label: t("collections_sourcing_offers_compliance_options_rejected_label") },
+        {
+          value: "Awaiting corrected offer",
+          label: t("collections_sourcing_offers_compliance_options_awaiting_corrected_offer_label"),
+        },
       ],
       admin: {
         position: "sidebar",
-        description: {
-          en: "Whether the offer meets the request. A person decides.",
-          ar: "هل يلبي العرض الطلب. يقرر ذلك شخص.",
-        },
-        placeholder: words({ en: "Pick a status", ar: "اختر حالة" }),
+        description: t("collections_sourcing_offers_compliance_description"),
+        placeholder: words(t("collections_sourcing_offers_compliance_placeholder")),
       },
       custom: {
-        about: {
-          en: "Technical equivalence is a human decision, never the AI's.",
-          ar: "التكافؤ الفني قرار بشري، وليس قرار الذكاء الاصطناعي أبدًا.",
-        },
+        about: t("collections_sourcing_offers_compliance_custom_about"),
       },
     },
     {
       name: "superseded",
       type: "checkbox",
-      label: { en: "Superseded", ar: "مُستبدَل" },
+      label: t("collections_sourcing_offers_superseded_label"),
       defaultValue: false,
       admin: {
         position: "sidebar",
         readOnly: true,
-        description: {
-          en: "Set when a newer version replaces this offer.",
-          ar: "يُضبط عندما تحل نسخة أحدث محل هذا العرض.",
-        },
+        description: t("collections_sourcing_offers_superseded_description"),
       },
     },
     {
       name: "enteredBy",
       type: "relationship",
-      label: { en: "Entered By", ar: "أدخله" },
+      label: t("collections_sourcing_offers_entered_by_label"),
       relationTo: "users",
       admin: {
         position: "sidebar",
-        description: { en: "Who captured this offer.", ar: "من سجّل هذا العرض." },
-        placeholder: words({ en: "e.g. Karim Youssef", ar: "مثال: كريم يوسف" }),
+        description: t("collections_sourcing_offers_entered_by_description"),
+        placeholder: words(t("collections_sourcing_offers_entered_by_placeholder")),
       },
       defaultValue: ({ user }: { user?: { id?: string } }) => user?.id,
     },

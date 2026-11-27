@@ -8,7 +8,7 @@ import {
 } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
 import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
-import { m } from "../../payloadcms-config/i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import * as link from "../../payloadcms-config/links.ts";
 import { integrationsGlobal, integrationsView } from "../../validators/integrations.ts";
 import { count, formatDate } from "../intl.ts";

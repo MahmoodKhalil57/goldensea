@@ -6,7 +6,7 @@ import { caseOrderPath, readPo } from "../../payloadcms-config/actions/case-orde
 import type { Check } from "../../payloadcms-config/endpoints/operations.ts";
 import type { CaseOps, OpsDelivery, OpsPO } from "../../payloadcms-config/endpoints/order-to-cash.ts";
 import { IS_MOCK } from "saastemlycrm-design-system/env";
-import { m } from "../../payloadcms-config/i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { caseOps, openMismatch, opsPO } from "../../validators/order-to-cash.ts";
 import { dayTime, person, statusTone } from "../intl.ts";
 

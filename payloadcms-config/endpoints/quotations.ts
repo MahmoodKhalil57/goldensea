@@ -2,7 +2,7 @@ import type { Endpoint, PayloadRequest } from "payload";
 import { commercialEndpoints, type QuoteView } from "./commercial.ts";
 import { bodyOf, failWith, forward } from "./forward.ts";
 import * as link from "../links.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { langOf, optionLabel } from "./insights-shared.ts";
 
 const act = <T>(req: PayloadRequest, action: string, body: Record<string, unknown>) =>

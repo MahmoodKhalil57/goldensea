@@ -1,6 +1,6 @@
 import type { Endpoint } from "payload";
 import type { Doc } from "saastemlycrm-design-system/contracts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { history as H, historyLabel, inquiriesDaily } from "./history.ts";
 import { type Lang, MONEY_ROLES, NOW, all, langOf, meOf, num, str, unauthorized } from "./insights-shared.ts";
 import * as link from "../links.ts";

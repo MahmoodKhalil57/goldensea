@@ -1,0 +1,9 @@
+{
+  "shell_people": "Work",
+  "shell_kinds_approval_label": "Approval",
+  "shell_kinds_reply_label": "Reply",
+  "shell_kinds_reminder_label": "Reminder",
+  "shell_kinds_alert_label": "Alert",
+  "shell_kinds_payment_label": "Payment",
+  "shell_kinds_update_label": "Update"
+}

@@ -2,7 +2,7 @@ import type { Endpoint, PayloadRequest } from "payload";
 import { bodyOf, failWith, forward } from "./forward.ts";
 import { operationsEndpoints, type BookLine, type Check } from "./operations.ts";
 import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastemlycrm-design-system/env";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { langOf } from "./insights-shared.ts";
 
 function supplierPoApprover(): string {

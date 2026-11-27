@@ -5,7 +5,7 @@ import type { Doc } from "saastemlycrm-design-system/contracts";
 import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastemlycrm-design-system/env";
 import { DEMO_NOW } from "./home.ts";
 import { bankRequest } from "./operations.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { type Lang, intlLocale, langOf, optionLabel } from "./insights-shared.ts";
 
 export type Tone = "error" | "warning" | "info" | "success" | "neutral";

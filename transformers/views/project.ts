@@ -1,7 +1,7 @@
 import { view, type Action, type KindData, type Tone } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
 import type { ProjectView } from "../../payloadcms-config/endpoints/platform.ts";
-import { m } from "../../payloadcms-config/i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { phase as phaseSchema, projectView } from "../../validators/project.ts";
 import { formatDate } from "../intl.ts";
 

@@ -1,0 +1,15 @@
+{
+  "collections_shared_case_types_rfq_label": "طلب عرض مستلزمات / مؤن",
+  "collections_shared_case_types_service_label": "تخليص قطع غيار",
+  "collections_shared_case_types_held_label": "مستلزمات محتجزة",
+  "collections_shared_money_0_description": "المبلغ قبل ضريبة القيمة المضافة؛ وعملته بجانبه.",
+  "collections_shared_money_0_placeholder": "مثال: 12,500",
+  "collections_shared_money_1_label": "العملة",
+  "collections_shared_money_1_description": "العملة التي بها المبلغ.",
+  "collections_shared_money_1_placeholder": "EGP",
+  "collections_shared_evidence": "الإثبات",
+  "collections_shared_evidence_description": "صورة أو مسح ضوئي أو ملف PDF يثبت ذلك.",
+  "collections_shared_case_ref_label": "الملف",
+  "collections_shared_case_ref_description": "ملف العميل الذي يتبعه هذا.",
+  "collections_shared_case_ref_placeholder": "مثال: GS-RFQ-0142"
+}

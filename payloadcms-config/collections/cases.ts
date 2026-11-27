@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.ts";
 import type { CollectionConfig, Field, PayloadRequest } from "payload";
 import { formats, tones, type CollectionSettings, type OptionTone } from "saastemlycrm-design-system/contracts";
 import { widgets } from "saastemlycrm-design-system/contracts";
@@ -175,14 +176,9 @@ const rowComputed = <F extends Field>(field: F, compute: (row: Record<string, un
   }) as F;
 
 const LINE_GAUGES = [
-  ["waiting", { en: "Waiting", ar: "منتظر" }, { en: "Lines that are waiting.", ar: "البنود المنتظرة." }, "warning"],
-  ["blocked", { en: "Blocked", ar: "متوقف" }, { en: "Lines that are blocked.", ar: "البنود المتوقفة." }, "error"],
-  [
-    "noOffer",
-    { en: "No offer", ar: "بلا عرض" },
-    { en: "Lines that are no offer.", ar: "البنود التي بلا عرض." },
-    "neutral",
-  ],
+  ["waiting", t("collections_cases_line_gauges_0_1"), t("collections_cases_line_gauges_0_2"), "warning"],
+  ["blocked", t("collections_cases_line_gauges_1_1"), t("collections_cases_line_gauges_1_2"), "error"],
+  ["noOffer", t("collections_cases_line_gauges_2_1"), t("collections_cases_line_gauges_2_2"), "neutral"],
 ] as const;
 
 const NOW = TODAY.toISOString();
@@ -236,16 +232,16 @@ const LINE_STATUS_OPTIONS = choices(LINE_STATUSES, {
 
 export const Cases: CollectionConfig = {
   slug: "cases",
-  labels: { singular: { en: "Case", ar: "ملف" }, plural: { en: "Cases", ar: "الملفات" } },
+  labels: {
+    singular: t("collections_cases_cases_labels_singular"),
+    plural: t("collections_cases_cases_labels_plural"),
+  },
   admin: {
     useAsTitle: "caseId",
     listSearchableFields: ["caseId", "vessel", "customerRef"],
     defaultColumns: ["caseId", "customer", "vessel", "stage", "deadline", "owner", "value"],
-    group: { en: "Sourcing desk", ar: "مكتب التوريد" },
-    description: {
-      en: "Client RFQs and everything that follows: supplier RFQs, quotes, POs, delivery and payment.",
-      ar: "طلبات عروض أسعار العملاء وكل ما يليها: طلبات الموردين، العروض، أوامر الشراء، التسليم والدفع.",
-    },
+    group: t("collections_cases_cases_group"),
+    description: t("collections_cases_cases_description"),
     components: {
       beforeList: [widgets({ widgets: [{ size: "s", counts: { collection: "cases", field: "wait" } }] })],
       views: {
@@ -253,37 +249,49 @@ export const Cases: CollectionConfig = {
           overview: {
             Component: caseOverview,
             path: "/overview",
-            tab: { label: words({ en: "Overview", ar: "نظرة عامة" }), href: "/overview" },
+            tab: {
+              label: words(t("collections_cases_cases_components_views_edit_overview_tab_label")),
+              href: "/overview",
+            },
           },
           rfqs: {
             Component: caseRfqs,
             path: "/rfqs",
-            tab: { label: words({ en: "Supplier RFQs", ar: "طلبات عروض الموردين" }), href: "/rfqs" },
+            tab: { label: words(t("collections_cases_cases_components_views_edit_rfqs_tab_label")), href: "/rfqs" },
           },
           compare: {
             Component: caseCompare,
             path: "/compare",
-            tab: { label: words({ en: "Compare offers", ar: "مقارنة العروض" }), href: "/compare" },
+            tab: {
+              label: words(t("collections_cases_cases_components_views_edit_compare_tab_label")),
+              href: "/compare",
+            },
           },
           pricing: {
             Component: casePricing,
             path: "/pricing",
-            tab: { label: words({ en: "Pricing", ar: "التسعير" }), href: "/pricing" },
+            tab: {
+              label: words(t("collections_cases_cases_components_views_edit_pricing_tab_label")),
+              href: "/pricing",
+            },
           },
           order: {
             Component: caseOrder,
             path: "/order",
-            tab: { label: words({ en: "Order & purchasing", ar: "الطلب والمشتريات" }), href: "/order" },
+            tab: { label: words(t("collections_cases_cases_components_views_edit_order_tab_label")), href: "/order" },
           },
           delivery: {
             Component: caseDelivery,
             path: "/delivery",
-            tab: { label: words({ en: "Delivery & billing", ar: "التسليم والفوترة" }), href: "/delivery" },
+            tab: {
+              label: words(t("collections_cases_cases_components_views_edit_delivery_tab_label")),
+              href: "/delivery",
+            },
           },
           profit: {
             Component: caseProfit,
             path: "/profit",
-            tab: { label: words({ en: "Profit & close", ar: "الربح والإغلاق" }), href: "/profit" },
+            tab: { label: words(t("collections_cases_cases_components_views_edit_profit_tab_label")), href: "/profit" },
           },
         },
       },
@@ -309,44 +317,35 @@ export const Cases: CollectionConfig = {
     },
     actions: [
       {
-        label: words({ en: "Reassign", ar: "إعادة إسناد" }),
+        label: words(t("collections_cases_cases_custom_actions_label")),
         when: { canReassign: { equals: true } },
         call: { path: "/case-overview/$row.id/reassign" },
         confirm: {
-          heading: words({ en: "Reassign $row.caseId", ar: "إعادة إسناد $row.caseId" }),
-          text: words({
-            en: "The new owner gets the case, its open tasks and a notification. The handover note is logged on the timeline. AI drafts the note from the case, its clarifications, open tasks and timeline.",
-            ar: "يتسلّم المالك الجديد الملف ومهامه المفتوحة ويصله إشعار. تُسجَّل مذكرة التسليم على الخط الزمني. يصوغ الذكاء الاصطناعي المذكرة من الملف وتوضيحاته ومهامه المفتوحة وخطه الزمني.",
-          }),
-          label: words({ en: "Confirm handover", ar: "تأكيد التسليم" }),
+          heading: words(t("collections_cases_cases_custom_actions_confirm_heading")),
+          text: words(t("collections_cases_cases_custom_actions_confirm_text")),
+          label: words(t("collections_cases_cases_custom_actions_confirm_label")),
         },
         fields: [
           {
             type: "select",
             name: "to",
-            label: words({ en: "Hand over to", ar: "تسليم إلى" }),
+            label: words(t("collections_cases_cases_custom_actions_to_label")),
             required: true,
             defaultValue: "$row.backup.id",
             options: "$row.handoverTeam" as never,
             admin: {
-              description: words({ en: "The colleague who takes the case over.", ar: "الزميل الذي يتسلّم الملف." }),
-              placeholder: words({ en: "Choose a person", ar: "اختر شخصًا" }),
+              description: words(t("collections_cases_cases_custom_actions_to_description")),
+              placeholder: words(t("collections_cases_cases_custom_actions_to_placeholder")),
             },
           },
           {
             type: "textarea",
             name: "note",
-            label: words({ en: "Handover note", ar: "مذكرة التسليم" }),
+            label: words(t("collections_cases_cases_custom_actions_note_label")),
             required: true,
             admin: {
-              description: words({
-                en: "Edit freely. Nothing is saved until you confirm.",
-                ar: "عدّل بحرية. لا يُحفظ شيء حتى تؤكد.",
-              }),
-              placeholder: words({
-                en: "e.g. Offers are in for lines 1 to 6, customer call pending.",
-                ar: "مثال: وصلت العروض للبنود 1 إلى 6، ومكالمة العميل معلّقة.",
-              }),
+              description: words(t("collections_cases_cases_custom_actions_note_description")),
+              placeholder: words(t("collections_cases_cases_custom_actions_note_placeholder")),
               rows: 10,
             },
           },
@@ -383,7 +382,7 @@ export const Cases: CollectionConfig = {
         if (operation === "create")
           await logActivity(req, {
             case: doc.id,
-            text: { en: `Case ${doc.caseId} created.`, ar: `أُنشئ الملف ${doc.caseId}.` },
+            text: t("collections_cases_cases_after_change_text", { caseId: doc.caseId }),
           });
         else {
           if (previousDoc?.stage !== doc.stage)
@@ -436,7 +435,7 @@ export const Cases: CollectionConfig = {
       type: "tabs",
       tabs: [
         {
-          label: { en: "Case", ar: "ملف" },
+          label: t("collections_cases_cases_0_0_label"),
           fields: [
             {
               type: "row",
@@ -444,40 +443,31 @@ export const Cases: CollectionConfig = {
                 {
                   name: "caseId",
                   type: "text",
-                  label: { en: "Case", ar: "ملف" },
+                  label: t("collections_cases_cases_0_0_0_case_id_label"),
                   unique: true,
                   admin: {
                     readOnly: true,
-                    description: {
-                      en: "Numbered automatically when the case is created.",
-                      ar: "يُرقَّم تلقائيًا عند إنشاء الملف.",
-                    },
+                    description: t("collections_cases_cases_0_0_0_case_id_description"),
                   },
                 },
                 {
                   name: "customer",
                   type: "relationship",
-                  label: { en: "Customer", ar: "العميل" },
+                  label: t("collections_cases_cases_0_0_0_customer_label"),
                   relationTo: "customers",
                   required: true,
                   admin: {
-                    description: {
-                      en: "The shipping company or owner asking for the quote.",
-                      ar: "شركة الشحن أو المالك الذي يطلب العرض.",
-                    },
-                    placeholder: words({ en: "e.g. Nordvik Ship Management", ar: "مثال: Nordvik Ship Management" }),
+                    description: t("collections_cases_cases_0_0_0_customer_description"),
+                    placeholder: words(t("collections_cases_cases_0_0_0_customer_placeholder")),
                   },
                 },
                 {
                   name: "customerRef",
                   type: "text",
-                  label: { en: "Customer reference", ar: "مرجع العميل" },
+                  label: t("collections_cases_cases_0_0_0_customer_ref_label"),
                   admin: {
-                    description: {
-                      en: "The customer's own RFQ or requisition number, if any.",
-                      ar: "رقم طلب عرض الأسعار أو طلب التوريد الخاص بالعميل، إن وُجد.",
-                    },
-                    placeholder: { en: "e.g. RFQ-2026-0457", ar: "مثال: RFQ-2026-0457" },
+                    description: t("collections_cases_cases_0_0_0_customer_ref_description"),
+                    placeholder: t("collections_cases_cases_0_0_0_customer_ref_placeholder"),
                   },
                 },
               ],
@@ -488,37 +478,31 @@ export const Cases: CollectionConfig = {
                 {
                   name: "vessel",
                   type: "text",
-                  label: { en: "Vessel", ar: "السفينة" },
+                  label: t("collections_cases_cases_0_0_1_vessel_label"),
                   required: true,
                   admin: {
-                    description: { en: "The ship the stores are for.", ar: "السفينة التي تُورَّد لها المستلزمات." },
-                    placeholder: { en: "e.g. MV Nordic Tern", ar: "مثال: MV Nordic Tern" },
+                    description: t("collections_cases_cases_0_0_1_vessel_description"),
+                    placeholder: t("collections_cases_cases_0_0_1_vessel_placeholder"),
                   },
                 },
                 {
                   name: "vesselRecord",
                   type: "relationship",
                   relationTo: "vessels",
-                  label: { en: "Vessel record (IMO)", ar: "سجل السفينة (IMO)" },
+                  label: t("collections_cases_cases_0_0_1_vessel_record_label"),
                   admin: {
-                    description: {
-                      en: "Link the vessel's record to keep its IMO number and history.",
-                      ar: "اربط سجل السفينة للاحتفاظ برقم IMO وتاريخها.",
-                    },
-                    placeholder: words({ en: "Search vessels", ar: "ابحث في السفن" }),
+                    description: t("collections_cases_cases_0_0_1_vessel_record_description"),
+                    placeholder: words(t("collections_cases_cases_0_0_1_vessel_record_placeholder")),
                   },
                 },
                 {
                   name: "port",
                   type: "select",
-                  label: { en: "Port", ar: "الميناء" },
+                  label: t("collections_cases_cases_0_0_1_port_label"),
                   options: PORT_OPTIONS,
                   admin: {
-                    description: {
-                      en: "Where the goods are handed over to the vessel.",
-                      ar: "مكان تسليم البضاعة إلى السفينة.",
-                    },
-                    placeholder: words({ en: "e.g. Port Said", ar: "مثال: بورسعيد" }),
+                    description: t("collections_cases_cases_0_0_1_port_description"),
+                    placeholder: words(t("collections_cases_cases_0_0_1_port_placeholder")),
                   },
                 },
               ],
@@ -529,25 +513,19 @@ export const Cases: CollectionConfig = {
                 {
                   name: "eta",
                   type: "date",
-                  label: { en: "ETA", ar: "موعد الوصول المتوقع" },
+                  label: t("collections_cases_cases_0_0_2_eta_label"),
                   admin: {
                     date: { pickerAppearance: "dayAndTime" },
-                    description: {
-                      en: "When the vessel is expected at the port.",
-                      ar: "موعد وصول السفينة المتوقع إلى الميناء.",
-                    },
+                    description: t("collections_cases_cases_0_0_2_eta_description"),
                   },
                 },
                 {
                   name: "deadline",
                   type: "date",
                   required: true,
-                  label: { en: "Quote deadline", ar: "موعد تقديم العرض" },
+                  label: t("collections_cases_cases_0_0_2_deadline_label"),
                   admin: {
-                    description: {
-                      en: "When the customer needs our quotation by.",
-                      ar: "الموعد الذي يحتاج فيه العميل عرض السعر.",
-                    },
+                    description: t("collections_cases_cases_0_0_2_deadline_description"),
                   },
                 },
                 {
@@ -555,10 +533,10 @@ export const Cases: CollectionConfig = {
                   type: "select",
                   options: CURRENCIES,
                   defaultValue: "USD",
-                  label: { en: "Quote currency", ar: "عملة العرض" },
+                  label: t("collections_cases_cases_0_0_2_currency_label"),
                   admin: {
-                    description: { en: "The currency the customer is quoted in.", ar: "العملة التي يُسعَّر بها العميل." },
-                    placeholder: words({ en: "USD", ar: "USD" }),
+                    description: t("collections_cases_cases_0_0_2_currency_description"),
+                    placeholder: words(t("collections_cases_cases_0_0_2_currency_placeholder")),
                   },
                 },
               ],
@@ -566,74 +544,59 @@ export const Cases: CollectionConfig = {
             {
               name: "agent",
               type: "text",
-              label: { en: "Port agent / delivery contact", ar: "الوكيل البحري / جهة الاستلام" },
+              label: t("collections_cases_cases_0_0_agent_label"),
               admin: {
-                description: {
-                  en: "Who meets the goods at the port, usually the vessel's agent.",
-                  ar: "من يستلم البضاعة في الميناء، وعادةً وكيل السفينة.",
-                },
-                placeholder: { en: "e.g. Ahmed Hassan, Suez Agency", ar: "مثال: أحمد حسن، وكالة السويس" },
+                description: t("collections_cases_cases_0_0_agent_description"),
+                placeholder: t("collections_cases_cases_0_0_agent_placeholder"),
               },
             },
             {
               name: "nextAction",
               type: "text",
               localized: true,
-              label: { en: "Next action", ar: "الإجراء التالي" },
+              label: t("collections_cases_cases_0_0_next_action_label"),
               required: true,
               admin: {
-                description: { en: "The next step and who takes it.", ar: "الخطوة التالية ومن يتولاها." },
-                placeholder: {
-                  en: "e.g. Chase supplier offers for lines 3 to 5",
-                  ar: "مثال: متابعة عروض الموردين للبنود 3 إلى 5",
-                },
+                description: t("collections_cases_cases_0_0_next_action_description"),
+                placeholder: t("collections_cases_cases_0_0_next_action_placeholder"),
               },
             },
             {
               name: "blocker",
               type: "text",
-              label: { en: "Blocker", ar: "العائق" },
+              label: t("collections_cases_cases_0_0_blocker_label"),
               localized: true,
               custom: { toneWhen: [{ when: { tone: { equals: "danger" } }, tone: "error" }] },
               admin: {
-                description: { en: "What stops this case moving, if anything.", ar: "ما يعيق تقدّم هذا الملف، إن وُجد." },
-                placeholder: {
-                  en: "e.g. Customer has not confirmed the brand",
-                  ar: "مثال: لم يؤكد العميل العلامة التجارية",
-                },
+                description: t("collections_cases_cases_0_0_blocker_description"),
+                placeholder: t("collections_cases_cases_0_0_blocker_placeholder"),
               },
             },
             {
               name: "handoverNote",
               type: "textarea",
-              label: { en: "Handover Note", ar: "مذكرة التسليم" },
+              label: t("collections_cases_cases_0_0_handover_note_label"),
               localized: true,
               admin: {
-                description: {
-                  en: "Logged on the timeline when the owner changes.",
-                  ar: "يُسجَّل على الخط الزمني عند تغيّر المالك.",
-                },
-                placeholder: {
-                  en: "e.g. Offers are in for lines 1 to 6, customer call pending.",
-                  ar: "مثال: وصلت العروض للبنود 1 إلى 6، ومكالمة العميل معلّقة.",
-                },
+                description: t("collections_cases_cases_0_0_handover_note_description"),
+                placeholder: t("collections_cases_cases_0_0_handover_note_placeholder"),
               },
             },
           ],
         },
         {
-          label: { en: "Requested lines", ar: "البنود المطلوبة" },
+          label: t("collections_cases_cases_0_1_label"),
           fields: [
             {
               name: "items",
               type: "array",
-              label: { en: "Items", ar: "البنود" },
-              labels: { singular: { en: "Line", ar: "بند" }, plural: { en: "Lines", ar: "البنود" } },
+              label: t("collections_cases_cases_0_1_items_label"),
+              labels: {
+                singular: t("collections_cases_cases_0_1_items_labels_singular"),
+                plural: t("collections_cases_cases_0_1_items_labels_plural"),
+              },
               admin: {
-                description: {
-                  en: "The customer's lines, as extracted and validated. Offers and the quotation refer to them by line number.",
-                  ar: "بنود العميل كما استُخرجت وتم التحقق منها. تشير العروض وعرض السعر إليها برقم البند.",
-                },
+                description: t("collections_cases_cases_0_1_items_description"),
               },
               fields: [
                 {
@@ -644,24 +607,21 @@ export const Cases: CollectionConfig = {
                       type: "number",
                       required: true,
                       min: 1,
-                      label: { en: "#", ar: "#" },
+                      label: t("collections_cases_cases_0_1_items_0_line_no_label"),
                       admin: {
-                        description: {
-                          en: "The line's position in the customer's list.",
-                          ar: "ترتيب البند في قائمة العميل.",
-                        },
-                        placeholder: { en: "e.g. 3", ar: "مثال: 3" },
+                        description: t("collections_cases_cases_0_1_items_0_line_no_description"),
+                        placeholder: t("collections_cases_cases_0_1_items_0_line_no_placeholder"),
                       },
                     },
                     {
                       name: "description",
                       type: "text",
-                      label: { en: "Description", ar: "الوصف" },
+                      label: t("collections_cases_cases_0_1_items_0_description_label"),
                       localized: true,
                       required: true,
                       admin: {
-                        description: { en: "The item as the customer names it.", ar: "الصنف كما يسمّيه العميل." },
-                        placeholder: { en: "e.g. Safety helmet, white, size L", ar: "مثال: خوذة سلامة، بيضاء، مقاس L" },
+                        description: t("collections_cases_cases_0_1_items_0_description_description"),
+                        placeholder: t("collections_cases_cases_0_1_items_0_description_placeholder"),
                       },
                     },
                   ],
@@ -672,38 +632,29 @@ export const Cases: CollectionConfig = {
                     {
                       name: "product",
                       type: "relationship",
-                      label: { en: "Product", ar: "المنتج" },
+                      label: t("collections_cases_cases_0_1_items_1_product_label"),
                       relationTo: "products",
                       admin: {
-                        description: {
-                          en: "Match it to a catalogue product to reuse suppliers and prices.",
-                          ar: "اربطه بمنتج من الكتالوج لإعادة استخدام الموردين والأسعار.",
-                        },
-                        placeholder: words({ en: "Search products", ar: "ابحث في المنتجات" }),
+                        description: t("collections_cases_cases_0_1_items_1_product_description"),
+                        placeholder: words(t("collections_cases_cases_0_1_items_1_product_placeholder")),
                       },
                     },
                     {
                       name: "brand",
                       type: "text",
-                      label: { en: "Brand", ar: "العلامة التجارية" },
+                      label: t("collections_cases_cases_0_1_items_1_brand_label"),
                       admin: {
-                        description: {
-                          en: "The brand the customer asks for.",
-                          ar: "العلامة التجارية التي يطلبها العميل.",
-                        },
-                        placeholder: { en: "e.g. Jotun", ar: "مثال: Jotun" },
+                        description: t("collections_cases_cases_0_1_items_1_brand_description"),
+                        placeholder: t("collections_cases_cases_0_1_items_1_brand_placeholder"),
                       },
                     },
                     {
                       name: "exactBrand",
                       type: "checkbox",
-                      label: { en: "Exact brand / part only", ar: "العلامة / رقم القطعة نفسه فقط" },
+                      label: t("collections_cases_cases_0_1_items_1_exact_brand_label"),
                       defaultValue: false,
                       admin: {
-                        description: {
-                          en: "Tick when only this brand or part number is acceptable.",
-                          ar: "حدّد عندما لا يُقبل إلا هذه العلامة أو رقم القطعة.",
-                        },
+                        description: t("collections_cases_cases_0_1_items_1_exact_brand_description"),
                       },
                     },
                   ],
@@ -714,43 +665,37 @@ export const Cases: CollectionConfig = {
                     {
                       name: "model",
                       type: "text",
-                      label: { en: "Model", ar: "الموديل" },
+                      label: t("collections_cases_cases_0_1_items_2_model_label"),
                       admin: {
-                        description: { en: "The model or type of the item.", ar: "طراز الصنف أو نوعه." },
-                        placeholder: { en: "e.g. HEMPEL 45880", ar: "مثال: HEMPEL 45880" },
+                        description: t("collections_cases_cases_0_1_items_2_model_description"),
+                        placeholder: t("collections_cases_cases_0_1_items_2_model_placeholder"),
                       },
                     },
                     {
                       name: "partNo",
                       type: "text",
-                      label: { en: "Part no.", ar: "رقم القطعة" },
+                      label: t("collections_cases_cases_0_1_items_2_part_no_label"),
                       admin: {
-                        description: { en: "The maker's part number.", ar: "رقم القطعة لدى الشركة المصنّعة." },
-                        placeholder: { en: "e.g. 4410-2203", ar: "مثال: 4410-2203" },
+                        description: t("collections_cases_cases_0_1_items_2_part_no_description"),
+                        placeholder: t("collections_cases_cases_0_1_items_2_part_no_placeholder"),
                       },
                     },
                     {
                       name: "impa",
                       type: "text",
-                      label: { en: "IMPA", ar: "IMPA" },
+                      label: t("collections_cases_cases_0_1_items_2_impa_label"),
                       admin: {
-                        description: {
-                          en: "The IMPA code, the standard marine stores number.",
-                          ar: "رمز IMPA، الرقم القياسي لمستلزمات السفن.",
-                        },
-                        placeholder: { en: "e.g. 150101", ar: "مثال: 150101" },
+                        description: t("collections_cases_cases_0_1_items_2_impa_description"),
+                        placeholder: t("collections_cases_cases_0_1_items_2_impa_placeholder"),
                       },
                     },
                     {
                       name: "issa",
                       type: "text",
-                      label: { en: "ISSA", ar: "ISSA" },
+                      label: t("collections_cases_cases_0_1_items_2_issa_label"),
                       admin: {
-                        description: {
-                          en: "The ISSA code, the ship chandlers' catalogue number.",
-                          ar: "رمز ISSA، رقم كتالوج مورّدي السفن.",
-                        },
-                        placeholder: { en: "e.g. 41.01.01", ar: "مثال: 41.01.01" },
+                        description: t("collections_cases_cases_0_1_items_2_issa_description"),
+                        placeholder: t("collections_cases_cases_0_1_items_2_issa_placeholder"),
                       },
                     },
                   ],
@@ -761,53 +706,44 @@ export const Cases: CollectionConfig = {
                     {
                       name: "qty",
                       type: "number",
-                      label: { en: "Qty", ar: "الكمية" },
+                      label: t("collections_cases_cases_0_1_items_3_qty_label"),
                       required: true,
                       min: 0,
                       admin: {
-                        description: {
-                          en: "How many units the customer wants.",
-                          ar: "عدد الوحدات التي يطلبها العميل.",
-                        },
-                        placeholder: { en: "e.g. 12", ar: "مثال: 12" },
+                        description: t("collections_cases_cases_0_1_items_3_qty_description"),
+                        placeholder: t("collections_cases_cases_0_1_items_3_qty_placeholder"),
                       },
                     },
                     {
                       name: "unit",
                       type: "select",
-                      label: { en: "Unit", ar: "الوحدة" },
+                      label: t("collections_cases_cases_0_1_items_3_unit_label"),
                       options: UNIT_OPTIONS,
                       required: true,
                       admin: {
-                        description: { en: "The unit the quantity is counted in.", ar: "الوحدة التي تُعدّ بها الكمية." },
-                        placeholder: words({ en: "e.g. pcs", ar: "مثال: قطعة" }),
+                        description: t("collections_cases_cases_0_1_items_3_unit_description"),
+                        placeholder: words(t("collections_cases_cases_0_1_items_3_unit_placeholder")),
                       },
                     },
                     {
                       name: "packSize",
                       type: "number",
                       min: 0,
-                      label: { en: "Base units per unit", ar: "الوحدات الأساسية في كل وحدة" },
+                      label: t("collections_cases_cases_0_1_items_3_pack_size_label"),
                       defaultValue: 1,
                       admin: {
-                        description: {
-                          en: "How many base units one unit holds, such as 12 per carton.",
-                          ar: "عدد الوحدات الأساسية في الوحدة الواحدة، مثل 12 في الكرتونة.",
-                        },
-                        placeholder: { en: "e.g. 12", ar: "مثال: 12" },
+                        description: t("collections_cases_cases_0_1_items_3_pack_size_description"),
+                        placeholder: t("collections_cases_cases_0_1_items_3_pack_size_placeholder"),
                       },
                     },
                     {
                       name: "store",
                       type: "select",
-                      label: { en: "Store", ar: "القسم" },
+                      label: t("collections_cases_cases_0_1_items_3_store_label"),
                       options: STORE_OPTIONS,
                       admin: {
-                        description: {
-                          en: "Which store department the item belongs to.",
-                          ar: "قسم المستلزمات الذي ينتمي إليه الصنف.",
-                        },
-                        placeholder: words({ en: "Pick a store", ar: "اختر قسمًا" }),
+                        description: t("collections_cases_cases_0_1_items_3_store_description"),
+                        placeholder: words(t("collections_cases_cases_0_1_items_3_store_placeholder")),
                       },
                     },
                   ],
@@ -815,13 +751,10 @@ export const Cases: CollectionConfig = {
                 {
                   name: "certificates",
                   type: "text",
-                  label: { en: "Certificates / requirements", ar: "الشهادات / المتطلبات" },
+                  label: t("collections_cases_cases_0_1_items_certificates_label"),
                   admin: {
-                    description: {
-                      en: "Papers or specs the customer needs with the goods.",
-                      ar: "المستندات أو المواصفات التي يحتاجها العميل مع البضاعة.",
-                    },
-                    placeholder: { en: "e.g. Class certificate, MSDS", ar: "مثال: شهادة التصنيف، MSDS" },
+                    description: t("collections_cases_cases_0_1_items_certificates_description"),
+                    placeholder: t("collections_cases_cases_0_1_items_certificates_placeholder"),
                   },
                 },
                 {
@@ -830,22 +763,16 @@ export const Cases: CollectionConfig = {
                     {
                       name: "status",
                       type: "select",
-                      label: { en: "Status", ar: "الحالة" },
+                      label: t("collections_cases_cases_0_1_items_5_status_label"),
                       options: LINE_STATUS_OPTIONS,
                       defaultValue: "Not sourced",
                       custom: {
                         ...tones(Object.fromEntries(LINE_STATUSES.map((s) => [s, BUCKET_TONE[bucketOf(s)]]))),
-                        about: {
-                          en: "Each status counts as ready, waiting, blocked or no offer on the case's line bar.",
-                          ar: "تُحتسب كل حالة جاهزةً أو منتظرةً أو متوقفةً أو بلا عرض في شريط بنود الملف.",
-                        },
+                        about: t("collections_cases_cases_0_1_items_5_status_custom_about"),
                       },
                       admin: {
-                        description: {
-                          en: "Where this line stands in sourcing and delivery.",
-                          ar: "موقف هذا البند في التوريد والتسليم.",
-                        },
-                        placeholder: words({ en: "Pick a status", ar: "اختر حالة" }),
+                        description: t("collections_cases_cases_0_1_items_5_status_description"),
+                        placeholder: words(t("collections_cases_cases_0_1_items_5_status_placeholder")),
                       },
                     },
                     {
@@ -853,25 +780,19 @@ export const Cases: CollectionConfig = {
                       type: "number",
                       min: 0,
                       max: 1,
-                      label: { en: "AI extraction confidence", ar: "ثقة الاستخراج بالذكاء الاصطناعي" },
+                      label: t("collections_cases_cases_0_1_items_5_confidence_label"),
                       admin: {
                         readOnly: true,
-                        description: {
-                          en: "How sure the AI was when it read this line from the email.",
-                          ar: "مدى ثقة الذكاء الاصطناعي عند قراءة هذا البند من البريد.",
-                        },
+                        description: t("collections_cases_cases_0_1_items_5_confidence_description"),
                       },
                     },
                     rowComputed(
                       {
                         name: "aiRead",
                         type: "number",
-                        label: { en: "AI read", ar: "قراءة الذكاء الاصطناعي" },
+                        label: t("collections_cases_cases_0_1_items_5_2_label"),
                         admin: {
-                          description: {
-                            en: "The AI's confidence as a percentage; amber under 85%.",
-                            ar: "ثقة الذكاء الاصطناعي كنسبة مئوية؛ بالكهرماني تحت 85%.",
-                          },
+                          description: t("collections_cases_cases_0_1_items_5_2_description"),
                         },
                         custom: {
                           ...formats.percent(0),
@@ -886,59 +807,50 @@ export const Cases: CollectionConfig = {
                   name: "missing",
                   type: "text",
                   localized: true,
-                  label: { en: "Missing / unclear", ar: "ناقص / غير واضح" },
+                  label: t("collections_cases_cases_0_1_items_missing_label"),
                   admin: {
-                    description: {
-                      en: "What is unclear on this line and must be asked.",
-                      ar: "ما هو غير واضح في هذا البند ويجب السؤال عنه.",
-                    },
-                    placeholder: { en: "e.g. Size and colour", ar: "مثال: المقاس واللون" },
+                    description: t("collections_cases_cases_0_1_items_missing_description"),
+                    placeholder: t("collections_cases_cases_0_1_items_missing_placeholder"),
                   },
                 },
                 {
                   name: "originalText",
                   type: "textarea",
-                  label: { en: "Original Text", ar: "النص الأصلي" },
+                  label: t("collections_cases_cases_0_1_items_original_text_label"),
                   admin: {
                     readOnly: true,
-                    description: { en: "Exactly as written by the customer.", ar: "كما كتبه العميل حرفيًا." },
+                    description: t("collections_cases_cases_0_1_items_original_text_description"),
                   },
                 },
                 {
                   name: "selection",
                   type: "group",
-                  label: { en: "Selected offer", ar: "العرض المختار" },
+                  label: t("collections_cases_cases_0_1_items_selection_label"),
                   admin: {
-                    description: {
-                      en: "The offer chosen for this line and why.",
-                      ar: "العرض المختار لهذا البند وسببه.",
-                    },
+                    description: t("collections_cases_cases_0_1_items_selection_description"),
                   },
                   fields: [
                     {
                       name: "offers",
                       type: "relationship",
-                      label: { en: "Offers", ar: "العروض" },
+                      label: t("collections_cases_cases_0_1_items_selection_offers_label"),
                       relationTo: "offers",
                       hasMany: true,
                       admin: {
-                        description: { en: "More than one = split sourcing.", ar: "أكثر من عرض = توريد مجزّأ." },
-                        placeholder: words({ en: "Search offers", ar: "ابحث في العروض" }),
+                        description: t("collections_cases_cases_0_1_items_selection_offers_description"),
+                        placeholder: words(t("collections_cases_cases_0_1_items_selection_offers_placeholder")),
                       },
                     },
                     {
                       name: "splitQty",
                       type: "array",
-                      label: { en: "Split Qty", ar: "تقسيم الكمية" },
+                      label: t("collections_cases_cases_0_1_items_selection_split_qty_label"),
                       labels: {
-                        singular: { en: "Split", ar: "تجزئة" },
-                        plural: { en: "Split quantities", ar: "الكميات المجزّأة" },
+                        singular: t("collections_cases_cases_0_1_items_selection_split_qty_labels_singular"),
+                        plural: t("collections_cases_cases_0_1_items_selection_split_qty_labels_plural"),
                       },
                       admin: {
-                        description: {
-                          en: "How the quantity is shared between offers.",
-                          ar: "كيف تتوزع الكمية بين العروض.",
-                        },
+                        description: t("collections_cases_cases_0_1_items_selection_split_qty_description"),
                       },
                       fields: [
                         {
@@ -947,29 +859,27 @@ export const Cases: CollectionConfig = {
                             {
                               name: "offer",
                               type: "relationship",
-                              label: { en: "Offer", ar: "العرض" },
+                              label: t("collections_cases_cases_0_1_items_selection_split_qty_offer_label"),
                               relationTo: "offers",
                               required: true,
                               admin: {
-                                description: {
-                                  en: "The offer that covers part of the quantity.",
-                                  ar: "العرض الذي يغطي جزءًا من الكمية.",
-                                },
-                                placeholder: words({ en: "Search offers", ar: "ابحث في العروض" }),
+                                description: t(
+                                  "collections_cases_cases_0_1_items_selection_split_qty_offer_description",
+                                ),
+                                placeholder: words(
+                                  t("collections_cases_cases_0_1_items_selection_split_qty_offer_placeholder"),
+                                ),
                               },
                             },
                             {
                               name: "qty",
                               type: "number",
-                              label: { en: "Qty", ar: "الكمية" },
+                              label: t("collections_cases_cases_0_1_items_selection_split_qty_qty_label"),
                               min: 0,
                               required: true,
                               admin: {
-                                description: {
-                                  en: "Units taken from this offer.",
-                                  ar: "الوحدات المأخوذة من هذا العرض.",
-                                },
-                                placeholder: { en: "e.g. 6", ar: "مثال: 6" },
+                                description: t("collections_cases_cases_0_1_items_selection_split_qty_qty_description"),
+                                placeholder: t("collections_cases_cases_0_1_items_selection_split_qty_qty_placeholder"),
                               },
                             },
                           ],
@@ -979,17 +889,11 @@ export const Cases: CollectionConfig = {
                     {
                       name: "reason",
                       type: "textarea",
-                      label: { en: "Reason", ar: "السبب" },
+                      label: t("collections_cases_cases_0_1_items_selection_reason_label"),
                       localized: true,
                       admin: {
-                        description: {
-                          en: "Required when the choice isn't the best-fit offer.",
-                          ar: "مطلوب عندما لا يكون الاختيار هو العرض الأنسب.",
-                        },
-                        placeholder: {
-                          en: "e.g. Cheaper offer lacks the certificate",
-                          ar: "مثال: العرض الأرخص بلا شهادة",
-                        },
+                        description: t("collections_cases_cases_0_1_items_selection_reason_description"),
+                        placeholder: t("collections_cases_cases_0_1_items_selection_reason_placeholder"),
                       },
                     },
                     {
@@ -997,14 +901,11 @@ export const Cases: CollectionConfig = {
                       type: "number",
                       min: -50,
                       max: 90,
-                      label: { en: "Margin %", ar: "الهامش %" },
+                      label: t("collections_cases_cases_0_1_items_selection_margin_pct_label"),
                       access: { read: costVisible },
                       admin: {
-                        description: {
-                          en: "Our margin on this line; hidden from Sales.",
-                          ar: "هامشنا على هذا البند؛ مخفي عن المبيعات.",
-                        },
-                        placeholder: { en: "e.g. 18", ar: "مثال: 18" },
+                        description: t("collections_cases_cases_0_1_items_selection_margin_pct_description"),
+                        placeholder: t("collections_cases_cases_0_1_items_selection_margin_pct_placeholder"),
                       },
                     },
                     {
@@ -1013,28 +914,23 @@ export const Cases: CollectionConfig = {
                         {
                           name: "customerAccepted",
                           type: "checkbox",
-                          label: {
-                            en: "Customer accepted alternative in writing",
-                            ar: "وافق العميل على البديل كتابيًا",
-                          },
+                          label: t("collections_cases_cases_0_1_items_selection_4_customer_accepted_label"),
                           defaultValue: false,
                           admin: {
-                            description: {
-                              en: "Tick once the customer agreed to a substitute in writing.",
-                              ar: "حدّد بعد موافقة العميل كتابيًا على البديل.",
-                            },
+                            description: t(
+                              "collections_cases_cases_0_1_items_selection_4_customer_accepted_description",
+                            ),
                           },
                         },
                         {
                           name: "acceptanceEvidence",
                           type: "upload",
-                          label: { en: "Acceptance Evidence", ar: "إثبات القبول" },
+                          label: t("collections_cases_cases_0_1_items_selection_4_acceptance_evidence_label"),
                           relationTo: "media",
                           admin: {
-                            description: {
-                              en: "The email or message where the customer agreed.",
-                              ar: "البريد أو الرسالة التي وافق فيها العميل.",
-                            },
+                            description: t(
+                              "collections_cases_cases_0_1_items_selection_4_acceptance_evidence_description",
+                            ),
                           },
                         },
                       ],
@@ -1046,16 +942,13 @@ export const Cases: CollectionConfig = {
             {
               name: "clarifications",
               type: "array",
-              label: { en: "Clarifications", ar: "الاستيضاحات" },
+              label: t("collections_cases_cases_0_1_clarifications_label"),
               labels: {
-                singular: { en: "Clarification", ar: "توضيح" },
-                plural: { en: "Clarifications", ar: "التوضيحات" },
+                singular: t("collections_cases_cases_0_1_clarifications_labels_singular"),
+                plural: t("collections_cases_cases_0_1_clarifications_labels_plural"),
               },
               admin: {
-                description: {
-                  en: "Questions asked about the lines, and the answers.",
-                  ar: "الأسئلة المطروحة حول البنود وإجاباتها.",
-                },
+                description: t("collections_cases_cases_0_1_clarifications_description"),
               },
               fields: [
                 {
@@ -1065,40 +958,61 @@ export const Cases: CollectionConfig = {
                       name: "lineNo",
                       type: "number",
                       min: 1,
-                      label: { en: "Line #", ar: "رقم البند" },
+                      label: t("collections_cases_cases_0_1_clarifications_0_line_no_label"),
                       admin: {
-                        description: { en: "The line the question is about.", ar: "البند الذي يخصه السؤال." },
-                        placeholder: { en: "e.g. 4", ar: "مثال: 4" },
+                        description: t("collections_cases_cases_0_1_clarifications_0_line_no_description"),
+                        placeholder: t("collections_cases_cases_0_1_clarifications_0_line_no_placeholder"),
                       },
                     },
                     {
                       name: "to",
                       type: "select",
-                      label: { en: "To", ar: "إلى" },
+                      label: t("collections_cases_cases_0_1_clarifications_0_to_label"),
                       options: [
-                        { value: "Customer", label: { en: "Customer", ar: "العميل" } },
-                        { value: "Supplier", label: { en: "Supplier", ar: "المورّد" } },
-                        { value: "Internal", label: { en: "Internal", ar: "داخلي" } },
+                        {
+                          value: "Customer",
+                          label: t("collections_cases_cases_0_1_clarifications_0_to_options_customer_label"),
+                        },
+                        {
+                          value: "Supplier",
+                          label: t("collections_cases_cases_0_1_clarifications_0_to_options_supplier_label"),
+                        },
+                        {
+                          value: "Internal",
+                          label: t("collections_cases_cases_0_1_clarifications_0_to_options_internal_label"),
+                        },
                       ],
                       defaultValue: "Customer",
                       admin: {
-                        description: { en: "Who the question goes to.", ar: "الجهة التي يُوجَّه إليها السؤال." },
-                        placeholder: words({ en: "Customer", ar: "العميل" }),
+                        description: t("collections_cases_cases_0_1_clarifications_0_to_description"),
+                        placeholder: words(t("collections_cases_cases_0_1_clarifications_0_to_placeholder")),
                       },
                     },
                     {
                       name: "via",
                       type: "select",
-                      label: { en: "Via", ar: "عبر" },
+                      label: t("collections_cases_cases_0_1_clarifications_0_via_label"),
                       options: [
-                        { value: "Email", label: { en: "Email", ar: "البريد الإلكتروني" } },
-                        { value: "Phone", label: { en: "Phone", ar: "الهاتف" } },
-                        { value: "WhatsApp", label: { en: "WhatsApp", ar: "WhatsApp" } },
-                        { value: "Supplier question", label: { en: "Supplier question", ar: "سؤال المورّد" } },
+                        {
+                          value: "Email",
+                          label: t("collections_cases_cases_0_1_clarifications_0_via_options_email_label"),
+                        },
+                        {
+                          value: "Phone",
+                          label: t("collections_cases_cases_0_1_clarifications_0_via_options_phone_label"),
+                        },
+                        {
+                          value: "WhatsApp",
+                          label: t("collections_cases_cases_0_1_clarifications_0_via_options_whats_app_label"),
+                        },
+                        {
+                          value: "Supplier question",
+                          label: t("collections_cases_cases_0_1_clarifications_0_via_options_supplier_question_label"),
+                        },
                       ],
                       admin: {
-                        description: { en: "How the question was sent.", ar: "طريقة إرسال السؤال." },
-                        placeholder: words({ en: "Email", ar: "البريد الإلكتروني" }),
+                        description: t("collections_cases_cases_0_1_clarifications_0_via_description"),
+                        placeholder: words(t("collections_cases_cases_0_1_clarifications_0_via_placeholder")),
                       },
                     },
                   ],
@@ -1106,15 +1020,12 @@ export const Cases: CollectionConfig = {
                 {
                   name: "question",
                   type: "textarea",
-                  label: { en: "Question", ar: "السؤال" },
+                  label: t("collections_cases_cases_0_1_clarifications_question_label"),
                   localized: true,
                   required: true,
                   admin: {
-                    description: {
-                      en: "What we need to know, in one clear question.",
-                      ar: "ما نحتاج معرفته، في سؤال واحد واضح.",
-                    },
-                    placeholder: { en: "e.g. Is size 42 or 43 required?", ar: "مثال: هل المقاس المطلوب 42 أم 43؟" },
+                    description: t("collections_cases_cases_0_1_clarifications_question_description"),
+                    placeholder: t("collections_cases_cases_0_1_clarifications_question_placeholder"),
                   },
                 },
                 {
@@ -1123,17 +1034,17 @@ export const Cases: CollectionConfig = {
                     {
                       name: "askedAt",
                       type: "date",
-                      label: { en: "Asked At", ar: "تاريخ السؤال" },
-                      admin: { description: { en: "When the question was sent.", ar: "وقت إرسال السؤال." } },
+                      label: t("collections_cases_cases_0_1_clarifications_2_asked_at_label"),
+                      admin: { description: t("collections_cases_cases_0_1_clarifications_2_asked_at_description") },
                     },
                     {
                       name: "askedBy",
                       type: "relationship",
-                      label: { en: "Asked By", ar: "سأله" },
+                      label: t("collections_cases_cases_0_1_clarifications_2_asked_by_label"),
                       relationTo: "users",
                       admin: {
-                        description: { en: "The colleague who asked.", ar: "الزميل الذي سأل." },
-                        placeholder: words({ en: "Search team", ar: "ابحث في الفريق" }),
+                        description: t("collections_cases_cases_0_1_clarifications_2_asked_by_description"),
+                        placeholder: words(t("collections_cases_cases_0_1_clarifications_2_asked_by_placeholder")),
                       },
                     },
                   ],
@@ -1141,29 +1052,26 @@ export const Cases: CollectionConfig = {
                 {
                   name: "answer",
                   type: "textarea",
-                  label: { en: "Answer", ar: "الإجابة" },
+                  label: t("collections_cases_cases_0_1_clarifications_answer_label"),
                   localized: true,
                   admin: {
-                    description: { en: "The reply received.", ar: "الرد الوارد." },
-                    placeholder: { en: "e.g. Size 42, white.", ar: "مثال: مقاس 42، أبيض." },
+                    description: t("collections_cases_cases_0_1_clarifications_answer_description"),
+                    placeholder: t("collections_cases_cases_0_1_clarifications_answer_placeholder"),
                   },
                 },
                 {
                   name: "answeredAt",
                   type: "date",
-                  label: { en: "Answered At", ar: "تاريخ الإجابة" },
-                  admin: { description: { en: "When the reply came in.", ar: "وقت وصول الرد." } },
+                  label: t("collections_cases_cases_0_1_clarifications_answered_at_label"),
+                  admin: { description: t("collections_cases_cases_0_1_clarifications_answered_at_description") },
                 },
                 rowComputed(
                   {
                     name: "reply",
                     type: "text",
-                    label: { en: "Answer", ar: "الإجابة" },
+                    label: t("collections_cases_cases_0_1_clarifications_5_label"),
                     admin: {
-                      description: {
-                        en: "The answer, or Waiting while the question is open.",
-                        ar: "الإجابة، أو «بانتظار الرد» ما دام السؤال مفتوحًا.",
-                      },
+                      description: t("collections_cases_cases_0_1_clarifications_5_description"),
                     },
                     custom: { toneWhen: [{ when: { answer: { exists: false } }, tone: "warning" }] },
                   },
@@ -1174,17 +1082,14 @@ export const Cases: CollectionConfig = {
           ],
         },
         {
-          label: { en: "Line status", ar: "حالة البنود" },
+          label: t("collections_cases_cases_0_2_label"),
           fields: [
             {
               name: "lines",
               type: "group",
-              label: { en: "Line status (summary)", ar: "حالة البنود (ملخص)" },
+              label: t("collections_cases_cases_0_2_lines_label"),
               admin: {
-                description: {
-                  en: "Line counts used until the lines themselves are entered.",
-                  ar: "أعداد البنود المستخدمة إلى أن تُدخل البنود نفسها.",
-                },
+                description: t("collections_cases_cases_0_2_lines_description"),
               },
               fields: [
                 {
@@ -1193,51 +1098,45 @@ export const Cases: CollectionConfig = {
                     {
                       name: "ready",
                       type: "number",
-                      label: { en: "Ready", ar: "جاهز" },
+                      label: t("collections_cases_cases_0_2_lines_ready_label"),
                       defaultValue: 0,
                       min: 0,
                       admin: {
-                        description: { en: "Lines ready to quote or order.", ar: "البنود الجاهزة للتسعير أو الطلب." },
-                        placeholder: { en: "e.g. 4", ar: "مثال: 4" },
+                        description: t("collections_cases_cases_0_2_lines_ready_description"),
+                        placeholder: t("collections_cases_cases_0_2_lines_ready_placeholder"),
                       },
                     },
                     {
                       name: "waiting",
                       type: "number",
-                      label: { en: "Waiting", ar: "بانتظار" },
+                      label: t("collections_cases_cases_0_2_lines_waiting_label"),
                       defaultValue: 0,
                       min: 0,
                       admin: {
-                        description: {
-                          en: "Lines waiting on a supplier or the customer.",
-                          ar: "البنود المنتظرة لمورّد أو للعميل.",
-                        },
-                        placeholder: { en: "e.g. 2", ar: "مثال: 2" },
+                        description: t("collections_cases_cases_0_2_lines_waiting_description"),
+                        placeholder: t("collections_cases_cases_0_2_lines_waiting_placeholder"),
                       },
                     },
                     {
                       name: "blocked",
                       type: "number",
-                      label: { en: "Blocked", ar: "متوقف" },
+                      label: t("collections_cases_cases_0_2_lines_blocked_label"),
                       defaultValue: 0,
                       min: 0,
                       admin: {
-                        description: { en: "Lines stuck on a missing detail.", ar: "البنود المتوقفة على تفصيل ناقص." },
-                        placeholder: { en: "e.g. 1", ar: "مثال: 1" },
+                        description: t("collections_cases_cases_0_2_lines_blocked_description"),
+                        placeholder: t("collections_cases_cases_0_2_lines_blocked_placeholder"),
                       },
                     },
                     {
                       name: "noOffer",
                       type: "number",
-                      label: { en: "No offer", ar: "بلا عرض" },
+                      label: t("collections_cases_cases_0_2_lines_no_offer_label"),
                       defaultValue: 0,
                       min: 0,
                       admin: {
-                        description: {
-                          en: "Lines no supplier has offered on yet.",
-                          ar: "البنود التي لم يقدّم عليها أي مورّد عرضًا بعد.",
-                        },
-                        placeholder: { en: "e.g. 0", ar: "مثال: 0" },
+                        description: t("collections_cases_cases_0_2_lines_no_offer_description"),
+                        placeholder: t("collections_cases_cases_0_2_lines_no_offer_placeholder"),
                       },
                     },
                   ],
@@ -1247,22 +1146,22 @@ export const Cases: CollectionConfig = {
             {
               name: "quoteLines",
               type: "array",
-              label: { en: "Quote Lines", ar: "بنود عرض السعر" },
+              label: t("collections_cases_cases_0_2_quote_lines_label"),
               labels: {
-                singular: { en: "Quote line", ar: "بند العرض" },
-                plural: { en: "Quote lines", ar: "بنود العرض" },
+                singular: t("collections_cases_cases_0_2_quote_lines_labels_singular"),
+                plural: t("collections_cases_cases_0_2_quote_lines_labels_plural"),
               },
-              admin: { description: { en: "The lines as quoted to the customer.", ar: "البنود كما سُعّرت للعميل." } },
+              admin: { description: t("collections_cases_cases_0_2_quote_lines_description") },
               fields: [
                 {
                   name: "description",
                   type: "text",
-                  label: { en: "Description", ar: "الوصف" },
+                  label: t("collections_cases_cases_0_2_quote_lines_description_label"),
                   localized: true,
                   required: true,
                   admin: {
-                    description: { en: "What the customer is quoted for.", ar: "ما يُسعَّر للعميل." },
-                    placeholder: { en: "e.g. Safety helmet, white, size L", ar: "مثال: خوذة سلامة، بيضاء، مقاس L" },
+                    description: t("collections_cases_cases_0_2_quote_lines_description_description"),
+                    placeholder: t("collections_cases_cases_0_2_quote_lines_description_placeholder"),
                   },
                 },
                 {
@@ -1271,40 +1170,40 @@ export const Cases: CollectionConfig = {
                     {
                       name: "qty",
                       type: "number",
-                      label: { en: "Qty", ar: "الكمية" },
+                      label: t("collections_cases_cases_0_2_quote_lines_1_qty_label"),
                       min: 0,
                       admin: {
-                        description: { en: "Units quoted.", ar: "الوحدات المسعّرة." },
-                        placeholder: { en: "e.g. 12", ar: "مثال: 12" },
+                        description: t("collections_cases_cases_0_2_quote_lines_1_qty_description"),
+                        placeholder: t("collections_cases_cases_0_2_quote_lines_1_qty_placeholder"),
                       },
                     },
                     {
                       name: "unit",
                       type: "select",
-                      label: { en: "Unit", ar: "الوحدة" },
+                      label: t("collections_cases_cases_0_2_quote_lines_1_unit_label"),
                       options: [
-                        { value: "pcs", label: { en: "pcs", ar: "قطعة" } },
-                        { value: "kg", label: { en: "kg", ar: "كجم" } },
-                        { value: "ltr", label: { en: "ltr", ar: "لتر" } },
-                        { value: "set", label: { en: "set", ar: "طقم" } },
-                        { value: "roll", label: { en: "roll", ar: "لفة" } },
+                        { value: "pcs", label: t("collections_cases_cases_0_2_quote_lines_1_unit_options_pcs_label") },
+                        { value: "kg", label: t("collections_cases_cases_0_2_quote_lines_1_unit_options_kg_label") },
+                        { value: "ltr", label: t("collections_cases_cases_0_2_quote_lines_1_unit_options_ltr_label") },
+                        { value: "set", label: t("collections_cases_cases_0_2_quote_lines_1_unit_options_set_label") },
+                        {
+                          value: "roll",
+                          label: t("collections_cases_cases_0_2_quote_lines_1_unit_options_roll_label"),
+                        },
                       ],
                       admin: {
-                        description: { en: "The unit the quantity is counted in.", ar: "الوحدة التي تُعدّ بها الكمية." },
-                        placeholder: words({ en: "e.g. pcs", ar: "مثال: قطعة" }),
+                        description: t("collections_cases_cases_0_2_quote_lines_1_unit_description"),
+                        placeholder: words(t("collections_cases_cases_0_2_quote_lines_1_unit_placeholder")),
                       },
                     },
                     {
                       name: "unitPrice",
                       type: "number",
-                      label: { en: "Unit price (USD)", ar: "سعر الوحدة (USD)" },
+                      label: t("collections_cases_cases_0_2_quote_lines_1_unit_price_label"),
                       min: 0,
                       admin: {
-                        description: {
-                          en: "The selling price per unit in US dollars.",
-                          ar: "سعر البيع للوحدة بالدولار الأمريكي.",
-                        },
-                        placeholder: { en: "e.g. 24.50", ar: "مثال: 24.50" },
+                        description: t("collections_cases_cases_0_2_quote_lines_1_unit_price_description"),
+                        placeholder: t("collections_cases_cases_0_2_quote_lines_1_unit_price_placeholder"),
                       },
                     },
                   ],
@@ -1312,11 +1211,11 @@ export const Cases: CollectionConfig = {
                 {
                   name: "supplier",
                   type: "relationship",
-                  label: { en: "Supplier", ar: "المورّد" },
+                  label: t("collections_cases_cases_0_2_quote_lines_supplier_label"),
                   relationTo: "suppliers",
                   admin: {
-                    description: { en: "Who supplies this line.", ar: "المورّد الذي يورّد هذا البند." },
-                    placeholder: words({ en: "Search suppliers", ar: "ابحث في الموردين" }),
+                    description: t("collections_cases_cases_0_2_quote_lines_supplier_description"),
+                    placeholder: words(t("collections_cases_cases_0_2_quote_lines_supplier_placeholder")),
                   },
                 },
               ],
@@ -1324,18 +1223,15 @@ export const Cases: CollectionConfig = {
           ],
         },
         {
-          label: { en: "Pricing", ar: "التسعير" },
+          label: t("collections_cases_cases_0_3_label"),
           fields: [
             {
               name: "pricing",
               type: "group",
-              label: { en: "Pricing", ar: "التسعير" },
+              label: t("collections_cases_cases_0_3_pricing_label"),
               access: { read: costVisible },
               admin: {
-                description: {
-                  en: "How shared charges and the discount are priced; hidden from Sales.",
-                  ar: "كيف تُسعَّر الرسوم المشتركة والخصم؛ مخفي عن المبيعات.",
-                },
+                description: t("collections_cases_cases_0_3_pricing_description"),
               },
               fields: [
                 {
@@ -1344,47 +1240,47 @@ export const Cases: CollectionConfig = {
                     {
                       name: "allocation",
                       type: "select",
-                      label: { en: "Shared charges allocated", ar: "توزيع الرسوم المشتركة" },
+                      label: t("collections_cases_cases_0_3_pricing_0_allocation_label"),
                       defaultValue: "value",
                       options: [
-                        { label: { en: "By line value", ar: "حسب قيمة البند" }, value: "value" },
-                        { label: { en: "By quantity", ar: "حسب الكمية" }, value: "qty" },
-                        { label: { en: "Equal per line", ar: "بالتساوي لكل بند" }, value: "lines" },
+                        {
+                          label: t("collections_cases_cases_0_3_pricing_0_allocation_options_value_label"),
+                          value: "value",
+                        },
+                        {
+                          label: t("collections_cases_cases_0_3_pricing_0_allocation_options_qty_label"),
+                          value: "qty",
+                        },
+                        {
+                          label: t("collections_cases_cases_0_3_pricing_0_allocation_options_lines_label"),
+                          value: "lines",
+                        },
                       ],
                       admin: {
-                        description: {
-                          en: "How shared charges are split across the lines.",
-                          ar: "كيف تُوزَّع الرسوم المشتركة على البنود.",
-                        },
-                        placeholder: words({ en: "By line value", ar: "حسب قيمة البند" }),
+                        description: t("collections_cases_cases_0_3_pricing_0_allocation_description"),
+                        placeholder: words(t("collections_cases_cases_0_3_pricing_0_allocation_placeholder")),
                       },
                     },
                     {
                       name: "discountPct",
                       type: "number",
-                      label: { en: "Customer discount %", ar: "خصم العميل %" },
+                      label: t("collections_cases_cases_0_3_pricing_0_discount_pct_label"),
                       min: 0,
                       max: 50,
                       defaultValue: 0,
                       admin: {
-                        description: {
-                          en: "Discount given to the customer on the whole quote.",
-                          ar: "الخصم الممنوح للعميل على العرض كاملًا.",
-                        },
-                        placeholder: { en: "e.g. 5", ar: "مثال: 5" },
+                        description: t("collections_cases_cases_0_3_pricing_0_discount_pct_description"),
+                        placeholder: t("collections_cases_cases_0_3_pricing_0_discount_pct_placeholder"),
                       },
                     },
                     {
                       name: "fxRateUSD",
                       type: "number",
-                      label: { en: "FX snapshot USD/EGP", ar: "سعر الصرف المثبّت USD/EGP" },
+                      label: t("collections_cases_cases_0_3_pricing_0_fx_rate_usd_label"),
                       min: 0,
                       admin: {
                         readOnly: true,
-                        description: {
-                          en: "The dollar rate in EGP fixed when the case was priced.",
-                          ar: "سعر الدولار بالجنيه المثبّت عند تسعير الملف.",
-                        },
+                        description: t("collections_cases_cases_0_3_pricing_0_fx_rate_usd_description"),
                       },
                     },
                   ],
@@ -1392,16 +1288,13 @@ export const Cases: CollectionConfig = {
                 {
                   name: "charges",
                   type: "array",
-                  label: { en: "Charges", ar: "الرسوم" },
+                  label: t("collections_cases_cases_0_3_pricing_charges_label"),
                   labels: {
-                    singular: { en: "Shared charge", ar: "رسوم مشتركة" },
-                    plural: { en: "Shared charges", ar: "الرسوم المشتركة" },
+                    singular: t("collections_cases_cases_0_3_pricing_charges_labels_singular"),
+                    plural: t("collections_cases_cases_0_3_pricing_charges_labels_plural"),
                   },
                   admin: {
-                    description: {
-                      en: "Charges shared by the whole case, such as port fees.",
-                      ar: "رسوم يتحملها الملف كله، مثل رسوم الميناء.",
-                    },
+                    description: t("collections_cases_cases_0_3_pricing_charges_description"),
                   },
                   fields: [
                     {
@@ -1410,56 +1303,58 @@ export const Cases: CollectionConfig = {
                         {
                           name: "label",
                           type: "text",
-                          label: { en: "Label", ar: "التسمية" },
+                          label: t("collections_cases_cases_0_3_pricing_charges_label_label"),
                           localized: true,
                           required: true,
                           admin: {
-                            description: { en: "What the charge is for.", ar: "الغرض من الرسوم." },
-                            placeholder: { en: "e.g. Port clearance", ar: "مثال: تخليص الميناء" },
+                            description: t("collections_cases_cases_0_3_pricing_charges_label_description"),
+                            placeholder: t("collections_cases_cases_0_3_pricing_charges_label_placeholder"),
                           },
                         },
                         {
                           name: "amountEGP",
                           type: "number",
                           min: 0,
-                          label: { en: "Amount (EGP)", ar: "المبلغ (EGP)" },
+                          label: t("collections_cases_cases_0_3_pricing_charges_amount_egp_label"),
                           admin: {
-                            description: {
-                              en: "The estimated amount in Egyptian pounds.",
-                              ar: "المبلغ التقديري بالجنيه المصري.",
-                            },
-                            placeholder: { en: "e.g. 8,500", ar: "مثال: 8,500" },
+                            description: t("collections_cases_cases_0_3_pricing_charges_amount_egp_description"),
+                            placeholder: t("collections_cases_cases_0_3_pricing_charges_amount_egp_placeholder"),
                           },
                         },
                         {
                           name: "status",
                           type: "select",
-                          label: { en: "Status", ar: "الحالة" },
+                          label: t("collections_cases_cases_0_3_pricing_charges_status_label"),
                           options: [
-                            { value: "Estimate", label: { en: "Estimate", ar: "تقديري" } },
-                            { value: "Confirmed", label: { en: "Confirmed", ar: "مؤكد" } },
-                            { value: "Not applicable", label: { en: "Not applicable", ar: "لا ينطبق" } },
+                            {
+                              value: "Estimate",
+                              label: t("collections_cases_cases_0_3_pricing_charges_status_options_estimate_label"),
+                            },
+                            {
+                              value: "Confirmed",
+                              label: t("collections_cases_cases_0_3_pricing_charges_status_options_confirmed_label"),
+                            },
+                            {
+                              value: "Not applicable",
+                              label: t(
+                                "collections_cases_cases_0_3_pricing_charges_status_options_not_applicable_label",
+                              ),
+                            },
                           ],
                           defaultValue: "Estimate",
                           admin: {
-                            description: {
-                              en: "Whether the charge is a guess or confirmed.",
-                              ar: "هل الرسوم تقديرية أم مؤكدة.",
-                            },
-                            placeholder: words({ en: "Estimate", ar: "تقديري" }),
+                            description: t("collections_cases_cases_0_3_pricing_charges_status_description"),
+                            placeholder: words(t("collections_cases_cases_0_3_pricing_charges_status_placeholder")),
                           },
                         },
                         {
                           name: "actualEGP",
                           type: "number",
                           min: 0,
-                          label: { en: "Actual (EGP)", ar: "الفعلي (EGP)" },
+                          label: t("collections_cases_cases_0_3_pricing_charges_actual_egp_label"),
                           admin: {
-                            description: {
-                              en: "What the charge actually cost in Egyptian pounds.",
-                              ar: "التكلفة الفعلية للرسوم بالجنيه المصري.",
-                            },
-                            placeholder: { en: "e.g. 9,200", ar: "مثال: 9,200" },
+                            description: t("collections_cases_cases_0_3_pricing_charges_actual_egp_description"),
+                            placeholder: t("collections_cases_cases_0_3_pricing_charges_actual_egp_placeholder"),
                           },
                         },
                       ],
@@ -1471,18 +1366,15 @@ export const Cases: CollectionConfig = {
           ],
         },
         {
-          label: { en: "Service", ar: "الخدمة" },
+          label: t("collections_cases_cases_0_4_label"),
           fields: [
             {
               name: "service",
               type: "group",
-              label: { en: "Spare-parts clearance & forwarding", ar: "تخليص وشحن قطع الغيار" },
+              label: t("collections_cases_cases_0_4_service_label"),
               admin: {
                 condition: (data) => data?.caseType === "service",
-                description: {
-                  en: "Customs and forwarding for spare parts sent to a vessel.",
-                  ar: "التخليص الجمركي والشحن لقطع غيار مرسلة إلى سفينة.",
-                },
+                description: t("collections_cases_cases_0_4_service_description"),
               },
               fields: [
                 {
@@ -1491,33 +1383,27 @@ export const Cases: CollectionConfig = {
                     {
                       name: "awb",
                       type: "text",
-                      label: { en: "AWB / B/L", ar: "بوليصة الشحن الجوي / البحري" },
+                      label: t("collections_cases_cases_0_4_service_0_awb_label"),
                       admin: {
-                        description: {
-                          en: "The air waybill or bill of lading number.",
-                          ar: "رقم بوليصة الشحن الجوي أو البحري.",
-                        },
-                        placeholder: { en: "e.g. 176-12345675", ar: "مثال: 176-12345675" },
+                        description: t("collections_cases_cases_0_4_service_0_awb_description"),
+                        placeholder: t("collections_cases_cases_0_4_service_0_awb_placeholder"),
                       },
                     },
                     {
                       name: "carrier",
                       type: "text",
-                      label: { en: "Carrier", ar: "الناقل" },
+                      label: t("collections_cases_cases_0_4_service_0_carrier_label"),
                       admin: {
-                        description: {
-                          en: "The airline or shipping line carrying the parcel.",
-                          ar: "شركة الطيران أو الخط الملاحي الناقل للطرد.",
-                        },
-                        placeholder: { en: "e.g. Emirates SkyCargo", ar: "مثال: Emirates SkyCargo" },
+                        description: t("collections_cases_cases_0_4_service_0_carrier_description"),
+                        placeholder: t("collections_cases_cases_0_4_service_0_carrier_placeholder"),
                       },
                     },
                     {
                       name: "arrival",
                       type: "date",
-                      label: { en: "Arrival", ar: "الوصول" },
+                      label: t("collections_cases_cases_0_4_service_0_arrival_label"),
                       admin: {
-                        description: { en: "When the shipment lands in Egypt.", ar: "موعد وصول الشحنة إلى مصر." },
+                        description: t("collections_cases_cases_0_4_service_0_arrival_description"),
                       },
                     },
                   ],
@@ -1528,33 +1414,49 @@ export const Cases: CollectionConfig = {
                     {
                       name: "customsDeclaration",
                       type: "text",
-                      label: { en: "Customs Declaration", ar: "البيان الجمركي" },
+                      label: t("collections_cases_cases_0_4_service_1_customs_declaration_label"),
                       admin: {
-                        description: { en: "The customs declaration number.", ar: "رقم البيان الجمركي." },
-                        placeholder: { en: "e.g. 2026/118452", ar: "مثال: 2026/118452" },
+                        description: t("collections_cases_cases_0_4_service_1_customs_declaration_description"),
+                        placeholder: t("collections_cases_cases_0_4_service_1_customs_declaration_placeholder"),
                       },
                     },
                     {
                       name: "customsStatus",
                       type: "select",
-                      label: { en: "Customs Status", ar: "الحالة الجمركية" },
+                      label: t("collections_cases_cases_0_4_service_1_customs_status_label"),
                       options: [
-                        { value: "Documents pending", label: { en: "Documents pending", ar: "مستندات معلّقة" } },
-                        { value: "Submitted", label: { en: "Submitted", ar: "مقدَّم" } },
-                        { value: "Released", label: { en: "Released", ar: "مُفرج عنه" } },
-                        { value: "Held by customs", label: { en: "Held by customs", ar: "محتجز لدى الجمارك" } },
+                        {
+                          value: "Documents pending",
+                          label: t(
+                            "collections_cases_cases_0_4_service_1_customs_status_options_documents_pending_label",
+                          ),
+                        },
+                        {
+                          value: "Submitted",
+                          label: t("collections_cases_cases_0_4_service_1_customs_status_options_submitted_label"),
+                        },
+                        {
+                          value: "Released",
+                          label: t("collections_cases_cases_0_4_service_1_customs_status_options_released_label"),
+                        },
+                        {
+                          value: "Held by customs",
+                          label: t(
+                            "collections_cases_cases_0_4_service_1_customs_status_options_held_by_customs_label",
+                          ),
+                        },
                       ],
                       admin: {
-                        description: { en: "Where customs clearance stands.", ar: "موقف التخليص الجمركي." },
-                        placeholder: words({ en: "Pick a status", ar: "اختر حالة" }),
+                        description: t("collections_cases_cases_0_4_service_1_customs_status_description"),
+                        placeholder: words(t("collections_cases_cases_0_4_service_1_customs_status_placeholder")),
                       },
                     },
                     {
                       name: "releasedAt",
                       type: "date",
-                      label: { en: "Released At", ar: "تاريخ الإفراج" },
+                      label: t("collections_cases_cases_0_4_service_1_released_at_label"),
                       admin: {
-                        description: { en: "When customs released the goods.", ar: "موعد إفراج الجمارك عن البضاعة." },
+                        description: t("collections_cases_cases_0_4_service_1_released_at_description"),
                       },
                     },
                   ],
@@ -1563,24 +1465,18 @@ export const Cases: CollectionConfig = {
                   name: "consolidateWith",
                   type: "relationship",
                   relationTo: "cases",
-                  label: { en: "Deliver together with case", ar: "تسليم مع ملف" },
+                  label: t("collections_cases_cases_0_4_service_consolidate_with_label"),
                   admin: {
-                    description: {
-                      en: "Another case whose delivery goes out with this one.",
-                      ar: "ملف آخر يُسلَّم مع هذا الملف.",
-                    },
-                    placeholder: words({ en: "e.g. GS-RFQ-0142", ar: "مثال: GS-RFQ-0142" }),
+                    description: t("collections_cases_cases_0_4_service_consolidate_with_description"),
+                    placeholder: words(t("collections_cases_cases_0_4_service_consolidate_with_placeholder")),
                   },
                 },
                 {
                   name: "fees",
                   type: "array",
-                  label: { en: "Fees", ar: "الرسوم" },
+                  label: t("collections_cases_cases_0_4_service_fees_label"),
                   admin: {
-                    description: {
-                      en: "Extra fees paid for clearance and forwarding.",
-                      ar: "الرسوم الإضافية المدفوعة للتخليص والشحن.",
-                    },
+                    description: t("collections_cases_cases_0_4_service_fees_description"),
                   },
                   fields: [
                     {
@@ -1589,34 +1485,31 @@ export const Cases: CollectionConfig = {
                         {
                           name: "label",
                           type: "text",
-                          label: { en: "Label", ar: "التسمية" },
+                          label: t("collections_cases_cases_0_4_service_fees_label_label"),
                           localized: true,
                           required: true,
                           admin: {
-                            description: { en: "What the fee is for.", ar: "الغرض من الرسم." },
-                            placeholder: { en: "e.g. Customs duty", ar: "مثال: رسوم جمركية" },
+                            description: t("collections_cases_cases_0_4_service_fees_label_description"),
+                            placeholder: t("collections_cases_cases_0_4_service_fees_label_placeholder"),
                           },
                         },
                         {
                           name: "amountUSD",
                           type: "number",
-                          label: { en: "Amount U S D", ar: "المبلغ بالدولار" },
+                          label: t("collections_cases_cases_0_4_service_fees_amount_usd_label"),
                           min: 0,
                           admin: {
-                            description: { en: "The fee in US dollars.", ar: "الرسم بالدولار الأمريكي." },
-                            placeholder: { en: "e.g. 350", ar: "مثال: 350" },
+                            description: t("collections_cases_cases_0_4_service_fees_amount_usd_description"),
+                            placeholder: t("collections_cases_cases_0_4_service_fees_amount_usd_placeholder"),
                           },
                         },
                         {
                           name: "atCost",
                           type: "checkbox",
-                          label: { en: "Re-billed at cost", ar: "يُعاد تحميله بالتكلفة" },
+                          label: t("collections_cases_cases_0_4_service_fees_at_cost_label"),
                           defaultValue: false,
                           admin: {
-                            description: {
-                              en: "Tick when the fee is passed on without markup.",
-                              ar: "حدّد عندما يُمرَّر الرسم دون هامش.",
-                            },
+                            description: t("collections_cases_cases_0_4_service_fees_at_cost_description"),
                           },
                         },
                       ],
@@ -1628,13 +1521,10 @@ export const Cases: CollectionConfig = {
             {
               name: "held",
               type: "group",
-              label: { en: "Held stores", ar: "مستلزمات محتجزة" },
+              label: t("collections_cases_cases_0_4_held_label"),
               admin: {
                 condition: (data) => data?.caseType === "held",
-                description: {
-                  en: "Stores we keep for a vessel until it arrives.",
-                  ar: "مستلزمات نحتفظ بها لسفينة حتى وصولها.",
-                },
+                description: t("collections_cases_cases_0_4_held_description"),
               },
               fields: [
                 {
@@ -1643,49 +1533,40 @@ export const Cases: CollectionConfig = {
                     {
                       name: "location",
                       type: "text",
-                      label: { en: "Location", ar: "الموقع" },
+                      label: t("collections_cases_cases_0_4_held_location_label"),
                       admin: {
-                        description: {
-                          en: "Where in our warehouse the stores sit.",
-                          ar: "موقع المستلزمات في مستودعنا.",
-                        },
-                        placeholder: { en: "e.g. Alexandria, rack B3", ar: "مثال: الإسكندرية، رف B3" },
+                        description: t("collections_cases_cases_0_4_held_location_description"),
+                        placeholder: t("collections_cases_cases_0_4_held_location_placeholder"),
                       },
                     },
                     {
                       name: "receivedAt",
                       type: "date",
-                      label: { en: "Received At", ar: "تاريخ الاستلام" },
+                      label: t("collections_cases_cases_0_4_held_received_at_label"),
                       admin: {
-                        description: { en: "When the stores arrived with us.", ar: "موعد وصول المستلزمات إلينا." },
+                        description: t("collections_cases_cases_0_4_held_received_at_description"),
                       },
                     },
                     {
                       name: "freeDays",
                       type: "number",
-                      label: { en: "Free Days", ar: "الأيام المجانية" },
+                      label: t("collections_cases_cases_0_4_held_free_days_label"),
                       min: 0,
                       defaultValue: 14,
                       admin: {
-                        description: {
-                          en: "Days we hold the stores free of charge.",
-                          ar: "أيام الاحتفاظ بالمستلزمات مجانًا.",
-                        },
-                        placeholder: { en: "e.g. 14", ar: "مثال: 14" },
+                        description: t("collections_cases_cases_0_4_held_free_days_description"),
+                        placeholder: t("collections_cases_cases_0_4_held_free_days_placeholder"),
                       },
                     },
                     {
                       name: "dailyChargeUSD",
                       type: "number",
-                      label: { en: "Daily Charge U S D", ar: "الرسم اليومي بالدولار" },
+                      label: t("collections_cases_cases_0_4_held_daily_charge_usd_label"),
                       min: 0,
                       defaultValue: 5,
                       admin: {
-                        description: {
-                          en: "The charge per day in US dollars once free days run out.",
-                          ar: "الرسم اليومي بالدولار بعد انتهاء الأيام المجانية.",
-                        },
-                        placeholder: { en: "e.g. 5", ar: "مثال: 5" },
+                        description: t("collections_cases_cases_0_4_held_daily_charge_usd_description"),
+                        placeholder: t("collections_cases_cases_0_4_held_daily_charge_usd_placeholder"),
                       },
                     },
                   ],
@@ -1699,19 +1580,19 @@ export const Cases: CollectionConfig = {
     {
       name: "caseType",
       type: "select",
-      label: { en: "Case Type", ar: "نوع الملف" },
+      label: t("collections_cases_cases_case_type_label"),
       options: CASE_TYPES,
       defaultValue: "rfq",
       admin: {
         position: "sidebar",
-        description: { en: "What kind of job this is.", ar: "نوع هذه المهمة." },
-        placeholder: words({ en: "Pick a case type", ar: "اختر نوع الملف" }),
+        description: t("collections_cases_cases_case_type_description"),
+        placeholder: words(t("collections_cases_cases_case_type_placeholder")),
       },
     },
     {
       name: "stage",
       type: "select",
-      label: { en: "Stage", ar: "المرحلة" },
+      label: t("collections_cases_cases_stage_label"),
       required: true,
       defaultValue: "New",
       options: STAGE_OPTIONS,
@@ -1741,28 +1622,25 @@ export const Cases: CollectionConfig = {
       }),
       admin: {
         position: "sidebar",
-        description: {
-          en: "Where the case is, from first email to settlement.",
-          ar: "مرحلة الملف، من أول بريد حتى التسوية.",
-        },
-        placeholder: words({ en: "Pick a stage", ar: "اختر مرحلة" }),
+        description: t("collections_cases_cases_stage_description"),
+        placeholder: words(t("collections_cases_cases_stage_placeholder")),
       },
     },
     {
       name: "decision",
       type: "select",
-      label: { en: "Customer decision", ar: "قرار العميل" },
+      label: t("collections_cases_cases_decision_label"),
       options: QUOTE_DECISION_OPTIONS,
       admin: {
         position: "sidebar",
-        description: { en: "The customer's answer on our quotation.", ar: "رد العميل على عرض السعر." },
-        placeholder: words({ en: "Pick a decision", ar: "اختر قرارًا" }),
+        description: t("collections_cases_cases_decision_description"),
+        placeholder: words(t("collections_cases_cases_decision_placeholder")),
       },
     },
     {
       name: "wait",
       type: "select",
-      label: { en: "Waiting for", ar: "بانتظار" },
+      label: t("collections_cases_cases_wait_label"),
       options: WAIT_OPTIONS,
       custom: tones({
         "Awaiting supplier": "warning",
@@ -1773,133 +1651,127 @@ export const Cases: CollectionConfig = {
       }),
       admin: {
         position: "sidebar",
-        description: { en: "What the case is waiting on right now.", ar: "ما ينتظره الملف الآن." },
-        placeholder: words({ en: "Pick what it waits for", ar: "اختر ما ينتظره" }),
+        description: t("collections_cases_cases_wait_description"),
+        placeholder: words(t("collections_cases_cases_wait_placeholder")),
       },
     },
     {
       name: "tone",
       type: "select",
-      label: { en: "Risk", ar: "المخاطر" },
+      label: t("collections_cases_cases_tone_label"),
       defaultValue: "info",
       options: [
-        { label: { en: "Blocked", ar: "متوقف" }, value: "danger" },
-        { label: { en: "At risk", ar: "معرّض للخطر" }, value: "warn" },
-        { label: { en: "On track", ar: "على المسار" }, value: "info" },
-        { label: { en: "Done", ar: "تم" }, value: "ok" },
-        { label: { en: "Paused", ar: "متوقف مؤقتًا" }, value: "neutral" },
+        { label: t("collections_cases_cases_tone_options_danger_label"), value: "danger" },
+        { label: t("collections_cases_cases_tone_options_warn_label"), value: "warn" },
+        { label: t("collections_cases_cases_tone_options_info_label"), value: "info" },
+        { label: t("collections_cases_cases_tone_options_ok_label"), value: "ok" },
+        { label: t("collections_cases_cases_tone_options_neutral_label"), value: "neutral" },
       ],
       custom: tones({ danger: "error", warn: "warning", info: "info", ok: "success", neutral: "neutral" }),
       admin: {
         position: "sidebar",
-        description: { en: "How worried we are about this case.", ar: "مدى قلقنا بشأن هذا الملف." },
-        placeholder: words({ en: "Pick a risk level", ar: "اختر مستوى المخاطر" }),
+        description: t("collections_cases_cases_tone_description"),
+        placeholder: words(t("collections_cases_cases_tone_placeholder")),
       },
     },
     {
       name: "riskRank",
       type: "number",
-      label: { en: "Risk rank", ar: "ترتيب المخاطر" },
+      label: t("collections_cases_cases_risk_rank_label"),
       admin: {
         hidden: true,
         readOnly: true,
-        description: {
-          en: "0 blocked … 4 paused: what queues sort by.",
-          ar: "0 متوقف … 4 متوقف مؤقتًا: ما ترتّب به قوائم العمل.",
-        },
+        description: t("collections_cases_cases_risk_rank_description"),
       },
     },
     {
       name: "owner",
       type: "relationship",
-      label: { en: "Owner", ar: "المسؤول" },
+      label: t("collections_cases_cases_owner_label"),
       relationTo: "users",
       required: true,
       admin: {
         position: "sidebar",
-        description: { en: "The person responsible for the case.", ar: "المسؤول عن الملف." },
-        placeholder: words({ en: "Search team", ar: "ابحث في الفريق" }),
+        description: t("collections_cases_cases_owner_description"),
+        placeholder: words(t("collections_cases_cases_owner_placeholder")),
       },
     },
     {
       name: "backup",
       type: "relationship",
-      label: { en: "Backup", ar: "البديل" },
+      label: t("collections_cases_cases_backup_label"),
       relationTo: "users",
       admin: {
         position: "sidebar",
-        description: { en: "Covers the case when the owner is away.", ar: "يغطي الملف عند غياب المالك." },
-        placeholder: words({ en: "Search team", ar: "ابحث في الفريق" }),
+        description: t("collections_cases_cases_backup_description"),
+        placeholder: words(t("collections_cases_cases_backup_placeholder")),
       },
     },
     {
       name: "value",
       type: "number",
-      label: { en: "Value (USD)", ar: "القيمة (USD)" },
+      label: t("collections_cases_cases_value_label"),
       min: 0,
       custom: formats.money("USD"),
       access: { read: costVisible },
       admin: {
         position: "sidebar",
-        description: {
-          en: "The selling value of the case in US dollars; hidden from Sales.",
-          ar: "قيمة بيع الملف بالدولار الأمريكي؛ مخفية عن المبيعات.",
-        },
-        placeholder: { en: "e.g. 18,500", ar: "مثال: 18,500" },
+        description: t("collections_cases_cases_value_description"),
+        placeholder: t("collections_cases_cases_value_placeholder"),
       },
     },
     {
       name: "urgent",
       type: "checkbox",
-      label: { en: "Urgent", ar: "عاجل" },
+      label: t("collections_cases_cases_urgent_label"),
       defaultValue: false,
       admin: {
         position: "sidebar",
-        description: { en: "Tick for a case that must jump the queue.", ar: "حدّد للملف الذي يجب تقديمه على غيره." },
+        description: t("collections_cases_cases_urgent_description"),
       },
     },
     {
       name: "lostReason",
       type: "text",
-      label: { en: "Lost Reason", ar: "سبب الخسارة" },
+      label: t("collections_cases_cases_lost_reason_label"),
       localized: true,
       admin: {
         position: "sidebar",
         condition: (data) => data?.stage === "Lost",
-        description: { en: "Why we lost the case, for later review.", ar: "سبب خسارة الملف، للمراجعة لاحقًا." },
-        placeholder: { en: "e.g. Customer chose a cheaper bid", ar: "مثال: اختار العميل عرضًا أرخص" },
+        description: t("collections_cases_cases_lost_reason_description"),
+        placeholder: t("collections_cases_cases_lost_reason_placeholder"),
       },
     },
     {
       name: "sourceMessage",
       type: "relationship",
-      label: { en: "Source Message", ar: "الرسالة المصدر" },
+      label: t("collections_cases_cases_source_message_label"),
       relationTo: "intake-messages",
       admin: {
         position: "sidebar",
         readOnly: true,
-        description: { en: "The email this case was created from.", ar: "البريد الذي أُنشئ منه هذا الملف." },
+        description: t("collections_cases_cases_source_message_description"),
       },
     },
     {
       name: "closedAt",
       type: "date",
-      label: { en: "Closed At", ar: "تاريخ الإغلاق" },
+      label: t("collections_cases_cases_closed_at_label"),
       admin: {
         position: "sidebar",
         readOnly: true,
-        description: { en: "When the case was settled and closed.", ar: "موعد تسوية الملف وإغلاقه." },
+        description: t("collections_cases_cases_closed_at_description"),
       },
     },
     computed(
       {
         name: "due",
         type: "text",
-        label: { en: "Due", ar: "الاستحقاق" },
+        label: t("collections_cases_cases_14_label"),
         custom: { toneWhen: [{ when: { deadline: { less_than: NOW } }, tone: "error" }] },
         admin: {
           position: "sidebar",
-          description: { en: "How long until the quote deadline.", ar: "المدة المتبقية حتى موعد تقديم العرض." },
+          description: t("collections_cases_cases_14_description"),
         },
       },
       (c, req) => relativeDue(c.deadline, req),
@@ -1908,10 +1780,10 @@ export const Cases: CollectionConfig = {
       {
         name: "vesselPort",
         type: "text",
-        label: { en: "Vessel · port", ar: "السفينة · الميناء" },
+        label: t("collections_cases_cases_15_label"),
         admin: {
           condition: () => false,
-          description: { en: "The vessel and its port on one line.", ar: "السفينة وميناؤها في سطر واحد." },
+          description: t("collections_cases_cases_15_description"),
         },
       },
       (c) => [scalar(c.vessel), scalar(c.port)].filter(Boolean).join(" · "),
@@ -1920,28 +1792,28 @@ export const Cases: CollectionConfig = {
       {
         name: "lineCount",
         type: "group",
-        label: { en: "Lines", ar: "البنود" },
+        label: t("collections_cases_cases_16_label"),
         admin: {
           condition: () => false,
-          description: { en: "How far the lines are before the order.", ar: "مدى تقدّم البنود قبل الطلب." },
+          description: t("collections_cases_cases_16_description"),
         },
         fields: [
           {
             name: "total",
             type: "number",
-            label: { en: "Lines", ar: "البنود" },
+            label: t("collections_cases_cases_16_total_label"),
             admin: {
-              description: { en: "How many lines the case has.", ar: "عدد بنود الملف." },
-              placeholder: { en: "e.g. 6", ar: "مثال: 6" },
+              description: t("collections_cases_cases_16_total_description"),
+              placeholder: t("collections_cases_cases_16_total_placeholder"),
             },
           },
           {
             name: "ready",
             type: "number",
-            label: { en: "Ready", ar: "جاهز" },
+            label: t("collections_cases_cases_16_ready_label"),
             admin: {
-              description: { en: "Lines ready to quote or order.", ar: "البنود الجاهزة للتسعير أو الطلب." },
-              placeholder: { en: "e.g. 4", ar: "مثال: 4" },
+              description: t("collections_cases_cases_16_ready_description"),
+              placeholder: t("collections_cases_cases_16_ready_placeholder"),
             },
             custom: {
               gauge: { max: "lineCount.total" },
@@ -1955,16 +1827,16 @@ export const Cases: CollectionConfig = {
             name,
             type: "number" as const,
             label,
-            admin: { description, placeholder: { en: "e.g. 1", ar: "مثال: 1" } },
+            admin: { description, placeholder: t("collections_cases_cases_16_2_placeholder") },
             custom: { gauge: { max: "lineCount.total" }, toneWhen: [{ when: {}, tone }] },
           })),
           {
             name: "readyPct",
             type: "number",
-            label: { en: "Ready share", ar: "نسبة الجاهز" },
+            label: t("collections_cases_cases_16_ready_pct_label"),
             admin: {
-              description: { en: "Share of the lines that are ready.", ar: "نسبة البنود الجاهزة." },
-              placeholder: { en: "e.g. 67", ar: "مثال: 67" },
+              description: t("collections_cases_cases_16_ready_pct_description"),
+              placeholder: t("collections_cases_cases_16_ready_pct_placeholder"),
             },
             custom: formats.percent(0),
           },
@@ -1988,16 +1860,16 @@ export const Cases: CollectionConfig = {
       {
         name: "lineNote",
         type: "text",
-        label: { en: "Lines", ar: "البنود" },
+        label: t("collections_cases_cases_17_label"),
         admin: {
           condition: () => false,
-          description: { en: "Of how many lines, and how many are blocked.", ar: "من أصل كم بندًا، وكم منها متوقف." },
+          description: t("collections_cases_cases_17_description"),
         },
       },
       (c, req) => {
         const l = lineCounts(c);
-        const of = inLanguage(req, { en: `of ${l.total}`, ar: `من ${l.total}` });
-        const blocked = l.blocked ? inLanguage(req, { en: `${l.blocked} blocked`, ar: `${l.blocked} متوقف` }) : "";
+        const of = inLanguage(req, t("collections_cases_cases_of", { total: l.total }));
+        const blocked = l.blocked ? inLanguage(req, t("collections_cases_cases_blocked", { blocked: l.blocked })) : "";
         return l.total ? [of, blocked].filter(Boolean).join(" · ") : null;
       },
     ),
@@ -2005,12 +1877,12 @@ export const Cases: CollectionConfig = {
       {
         name: "flag",
         type: "select",
-        label: { en: "Urgency", ar: "الاستعجال" },
-        options: [{ value: "Urgent", label: { en: "Urgent", ar: "عاجل" } }],
+        label: t("collections_cases_cases_18_label"),
+        options: [{ value: "Urgent", label: t("collections_cases_cases_18_options_urgent_label") }],
         custom: tones({ Urgent: "error" }),
         admin: {
           condition: () => false,
-          description: { en: "Shows Urgent when the case is marked urgent.", ar: "تظهر «عاجل» عندما يُعلَّم الملف عاجلًا." },
+          description: t("collections_cases_cases_18_description"),
         },
       },
       (c) => (c.urgent === true ? "Urgent" : null),
@@ -2019,10 +1891,10 @@ export const Cases: CollectionConfig = {
       {
         name: "canReassign",
         type: "checkbox",
-        label: { en: "Can Reassign", ar: "يمكن إعادة الإسناد" },
+        label: t("collections_cases_cases_19_label"),
         admin: {
           condition: () => false,
-          description: { en: "Whether the reader may hand this case over.", ar: "هل يحق للقارئ تسليم هذا الملف." },
+          description: t("collections_cases_cases_19_description"),
         },
       },
       (c, req) => mayReassign(c, req.user as Reader),
@@ -2031,42 +1903,36 @@ export const Cases: CollectionConfig = {
       {
         name: "handoverTeam",
         type: "json",
-        label: { en: "Handover Team", ar: "فريق التسليم" },
+        label: t("collections_cases_cases_20_label"),
         admin: {
           condition: () => false,
-          description: { en: "The people this case can be handed to.", ar: "الأشخاص الذين يمكن تسليم الملف إليهم." },
+          description: t("collections_cases_cases_20_description"),
         },
       },
       async (c, req) =>
         (await desk(req))
           .filter((u) => u.id !== idOf(c.owner))
           .map((u) => ({
-            label: `${scalar(u.name)}${u.id === idOf(c.backup) ? inLanguage(req, { en: " (backup)", ar: " (احتياطي)" }) : ""}`,
+            label: `${scalar(u.name)}${u.id === idOf(c.backup) ? inLanguage(req, t("collections_cases_cases_20_label_2")) : ""}`,
             value: u.id,
           })),
     ),
     {
       name: "replyArrivals",
       type: "json",
-      label: { en: "Supplier replies just in", ar: "ردود الموردين الواردة للتو" },
+      label: t("collections_cases_cases_reply_arrivals_label"),
       admin: {
         hidden: true,
-        description: {
-          en: "The supplier replies that arrived last, shown on the case for a short while.",
-          ar: "آخر ردود الموردين الواردة، تظهر على الملف لفترة قصيرة.",
-        },
+        description: t("collections_cases_cases_reply_arrivals_description"),
       },
     },
     {
       name: "rfqDrafts",
       type: "json",
-      label: { en: "Supplier RFQ drafts", ar: "مسودات طلبات عروض الموردين" },
+      label: t("collections_cases_cases_rfq_drafts_label"),
       admin: {
         hidden: true,
-        description: {
-          en: "The supplier RFQs drafted for this case and not yet sent.",
-          ar: "طلبات عروض الموردين التي صيغت لهذا الملف ولم تُرسل بعد.",
-        },
+        description: t("collections_cases_cases_rfq_drafts_description"),
       },
     },
   ],

@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.ts";
 import type { Field, GlobalConfig, PayloadRequest } from "payload";
 import {
   CURRENCIES,
@@ -23,8 +24,8 @@ const managementOnly: GlobalConfig["access"] = { read: anyone, update: managemen
 const staffRead: GlobalConfig["access"] = { read: loggedIn, update: management };
 
 export const LANGUAGES = [
-  { label: { en: "English", ar: "الإنجليزية" }, value: "en" },
-  { label: { en: "العربية (Arabic)", ar: "العربية" }, value: "ar" },
+  { label: t("globals_index_languages_en_label"), value: "en" },
+  { label: t("globals_index_languages_ar_label"), value: "ar" },
 ];
 
 export const PERMISSIONS = [
@@ -105,18 +106,18 @@ async function namesByRole(req: PayloadRequest): Promise<Map<string, string[]>> 
 const permissionsMatrix = {
   name: "permissions",
   type: "array",
-  label: { en: "Permissions", ar: "الصلاحيات" },
-  labels: { singular: { en: "Role", ar: "الدور" }, plural: { en: "Roles", ar: "الأدوار" } },
+  label: t("globals_index_permissions_matrix_label"),
+  labels: {
+    singular: t("globals_index_permissions_matrix_labels_singular"),
+    plural: t("globals_index_permissions_matrix_labels_plural"),
+  },
   admin: {
-    description: {
-      en: "What each role can see and approve. Shown on the roles page.",
-      ar: "ما يمكن لكل دور رؤيته واعتماده. يظهر في صفحة الأدوار.",
-    },
+    description: t("globals_index_permissions_matrix_description"),
   },
   custom: {
     actions: [
       {
-        label: words({ en: "Edit", ar: "تعديل" }),
+        label: words(t("globals_index_permissions_matrix_custom_actions_label")),
         roles: ["management"],
         call: { path: "/roles/permission", body: { role: "$row.role" } },
         fields: PERMISSIONS.map((p) => ({
@@ -126,10 +127,7 @@ const permissionsMatrix = {
           admin: { description: words({ en: p.hint, ar: p.ar.hint }) },
           defaultValue: `$row.${p.key}`,
         })),
-        done: words({
-          en: "Permissions saved (logged on the audit trail)",
-          ar: "حُفظت الصلاحيات (مسجّلة في سجل التدقيق)",
-        }),
+        done: words(t("globals_index_permissions_matrix_custom_actions_done")),
       },
     ] satisfies CollectionAction[],
   },
@@ -140,25 +138,25 @@ const permissionsMatrix = {
         {
           name: "role",
           type: "select",
-          label: { en: "Role", ar: "الدور" },
+          label: t("globals_index_permissions_matrix_0_role_label"),
           required: true,
           options: [
             ...ROLE_OPTIONS,
-            { label: { en: "System mailbox (sales@)", ar: "صندوق بريد النظام (sales@)" }, value: "system" },
+            { label: t("globals_index_permissions_matrix_0_role_options_system_label"), value: "system" },
           ],
           admin: {
-            description: { en: "The role this row grants permissions to.", ar: "الدور الذي يمنحه هذا الصف الصلاحيات." },
-            placeholder: { en: "Pick a role", ar: "اختر دورًا" },
+            description: t("globals_index_permissions_matrix_0_role_description"),
+            placeholder: t("globals_index_permissions_matrix_0_role_placeholder"),
           },
         },
         {
           name: "note",
           type: "text",
-          label: { en: "Note", ar: "ملاحظة" },
+          label: t("globals_index_permissions_matrix_0_note_label"),
           localized: true,
           admin: {
-            description: { en: "A reminder of what this role is for.", ar: "تذكير بالغرض من هذا الدور." },
-            placeholder: { en: "e.g. Sales cannot see supplier costs.", ar: "مثال: المبيعات لا ترى تكاليف الموردين." },
+            description: t("globals_index_permissions_matrix_0_note_description"),
+            placeholder: t("globals_index_permissions_matrix_0_note_placeholder"),
           },
         },
       ],
@@ -166,11 +164,11 @@ const permissionsMatrix = {
     {
       name: "people",
       type: "text",
-      label: { en: "People", ar: "الأشخاص" },
+      label: t("globals_index_permissions_matrix_people_label"),
       virtual: true,
       admin: {
         readOnly: true,
-        description: { en: "Everyone holding this role right now.", ar: "كل من يحمل هذا الدور حاليًا." },
+        description: t("globals_index_permissions_matrix_people_description"),
       },
       hooks: {
         afterRead: [
@@ -179,7 +177,9 @@ const permissionsMatrix = {
             const role = String(siblingData?.role ?? "");
             const names = (await namesByRole(req)).get(role) ?? [];
             if (names.length) return names.join(", ");
-            return role === "system" ? inLanguage(req, { en: "System account", ar: "حساب النظام" }) : undefined;
+            return role === "system"
+              ? inLanguage(req, t("globals_index_permissions_matrix_people_after_read"))
+              : undefined;
           },
         ],
       },
@@ -200,40 +200,34 @@ const permissionsMatrix = {
 
 export const Settings: GlobalConfig = {
   slug: "settings",
-  label: { en: "Settings", ar: "الإعدادات العامة" },
-  admin: { group: { en: "Configuration", ar: "الإعدادات" } },
+  label: t("globals_index_settings_label"),
+  admin: { group: t("globals_index_settings_group") },
   access: managementOnly,
   fields: [
     {
       type: "tabs",
       tabs: [
         {
-          label: { en: "Company", ar: "الشركة" },
+          label: t("globals_index_settings_0_label"),
           fields: [
             {
               name: "companyName",
               type: "text",
-              label: { en: "Company Name", ar: "اسم الشركة" },
+              label: t("globals_index_settings_0_company_name_label"),
               defaultValue: "Golden Sea",
               admin: {
-                description: {
-                  en: "Legal name printed on quotations and invoices.",
-                  ar: "الاسم القانوني المطبوع على عروض الأسعار والفواتير.",
-                },
-                placeholder: { en: "e.g. Golden Sea Marine Supply", ar: "مثال: Golden Sea Marine Supply" },
+                description: t("globals_index_settings_0_company_name_description"),
+                placeholder: t("globals_index_settings_0_company_name_placeholder"),
               },
             },
             {
               name: "workingHours",
               type: "text",
-              label: { en: "Working Hours", ar: "ساعات العمل" },
+              label: t("globals_index_settings_0_working_hours_label"),
               defaultValue: "Sun–Thu 08:00–17:00",
               admin: {
-                description: {
-                  en: "Office hours. Outside them, after-hours routing applies.",
-                  ar: "ساعات العمل. خارجها يُطبَّق توجيه ما بعد الدوام.",
-                },
-                placeholder: { en: "e.g. Sun to Thu, 08:00 to 17:00", ar: "مثال: الأحد إلى الخميس، 08:00 إلى 17:00" },
+                description: t("globals_index_settings_0_working_hours_description"),
+                placeholder: t("globals_index_settings_0_working_hours_placeholder"),
               },
             },
             {
@@ -242,39 +236,33 @@ export const Settings: GlobalConfig = {
                 {
                   name: "timezone",
                   type: "text",
-                  label: { en: "Timezone", ar: "المنطقة الزمنية" },
+                  label: t("globals_index_settings_0_2_timezone_label"),
                   defaultValue: "Africa/Cairo",
                   admin: {
-                    description: {
-                      en: "Used for due times and the on-call roster.",
-                      ar: "يُستخدم لمواعيد الاستحقاق وجدول المناوبة.",
-                    },
-                    placeholder: { en: "e.g. Africa/Cairo", ar: "مثال: Africa/Cairo" },
+                    description: t("globals_index_settings_0_2_timezone_description"),
+                    placeholder: t("globals_index_settings_0_2_timezone_placeholder"),
                   },
                 },
                 {
                   name: "baseCurrency",
                   type: "select",
-                  label: { en: "Base Currency", ar: "العملة الأساسية" },
+                  label: t("globals_index_settings_0_2_base_currency_label"),
                   options: CURRENCIES,
                   defaultValue: "EGP",
                   admin: {
-                    description: { en: "The currency the books are kept in.", ar: "العملة التي تُمسك بها الدفاتر." },
-                    placeholder: words({ en: "Pick a currency", ar: "اختر عملة" }),
+                    description: t("globals_index_settings_0_2_base_currency_description"),
+                    placeholder: words(t("globals_index_settings_0_2_base_currency_placeholder")),
                   },
                 },
                 {
                   name: "defaultQuoteCurrency",
                   type: "select",
-                  label: { en: "Default Quote Currency", ar: "عملة العرض الافتراضية" },
+                  label: t("globals_index_settings_0_2_default_quote_currency_label"),
                   options: CURRENCIES,
                   defaultValue: "USD",
                   admin: {
-                    description: {
-                      en: "The currency new quotations start in.",
-                      ar: "العملة التي تبدأ بها عروض الأسعار الجديدة.",
-                    },
-                    placeholder: words({ en: "Pick a currency", ar: "اختر عملة" }),
+                    description: t("globals_index_settings_0_2_default_quote_currency_description"),
+                    placeholder: words(t("globals_index_settings_0_2_default_quote_currency_placeholder")),
                   },
                 },
               ],
@@ -282,13 +270,10 @@ export const Settings: GlobalConfig = {
             {
               name: "service24x7",
               type: "checkbox",
-              label: { en: "24/7 service (after-hours routing on)", ar: "خدمة 24/7 (توجيه ما بعد الدوام مفعّل)" },
+              label: t("globals_index_settings_0_service24x7_label"),
               defaultValue: true,
               admin: {
-                description: {
-                  en: "Sends after-hours requests to whoever is on call.",
-                  ar: "يرسل الطلبات الواردة بعد الدوام إلى المناوب.",
-                },
+                description: t("globals_index_settings_0_service24x7_description"),
               },
             },
             {
@@ -297,27 +282,24 @@ export const Settings: GlobalConfig = {
                 {
                   name: "defaultLanguage",
                   type: "select",
-                  label: { en: "Default language", ar: "اللغة الافتراضية" },
+                  label: t("globals_index_settings_0_4_default_language_label"),
                   options: LANGUAGES,
                   defaultValue: "en",
                   admin: {
-                    description: { en: "The language the dashboard opens in.", ar: "اللغة التي تفتح بها لوحة التحكم." },
-                    placeholder: words({ en: "Pick a language", ar: "اختر لغة" }),
+                    description: t("globals_index_settings_0_4_default_language_description"),
+                    placeholder: words(t("globals_index_settings_0_4_default_language_placeholder")),
                   },
                 },
                 {
                   name: "documentLanguages",
                   type: "select",
                   hasMany: true,
-                  label: { en: "Customer documents in", ar: "مستندات العملاء بلغة" },
+                  label: t("globals_index_settings_0_4_document_languages_label"),
                   options: LANGUAGES,
                   defaultValue: ["en", "ar"],
                   admin: {
-                    description: {
-                      en: "Acknowledgements, quotations and invoices.",
-                      ar: "إشعارات الاستلام وعروض الأسعار والفواتير.",
-                    },
-                    placeholder: words({ en: "Pick languages", ar: "اختر اللغات" }),
+                    description: t("globals_index_settings_0_4_document_languages_description"),
+                    placeholder: words(t("globals_index_settings_0_4_document_languages_placeholder")),
                   },
                 },
               ],
@@ -325,7 +307,7 @@ export const Settings: GlobalConfig = {
           ],
         },
         {
-          label: { en: "Commercial", ar: "التجاري" },
+          label: t("globals_index_settings_1_label"),
           fields: [
             {
               type: "row",
@@ -333,45 +315,36 @@ export const Settings: GlobalConfig = {
                 {
                   name: "marginFloor",
                   type: "number",
-                  label: { en: "Minimum margin %", ar: "الحد الأدنى للهامش %" },
+                  label: t("globals_index_settings_1_0_margin_floor_label"),
                   defaultValue: 15,
                   min: 0,
                   max: 100,
                   admin: {
-                    description: {
-                      en: "Quotes below this margin need approval.",
-                      ar: "العروض التي يقل هامشها عن هذا تحتاج موافقة.",
-                    },
-                    placeholder: { en: "e.g. 15", ar: "مثال: 15" },
+                    description: t("globals_index_settings_1_0_margin_floor_description"),
+                    placeholder: t("globals_index_settings_1_0_margin_floor_placeholder"),
                   },
                 },
                 {
                   name: "vatRatePct",
                   type: "number",
-                  label: { en: "VAT %", ar: "ضريبة القيمة المضافة %" },
+                  label: t("globals_index_settings_1_0_vat_rate_pct_label"),
                   defaultValue: 14,
                   min: 0,
                   max: 100,
                   admin: {
-                    description: {
-                      en: "Egyptian VAT added to local invoices.",
-                      ar: "ضريبة القيمة المضافة المصرية المضافة إلى الفواتير المحلية.",
-                    },
-                    placeholder: { en: "e.g. 14", ar: "مثال: 14" },
+                    description: t("globals_index_settings_1_0_vat_rate_pct_description"),
+                    placeholder: t("globals_index_settings_1_0_vat_rate_pct_placeholder"),
                   },
                 },
                 {
                   name: "quoteValidityDays",
                   type: "number",
-                  label: { en: "Quote Validity Days", ar: "مدة صلاحية العرض (أيام)" },
+                  label: t("globals_index_settings_1_0_quote_validity_days_label"),
                   defaultValue: 7,
                   min: 1,
                   admin: {
-                    description: {
-                      en: "How long a quotation stays valid, in days.",
-                      ar: "مدة صلاحية عرض السعر، بالأيام.",
-                    },
-                    placeholder: { en: "e.g. 7", ar: "مثال: 7" },
+                    description: t("globals_index_settings_1_0_quote_validity_days_description"),
+                    placeholder: t("globals_index_settings_1_0_quote_validity_days_placeholder"),
                   },
                 },
               ],
@@ -379,48 +352,39 @@ export const Settings: GlobalConfig = {
             {
               name: "defaultPaymentTerms",
               type: "text",
-              label: { en: "Default Payment Terms", ar: "شروط الدفع الافتراضية" },
+              label: t("globals_index_settings_1_default_payment_terms_label"),
               localized: true,
               defaultValue: "90 days from invoice date",
               admin: {
-                description: {
-                  en: "Printed on quotations unless a customer has their own.",
-                  ar: "تُطبع على عروض الأسعار ما لم يكن للعميل شروطه الخاصة.",
-                },
-                placeholder: { en: "e.g. 30 days from invoice date", ar: "مثال: 30 يومًا من تاريخ الفاتورة" },
+                description: t("globals_index_settings_1_default_payment_terms_description"),
+                placeholder: t("globals_index_settings_1_default_payment_terms_placeholder"),
               },
             },
             {
               name: "quoteRemarks",
               type: "textarea",
               localized: true,
-              label: { en: "Standard quotation remarks", ar: "ملاحظات عرض السعر القياسية" },
+              label: t("globals_index_settings_1_quote_remarks_label"),
               admin: {
-                description: {
-                  en: "Added to every quotation, such as delivery and price terms.",
-                  ar: "تُضاف إلى كل عرض سعر، مثل شروط التسليم والسعر.",
-                },
-                placeholder: { en: "e.g. Prices exclude port charges.", ar: "مثال: الأسعار لا تشمل رسوم الميناء." },
+                description: t("globals_index_settings_1_quote_remarks_description"),
+                placeholder: t("globals_index_settings_1_quote_remarks_placeholder"),
               },
             },
             {
               name: "quoteFooter",
               type: "text",
-              label: { en: "Quote Footer", ar: "تذييل عرض السعر" },
+              label: t("globals_index_settings_1_quote_footer_label"),
               localized: true,
               admin: {
-                description: {
-                  en: "A closing line at the bottom of each quotation.",
-                  ar: "سطر ختامي أسفل كل عرض سعر.",
-                },
-                placeholder: { en: "e.g. Thank you for choosing Golden Sea.", ar: "مثال: شكرًا لاختياركم Golden Sea." },
+                description: t("globals_index_settings_1_quote_footer_description"),
+                placeholder: t("globals_index_settings_1_quote_footer_placeholder"),
               },
             },
           ],
         },
-        { label: { en: "Roles & permissions", ar: "الأدوار والصلاحيات" }, fields: [permissionsMatrix] },
+        { label: t("globals_index_settings_2_label"), fields: [permissionsMatrix] },
         {
-          label: { en: "Numbering", ar: "الترقيم" },
+          label: t("globals_index_settings_3_label"),
           fields: [
             {
               type: "row",
@@ -428,41 +392,41 @@ export const Settings: GlobalConfig = {
                 {
                   name: "rfqPrefix",
                   type: "text",
-                  label: { en: "Rfq Prefix", ar: "بادئة طلب العرض" },
+                  label: t("globals_index_settings_3_rfq_prefix_label"),
                   defaultValue: "GS-RFQ-",
                   admin: {
-                    description: { en: "Starts every customer request number.", ar: "بادئة كل رقم طلب عميل." },
-                    placeholder: { en: "e.g. GS-RFQ-", ar: "مثال: GS-RFQ-" },
+                    description: t("globals_index_settings_3_rfq_prefix_description"),
+                    placeholder: t("globals_index_settings_3_rfq_prefix_placeholder"),
                   },
                 },
                 {
                   name: "servicePrefix",
                   type: "text",
-                  label: { en: "Service Prefix", ar: "بادئة الخدمة" },
+                  label: t("globals_index_settings_3_service_prefix_label"),
                   defaultValue: "GS-SVC-",
                   admin: {
-                    description: { en: "Starts every service request number.", ar: "بادئة كل رقم طلب خدمة." },
-                    placeholder: { en: "e.g. GS-SVC-", ar: "مثال: GS-SVC-" },
+                    description: t("globals_index_settings_3_service_prefix_description"),
+                    placeholder: t("globals_index_settings_3_service_prefix_placeholder"),
                   },
                 },
                 {
                   name: "quotePrefix",
                   type: "text",
-                  label: { en: "Quote Prefix", ar: "بادئة عرض السعر" },
+                  label: t("globals_index_settings_3_quote_prefix_label"),
                   defaultValue: "GS-Q-",
                   admin: {
-                    description: { en: "Starts every quotation number.", ar: "بادئة كل رقم عرض سعر." },
-                    placeholder: { en: "e.g. GS-Q-", ar: "مثال: GS-Q-" },
+                    description: t("globals_index_settings_3_quote_prefix_description"),
+                    placeholder: t("globals_index_settings_3_quote_prefix_placeholder"),
                   },
                 },
                 {
                   name: "supplierRfqPrefix",
                   type: "text",
-                  label: { en: "Supplier Rfq Prefix", ar: "بادئة طلب عرض المورّد" },
+                  label: t("globals_index_settings_3_supplier_rfq_prefix_label"),
                   defaultValue: "GS-SRFQ-",
                   admin: {
-                    description: { en: "Starts every request sent to a supplier.", ar: "بادئة كل طلب يُرسل إلى مورّد." },
-                    placeholder: { en: "e.g. GS-SRFQ-", ar: "مثال: GS-SRFQ-" },
+                    description: t("globals_index_settings_3_supplier_rfq_prefix_description"),
+                    placeholder: t("globals_index_settings_3_supplier_rfq_prefix_placeholder"),
                   },
                 },
               ],
@@ -476,8 +440,8 @@ export const Settings: GlobalConfig = {
 
 export const FxRates: GlobalConfig = {
   slug: "fx-rates",
-  label: { en: "Exchange rates", ar: "أسعار الصرف" },
-  admin: { group: { en: "Configuration", ar: "الإعدادات" } },
+  label: t("globals_index_fx_rates_label"),
+  admin: { group: t("globals_index_fx_rates_group") },
   access: staffRead,
   hooks: {
     beforeChange: [
@@ -498,14 +462,14 @@ export const FxRates: GlobalConfig = {
     {
       name: "rates",
       type: "array",
-      label: { en: "Rates", ar: "الأسعار" },
-      labels: { singular: { en: "Rate", ar: "سعر" }, plural: { en: "Rates", ar: "الأسعار" } },
-      admin: { description: { en: "Approved exchange rates, newest first.", ar: "أسعار الصرف المعتمدة، الأحدث أولًا." } },
+      label: t("globals_index_fx_rates_rates_label"),
+      labels: {
+        singular: t("globals_index_fx_rates_rates_labels_singular"),
+        plural: t("globals_index_fx_rates_rates_labels_plural"),
+      },
+      admin: { description: t("globals_index_fx_rates_rates_description") },
       custom: {
-        about: {
-          en: "Quotations and comparisons only use approved rates. The newest approved rate per currency becomes Active.",
-          ar: "لا تستخدم عروض الأسعار والمقارنات إلا الأسعار المعتمدة. أحدث سعر معتمد لكل عملة يصبح «نشطًا».",
-        },
+        about: t("globals_index_fx_rates_rates_custom_about"),
       },
       fields: [
         {
@@ -514,15 +478,12 @@ export const FxRates: GlobalConfig = {
             {
               name: "currency",
               type: "select",
-              label: { en: "Currency", ar: "العملة" },
+              label: t("globals_index_fx_rates_rates_0_currency_label"),
               options: CURRENCIES.filter((c) => c !== "EGP"),
               required: true,
               admin: {
-                description: {
-                  en: "The foreign currency this rate converts.",
-                  ar: "العملة الأجنبية التي يحوّلها هذا السعر.",
-                },
-                placeholder: words({ en: "Pick a currency", ar: "اختر عملة" }),
+                description: t("globals_index_fx_rates_rates_0_currency_description"),
+                placeholder: words(t("globals_index_fx_rates_rates_0_currency_placeholder")),
               },
             },
             {
@@ -530,21 +491,18 @@ export const FxRates: GlobalConfig = {
               type: "number",
               min: 0,
               required: true,
-              label: { en: "EGP per unit", ar: "جنيه لكل وحدة" },
+              label: t("globals_index_fx_rates_rates_0_egp_per_unit_label"),
               admin: {
-                description: {
-                  en: "How many Egyptian pounds one unit buys.",
-                  ar: "عدد الجنيهات المصرية مقابل الوحدة الواحدة.",
-                },
-                placeholder: { en: "e.g. 48.60", ar: "مثال: 48.60" },
+                description: t("globals_index_fx_rates_rates_0_egp_per_unit_description"),
+                placeholder: t("globals_index_fx_rates_rates_0_egp_per_unit_placeholder"),
               },
             },
             {
               name: "date",
               type: "date",
-              label: { en: "Date", ar: "التاريخ" },
+              label: t("globals_index_fx_rates_rates_0_date_label"),
               required: true,
-              admin: { description: { en: "The day this rate takes effect.", ar: "يوم سريان هذا السعر." } },
+              admin: { description: t("globals_index_fx_rates_rates_0_date_description") },
             },
           ],
         },
@@ -554,56 +512,50 @@ export const FxRates: GlobalConfig = {
             {
               name: "source",
               type: "text",
-              label: { en: "Source", ar: "المصدر" },
+              label: t("globals_index_fx_rates_rates_1_source_label"),
               defaultValue: "CBE mid-rate + 0.5% buffer",
               admin: {
-                description: { en: "Where the rate came from.", ar: "مصدر السعر." },
-                placeholder: {
-                  en: "e.g. CBE mid-rate + 0.5% buffer",
-                  ar: "مثال: السعر المتوسط للبنك المركزي + هامش 0.5%",
-                },
+                description: t("globals_index_fx_rates_rates_1_source_description"),
+                placeholder: t("globals_index_fx_rates_rates_1_source_placeholder"),
               },
             },
             {
               name: "proposedBy",
               type: "relationship",
-              label: { en: "Proposed By", ar: "اقترحه" },
+              label: t("globals_index_fx_rates_rates_1_proposed_by_label"),
               relationTo: "users",
               admin: {
-                description: { en: "Who suggested this rate.", ar: "من اقترح هذا السعر." },
-                placeholder: words({ en: "Pick a person", ar: "اختر شخصًا" }),
+                description: t("globals_index_fx_rates_rates_1_proposed_by_description"),
+                placeholder: words(t("globals_index_fx_rates_rates_1_proposed_by_placeholder")),
               },
             },
             {
               name: "approvedBy",
               type: "relationship",
-              label: { en: "Approved By", ar: "اعتمده" },
+              label: t("globals_index_fx_rates_rates_1_approved_by_label"),
               relationTo: "users",
               admin: {
-                description: {
-                  en: "Who signed it off for use in quotations.",
-                  ar: "من اعتمده للاستخدام في عروض الأسعار.",
-                },
-                placeholder: words({ en: "Pick a person", ar: "اختر شخصًا" }),
+                description: t("globals_index_fx_rates_rates_1_approved_by_description"),
+                placeholder: words(t("globals_index_fx_rates_rates_1_approved_by_placeholder")),
               },
             },
             {
               name: "status",
               type: "select",
-              label: { en: "Status", ar: "الحالة" },
+              label: t("globals_index_fx_rates_rates_1_status_label"),
               options: [
-                { value: "Awaiting approval", label: { en: "Awaiting approval", ar: "بانتظار الموافقة" } },
-                { value: "Active", label: { en: "Active", ar: "نشط" } },
-                { value: "Superseded", label: { en: "Superseded", ar: "مُستبدَل" } },
-                { value: "Rejected", label: { en: "Rejected", ar: "مرفوض" } },
+                {
+                  value: "Awaiting approval",
+                  label: t("globals_index_fx_rates_rates_1_status_options_awaiting_approval_label"),
+                },
+                { value: "Active", label: t("globals_index_fx_rates_rates_1_status_options_active_label") },
+                { value: "Superseded", label: t("globals_index_fx_rates_rates_1_status_options_superseded_label") },
+                { value: "Rejected", label: t("globals_index_fx_rates_rates_1_status_options_rejected_label") },
               ],
               defaultValue: "Awaiting approval",
               admin: {
-                description: {
-                  en: "Only Active rates price quotations.",
-                  ar: "الأسعار «النشطة» وحدها تسعّر عروض الأسعار.",
-                },
-                placeholder: words({ en: "Pick a status", ar: "اختر حالة" }),
+                description: t("globals_index_fx_rates_rates_1_status_description"),
+                placeholder: words(t("globals_index_fx_rates_rates_1_status_placeholder")),
               },
             },
           ],
@@ -613,13 +565,10 @@ export const FxRates: GlobalConfig = {
     {
       name: "recheckOpenQuotes",
       type: "checkbox",
-      label: { en: "Re-check open quotations when a rate changes", ar: "إعادة فحص العروض المفتوحة عند تغيّر السعر" },
+      label: t("globals_index_fx_rates_recheck_open_quotes_label"),
       defaultValue: true,
       admin: {
-        description: {
-          en: "Flags open quotations whose price moves with a new rate.",
-          ar: "يعلّم العروض المفتوحة التي يتغيّر سعرها مع السعر الجديد.",
-        },
+        description: t("globals_index_fx_rates_recheck_open_quotes_description"),
       },
     },
   ],
@@ -627,8 +576,8 @@ export const FxRates: GlobalConfig = {
 
 export const PricingPolicy: GlobalConfig = {
   slug: "pricing-policy",
-  label: { en: "Pricing policy", ar: "سياسة التسعير" },
-  admin: { group: { en: "Configuration", ar: "الإعدادات" } },
+  label: t("globals_index_pricing_policy_label"),
+  admin: { group: t("globals_index_pricing_policy_group") },
   access: staffRead,
   fields: [
     {
@@ -637,43 +586,37 @@ export const PricingPolicy: GlobalConfig = {
         {
           name: "targetMarginPct",
           type: "number",
-          label: { en: "Target Margin Pct", ar: "نسبة الهامش المستهدفة" },
+          label: t("globals_index_pricing_policy_0_target_margin_pct_label"),
           defaultValue: 25,
           min: 0,
           max: 90,
           admin: {
-            description: { en: "The margin new quotations aim for.", ar: "الهامش الذي تستهدفه عروض الأسعار الجديدة." },
-            placeholder: { en: "e.g. 25", ar: "مثال: 25" },
+            description: t("globals_index_pricing_policy_0_target_margin_pct_description"),
+            placeholder: t("globals_index_pricing_policy_0_target_margin_pct_placeholder"),
           },
         },
         {
           name: "minMarginPct",
           type: "number",
-          label: { en: "Min Margin Pct", ar: "أدنى نسبة هامش" },
+          label: t("globals_index_pricing_policy_0_min_margin_pct_label"),
           defaultValue: 15,
           min: 0,
           max: 90,
           admin: {
-            description: {
-              en: "Quotes below this margin raise an approval.",
-              ar: "العروض التي يقل هامشها عن هذا تستدعي موافقة.",
-            },
-            placeholder: { en: "e.g. 15", ar: "مثال: 15" },
+            description: t("globals_index_pricing_policy_0_min_margin_pct_description"),
+            placeholder: t("globals_index_pricing_policy_0_min_margin_pct_placeholder"),
           },
         },
         {
           name: "maxDiscountWithoutApprovalPct",
           type: "number",
-          label: { en: "Max Discount Without Approval Pct", ar: "أقصى خصم بدون اعتماد (%)" },
+          label: t("globals_index_pricing_policy_0_max_discount_without_approval_pct_label"),
           defaultValue: 3,
           min: 0,
           max: 50,
           admin: {
-            description: {
-              en: "Sales can discount up to this much without asking.",
-              ar: "يمكن للمبيعات منح خصم حتى هذا الحد دون سؤال.",
-            },
-            placeholder: { en: "e.g. 3", ar: "مثال: 3" },
+            description: t("globals_index_pricing_policy_0_max_discount_without_approval_pct_description"),
+            placeholder: t("globals_index_pricing_policy_0_max_discount_without_approval_pct_placeholder"),
           },
         },
       ],
@@ -684,33 +627,27 @@ export const PricingPolicy: GlobalConfig = {
         {
           name: "allocationDefault",
           type: "select",
-          label: { en: "Allocation Default", ar: "التوزيع الافتراضي" },
+          label: t("globals_index_pricing_policy_1_allocation_default_label"),
           defaultValue: "value",
           admin: {
-            description: {
-              en: "How shared costs, such as freight, spread over lines.",
-              ar: "كيف تتوزع التكاليف المشتركة، مثل الشحن، على البنود.",
-            },
-            placeholder: words({ en: "Pick a method", ar: "اختر طريقة" }),
+            description: t("globals_index_pricing_policy_1_allocation_default_description"),
+            placeholder: words(t("globals_index_pricing_policy_1_allocation_default_placeholder")),
           },
           options: [
-            { label: { en: "By line value", ar: "حسب قيمة البند" }, value: "value" },
-            { label: { en: "By quantity", ar: "حسب الكمية" }, value: "qty" },
-            { label: { en: "Equal per line", ar: "بالتساوي لكل بند" }, value: "lines" },
+            { label: t("globals_index_pricing_policy_1_allocation_default_options_value_label"), value: "value" },
+            { label: t("globals_index_pricing_policy_1_allocation_default_options_qty_label"), value: "qty" },
+            { label: t("globals_index_pricing_policy_1_allocation_default_options_lines_label"), value: "lines" },
           ],
         },
         {
           name: "roundingUSD",
           type: "number",
-          label: { en: "Rounding U S D", ar: "التقريب بالدولار" },
+          label: t("globals_index_pricing_policy_1_rounding_usd_label"),
           defaultValue: 0.05,
           min: 0,
           admin: {
-            description: {
-              en: "Unit prices in USD round to this step.",
-              ar: "تُقرَّب أسعار الوحدات بالدولار إلى هذه الخطوة.",
-            },
-            placeholder: { en: "e.g. 0.05", ar: "مثال: 0.05" },
+            description: t("globals_index_pricing_policy_1_rounding_usd_description"),
+            placeholder: t("globals_index_pricing_policy_1_rounding_usd_placeholder"),
           },
         },
       ],
@@ -718,16 +655,13 @@ export const PricingPolicy: GlobalConfig = {
     {
       name: "byStore",
       type: "array",
-      label: { en: "By Store", ar: "حسب القسم" },
+      label: t("globals_index_pricing_policy_by_store_label"),
       labels: {
-        singular: { en: "Store rule", ar: "قاعدة القسم" },
-        plural: { en: "Per-store margins", ar: "هوامش الأقسام" },
+        singular: t("globals_index_pricing_policy_by_store_labels_singular"),
+        plural: t("globals_index_pricing_policy_by_store_labels_plural"),
       },
       admin: {
-        description: {
-          en: "Margin rules that replace the defaults for one store.",
-          ar: "قواعد هامش تحل محل الافتراضية لقسم واحد.",
-        },
+        description: t("globals_index_pricing_policy_by_store_description"),
       },
       fields: [
         {
@@ -736,45 +670,45 @@ export const PricingPolicy: GlobalConfig = {
             {
               name: "store",
               type: "select",
-              label: { en: "Store", ar: "القسم" },
+              label: t("globals_index_pricing_policy_by_store_store_label"),
               options: STORE_OPTIONS,
               required: true,
               admin: {
-                description: { en: "The store these margins apply to.", ar: "القسم الذي تنطبق عليه هذه الهوامش." },
-                placeholder: words({ en: "Pick a store", ar: "اختر قسمًا" }),
+                description: t("globals_index_pricing_policy_by_store_store_description"),
+                placeholder: words(t("globals_index_pricing_policy_by_store_store_placeholder")),
               },
             },
             {
               name: "targetPct",
               type: "number",
-              label: { en: "Target Pct", ar: "النسبة المستهدفة" },
+              label: t("globals_index_pricing_policy_by_store_target_pct_label"),
               min: 0,
               max: 90,
               admin: {
-                description: { en: "Margin this store aims for.", ar: "الهامش الذي يستهدفه هذا القسم." },
-                placeholder: { en: "e.g. 28", ar: "مثال: 28" },
+                description: t("globals_index_pricing_policy_by_store_target_pct_description"),
+                placeholder: t("globals_index_pricing_policy_by_store_target_pct_placeholder"),
               },
             },
             {
               name: "minPct",
               type: "number",
-              label: { en: "Min Pct", ar: "أدنى نسبة" },
+              label: t("globals_index_pricing_policy_by_store_min_pct_label"),
               min: 0,
               max: 90,
               admin: {
-                description: { en: "Lowest margin this store may quote.", ar: "أدنى هامش يجوز لهذا القسم التسعير به." },
-                placeholder: { en: "e.g. 18", ar: "مثال: 18" },
+                description: t("globals_index_pricing_policy_by_store_min_pct_description"),
+                placeholder: t("globals_index_pricing_policy_by_store_min_pct_placeholder"),
               },
             },
             {
               name: "maxDiscountPct",
               type: "number",
-              label: { en: "Max Discount Pct", ar: "أقصى نسبة خصم" },
+              label: t("globals_index_pricing_policy_by_store_max_discount_pct_label"),
               min: 0,
               max: 50,
               admin: {
-                description: { en: "Largest discount without approval.", ar: "أكبر خصم دون موافقة." },
-                placeholder: { en: "e.g. 5", ar: "مثال: 5" },
+                description: t("globals_index_pricing_policy_by_store_max_discount_pct_description"),
+                placeholder: t("globals_index_pricing_policy_by_store_max_discount_pct_placeholder"),
               },
             },
           ],
@@ -785,28 +719,22 @@ export const PricingPolicy: GlobalConfig = {
       name: "flags",
       type: "select",
       hasMany: true,
-      label: { en: "Raise an approval exception for", ar: "استدعاء استثناء موافقة عند" },
+      label: t("globals_index_pricing_policy_flags_label"),
       admin: {
-        description: {
-          en: "Situations that stop a quotation until someone approves.",
-          ar: "حالات توقف عرض السعر حتى يوافق أحد.",
-        },
-        placeholder: words({ en: "Pick situations", ar: "اختر الحالات" }),
+        description: t("globals_index_pricing_policy_flags_description"),
+        placeholder: words(t("globals_index_pricing_policy_flags_placeholder")),
       },
       custom: {
-        about: {
-          en: "Each ticked situation sends the quotation to approval before it can go out.",
-          ar: "كل حالة محددة ترسل عرض السعر للموافقة قبل خروجه.",
-        },
+        about: t("globals_index_pricing_policy_flags_custom_about"),
       },
       defaultValue: ["negative-profit", "below-min", "expired-price", "missing-cost"],
       options: [
-        { label: { en: "Negative profit", ar: "ربح سالب" }, value: "negative-profit" },
-        { label: { en: "Below minimum margin", ar: "أقل من الحد الأدنى للهامش" }, value: "below-min" },
-        { label: { en: "Expired supplier price", ar: "سعر مورّد منتهي الصلاحية" }, value: "expired-price" },
-        { label: { en: "Missing cost estimate", ar: "تقدير تكلفة ناقص" }, value: "missing-cost" },
-        { label: { en: "Alternative without customer acceptance", ar: "بديل دون قبول العميل" }, value: "alternative" },
-        { label: { en: "Advance-payment exposure", ar: "مخاطر الدفع المقدم" }, value: "advance" },
+        { label: t("globals_index_pricing_policy_flags_options_negative_profit_label"), value: "negative-profit" },
+        { label: t("globals_index_pricing_policy_flags_options_below_min_label"), value: "below-min" },
+        { label: t("globals_index_pricing_policy_flags_options_expired_price_label"), value: "expired-price" },
+        { label: t("globals_index_pricing_policy_flags_options_missing_cost_label"), value: "missing-cost" },
+        { label: t("globals_index_pricing_policy_flags_options_alternative_label"), value: "alternative" },
+        { label: t("globals_index_pricing_policy_flags_options_advance_label"), value: "advance" },
       ],
     },
   ],
@@ -814,17 +742,20 @@ export const PricingPolicy: GlobalConfig = {
 
 export const ApprovalRules: GlobalConfig = {
   slug: "approval-rules",
-  label: { en: "Approval rules", ar: "قواعد الموافقة" },
-  admin: { group: { en: "Configuration", ar: "الإعدادات" } },
+  label: t("globals_index_approval_rules_label"),
+  admin: { group: t("globals_index_approval_rules_group") },
   access: staffRead,
   custom: { edit: { before: approvalRulesBefore } } satisfies CollectionSettings,
   fields: [
     {
       name: "rules",
       type: "array",
-      label: { en: "Rules", ar: "القواعد" },
-      labels: { singular: { en: "Rule", ar: "قاعدة" }, plural: { en: "Rules", ar: "القواعد" } },
-      admin: { description: { en: "One rule per kind of decision.", ar: "قاعدة واحدة لكل نوع من القرارات." } },
+      label: t("globals_index_approval_rules_rules_label"),
+      labels: {
+        singular: t("globals_index_approval_rules_rules_labels_singular"),
+        plural: t("globals_index_approval_rules_rules_labels_plural"),
+      },
+      admin: { description: t("globals_index_approval_rules_rules_description") },
       fields: [
         {
           type: "row",
@@ -832,36 +763,33 @@ export const ApprovalRules: GlobalConfig = {
             {
               name: "type",
               type: "text",
-              label: { en: "Type", ar: "النوع" },
+              label: t("globals_index_approval_rules_rules_0_type_label"),
               required: true,
               admin: {
-                placeholder: { en: "e.g. Customer quotation", ar: "مثال: عرض سعر العميل" },
-                description: { en: "What needs approving.", ar: "ما يحتاج موافقة." },
+                placeholder: t("globals_index_approval_rules_rules_0_type_placeholder"),
+                description: t("globals_index_approval_rules_rules_0_type_description"),
               },
             },
             {
               name: "approvers",
               type: "relationship",
-              label: { en: "Approvers", ar: "المعتمدون" },
+              label: t("globals_index_approval_rules_rules_0_approvers_label"),
               relationTo: "users",
               hasMany: true,
               admin: {
-                description: { en: "Named people who can approve.", ar: "أشخاص محددون يمكنهم الموافقة." },
-                placeholder: words({ en: "Pick approvers", ar: "اختر المعتمدين" }),
+                description: t("globals_index_approval_rules_rules_0_approvers_description"),
+                placeholder: words(t("globals_index_approval_rules_rules_0_approvers_placeholder")),
               },
             },
             {
               name: "approverRoles",
               type: "select",
-              label: { en: "Approver Roles", ar: "أدوار المعتمدين" },
+              label: t("globals_index_approval_rules_rules_0_approver_roles_label"),
               hasMany: true,
               options: ROLE_OPTIONS,
               admin: {
-                description: {
-                  en: "Anyone holding these roles can approve.",
-                  ar: "يمكن لأي شخص يحمل هذه الأدوار الموافقة.",
-                },
-                placeholder: words({ en: "Pick roles", ar: "اختر الأدوار" }),
+                description: t("globals_index_approval_rules_rules_0_approver_roles_description"),
+                placeholder: words(t("globals_index_approval_rules_rules_0_approver_roles_placeholder")),
               },
             },
           ],
@@ -872,35 +800,32 @@ export const ApprovalRules: GlobalConfig = {
             {
               name: "twoPerson",
               type: "checkbox",
-              label: { en: "Two Person", ar: "اعتماد شخصين" },
+              label: t("globals_index_approval_rules_rules_1_two_person_label"),
               defaultValue: false,
               admin: {
-                description: { en: "Needs two different people to approve.", ar: "يحتاج موافقة شخصين مختلفين." },
+                description: t("globals_index_approval_rules_rules_1_two_person_description"),
               },
               custom: {
-                about: {
-                  en: "Used for bank detail changes. The two people must be different.",
-                  ar: "يُستخدم لتغيير البيانات البنكية. يجب أن يكون الشخصان مختلفين.",
-                },
+                about: t("globals_index_approval_rules_rules_1_two_person_custom_about"),
               },
             },
             {
               name: "thresholdEGP",
               type: "number",
               min: 0,
-              label: { en: "Only above (EGP)", ar: "فقط فوق (EGP)" },
+              label: t("globals_index_approval_rules_rules_1_threshold_egp_label"),
               admin: {
-                description: { en: "Smaller amounts skip approval.", ar: "المبالغ الأصغر تتجاوز الموافقة." },
-                placeholder: { en: "e.g. 50000", ar: "مثال: 50000" },
+                description: t("globals_index_approval_rules_rules_1_threshold_egp_description"),
+                placeholder: t("globals_index_approval_rules_rules_1_threshold_egp_placeholder"),
               },
             },
             {
               name: "always",
               type: "checkbox",
-              label: { en: "Always required", ar: "مطلوبة دائمًا" },
+              label: t("globals_index_approval_rules_rules_1_always_label"),
               defaultValue: true,
               admin: {
-                description: { en: "Approval is needed whatever the amount.", ar: "الموافقة مطلوبة أيًّا كان المبلغ." },
+                description: t("globals_index_approval_rules_rules_1_always_description"),
               },
             },
           ],
@@ -908,14 +833,11 @@ export const ApprovalRules: GlobalConfig = {
         {
           name: "note",
           type: "text",
-          label: { en: "Note", ar: "ملاحظة" },
+          label: t("globals_index_approval_rules_rules_note_label"),
           localized: true,
           admin: {
-            description: { en: "Context shown to the approver.", ar: "سياق يظهر للمعتمد." },
-            placeholder: {
-              en: "e.g. Over 50,000 EGP needs the manager.",
-              ar: "مثال: ما يزيد على 50,000 جنيه يحتاج المدير.",
-            },
+            description: t("globals_index_approval_rules_rules_note_description"),
+            placeholder: t("globals_index_approval_rules_rules_note_placeholder"),
           },
         },
       ],
@@ -928,31 +850,31 @@ const switchRule = (label: Words, value: boolean, when: Record<string, unknown>)
   when,
   roles: ["management"],
   call: { path: "/automations/rule", body: { id: "$row.id", value } },
-  done: value
-    ? words({ en: "$row.name enabled (logged)", ar: "فُعّلت $row.name (مسجّل)" })
-    : words({ en: "$row.name paused (logged)", ar: "أُوقفت $row.name مؤقتًا (مسجّل)" }),
+  done: value ? words(t("globals_index_switch_rule_done")) : words(t("globals_index_switch_rule_done_2")),
 });
 
 export const AutomationRules: GlobalConfig = {
   slug: "automation-rules",
-  label: { en: "Automation rules", ar: "قواعد الأتمتة" },
-  admin: { group: { en: "Configuration", ar: "الإعدادات" } },
+  label: t("globals_index_automation_rules_label"),
+  admin: { group: t("globals_index_automation_rules_group") },
   access: staffRead,
   fields: [
     {
       name: "rules",
       type: "array",
-      label: { en: "Rules", ar: "القواعد" },
-      labels: { singular: { en: "Rule", ar: "قاعدة" }, plural: { en: "Rules", ar: "القواعد" } },
-      admin: { description: { en: "Everything that runs by itself, and how.", ar: "كل ما يعمل تلقائيًا، وكيف." } },
+      label: t("globals_index_automation_rules_rules_label"),
+      labels: {
+        singular: t("globals_index_automation_rules_rules_labels_singular"),
+        plural: t("globals_index_automation_rules_rules_labels_plural"),
+      },
+      admin: { description: t("globals_index_automation_rules_rules_description") },
       custom: {
-        about: {
-          en: "Each rule has a trigger, an owner, a due time, an approval step, retries and a stop condition.",
-          ar: "لكل قاعدة مُشغِّل ومالك وموعد استحقاق وخطوة موافقة وإعادات محاولة وشرط توقف.",
-        },
+        about: t("globals_index_automation_rules_rules_custom_about"),
         actions: [
-          switchRule({ en: "Pause", ar: "إيقاف مؤقت" }, false, { enabled: { not_equals: false } }),
-          switchRule({ en: "Enable", ar: "تفعيل" }, true, { enabled: { equals: false } }),
+          switchRule(t("globals_index_automation_rules_rules_custom_actions_0"), false, {
+            enabled: { not_equals: false },
+          }),
+          switchRule(t("globals_index_automation_rules_rules_custom_actions_1"), true, { enabled: { equals: false } }),
         ],
       },
       fields: [
@@ -962,53 +884,50 @@ export const AutomationRules: GlobalConfig = {
             {
               name: "name",
               type: "text",
-              label: { en: "Name", ar: "الاسم" },
+              label: t("globals_index_automation_rules_rules_0_name_label"),
               localized: true,
               required: true,
               admin: {
-                description: { en: "What the rule is called in the registry.", ar: "اسم القاعدة في السجل." },
-                placeholder: { en: "e.g. Acknowledge new RFQ", ar: "مثال: الإشعار باستلام طلب عرض جديد" },
+                description: t("globals_index_automation_rules_rules_0_name_description"),
+                placeholder: t("globals_index_automation_rules_rules_0_name_placeholder"),
               },
             },
             {
               name: "enabled",
               type: "checkbox",
-              label: { en: "Enabled", ar: "مفعّل" },
+              label: t("globals_index_automation_rules_rules_0_enabled_label"),
               defaultValue: true,
-              admin: { description: { en: "Switch off to pause the rule.", ar: "أوقفه لإيقاف القاعدة مؤقتًا." } },
+              admin: { description: t("globals_index_automation_rules_rules_0_enabled_description") },
             },
             {
               name: "mode",
               type: "select",
-              label: { en: "Mode", ar: "الوضع" },
+              label: t("globals_index_automation_rules_rules_0_mode_label"),
               defaultValue: "auto",
               admin: {
-                description: { en: "How much a person is involved.", ar: "مدى تدخل الشخص." },
-                placeholder: words({ en: "Pick a mode", ar: "اختر طريقة" }),
+                description: t("globals_index_automation_rules_rules_0_mode_description"),
+                placeholder: words(t("globals_index_automation_rules_rules_0_mode_placeholder")),
               },
               custom: {
-                about: {
-                  en: "Automatic runs on its own. Pre-approved runs with a template a person has signed off. Prepare for review drafts the result for a person to check.",
-                  ar: "«تلقائي» يعمل وحده. «معتمد مسبقًا» يعمل بقالب اعتمده شخص. «إعداد للمراجعة» يصوغ النتيجة ليتحقق منها شخص.",
-                },
+                about: t("globals_index_automation_rules_rules_0_mode_custom_about"),
                 ...tones({ auto: "success", "pre-approved": "info", prepare: "warning" }),
               },
               options: [
-                { label: { en: "Automatic", ar: "تلقائي" }, value: "auto" },
-                { label: { en: "Automatic (pre-approved)", ar: "تلقائي (معتمد مسبقًا)" }, value: "pre-approved" },
-                { label: { en: "Prepare for review", ar: "إعداد للمراجعة" }, value: "prepare" },
+                { label: t("globals_index_automation_rules_rules_0_mode_options_auto_label"), value: "auto" },
+                {
+                  label: t("globals_index_automation_rules_rules_0_mode_options_pre_approved_label"),
+                  value: "pre-approved",
+                },
+                { label: t("globals_index_automation_rules_rules_0_mode_options_prepare_label"), value: "prepare" },
               ],
             },
             {
               name: "usesAI",
               type: "checkbox",
-              label: { en: "AI-assisted", ar: "بمساعدة الذكاء الاصطناعي" },
+              label: t("globals_index_automation_rules_rules_0_uses_ai_label"),
               defaultValue: false,
               admin: {
-                description: {
-                  en: "The rule uses AI to read or draft.",
-                  ar: "تستخدم القاعدة الذكاء الاصطناعي للقراءة أو الصياغة.",
-                },
+                description: t("globals_index_automation_rules_rules_0_uses_ai_description"),
               },
             },
           ],
@@ -1016,15 +935,15 @@ export const AutomationRules: GlobalConfig = {
         {
           name: "state",
           type: "select",
-          label: { en: "On", ar: "مفعّلة" },
+          label: t("globals_index_automation_rules_rules_state_label"),
           options: [
-            { value: "On", label: { en: "On", ar: "مفعّلة" } },
-            { value: "Paused", label: { en: "Paused", ar: "متوقف مؤقتًا" } },
+            { value: "On", label: t("globals_index_automation_rules_rules_state_options_on_label") },
+            { value: "Paused", label: t("globals_index_automation_rules_rules_state_options_paused_label") },
           ],
           virtual: true,
           admin: {
             readOnly: true,
-            description: { en: "Whether the rule runs right now.", ar: "هل تعمل القاعدة الآن." },
+            description: t("globals_index_automation_rules_rules_state_description"),
           },
           custom: tones({ On: "success", Paused: "neutral" }),
           hooks: {
@@ -1036,14 +955,11 @@ export const AutomationRules: GlobalConfig = {
         {
           name: "aiReview",
           type: "text",
-          label: { en: "AI", ar: "الذكاء الاصطناعي" },
+          label: t("globals_index_automation_rules_rules_ai_review_label"),
           virtual: true,
           admin: {
             readOnly: true,
-            description: {
-              en: "Whether AI is involved and when a person reviews.",
-              ar: "هل يشارك الذكاء الاصطناعي ومتى يراجع شخص.",
-            },
+            description: t("globals_index_automation_rules_rules_ai_review_description"),
           },
           hooks: {
             afterRead: [
@@ -1051,8 +967,10 @@ export const AutomationRules: GlobalConfig = {
                 const r = siblingData as { usesAI?: unknown; confidenceThreshold?: unknown };
                 const pct = typeof r.confidenceThreshold === "number" ? Math.round(r.confidenceThreshold * 100) : null;
                 const below =
-                  pct === null ? "" : inLanguage(req, { en: `review below ${pct}%`, ar: `مراجعة تحت ${pct}%` });
-                const ai = r.usesAI ? inLanguage(req, { en: "AI-assisted", ar: "بمساعدة الذكاء الاصطناعي" }) : "";
+                  pct === null ? "" : inLanguage(req, t("globals_index_automation_rules_after_read_below", { pct }));
+                const ai = r.usesAI
+                  ? inLanguage(req, t("globals_index_automation_rules_rules_ai_review_after_read_ai"))
+                  : "";
                 return [ai, below].filter(Boolean).join(" · ") || undefined;
               },
             ],
@@ -1061,26 +979,23 @@ export const AutomationRules: GlobalConfig = {
         {
           name: "trigger",
           type: "text",
-          label: { en: "Trigger", ar: "المُشغِّل" },
+          label: t("globals_index_automation_rules_rules_trigger_label"),
           localized: true,
           required: true,
           admin: {
-            description: { en: "The event that starts the rule.", ar: "الحدث الذي يبدأ القاعدة." },
-            placeholder: { en: "e.g. New RFQ arrives in the inbox", ar: "مثال: وصول طلب عرض جديد إلى صندوق الوارد" },
+            description: t("globals_index_automation_rules_rules_trigger_description"),
+            placeholder: t("globals_index_automation_rules_rules_trigger_placeholder"),
           },
         },
         {
           name: "action",
           type: "textarea",
-          label: { en: "Action", ar: "الإجراء" },
+          label: t("globals_index_automation_rules_rules_action_label"),
           localized: true,
           required: true,
           admin: {
-            description: { en: "What the rule does when triggered.", ar: "ما تفعله القاعدة عند تشغيلها." },
-            placeholder: {
-              en: "e.g. Send the acknowledgement and create a case.",
-              ar: "مثال: إرسال الإشعار بالاستلام وإنشاء ملف.",
-            },
+            description: t("globals_index_automation_rules_rules_action_description"),
+            placeholder: t("globals_index_automation_rules_rules_action_placeholder"),
           },
         },
         {
@@ -1089,20 +1004,20 @@ export const AutomationRules: GlobalConfig = {
             {
               name: "owner",
               type: "text",
-              label: { en: "Owner", ar: "المسؤول" },
+              label: t("globals_index_automation_rules_rules_5_owner_label"),
               admin: {
-                description: { en: "Who is responsible when it needs a person.", ar: "المسؤول عندما تحتاج إلى شخص." },
-                placeholder: { en: "e.g. Sales", ar: "مثال: المبيعات" },
+                description: t("globals_index_automation_rules_rules_5_owner_description"),
+                placeholder: t("globals_index_automation_rules_rules_5_owner_placeholder"),
               },
             },
             {
               name: "due",
               type: "text",
-              label: { en: "Due", ar: "الاستحقاق" },
+              label: t("globals_index_automation_rules_rules_5_due_label"),
               localized: true,
               admin: {
-                description: { en: "How soon it must be done.", ar: "المهلة اللازمة لإنجازها." },
-                placeholder: { en: "e.g. Within 15 minutes", ar: "مثال: خلال 15 دقيقة" },
+                description: t("globals_index_automation_rules_rules_5_due_description"),
+                placeholder: t("globals_index_automation_rules_rules_5_due_placeholder"),
               },
             },
           ],
@@ -1113,34 +1028,31 @@ export const AutomationRules: GlobalConfig = {
             {
               name: "approval",
               type: "text",
-              label: { en: "Approval", ar: "الاعتماد" },
+              label: t("globals_index_automation_rules_rules_6_approval_label"),
               localized: true,
               admin: {
-                description: { en: "Who must approve before it acts.", ar: "من يجب أن يوافق قبل أن تعمل." },
-                placeholder: { en: "e.g. None, pre-approved template", ar: "مثال: لا أحد، قالب معتمد مسبقًا" },
+                description: t("globals_index_automation_rules_rules_6_approval_description"),
+                placeholder: t("globals_index_automation_rules_rules_6_approval_placeholder"),
               },
             },
             {
               name: "retry",
               type: "text",
-              label: { en: "Retry", ar: "إعادة المحاولة" },
+              label: t("globals_index_automation_rules_rules_6_retry_label"),
               localized: true,
               admin: {
-                description: { en: "What happens when it fails.", ar: "ما يحدث عند الإخفاق." },
-                placeholder: {
-                  en: "e.g. Retry 3 times, then queue",
-                  ar: "مثال: إعادة المحاولة 3 مرات، ثم قائمة الانتظار",
-                },
+                description: t("globals_index_automation_rules_rules_6_retry_description"),
+                placeholder: t("globals_index_automation_rules_rules_6_retry_placeholder"),
               },
             },
             {
               name: "stop",
               type: "text",
               localized: true,
-              label: { en: "Stop condition", ar: "شرط التوقف" },
+              label: t("globals_index_automation_rules_rules_6_stop_label"),
               admin: {
-                description: { en: "When the rule stops repeating.", ar: "متى تتوقف القاعدة عن التكرار." },
-                placeholder: { en: "e.g. Customer replies", ar: "مثال: رد العميل" },
+                description: t("globals_index_automation_rules_rules_6_stop_description"),
+                placeholder: t("globals_index_automation_rules_rules_6_stop_placeholder"),
               },
             },
           ],
@@ -1151,27 +1063,21 @@ export const AutomationRules: GlobalConfig = {
             {
               name: "confidenceThreshold",
               type: "number",
-              label: { en: "Confidence Threshold", ar: "حد الثقة" },
+              label: t("globals_index_automation_rules_rules_7_confidence_threshold_label"),
               min: 0,
               max: 1,
               admin: {
-                description: {
-                  en: "AI rules: below this confidence, a person reviews.",
-                  ar: "قواعد الذكاء الاصطناعي: دون هذه الثقة يراجع شخص.",
-                },
-                placeholder: { en: "e.g. 0.8", ar: "مثال: 0.8" },
+                description: t("globals_index_automation_rules_rules_7_confidence_threshold_description"),
+                placeholder: t("globals_index_automation_rules_rules_7_confidence_threshold_placeholder"),
               },
             },
             {
               name: "template",
               type: "text",
-              label: { en: "Message template key", ar: "مفتاح قالب الرسالة" },
+              label: t("globals_index_automation_rules_rules_7_template_label"),
               admin: {
-                description: {
-                  en: "The message template this rule sends.",
-                  ar: "قالب الرسالة الذي ترسله هذه القاعدة.",
-                },
-                placeholder: { en: "e.g. rfq-ack", ar: "مثال: rfq-ack" },
+                description: t("globals_index_automation_rules_rules_7_template_description"),
+                placeholder: t("globals_index_automation_rules_rules_7_template_placeholder"),
               },
             },
           ],
@@ -1183,20 +1089,20 @@ export const AutomationRules: GlobalConfig = {
 
 export const MessageTemplates: GlobalConfig = {
   slug: "message-templates",
-  label: { en: "Message templates", ar: "قوالب الرسائل" },
-  admin: { group: { en: "Configuration", ar: "الإعدادات" } },
+  label: t("globals_index_message_templates_label"),
+  admin: { group: t("globals_index_message_templates_group") },
   access: staffRead,
   fields: [
     {
       name: "templates",
       type: "array",
-      label: { en: "Templates", ar: "القوالب" },
-      labels: { singular: { en: "Template", ar: "قالب" }, plural: { en: "Templates", ar: "القوالب" } },
+      label: t("globals_index_message_templates_templates_label"),
+      labels: {
+        singular: t("globals_index_message_templates_templates_labels_singular"),
+        plural: t("globals_index_message_templates_templates_labels_plural"),
+      },
       admin: {
-        description: {
-          en: "Reusable messages that automations send.",
-          ar: "رسائل قابلة لإعادة الاستخدام ترسلها الأتمتة.",
-        },
+        description: t("globals_index_message_templates_templates_description"),
       },
       fields: [
         {
@@ -1205,37 +1111,40 @@ export const MessageTemplates: GlobalConfig = {
             {
               name: "key",
               type: "text",
-              label: { en: "Key", ar: "المفتاح" },
+              label: t("globals_index_message_templates_templates_0_key_label"),
               required: true,
               admin: {
-                placeholder: { en: "e.g. rfq-ack", ar: "مثال: rfq-ack" },
-                description: { en: "The short id rules use to find it.", ar: "المعرّف القصير الذي تجده به القواعد." },
+                placeholder: t("globals_index_message_templates_templates_0_key_placeholder"),
+                description: t("globals_index_message_templates_templates_0_key_description"),
               },
             },
             {
               name: "name",
               type: "text",
-              label: { en: "Name", ar: "الاسم" },
+              label: t("globals_index_message_templates_templates_0_name_label"),
               localized: true,
               required: true,
               admin: {
-                description: { en: "What people see when picking it.", ar: "ما يراه الناس عند اختياره." },
-                placeholder: { en: "e.g. RFQ acknowledgement", ar: "مثال: الإشعار باستلام طلب العرض" },
+                description: t("globals_index_message_templates_templates_0_name_description"),
+                placeholder: t("globals_index_message_templates_templates_0_name_placeholder"),
               },
             },
             {
               name: "channel",
               type: "select",
-              label: { en: "Channel", ar: "القناة" },
+              label: t("globals_index_message_templates_templates_0_channel_label"),
               options: [
-                { value: "Email", label: { en: "Email", ar: "البريد الإلكتروني" } },
-                { value: "WhatsApp", label: { en: "WhatsApp", ar: "WhatsApp" } },
-                { value: "SMS", label: { en: "SMS", ar: "رسالة نصية" } },
+                { value: "Email", label: t("globals_index_message_templates_templates_0_channel_options_email_label") },
+                {
+                  value: "WhatsApp",
+                  label: t("globals_index_message_templates_templates_0_channel_options_whats_app_label"),
+                },
+                { value: "SMS", label: t("globals_index_message_templates_templates_0_channel_options_sms_label") },
               ],
               defaultValue: "Email",
               admin: {
-                description: { en: "Where the message goes out.", ar: "القناة التي تُرسل منها الرسالة." },
-                placeholder: words({ en: "Pick a channel", ar: "اختر قناة" }),
+                description: t("globals_index_message_templates_templates_0_channel_description"),
+                placeholder: words(t("globals_index_message_templates_templates_0_channel_placeholder")),
               },
             },
           ],
@@ -1243,55 +1152,40 @@ export const MessageTemplates: GlobalConfig = {
         {
           name: "subject",
           type: "text",
-          label: { en: "Subject", ar: "الموضوع" },
+          label: t("globals_index_message_templates_templates_subject_label"),
           admin: {
-            description: { en: "The email subject line.", ar: "سطر موضوع البريد." },
-            placeholder: {
-              en: "e.g. We received your request {{caseId}}",
-              ar: "مثال: We received your request {{caseId}}",
-            },
+            description: t("globals_index_message_templates_templates_subject_description"),
+            placeholder: t("globals_index_message_templates_templates_subject_placeholder"),
           },
         },
         {
           name: "body",
           type: "textarea",
-          label: { en: "Body", ar: "النص" },
+          label: t("globals_index_message_templates_templates_body_label"),
           admin: {
-            description: {
-              en: "The message text, with placeholders filled in per case.",
-              ar: "نص الرسالة، مع ملء العناصر النائبة لكل ملف.",
-            },
-            placeholder: {
-              en: "e.g. Dear {{customer}}, we received {{caseId}} for {{vessel}}.",
-              ar: "مثال: Dear {{customer}}, we received {{caseId}} for {{vessel}}.",
-            },
+            description: t("globals_index_message_templates_templates_body_description"),
+            placeholder: t("globals_index_message_templates_templates_body_placeholder"),
           },
           custom: {
-            about: {
-              en: "Placeholders: {{caseId}}, {{customer}}, {{vessel}}, {{lines}}, {{dueAt}}, {{user}}.",
-              ar: "العناصر النائبة: {{caseId}}، {{customer}}، {{vessel}}، {{lines}}، {{dueAt}}، {{user}}.",
-            },
+            about: t("globals_index_message_templates_templates_body_custom_about"),
           },
         },
         {
           name: "subjectAr",
           type: "text",
-          label: { en: "Subject (Arabic)", ar: "الموضوع (عربي)" },
+          label: t("globals_index_message_templates_templates_subject_ar_label"),
           admin: {
-            description: { en: "The subject for Arabic-speaking customers.", ar: "الموضوع للعملاء الناطقين بالعربية." },
-            placeholder: { en: "e.g. استلمنا طلبكم {{caseId}}", ar: "مثال: استلمنا طلبكم {{caseId}}" },
+            description: t("globals_index_message_templates_templates_subject_ar_description"),
+            placeholder: t("globals_index_message_templates_templates_subject_ar_placeholder"),
           },
         },
         {
           name: "bodyAr",
           type: "textarea",
-          label: { en: "Body (Arabic)", ar: "النص (عربي)" },
+          label: t("globals_index_message_templates_templates_body_ar_label"),
           admin: {
-            description: { en: "The Arabic message text.", ar: "نص الرسالة بالعربية." },
-            placeholder: {
-              en: "e.g. عزيزي {{customer}}، استلمنا طلبكم.",
-              ar: "مثال: عزيزي {{customer}}، استلمنا طلبكم.",
-            },
+            description: t("globals_index_message_templates_templates_body_ar_description"),
+            placeholder: t("globals_index_message_templates_templates_body_ar_placeholder"),
           },
         },
         {
@@ -1300,46 +1194,46 @@ export const MessageTemplates: GlobalConfig = {
             {
               name: "status",
               type: "select",
-              label: { en: "Status", ar: "الحالة" },
+              label: t("globals_index_message_templates_templates_5_status_label"),
               defaultValue: "Draft",
               options: [
-                { value: "Draft", label: { en: "Draft", ar: "مسودة" } },
-                { value: "Approved", label: { en: "Approved", ar: "معتمد" } },
-                { value: "Retired", label: { en: "Retired", ar: "متقاعد" } },
+                { value: "Draft", label: t("globals_index_message_templates_templates_5_status_options_draft_label") },
+                {
+                  value: "Approved",
+                  label: t("globals_index_message_templates_templates_5_status_options_approved_label"),
+                },
+                {
+                  value: "Retired",
+                  label: t("globals_index_message_templates_templates_5_status_options_retired_label"),
+                },
               ],
               admin: {
-                description: {
-                  en: "Only approved templates send on their own.",
-                  ar: "القوالب المعتمدة وحدها تُرسل تلقائيًا.",
-                },
-                placeholder: words({ en: "Pick a status", ar: "اختر حالة" }),
+                description: t("globals_index_message_templates_templates_5_status_description"),
+                placeholder: words(t("globals_index_message_templates_templates_5_status_placeholder")),
               },
               custom: {
-                about: {
-                  en: "Only Approved templates are sent automatically. Anything else is sent by a person.",
-                  ar: "القوالب «المعتمدة» وحدها تُرسل تلقائيًا. وكل ما عداها يرسله شخص.",
-                },
+                about: t("globals_index_message_templates_templates_5_status_custom_about"),
               },
             },
             {
               name: "version",
               type: "number",
-              label: { en: "Version", ar: "الإصدار" },
+              label: t("globals_index_message_templates_templates_5_version_label"),
               min: 1,
               defaultValue: 1,
               admin: {
-                description: { en: "Raise it each time the wording changes.", ar: "زِده كلما تغيّرت الصياغة." },
-                placeholder: { en: "e.g. 2", ar: "مثال: 2" },
+                description: t("globals_index_message_templates_templates_5_version_description"),
+                placeholder: t("globals_index_message_templates_templates_5_version_placeholder"),
               },
             },
             {
               name: "approvedBy",
               type: "relationship",
-              label: { en: "Approved By", ar: "اعتمده" },
+              label: t("globals_index_message_templates_templates_5_approved_by_label"),
               relationTo: "users",
               admin: {
-                description: { en: "Who signed off this wording.", ar: "من اعتمد هذه الصياغة." },
-                placeholder: words({ en: "Pick a person", ar: "اختر شخصًا" }),
+                description: t("globals_index_message_templates_templates_5_approved_by_description"),
+                placeholder: words(t("globals_index_message_templates_templates_5_approved_by_placeholder")),
               },
             },
           ],
@@ -1348,12 +1242,9 @@ export const MessageTemplates: GlobalConfig = {
           name: "neverIncludeClientIdentity",
           type: "checkbox",
           defaultValue: false,
-          label: { en: "Supplier-facing (strip client identity)", ar: "موجّه للمورّد (حذف هوية العميل)" },
+          label: t("globals_index_message_templates_templates_never_include_client_identity_label"),
           admin: {
-            description: {
-              en: "Hides customer and vessel names from the supplier.",
-              ar: "يخفي أسماء العملاء والسفن عن المورّد.",
-            },
+            description: t("globals_index_message_templates_templates_never_include_client_identity_description"),
           },
         },
       ],
@@ -1377,52 +1268,31 @@ const KIND_AR: Record<string, string> = {
 type Pair = { en: string; ar: string };
 const ABOUT: Record<string, { title?: Pair; about: Pair }> = {
   "Outlook mailbox": {
-    about: {
-      en: "Every email becomes or joins a case, with its attachments kept.",
-      ar: "كل بريد يصبح ملفًا أو ينضم إلى ملف، مع حفظ مرفقاته.",
-    },
+    about: t("globals_index_about_outlook_mailbox_about"),
   },
   "Gmail mailbox": {
-    about: {
-      en: "Every email becomes or joins a case, with its attachments kept.",
-      ar: "كل بريد يصبح ملفًا أو ينضم إلى ملف، مع حفظ مرفقاته.",
-    },
+    about: t("globals_index_about_gmail_mailbox_about"),
   },
   "Website form": {
-    title: { en: "Website quick-quote form", ar: "نموذج طلب عرض سريع على الموقع" },
-    about: {
-      en: "“Request a quick quote” creates a draft case and contact; AI reads the items.",
-      ar: "«اطلب عرضًا سريعًا» ينشئ مسودة ملف وجهة اتصال؛ ويقرأ الذكاء الاصطناعي الأصناف.",
-    },
+    title: t("globals_index_about_website_form_title"),
+    about: t("globals_index_about_website_form_about"),
   },
   WhatsApp: {
-    about: {
-      en: "Captains and agents message on WhatsApp: each message is logged on its case with a screenshot and who logged it.",
-      ar: "يراسل القباطنة والوكلاء عبر واتساب: تُسجَّل كل رسالة على ملفها مع لقطة شاشة واسم من سجّلها.",
-    },
+    about: t("globals_index_about_whats_app_about"),
   },
   "E-invoicing (tax authority)": {
-    title: { en: "Egyptian e-invoicing (ETA)", ar: "الفاتورة الإلكترونية المصرية (ETA)" },
-    about: {
-      en: "Invoices are signed and submitted to the tax authority; the UUID and status are stored on the invoice.",
-      ar: "تُوقَّع الفواتير وتُقدَّم إلى مصلحة الضرائب؛ ويُحفظ UUID والحالة على الفاتورة.",
-    },
+    title: t("globals_index_about_e_invoicing_tax_authority_title"),
+    about: t("globals_index_about_e_invoicing_tax_authority_about"),
   },
   "AI extraction": {
-    about: {
-      en: "Reads PDF, Excel, Word and photos into draft lines. Drafts only.",
-      ar: "يقرأ ملفات PDF وExcel وWord والصور إلى مسودات بنود. مسودات فقط.",
-    },
+    about: t("globals_index_about_ai_extraction_about"),
   },
   "Document storage": {
-    title: { en: "Documents", ar: "المستندات" },
-    about: { en: "Every file on its case, searchable.", ar: "كل ملف على ملفه، قابل للبحث." },
+    title: t("globals_index_about_document_storage_title"),
+    about: t("globals_index_about_document_storage_about"),
   },
   Odoo: {
-    about: {
-      en: "Odoo for the books, SaaSTEMLY for the way you work. Standard, supported Odoo holds contacts, sales and purchase orders, stock, invoices and accounting. The sourcing desk on top — inbox, comparison, approvals, automations — writes into it, so any Odoo partner can read your books.",
-      ar: "Odoo للدفاتر، وSaaSTEMLY لطريقة عملكم. يحتفظ Odoo القياسي المدعوم بجهات الاتصال وأوامر البيع والشراء والمخزون والفواتير والمحاسبة. ومكتب التوريد فوقه — الوارد والمقارنة والموافقات والأتمتة — يكتب فيه، فيستطيع أي شريك Odoo قراءة دفاتركم.",
-    },
+    about: t("globals_index_about_odoo_about"),
   },
 };
 
@@ -1456,51 +1326,54 @@ const connectionFields: Field[] = [
       {
         name: "kind",
         type: "select",
-        label: { en: "Kind", ar: "النوع" },
+        label: t("globals_index_connection_fields_0_kind_label"),
         required: true,
         admin: {
-          description: { en: "What this connection links to.", ar: "ما يرتبط به هذا الاتصال." },
-          placeholder: words({ en: "Pick a connection", ar: "اختر اتصالًا" }),
+          description: t("globals_index_connection_fields_0_kind_description"),
+          placeholder: words(t("globals_index_connection_fields_0_kind_placeholder")),
         },
         options: [
           ...choices(MAILBOXES, { "Outlook mailbox": "صندوق بريد Outlook", "Gmail mailbox": "صندوق بريد Gmail" }),
-          { value: "Website form", label: { en: "Website form", ar: "نموذج الموقع" } },
-          { value: "WhatsApp", label: { en: "WhatsApp", ar: "WhatsApp" } },
-          { value: "AI extraction", label: { en: "AI extraction", ar: "الاستخراج بالذكاء الاصطناعي" } },
+          { value: "Website form", label: t("globals_index_connection_fields_0_kind_options_website_form_label") },
+          { value: "WhatsApp", label: t("globals_index_connection_fields_0_kind_options_whats_app_label") },
+          { value: "AI extraction", label: t("globals_index_connection_fields_0_kind_options_ai_extraction_label") },
           {
             value: "E-invoicing (tax authority)",
-            label: { en: "E-invoicing (tax authority)", ar: "الفاتورة الإلكترونية (مصلحة الضرائب)" },
+            label: t("globals_index_connection_fields_0_kind_options_e_invoicing_tax_authority_label"),
           },
-          { value: "Document storage", label: { en: "Document storage", ar: "تخزين المستندات" } },
-          { value: "Odoo", label: { en: "Odoo", ar: "Odoo" } },
+          {
+            value: "Document storage",
+            label: t("globals_index_connection_fields_0_kind_options_document_storage_label"),
+          },
+          { value: "Odoo", label: t("globals_index_connection_fields_0_kind_options_odoo_label") },
         ],
       },
       {
         name: "account",
         type: "text",
-        label: { en: "Account", ar: "الحساب" },
+        label: t("globals_index_connection_fields_0_account_label"),
         admin: {
-          placeholder: { en: "e.g. sales@goldensea.example", ar: "مثال: sales@goldensea.example" },
-          description: { en: "The mailbox, number or account used.", ar: "صندوق البريد أو الرقم أو الحساب المستخدم." },
+          placeholder: t("globals_index_connection_fields_0_account_placeholder"),
+          description: t("globals_index_connection_fields_0_account_description"),
         },
       },
       {
         name: "status",
         type: "select",
-        label: { en: "Status", ar: "الحالة" },
+        label: t("globals_index_connection_fields_0_status_label"),
         options: [
-          { value: "Connected", label: { en: "Connected", ar: "متصل" } },
-          { value: "Token expired", label: { en: "Token expired", ar: "انتهى الرمز" } },
-          { value: "To connect", label: { en: "To connect", ar: "للربط" } },
-          { value: "Sandbox", label: { en: "Sandbox", ar: "بيئة تجريبية" } },
-          { value: "Staging", label: { en: "Staging", ar: "بيئة الاختبار" } },
-          { value: "Manual", label: { en: "Manual", ar: "يدوي" } },
-          { value: "Disabled", label: { en: "Disabled", ar: "معطّل" } },
+          { value: "Connected", label: t("globals_index_connection_fields_0_status_options_connected_label") },
+          { value: "Token expired", label: t("globals_index_connection_fields_0_status_options_token_expired_label") },
+          { value: "To connect", label: t("globals_index_connection_fields_0_status_options_to_connect_label") },
+          { value: "Sandbox", label: t("globals_index_connection_fields_0_status_options_sandbox_label") },
+          { value: "Staging", label: t("globals_index_connection_fields_0_status_options_staging_label") },
+          { value: "Manual", label: t("globals_index_connection_fields_0_status_options_manual_label") },
+          { value: "Disabled", label: t("globals_index_connection_fields_0_status_options_disabled_label") },
         ],
         defaultValue: "To connect",
         admin: {
-          description: { en: "Whether it works right now.", ar: "هل يعمل الآن." },
-          placeholder: words({ en: "Pick a status", ar: "اختر حالة" }),
+          description: t("globals_index_connection_fields_0_status_description"),
+          placeholder: words(t("globals_index_connection_fields_0_status_placeholder")),
         },
         custom: tones({
           Connected: "success",
@@ -1520,39 +1393,36 @@ const connectionFields: Field[] = [
       {
         name: "lastSyncAt",
         type: "date",
-        label: { en: "Last sync", ar: "آخر مزامنة" },
+        label: t("globals_index_connection_fields_1_last_sync_at_label"),
         admin: {
           date: { pickerAppearance: "dayAndTime" },
-          description: { en: "When it last fetched anything.", ar: "آخر مرة جلب فيها شيئًا." },
+          description: t("globals_index_connection_fields_1_last_sync_at_description"),
         },
       },
       {
         name: "pollEveryMinutes",
         type: "number",
-        label: { en: "Poll Every Minutes", ar: "الفحص كل (دقائق)" },
+        label: t("globals_index_connection_fields_1_poll_every_minutes_label"),
         min: 1,
         admin: {
-          description: { en: "How often it checks for new messages.", ar: "عدد مرات التحقق من الرسائل الجديدة." },
-          placeholder: { en: "e.g. 5", ar: "مثال: 5" },
+          description: t("globals_index_connection_fields_1_poll_every_minutes_description"),
+          placeholder: t("globals_index_connection_fields_1_poll_every_minutes_placeholder"),
         },
       },
       {
         name: "tokenExpiresAt",
         type: "date",
-        label: { en: "Token / certificate expires", ar: "انتهاء الرمز / الشهادة" },
-        admin: { description: { en: "Sign in again before this date.", ar: "سجّل الدخول مجددًا قبل هذا التاريخ." } },
+        label: t("globals_index_connection_fields_1_token_expires_at_label"),
+        admin: { description: t("globals_index_connection_fields_1_token_expires_at_description") },
         custom: { toneWhen: expiryTones },
       },
       fromRow(
         {
           name: "expiresInDays",
           type: "number",
-          label: { en: "Expires in", ar: "ينتهي خلال" },
+          label: t("globals_index_connection_fields_1_3_label"),
           admin: {
-            description: {
-              en: "Days left before the sign-in or certificate lapses.",
-              ar: "الأيام المتبقية قبل انتهاء تسجيل الدخول أو الشهادة.",
-            },
+            description: t("globals_index_connection_fields_1_3_description"),
           },
           custom: { ...formats.days(), toneWhen: expiryTones },
         },
@@ -1567,23 +1437,20 @@ const connectionFields: Field[] = [
       {
         name: "emailsImported",
         type: "number",
-        label: { en: "Emails Imported", ar: "الرسائل المستوردة" },
+        label: t("globals_index_connection_fields_2_emails_imported_label"),
         min: 0,
         admin: {
-          description: {
-            en: "Messages imported so far, history and live.",
-            ar: "الرسائل المستوردة حتى الآن، السابقة والحالية.",
-          },
-          placeholder: { en: "e.g. 1240", ar: "مثال: 1240" },
+          description: t("globals_index_connection_fields_2_emails_imported_description"),
+          placeholder: t("globals_index_connection_fields_2_emails_imported_placeholder"),
         },
       },
       {
         name: "modules",
         type: "text",
-        label: { en: "Modules", ar: "الوحدات" },
+        label: t("globals_index_connection_fields_2_modules_label"),
         admin: {
-          description: { en: "Odoo apps in use, comma-separated.", ar: "تطبيقات Odoo المستخدمة، مفصولة بفواصل." },
-          placeholder: { en: "e.g. Sales, Purchase, Accounting", ar: "مثال: Sales, Purchase, Accounting" },
+          description: t("globals_index_connection_fields_2_modules_description"),
+          placeholder: t("globals_index_connection_fields_2_modules_placeholder"),
         },
       },
     ],
@@ -1591,19 +1458,19 @@ const connectionFields: Field[] = [
   {
     name: "notes",
     type: "text",
-    label: { en: "Notes", ar: "ملاحظات" },
+    label: t("globals_index_connection_fields_notes_label"),
     localized: true,
     admin: {
-      description: { en: "Anything the team should know about it.", ar: "أي شيء يجب أن يعرفه الفريق عنه." },
-      placeholder: { en: "e.g. Renew the token each quarter.", ar: "مثال: جدّد الرمز كل ربع سنة." },
+      description: t("globals_index_connection_fields_notes_description"),
+      placeholder: t("globals_index_connection_fields_notes_placeholder"),
     },
   },
   fromRow(
     {
       name: "title",
       type: "text",
-      label: { en: "Connection", ar: "الاتصال" },
-      admin: { description: { en: "The connection's name on its card.", ar: "اسم الاتصال على بطاقته." } },
+      label: t("globals_index_connection_fields_4_label"),
+      admin: { description: t("globals_index_connection_fields_4_description") },
     },
     (row, req) => {
       const kind = kindOf(row);
@@ -1614,8 +1481,8 @@ const connectionFields: Field[] = [
     {
       name: "about",
       type: "text",
-      label: { en: "What it does", ar: "ما يفعله" },
-      admin: { description: { en: "What this connection does for the business.", ar: "ما يقدمه هذا الاتصال للعمل." } },
+      label: t("globals_index_connection_fields_5_label"),
+      admin: { description: t("globals_index_connection_fields_5_description") },
     },
     (row, req) => {
       const about = ABOUT[kindOf(row)]?.about;
@@ -1626,26 +1493,23 @@ const connectionFields: Field[] = [
     {
       name: "poll",
       type: "text",
-      label: { en: "Polled", ar: "تم الاستعلام" },
+      label: t("globals_index_connection_fields_6_label"),
       admin: {
-        description: { en: "How often it checks for new messages.", ar: "عدد مرات التحقق من الرسائل الجديدة." },
+        description: t("globals_index_connection_fields_6_description"),
       },
     },
     (row, req) =>
       typeof row.pollEveryMinutes === "number"
-        ? inLanguage(req, { en: `every ${row.pollEveryMinutes} min`, ar: `كل ${row.pollEveryMinutes} دقيقة` })
+        ? inLanguage(req, t("globals_index_connection_fields", { pollEveryMinutes: row.pollEveryMinutes }))
         : undefined,
   ),
   fromRow(
     {
       name: "received",
       type: "number",
-      label: { en: "Messages received", ar: "الرسائل المستلمة" },
+      label: t("globals_index_connection_fields_7_label"),
       admin: {
-        description: {
-          en: "Imported messages plus those in the inbox now.",
-          ar: "الرسائل المستوردة بالإضافة إلى ما في صندوق الوارد الآن.",
-        },
+        description: t("globals_index_connection_fields_7_description"),
       },
     },
     async (row, req) => {
@@ -1662,18 +1526,15 @@ const connectionFields: Field[] = [
 ];
 
 const reconnect = (kind: string, provider: string): CollectionAction => ({
-  label: words({ en: "Reconnect", ar: "إعادة الربط" }),
+  label: words(t("globals_index_reconnect_label")),
   main: true,
   when: { kind: { equals: kind }, status: { in: ["Token expired", "To connect"] } },
   roles: ["management", "operations", "office-admin"],
   call: { path: "/integrations/reconnect", body: { id: "$row.id" } },
   confirm: {
-    heading: words({ en: "Reconnect $row.account", ar: "إعادة ربط $row.account" }),
-    text: words({
-      en: `You'll sign in with the mailbox's ${provider} account (simulated in the demo). After sign-in, the emails that waited are imported once each — the idempotency check makes sure none is imported, acknowledged or turned into a case twice.`,
-      ar: `ستسجّل الدخول بحساب ${provider} الخاص بصندوق البريد (محاكاة في العرض التجريبي). بعد تسجيل الدخول، تُستورد الرسائل المنتظرة مرة واحدة لكل منها — ويضمن فحص عدم التكرار ألا تُستورد أي رسالة أو يُشعَر باستلامها أو تتحول إلى ملف مرتين.`,
-    }),
-    label: words({ en: "Sign in & reconnect", ar: "تسجيل الدخول وإعادة الربط" }),
+    heading: words(t("globals_index_reconnect_confirm_heading")),
+    text: words(t("globals_index_reconnect_confirm_text", { provider })),
+    label: words(t("globals_index_reconnect_confirm_label")),
   },
   reply: true,
 });
@@ -1702,30 +1563,30 @@ const connectionsWhere = (
 
 export const Integrations: GlobalConfig = {
   slug: "integrations",
-  label: { en: "Integrations", ar: "التكاملات" },
-  admin: { group: { en: "Configuration", ar: "الإعدادات" } },
+  label: t("globals_index_integrations_label"),
+  admin: { group: t("globals_index_integrations_group") },
   access: staffRead,
   fields: [
     {
       name: "connections",
       type: "array",
-      label: { en: "Connections", ar: "الاتصالات" },
-      labels: { singular: { en: "Connection", ar: "الاتصال" }, plural: { en: "Connections", ar: "الاتصالات" } },
+      label: t("globals_index_integrations_connections_label"),
+      labels: {
+        singular: t("globals_index_integrations_connections_labels_singular"),
+        plural: t("globals_index_integrations_connections_labels_plural"),
+      },
       admin: {
-        description: {
-          en: "Mailboxes, WhatsApp, e-invoicing and other links.",
-          ar: "صناديق البريد وواتساب والفاتورة الإلكترونية والروابط الأخرى.",
-        },
+        description: t("globals_index_integrations_connections_description"),
       },
       fields: connectionFields,
     },
-    connectionsWhere("mailboxes", { en: "Mailboxes", ar: "صناديق البريد" }, (c) => MAILBOXES.includes(kindOf(c)), [
+    connectionsWhere("mailboxes", t("globals_index_integrations_1"), (c) => MAILBOXES.includes(kindOf(c)), [
       reconnect("Outlook mailbox", "Microsoft 365"),
       reconnect("Gmail mailbox", "Google"),
     ]),
-    connectionsWhere("channels", { en: "Channels", ar: "القنوات" }, (c) => !MAILBOXES.includes(kindOf(c)), [
+    connectionsWhere("channels", t("globals_index_integrations_2"), (c) => !MAILBOXES.includes(kindOf(c)), [
       {
-        label: words({ en: "Exception queue", ar: "قائمة الاستثناءات" }),
+        label: words(t("globals_index_integrations_2_label")),
         when: { kind: { equals: "E-invoicing (tax authority)" } },
         href: "/automations",
       },
@@ -1733,12 +1594,9 @@ export const Integrations: GlobalConfig = {
     {
       name: "emailImport",
       type: "group",
-      label: { en: "Email history import", ar: "استيراد سجل البريد" },
+      label: t("globals_index_integrations_email_import_label"),
       admin: {
-        description: {
-          en: "A one-off job that turns past emails into cases.",
-          ar: "مهمة لمرة واحدة تحوّل الرسائل السابقة إلى ملفات.",
-        },
+        description: t("globals_index_integrations_email_import_description"),
       },
       fields: [
         {
@@ -1747,32 +1605,41 @@ export const Integrations: GlobalConfig = {
             {
               name: "days",
               type: "number",
-              label: { en: "Days", ar: "الأيام" },
+              label: t("globals_index_integrations_email_import_0_days_label"),
               min: 1,
               defaultValue: 90,
               admin: {
-                description: {
-                  en: "How far back to read the mailbox.",
-                  ar: "المدة التي يُقرأ صندوق البريد إلى الوراء خلالها.",
-                },
-                placeholder: { en: "e.g. 90", ar: "مثال: 90" },
+                description: t("globals_index_integrations_email_import_0_days_description"),
+                placeholder: t("globals_index_integrations_email_import_0_days_placeholder"),
               },
             },
             {
               name: "status",
               type: "select",
-              label: { en: "Status", ar: "الحالة" },
+              label: t("globals_index_integrations_email_import_0_status_label"),
               options: [
-                { value: "Not started", label: { en: "Not started", ar: "لم يبدأ" } },
-                { value: "Dry run ready", label: { en: "Dry run ready", ar: "التشغيل التجريبي جاهز" } },
-                { value: "Approved", label: { en: "Approved", ar: "معتمد" } },
-                { value: "Running", label: { en: "Running", ar: "قيد التشغيل" } },
-                { value: "Done", label: { en: "Done", ar: "تم" } },
+                {
+                  value: "Not started",
+                  label: t("globals_index_integrations_email_import_0_status_options_not_started_label"),
+                },
+                {
+                  value: "Dry run ready",
+                  label: t("globals_index_integrations_email_import_0_status_options_dry_run_ready_label"),
+                },
+                {
+                  value: "Approved",
+                  label: t("globals_index_integrations_email_import_0_status_options_approved_label"),
+                },
+                {
+                  value: "Running",
+                  label: t("globals_index_integrations_email_import_0_status_options_running_label"),
+                },
+                { value: "Done", label: t("globals_index_integrations_email_import_0_status_options_done_label") },
               ],
               defaultValue: "Not started",
               admin: {
-                description: { en: "Where the import job stands.", ar: "موقف مهمة الاستيراد." },
-                placeholder: words({ en: "Pick a status", ar: "اختر حالة" }),
+                description: t("globals_index_integrations_email_import_0_status_description"),
+                placeholder: words(t("globals_index_integrations_email_import_0_status_placeholder")),
               },
             },
           ],
@@ -1783,51 +1650,51 @@ export const Integrations: GlobalConfig = {
             {
               name: "scanned",
               type: "number",
-              label: { en: "Scanned", ar: "تم فحصه" },
+              label: t("globals_index_integrations_email_import_1_scanned_label"),
               min: 0,
               admin: {
-                description: { en: "Emails read in the dry run.", ar: "الرسائل المقروءة في التشغيل التجريبي." },
-                placeholder: { en: "e.g. 4200", ar: "مثال: 4200" },
+                description: t("globals_index_integrations_email_import_1_scanned_description"),
+                placeholder: t("globals_index_integrations_email_import_1_scanned_placeholder"),
               },
             },
             {
               name: "rfqThreads",
               type: "number",
-              label: { en: "Rfq Threads", ar: "محادثات طلبات العروض" },
+              label: t("globals_index_integrations_email_import_1_rfq_threads_label"),
               min: 0,
               admin: {
-                description: { en: "Threads that look like customer requests.", ar: "المحادثات التي تبدو طلبات عملاء." },
-                placeholder: { en: "e.g. 310", ar: "مثال: 310" },
+                description: t("globals_index_integrations_email_import_1_rfq_threads_description"),
+                placeholder: t("globals_index_integrations_email_import_1_rfq_threads_placeholder"),
               },
             },
             {
               name: "duplicates",
               type: "number",
-              label: { en: "Duplicates", ar: "المكررات" },
+              label: t("globals_index_integrations_email_import_1_duplicates_label"),
               min: 0,
               admin: {
-                description: { en: "Emails already in the system.", ar: "الرسائل الموجودة في النظام بالفعل." },
-                placeholder: { en: "e.g. 25", ar: "مثال: 25" },
+                description: t("globals_index_integrations_email_import_1_duplicates_description"),
+                placeholder: t("globals_index_integrations_email_import_1_duplicates_placeholder"),
               },
             },
             {
               name: "exceptions",
               type: "number",
-              label: { en: "Exceptions", ar: "الاستثناءات" },
+              label: t("globals_index_integrations_email_import_1_exceptions_label"),
               min: 0,
               admin: {
-                description: { en: "Emails that need a person to look.", ar: "الرسائل التي تحتاج أن ينظر فيها شخص." },
-                placeholder: { en: "e.g. 12", ar: "مثال: 12" },
+                description: t("globals_index_integrations_email_import_1_exceptions_description"),
+                placeholder: t("globals_index_integrations_email_import_1_exceptions_placeholder"),
               },
             },
             {
               name: "confidential",
               type: "number",
               min: 0,
-              label: { en: "Flagged confidential", ar: "معلَّمة سرية" },
+              label: t("globals_index_integrations_email_import_1_confidential_label"),
               admin: {
-                description: { en: "Emails held back as confidential.", ar: "الرسائل المحجوزة لسريتها." },
-                placeholder: { en: "e.g. 8", ar: "مثال: 8" },
+                description: t("globals_index_integrations_email_import_1_confidential_description"),
+                placeholder: t("globals_index_integrations_email_import_1_confidential_placeholder"),
               },
             },
           ],
@@ -1835,24 +1702,21 @@ export const Integrations: GlobalConfig = {
         {
           name: "approvedBy",
           type: "relationship",
-          label: { en: "Approved By", ar: "اعتمده" },
+          label: t("globals_index_integrations_email_import_approved_by_label"),
           relationTo: "users",
           access: { update: ({ req }) => req.user?.role === "management" },
           admin: {
-            description: { en: "Management signs off before the import runs.", ar: "تعتمد الإدارة قبل تشغيل الاستيراد." },
-            placeholder: words({ en: "Pick a person", ar: "اختر شخصًا" }),
+            description: t("globals_index_integrations_email_import_approved_by_description"),
+            placeholder: words(t("globals_index_integrations_email_import_approved_by_placeholder")),
           },
         },
         {
           name: "excludeConfidential",
           type: "checkbox",
-          label: { en: "Exclude Confidential", ar: "استبعاد السري" },
+          label: t("globals_index_integrations_email_import_exclude_confidential_label"),
           defaultValue: true,
           admin: {
-            description: {
-              en: "Leaves flagged confidential emails out of the import.",
-              ar: "يستبعد الرسائل المعلَّمة سرية من الاستيراد.",
-            },
+            description: t("globals_index_integrations_email_import_exclude_confidential_description"),
           },
         },
       ],
@@ -1860,13 +1724,13 @@ export const Integrations: GlobalConfig = {
     {
       name: "migration",
       type: "array",
-      label: { en: "Odoo migration", ar: "الترحيل من Odoo" },
-      labels: { singular: { en: "Part", ar: "جزء" }, plural: { en: "Parts", ar: "الأجزاء" } },
+      label: t("globals_index_integrations_migration_label"),
+      labels: {
+        singular: t("globals_index_integrations_migration_labels_singular"),
+        plural: t("globals_index_integrations_migration_labels_plural"),
+      },
       admin: {
-        description: {
-          en: "What moves from Odoo, how much has moved and how much is checked.",
-          ar: "ما يُنقل من Odoo، وكم نُقل، وكم تم التحقق منه.",
-        },
+        description: t("globals_index_integrations_migration_description"),
       },
       fields: [
         {
@@ -1875,21 +1739,21 @@ export const Integrations: GlobalConfig = {
             {
               name: "part",
               type: "text",
-              label: { en: "Part", ar: "الجزء" },
+              label: t("globals_index_integrations_migration_0_part_label"),
               localized: true,
               required: true,
               admin: {
-                description: { en: "What moves, in your words.", ar: "ما يُنقل، بكلماتكم." },
-                placeholder: { en: "e.g. Customers and contacts", ar: "مثال: العملاء وجهات الاتصال" },
+                description: t("globals_index_integrations_migration_0_part_description"),
+                placeholder: t("globals_index_integrations_migration_0_part_placeholder"),
               },
             },
             {
               name: "odooModel",
               type: "text",
-              label: { en: "Odoo model", ar: "نموذج Odoo" },
+              label: t("globals_index_integrations_migration_0_odoo_model_label"),
               admin: {
-                description: { en: "Where it lives in Odoo.", ar: "مكانه في Odoo." },
-                placeholder: { en: "e.g. res.partner", ar: "مثال: res.partner" },
+                description: t("globals_index_integrations_migration_0_odoo_model_description"),
+                placeholder: t("globals_index_integrations_migration_0_odoo_model_placeholder"),
               },
             },
           ],
@@ -1901,30 +1765,30 @@ export const Integrations: GlobalConfig = {
               name: "inOdoo",
               type: "number",
               min: 0,
-              label: { en: "In Odoo", ar: "في Odoo" },
+              label: t("globals_index_integrations_migration_1_in_odoo_label"),
               admin: {
-                description: { en: "Records counted in Odoo.", ar: "السجلات المعدودة في Odoo." },
-                placeholder: { en: "e.g. 412", ar: "مثال: 412" },
+                description: t("globals_index_integrations_migration_1_in_odoo_description"),
+                placeholder: t("globals_index_integrations_migration_1_in_odoo_placeholder"),
               },
             },
             {
               name: "moved",
               type: "number",
-              label: { en: "Moved", ar: "تم النقل" },
+              label: t("globals_index_integrations_migration_1_moved_label"),
               min: 0,
               admin: {
-                description: { en: "Records copied into the platform.", ar: "السجلات المنسوخة إلى المنصة." },
-                placeholder: { en: "e.g. 412", ar: "مثال: 412" },
+                description: t("globals_index_integrations_migration_1_moved_description"),
+                placeholder: t("globals_index_integrations_migration_1_moved_placeholder"),
               },
             },
             {
               name: "checked",
               type: "number",
-              label: { en: "Checked", ar: "تم الفحص" },
+              label: t("globals_index_integrations_migration_1_checked_label"),
               min: 0,
               admin: {
-                description: { en: "Records a person checked against Odoo.", ar: "السجلات التي طابقها شخص مع Odoo." },
-                placeholder: { en: "e.g. 380", ar: "مثال: 380" },
+                description: t("globals_index_integrations_migration_1_checked_description"),
+                placeholder: t("globals_index_integrations_migration_1_checked_placeholder"),
               },
             },
           ],
@@ -1932,31 +1796,28 @@ export const Integrations: GlobalConfig = {
         {
           name: "status",
           type: "select",
-          label: { en: "Status", ar: "الحالة" },
+          label: t("globals_index_integrations_migration_status_label"),
           defaultValue: "Not started",
           options: [
-            { value: "Not started", label: { en: "Not started", ar: "لم يبدأ" } },
-            { value: "Moving", label: { en: "Moving", ar: "قيد النقل" } },
-            { value: "Checking", label: { en: "Checking", ar: "قيد التحقق" } },
-            { value: "Done", label: { en: "Done", ar: "تم" } },
+            { value: "Not started", label: t("globals_index_integrations_migration_status_options_not_started_label") },
+            { value: "Moving", label: t("globals_index_integrations_migration_status_options_moving_label") },
+            { value: "Checking", label: t("globals_index_integrations_migration_status_options_checking_label") },
+            { value: "Done", label: t("globals_index_integrations_migration_status_options_done_label") },
           ],
           custom: tones({ "Not started": "neutral", Moving: "info", Checking: "warning", Done: "success" }),
           admin: {
-            description: {
-              en: "Done once every record is moved and checked.",
-              ar: "يكتمل بعد نقل كل سجل والتحقق منه.",
-            },
-            placeholder: words({ en: "Pick a status", ar: "اختر حالة" }),
+            description: t("globals_index_integrations_migration_status_description"),
+            placeholder: words(t("globals_index_integrations_migration_status_placeholder")),
           },
         },
         {
           name: "note",
           type: "text",
-          label: { en: "Note", ar: "ملاحظة" },
+          label: t("globals_index_integrations_migration_note_label"),
           localized: true,
           admin: {
-            description: { en: "What's left or what was found.", ar: "ما تبقى أو ما وُجد." },
-            placeholder: { en: "e.g. 36 vessels without an IMO number", ar: "مثال: 36 سفينة بلا رقم IMO" },
+            description: t("globals_index_integrations_migration_note_description"),
+            placeholder: t("globals_index_integrations_migration_note_placeholder"),
           },
         },
       ],
@@ -1964,9 +1825,9 @@ export const Integrations: GlobalConfig = {
     {
       name: "backups",
       type: "group",
-      label: { en: "Backups, staging and export", ar: "النسخ الاحتياطي وبيئة الاختبار والتصدير" },
+      label: t("globals_index_integrations_backups_label"),
       admin: {
-        description: { en: "How data is copied, restored and tested.", ar: "كيف تُنسخ البيانات وتُستعاد وتُختبر." },
+        description: t("globals_index_integrations_backups_description"),
       },
       fields: [
         {
@@ -1975,33 +1836,33 @@ export const Integrations: GlobalConfig = {
             {
               name: "schedule",
               type: "text",
-              label: { en: "Schedule", ar: "الجدول" },
+              label: t("globals_index_integrations_backups_0_schedule_label"),
               defaultValue: "Daily 02:00 Cairo",
               admin: {
-                description: { en: "When backups run.", ar: "مواعيد النسخ الاحتياطي." },
-                placeholder: { en: "e.g. Daily 02:00 Cairo", ar: "مثال: يوميًا 02:00 بتوقيت القاهرة" },
+                description: t("globals_index_integrations_backups_0_schedule_description"),
+                placeholder: t("globals_index_integrations_backups_0_schedule_placeholder"),
               },
             },
             {
               name: "locations",
               type: "number",
-              label: { en: "Locations", ar: "المواقع" },
+              label: t("globals_index_integrations_backups_0_locations_label"),
               min: 1,
               defaultValue: 3,
               admin: {
-                description: { en: "How many places each backup is stored.", ar: "عدد الأماكن التي تُحفظ فيها كل نسخة." },
-                placeholder: { en: "e.g. 3", ar: "مثال: 3" },
+                description: t("globals_index_integrations_backups_0_locations_description"),
+                placeholder: t("globals_index_integrations_backups_0_locations_placeholder"),
               },
             },
             {
               name: "retentionDays",
               type: "number",
-              label: { en: "Retention Days", ar: "مدة الاحتفاظ (أيام)" },
+              label: t("globals_index_integrations_backups_0_retention_days_label"),
               min: 1,
               defaultValue: 30,
               admin: {
-                description: { en: "How long old backups are kept.", ar: "مدة الاحتفاظ بالنسخ القديمة." },
-                placeholder: { en: "e.g. 30", ar: "مثال: 30" },
+                description: t("globals_index_integrations_backups_0_retention_days_description"),
+                placeholder: t("globals_index_integrations_backups_0_retention_days_placeholder"),
               },
             },
           ],
@@ -2012,33 +1873,27 @@ export const Integrations: GlobalConfig = {
             {
               name: "lastBackupAt",
               type: "date",
-              label: { en: "Last Backup At", ar: "آخر نسخة احتياطية" },
+              label: t("globals_index_integrations_backups_1_last_backup_at_label"),
               admin: {
                 date: { pickerAppearance: "dayAndTime" },
-                description: { en: "When the latest backup finished.", ar: "وقت انتهاء آخر نسخة احتياطية." },
+                description: t("globals_index_integrations_backups_1_last_backup_at_description"),
               },
             },
             {
               name: "restoreTestedAt",
               type: "date",
-              label: { en: "Restore Tested At", ar: "تاريخ اختبار الاستعادة" },
+              label: t("globals_index_integrations_backups_1_restore_tested_at_label"),
               admin: {
-                description: {
-                  en: "When a backup was last restored to prove it works.",
-                  ar: "آخر مرة استُعيدت فيها نسخة لإثبات عملها.",
-                },
+                description: t("globals_index_integrations_backups_1_restore_tested_at_description"),
               },
             },
             {
               name: "stagingRefreshedAt",
               type: "date",
-              label: { en: "Staging copy refreshed", ar: "تحديث نسخة الاختبار" },
+              label: t("globals_index_integrations_backups_1_staging_refreshed_at_label"),
               admin: {
                 date: { pickerAppearance: "dayAndTime" },
-                description: {
-                  en: "When the practice copy was last refreshed.",
-                  ar: "آخر مرة حُدّثت فيها نسخة التدريب.",
-                },
+                description: t("globals_index_integrations_backups_1_staging_refreshed_at_description"),
               },
             },
           ],
@@ -2062,22 +1917,25 @@ const cairoText = (v: unknown, req?: { locale?: unknown }) =>
 
 export const OnCallRoster: GlobalConfig = {
   slug: "on-call-roster",
-  label: { en: "On-call roster", ar: "جدول المناوبة" },
-  admin: { group: { en: "Configuration", ar: "الإعدادات" } },
+  label: t("globals_index_on_call_roster_label"),
+  admin: { group: t("globals_index_on_call_roster_group") },
   access: { read: loggedIn, update: ({ req }) => ["management", "office-admin"].includes(String(req.user?.role)) },
   fields: [
     {
       name: "shifts",
       type: "array",
-      label: { en: "Shifts", ar: "المناوبات" },
-      labels: { singular: { en: "Shift", ar: "مناوبة" }, plural: { en: "Shifts", ar: "المناوبات" } },
+      label: t("globals_index_on_call_roster_shifts_label"),
+      labels: {
+        singular: t("globals_index_on_call_roster_shifts_labels_singular"),
+        plural: t("globals_index_on_call_roster_shifts_labels_plural"),
+      },
       admin: {
-        description: { en: "Who covers after-hours requests, and when.", ar: "من يغطي الطلبات بعد الدوام، ومتى." },
+        description: t("globals_index_on_call_roster_shifts_description"),
       },
       custom: {
         actions: [
           {
-            label: words({ en: "Edit", ar: "تعديل" }),
+            label: words(t("globals_index_on_call_roster_shifts_custom_actions_label")),
             roles: ["management", "office-admin"],
             call: { path: "/roles/roster", body: { id: "$row.id" } },
             fields: [
@@ -2085,7 +1943,7 @@ export const OnCallRoster: GlobalConfig = {
                 type: "relationship",
                 relationTo: "users",
                 name: "user",
-                label: words({ en: "On duty", ar: "المناوب" }),
+                label: words(t("globals_index_on_call_roster_shifts_custom_actions_user_label")),
                 required: true,
                 defaultValue: "$row.user.id",
               },
@@ -2093,11 +1951,11 @@ export const OnCallRoster: GlobalConfig = {
                 type: "relationship",
                 relationTo: "users",
                 name: "backup",
-                label: words({ en: "Backup", ar: "الاحتياطي" }),
+                label: words(t("globals_index_on_call_roster_shifts_custom_actions_backup_label")),
                 defaultValue: "$row.backup.id",
               },
             ],
-            done: words({ en: "Roster saved", ar: "حُفظ جدول المناوبة" }),
+            done: words(t("globals_index_on_call_roster_shifts_custom_actions_done")),
           },
         ] satisfies CollectionAction[],
       },
@@ -2108,21 +1966,21 @@ export const OnCallRoster: GlobalConfig = {
             {
               name: "from",
               type: "date",
-              label: { en: "From", ar: "من" },
+              label: t("globals_index_on_call_roster_shifts_0_from_label"),
               required: true,
               admin: {
                 date: { pickerAppearance: "dayAndTime" },
-                description: { en: "When the shift starts.", ar: "وقت بدء المناوبة." },
+                description: t("globals_index_on_call_roster_shifts_0_from_description"),
               },
             },
             {
               name: "to",
               type: "date",
-              label: { en: "To", ar: "إلى" },
+              label: t("globals_index_on_call_roster_shifts_0_to_label"),
               required: true,
               admin: {
                 date: { pickerAppearance: "dayAndTime" },
-                description: { en: "When the shift ends.", ar: "وقت انتهاء المناوبة." },
+                description: t("globals_index_on_call_roster_shifts_0_to_description"),
               },
             },
             {
@@ -2130,26 +1988,20 @@ export const OnCallRoster: GlobalConfig = {
               type: "relationship",
               relationTo: "users",
               required: true,
-              label: { en: "On duty", ar: "المناوب" },
+              label: t("globals_index_on_call_roster_shifts_0_user_label"),
               admin: {
-                description: {
-                  en: "Takes after-hours calls for this shift.",
-                  ar: "يتلقى اتصالات ما بعد الدوام في هذه المناوبة.",
-                },
-                placeholder: words({ en: "Pick a person", ar: "اختر شخصًا" }),
+                description: t("globals_index_on_call_roster_shifts_0_user_description"),
+                placeholder: words(t("globals_index_on_call_roster_shifts_0_user_placeholder")),
               },
             },
             {
               name: "backup",
               type: "relationship",
-              label: { en: "Backup", ar: "البديل" },
+              label: t("globals_index_on_call_roster_shifts_0_backup_label"),
               relationTo: "users",
               admin: {
-                description: {
-                  en: "Steps in if the first person does not answer.",
-                  ar: "يتدخل إذا لم يرد الشخص الأول.",
-                },
-                placeholder: words({ en: "Pick a person", ar: "اختر شخصًا" }),
+                description: t("globals_index_on_call_roster_shifts_0_backup_description"),
+                placeholder: words(t("globals_index_on_call_roster_shifts_0_backup_placeholder")),
               },
             },
           ],
@@ -2158,8 +2010,8 @@ export const OnCallRoster: GlobalConfig = {
           {
             name: "now",
             type: "checkbox",
-            label: { en: "On now", ar: "مناوب الآن" },
-            admin: { description: { en: "Ticked while this shift is running.", ar: "محدد طوال سير هذه المناوبة." } },
+            label: t("globals_index_on_call_roster_shifts_1_label"),
+            admin: { description: t("globals_index_on_call_roster_shifts_1_description") },
           },
           ({ from, to }) => new Date(String(from)) <= TODAY && TODAY < new Date(String(to)),
         ),
@@ -2167,8 +2019,8 @@ export const OnCallRoster: GlobalConfig = {
           {
             name: "shift",
             type: "text",
-            label: { en: "Shift (Cairo)", ar: "المناوبة (القاهرة)" },
-            admin: { description: { en: "The shift in Cairo time.", ar: "المناوبة بتوقيت القاهرة." } },
+            label: t("globals_index_on_call_roster_shifts_2_label"),
+            admin: { description: t("globals_index_on_call_roster_shifts_2_description") },
             custom: { toneWhen: [{ when: { now: { equals: true } }, tone: "primary" }] },
           },
           ({ from, to }, req) => `${cairoText(from, req)} → ${cairoText(to, req)}`,
@@ -2178,32 +2030,29 @@ export const OnCallRoster: GlobalConfig = {
     {
       name: "escalateAfterMinutes",
       type: "number",
-      label: { en: "Escalate After Minutes", ar: "التصعيد بعد (دقائق)" },
+      label: t("globals_index_on_call_roster_escalate_after_minutes_label"),
       min: 1,
       defaultValue: 15,
       admin: {
-        description: {
-          en: "Minutes before an unanswered request goes to the backup.",
-          ar: "الدقائق قبل تحويل الطلب غير المُجاب إلى الاحتياطي.",
-        },
-        placeholder: { en: "e.g. 15", ar: "مثال: 15" },
+        description: t("globals_index_on_call_roster_escalate_after_minutes_description"),
+        placeholder: t("globals_index_on_call_roster_escalate_after_minutes_placeholder"),
       },
     },
     {
       name: "seniorContacts",
       type: "array",
-      label: { en: "Senior Contacts", ar: "جهات الاتصال العليا" },
-      admin: { description: { en: "People alerted when nobody answers.", ar: "الأشخاص المنبَّهون عندما لا يرد أحد." } },
+      label: t("globals_index_on_call_roster_senior_contacts_label"),
+      admin: { description: t("globals_index_on_call_roster_senior_contacts_description") },
       fields: [
         {
           name: "user",
           type: "relationship",
-          label: { en: "User", ar: "المستخدم" },
+          label: t("globals_index_on_call_roster_senior_contacts_user_label"),
           relationTo: "users",
           required: true,
           admin: {
-            description: { en: "A senior person to alert.", ar: "شخص أقدم يُنبَّه." },
-            placeholder: words({ en: "Pick a person", ar: "اختر شخصًا" }),
+            description: t("globals_index_on_call_roster_senior_contacts_user_description"),
+            placeholder: words(t("globals_index_on_call_roster_senior_contacts_user_placeholder")),
           },
         },
       ],
@@ -2222,20 +2071,20 @@ export const USAGE_SOURCES = [
 
 export const ServiceUsage: GlobalConfig = {
   slug: "service-usage",
-  label: { en: "Service usage", ar: "استخدام الخدمة" },
-  admin: { group: { en: "Configuration", ar: "الإعدادات" } },
+  label: t("globals_index_service_usage_label"),
+  admin: { group: t("globals_index_service_usage_group") },
   access: staffRead,
   fields: [
     {
       name: "plan",
       type: "array",
-      label: { en: "Full-use plan", ar: "خطة الاستخدام الكامل" },
-      labels: { singular: { en: "Measure", ar: "مقياس" }, plural: { en: "Measures", ar: "المقاييس" } },
+      label: t("globals_index_service_usage_plan_label"),
+      labels: {
+        singular: t("globals_index_service_usage_plan_labels_singular"),
+        plural: t("globals_index_service_usage_plan_labels_plural"),
+      },
       admin: {
-        description: {
-          en: "Each measure of the service and how much of it a month at full use means.",
-          ar: "كل مقياس للخدمة وما يعنيه الاستخدام الكامل منه شهريًا.",
-        },
+        description: t("globals_index_service_usage_plan_description"),
       },
       fields: [
         {
@@ -2244,28 +2093,34 @@ export const ServiceUsage: GlobalConfig = {
             {
               name: "line",
               type: "select",
-              label: { en: "Line", ar: "البند" },
+              label: t("globals_index_service_usage_plan_0_line_label"),
               required: true,
               options: [
-                { value: "AI usage", label: { en: "AI usage", ar: "استخدام الذكاء الاصطناعي" } },
-                { value: "Hosting", label: { en: "Hosting", ar: "الاستضافة" } },
-                { value: "Support & care", label: { en: "Support & care", ar: "الدعم والرعاية" } },
-                { value: "Continuous improvement", label: { en: "Continuous improvement", ar: "التحسين المستمر" } },
+                { value: "AI usage", label: t("globals_index_service_usage_plan_0_line_options_ai_usage_label") },
+                { value: "Hosting", label: t("globals_index_service_usage_plan_0_line_options_hosting_label") },
+                {
+                  value: "Support & care",
+                  label: t("globals_index_service_usage_plan_0_line_options_support_care_label"),
+                },
+                {
+                  value: "Continuous improvement",
+                  label: t("globals_index_service_usage_plan_0_line_options_continuous_improvement_label"),
+                },
               ],
               admin: {
-                description: { en: "Which line of the service it counts.", ar: "بند الخدمة الذي يحسبه." },
-                placeholder: words({ en: "Pick a line", ar: "اختر بندًا" }),
+                description: t("globals_index_service_usage_plan_0_line_description"),
+                placeholder: words(t("globals_index_service_usage_plan_0_line_placeholder")),
               },
             },
             {
               name: "measure",
               type: "text",
-              label: { en: "Measure", ar: "المقياس" },
+              label: t("globals_index_service_usage_plan_0_measure_label"),
               localized: true,
               required: true,
               admin: {
-                description: { en: "What is counted, in plain words.", ar: "ما يُحسب، بكلمات بسيطة." },
-                placeholder: { en: "e.g. Documents read", ar: "مثال: المستندات المقروءة" },
+                description: t("globals_index_service_usage_plan_0_measure_description"),
+                placeholder: t("globals_index_service_usage_plan_0_measure_placeholder"),
               },
             },
           ],
@@ -2276,7 +2131,7 @@ export const ServiceUsage: GlobalConfig = {
             {
               name: "source",
               type: "select",
-              label: { en: "Source", ar: "المصدر" },
+              label: t("globals_index_service_usage_plan_1_source_label"),
               required: true,
               options: choices(USAGE_SOURCES, {
                 "AI log: reading": "سجل الذكاء الاصطناعي: القراءة",
@@ -2287,8 +2142,8 @@ export const ServiceUsage: GlobalConfig = {
                 "Change requests": "طلبات التغيير",
               }),
               admin: {
-                description: { en: "Where the platform counts it.", ar: "أين تحسبه المنصة." },
-                placeholder: words({ en: "Pick a source", ar: "اختر مصدرًا" }),
+                description: t("globals_index_service_usage_plan_1_source_description"),
+                placeholder: words(t("globals_index_service_usage_plan_1_source_placeholder")),
               },
             },
             {
@@ -2296,13 +2151,10 @@ export const ServiceUsage: GlobalConfig = {
               type: "number",
               min: 0,
               required: true,
-              label: { en: "Full use a month", ar: "الاستخدام الكامل شهريًا" },
+              label: t("globals_index_service_usage_plan_1_full_use_label"),
               admin: {
-                description: {
-                  en: "How much of it a month at full use means.",
-                  ar: "ما يعنيه الاستخدام الكامل منه شهريًا.",
-                },
-                placeholder: { en: "e.g. 1500", ar: "مثال: 1500" },
+                description: t("globals_index_service_usage_plan_1_full_use_description"),
+                placeholder: t("globals_index_service_usage_plan_1_full_use_placeholder"),
               },
             },
             {
@@ -2310,13 +2162,10 @@ export const ServiceUsage: GlobalConfig = {
               type: "number",
               min: 0,
               defaultValue: 0,
-              label: { en: "Counted earlier this month", ar: "المحسوب سابقًا هذا الشهر" },
+              label: t("globals_index_service_usage_plan_1_earlier_label"),
               admin: {
-                description: {
-                  en: "Counted this month before the records kept here.",
-                  ar: "المحسوب هذا الشهر قبل السجلات المحفوظة هنا.",
-                },
-                placeholder: { en: "e.g. 260", ar: "مثال: 260" },
+                description: t("globals_index_service_usage_plan_1_earlier_description"),
+                placeholder: t("globals_index_service_usage_plan_1_earlier_placeholder"),
               },
             },
           ],
@@ -2326,13 +2175,13 @@ export const ServiceUsage: GlobalConfig = {
     {
       name: "support",
       type: "array",
-      label: { en: "Support log", ar: "سجل الدعم" },
-      labels: { singular: { en: "Visit", ar: "زيارة" }, plural: { en: "Visits", ar: "الزيارات" } },
+      label: t("globals_index_service_usage_support_label"),
+      labels: {
+        singular: t("globals_index_service_usage_support_labels_singular"),
+        plural: t("globals_index_service_usage_support_labels_plural"),
+      },
       admin: {
-        description: {
-          en: "Each piece of support work, with the time it took.",
-          ar: "كل عمل دعم، مع الوقت الذي استغرقه.",
-        },
+        description: t("globals_index_service_usage_support_description"),
       },
       fields: [
         {
@@ -2341,32 +2190,35 @@ export const ServiceUsage: GlobalConfig = {
             {
               name: "date",
               type: "date",
-              label: { en: "Date", ar: "التاريخ" },
+              label: t("globals_index_service_usage_support_0_date_label"),
               required: true,
-              admin: { description: { en: "When it was done.", ar: "وقت إنجازه." } },
+              admin: { description: t("globals_index_service_usage_support_0_date_description") },
             },
             {
               name: "hours",
               type: "number",
-              label: { en: "Hours", ar: "الساعات" },
+              label: t("globals_index_service_usage_support_0_hours_label"),
               min: 0,
               required: true,
               admin: {
                 step: 0.5,
-                description: { en: "Time it took, in hours.", ar: "الوقت المستغرق، بالساعات." },
-                placeholder: { en: "e.g. 1.5", ar: "مثال: 1.5" },
+                description: t("globals_index_service_usage_support_0_hours_description"),
+                placeholder: t("globals_index_service_usage_support_0_hours_placeholder"),
               },
             },
             {
               name: "kind",
               type: "select",
-              label: { en: "Kind", ar: "النوع" },
+              label: t("globals_index_service_usage_support_0_kind_label"),
               options: [
-                { value: "Fix", label: { en: "Fix", ar: "إصلاح" } },
-                { value: "Update", label: { en: "Update", ar: "تحديث" } },
-                { value: "Security patch", label: { en: "Security patch", ar: "تصحيح أمني" } },
-                { value: "Question", label: { en: "Question", ar: "سؤال" } },
-                { value: "Training", label: { en: "Training", ar: "تدريب" } },
+                { value: "Fix", label: t("globals_index_service_usage_support_0_kind_options_fix_label") },
+                { value: "Update", label: t("globals_index_service_usage_support_0_kind_options_update_label") },
+                {
+                  value: "Security patch",
+                  label: t("globals_index_service_usage_support_0_kind_options_security_patch_label"),
+                },
+                { value: "Question", label: t("globals_index_service_usage_support_0_kind_options_question_label") },
+                { value: "Training", label: t("globals_index_service_usage_support_0_kind_options_training_label") },
               ],
               custom: tones({
                 Fix: "warning",
@@ -2376,8 +2228,8 @@ export const ServiceUsage: GlobalConfig = {
                 Training: "success",
               }),
               admin: {
-                description: { en: "What sort of work it was.", ar: "نوع العمل." },
-                placeholder: words({ en: "Pick a kind", ar: "اختر نوعًا" }),
+                description: t("globals_index_service_usage_support_0_kind_description"),
+                placeholder: words(t("globals_index_service_usage_support_0_kind_placeholder")),
               },
             },
           ],
@@ -2385,12 +2237,12 @@ export const ServiceUsage: GlobalConfig = {
         {
           name: "topic",
           type: "text",
-          label: { en: "Topic", ar: "الموضوع" },
+          label: t("globals_index_service_usage_support_topic_label"),
           localized: true,
           required: true,
           admin: {
-            description: { en: "What was done, in one line.", ar: "ما أُنجز، في سطر واحد." },
-            placeholder: { en: "e.g. Mailbox rule for purchasing@", ar: "مثال: قاعدة بريد لـ purchasing@" },
+            description: t("globals_index_service_usage_support_topic_description"),
+            placeholder: t("globals_index_service_usage_support_topic_placeholder"),
           },
         },
       ],
@@ -2398,13 +2250,13 @@ export const ServiceUsage: GlobalConfig = {
     {
       name: "changes",
       type: "array",
-      label: { en: "Change requests", ar: "طلبات التغيير" },
-      labels: { singular: { en: "Request", ar: "طلب" }, plural: { en: "Requests", ar: "الطلبات" } },
+      label: t("globals_index_service_usage_changes_label"),
+      labels: {
+        singular: t("globals_index_service_usage_changes_labels_singular"),
+        plural: t("globals_index_service_usage_changes_labels_plural"),
+      },
       admin: {
-        description: {
-          en: "Small changes and new automations you asked for.",
-          ar: "تغييرات صغيرة وأتمتة جديدة طلبتموها.",
-        },
+        description: t("globals_index_service_usage_changes_description"),
       },
       fields: [
         {
@@ -2413,31 +2265,40 @@ export const ServiceUsage: GlobalConfig = {
             {
               name: "requestedAt",
               type: "date",
-              label: { en: "Requested At", ar: "تاريخ الطلب" },
+              label: t("globals_index_service_usage_changes_0_requested_at_label"),
               required: true,
-              admin: { description: { en: "When it was asked for.", ar: "وقت طلبه." } },
+              admin: { description: t("globals_index_service_usage_changes_0_requested_at_description") },
             },
             {
               name: "requestedBy",
               type: "relationship",
-              label: { en: "Requested By", ar: "طلبه" },
+              label: t("globals_index_service_usage_changes_0_requested_by_label"),
               relationTo: "users",
               admin: {
-                description: { en: "Who asked for it.", ar: "من طلبه." },
-                placeholder: words({ en: "Search users", ar: "ابحث في المستخدمين" }),
+                description: t("globals_index_service_usage_changes_0_requested_by_description"),
+                placeholder: words(t("globals_index_service_usage_changes_0_requested_by_placeholder")),
               },
             },
             {
               name: "status",
               type: "select",
-              label: { en: "Status", ar: "الحالة" },
+              label: t("globals_index_service_usage_changes_0_status_label"),
               defaultValue: "Requested",
               options: [
-                { value: "Requested", label: { en: "Requested", ar: "مطلوب" } },
-                { value: "Estimated", label: { en: "Estimated", ar: "مُقدَّر" } },
-                { value: "Approved", label: { en: "Approved", ar: "معتمد" } },
-                { value: "In progress", label: { en: "In progress", ar: "قيد التنفيذ" } },
-                { value: "Done", label: { en: "Done", ar: "تم" } },
+                {
+                  value: "Requested",
+                  label: t("globals_index_service_usage_changes_0_status_options_requested_label"),
+                },
+                {
+                  value: "Estimated",
+                  label: t("globals_index_service_usage_changes_0_status_options_estimated_label"),
+                },
+                { value: "Approved", label: t("globals_index_service_usage_changes_0_status_options_approved_label") },
+                {
+                  value: "In progress",
+                  label: t("globals_index_service_usage_changes_0_status_options_in_progress_label"),
+                },
+                { value: "Done", label: t("globals_index_service_usage_changes_0_status_options_done_label") },
               ],
               custom: tones({
                 Requested: "neutral",
@@ -2447,11 +2308,8 @@ export const ServiceUsage: GlobalConfig = {
                 Done: "success",
               }),
               admin: {
-                description: {
-                  en: "Estimated and approved before any work starts.",
-                  ar: "يُقدَّر ويُعتمد قبل بدء أي عمل.",
-                },
-                placeholder: words({ en: "Pick a status", ar: "اختر حالة" }),
+                description: t("globals_index_service_usage_changes_0_status_description"),
+                placeholder: words(t("globals_index_service_usage_changes_0_status_placeholder")),
               },
             },
           ],
@@ -2459,15 +2317,12 @@ export const ServiceUsage: GlobalConfig = {
         {
           name: "title",
           type: "text",
-          label: { en: "Title", ar: "العنوان" },
+          label: t("globals_index_service_usage_changes_title_label"),
           localized: true,
           required: true,
           admin: {
-            description: { en: "The change, in one line.", ar: "التغيير، في سطر واحد." },
-            placeholder: {
-              en: "e.g. Weekly supplier scorecard by email",
-              ar: "مثال: بطاقة أداء أسبوعية للموردين بالبريد",
-            },
+            description: t("globals_index_service_usage_changes_title_description"),
+            placeholder: t("globals_index_service_usage_changes_title_placeholder"),
           },
         },
       ],

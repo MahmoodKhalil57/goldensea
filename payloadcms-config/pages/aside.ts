@@ -12,7 +12,7 @@ import {
 } from "../queries/aside.ts";
 import { mine } from "../queries/cases.ts";
 import { openTasks, toTriage } from "../queries/work.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { AWAITING_REPLY_STATUSES } from "../collections/shared.ts";
 
 const forRole =

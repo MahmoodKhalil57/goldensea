@@ -1,6 +1,6 @@
 import { LIVE, mine, type Where } from "./cases.ts";
 import { FINAL_APPROVAL } from "../collections/commercial.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 export type Counter = { label: string; collection: string; where: Where; note: string; tone?: "warning" };
 

@@ -1,7 +1,7 @@
 import type { Tone } from "saastemlycrm-design-system/contracts";
-import { m } from "../payloadcms-config/i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
-import { getLocale } from "../payloadcms-config/i18n/paraglide/runtime.js";
+import { getLocale } from "#i18n/runtime.js";
 
 export const numberLocale = () => (getLocale() === "ar" ? "ar-u-nu-latn" : "en-US");
 export const dateLocale = () => (getLocale() === "ar" ? "ar-u-nu-latn" : "en-GB");

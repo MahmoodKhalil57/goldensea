@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.ts";
 import type { Access, CollectionConfig, Field, PayloadRequest } from "payload";
 import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastemlycrm-design-system/env";
 import {
@@ -96,9 +97,9 @@ export const UNIT_OPTIONS = choices(UNITS, {
 });
 
 export const CASE_TYPES = [
-  { label: { en: "Stores / provisions RFQ", ar: "طلب عرض مستلزمات / مؤن" }, value: "rfq" },
-  { label: { en: "Spare-parts clearance", ar: "تخليص قطع غيار" }, value: "service" },
-  { label: { en: "Held stores", ar: "مستلزمات محتجزة" }, value: "held" },
+  { label: t("collections_shared_case_types_rfq_label"), value: "rfq" },
+  { label: t("collections_shared_case_types_service_label"), value: "service" },
+  { label: t("collections_shared_case_types_held_label"), value: "held" },
 ];
 
 export const SUPPLIER_RFQ_STATUSES = [
@@ -305,22 +306,19 @@ export const money = (name: string, label?: Words, extra: Partial<Field> = {}, w
         label: label ?? name,
         min: 0,
         admin: {
-          description: words.hint ?? {
-            en: "The amount, before VAT; its currency is beside it.",
-            ar: "المبلغ قبل ضريبة القيمة المضافة؛ وعملته بجانبه.",
-          },
-          placeholder: words.placeholder ?? { en: "e.g. 12,500", ar: "مثال: 12,500" },
+          description: words.hint ?? t("collections_shared_money_0_description"),
+          placeholder: words.placeholder ?? t("collections_shared_money_0_placeholder"),
         },
       },
       {
         name: `${name}Currency`,
         type: "select",
-        label: { en: "Currency", ar: "العملة" },
+        label: t("collections_shared_money_1_label"),
         options: CURRENCIES,
         defaultValue: "EGP",
         admin: {
-          description: { en: "The currency the amount is in.", ar: "العملة التي بها المبلغ." },
-          placeholder: { en: "EGP", ar: "EGP" },
+          description: t("collections_shared_money_1_description"),
+          placeholder: t("collections_shared_money_1_placeholder"),
         },
       },
     ],
@@ -329,7 +327,7 @@ export const money = (name: string, label?: Words, extra: Partial<Field> = {}, w
 
 export const evidence = (
   name = "evidence",
-  label: Words = { en: "Evidence", ar: "الإثبات" },
+  label: Words = t("collections_shared_evidence"),
   words: FieldWords = {},
 ): Field => ({
   name,
@@ -337,23 +335,20 @@ export const evidence = (
   relationTo: "media",
   label,
   admin: {
-    description: words.hint ?? {
-      en: "A photo, scan or PDF that backs this up.",
-      ar: "صورة أو مسح ضوئي أو ملف PDF يثبت ذلك.",
-    },
+    description: words.hint ?? t("collections_shared_evidence_description"),
   },
 });
 
 export const caseRef = (required = true, text: FieldWords = {}): Field => ({
   name: "case",
   type: "relationship",
-  label: { en: "Case", ar: "الملف" },
+  label: t("collections_shared_case_ref_label"),
   relationTo: "cases",
   required,
   index: true,
   admin: {
-    description: text.hint ?? { en: "The customer case this belongs to.", ar: "ملف العميل الذي يتبعه هذا." },
-    placeholder: asText(text.placeholder ?? { en: "e.g. GS-RFQ-0142", ar: "مثال: GS-RFQ-0142" }),
+    description: text.hint ?? t("collections_shared_case_ref_description"),
+    placeholder: asText(text.placeholder ?? t("collections_shared_case_ref_placeholder")),
   },
 });
 

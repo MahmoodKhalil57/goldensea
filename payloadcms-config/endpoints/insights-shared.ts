@@ -1,7 +1,7 @@
 import type { PayloadRequest } from "payload";
 import type { Doc } from "saastemlycrm-design-system/contracts";
 import { TempMockError, IS_TEMP_MOCK } from "saastemlycrm-design-system/env";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 export const NOW = demoNow();
 

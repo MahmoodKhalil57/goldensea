@@ -1,5 +1,5 @@
 import type { CollectionViewSpec, Widget } from "saastemlycrm-design-system/contracts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 export interface ListPage {
   layout?: CollectionViewSpec["layout"];

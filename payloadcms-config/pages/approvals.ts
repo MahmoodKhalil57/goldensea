@@ -1,7 +1,7 @@
 import { widgets, type RecordsSpec } from "saastemlycrm-design-system/contracts";
 import * as link from "../links.ts";
 import { decidedApprovals, openApprovals } from "../queries/approvals.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 const entry = (
   keep: Record<string, unknown> | undefined,

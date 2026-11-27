@@ -1,92 +1,75 @@
+import { t } from "../i18n/index.ts";
 import type { GlobalConfig } from "payload";
 import { ROLE_OPTIONS, loggedIn, management, words } from "../collections/shared.ts";
 
 export const Assistant: GlobalConfig = {
   slug: "assistant",
-  label: { en: "Assistant", ar: "المساعد" },
+  label: t("globals_dashboard_assistant_label"),
   admin: {
-    group: { en: "Configuration", ar: "الإعدادات" },
-    description: {
-      en: "The in-app helper: its name, what the business is, and who it talks to.",
-      ar: "المساعد داخل التطبيق: اسمه، وطبيعة العمل، ومن يحادثه.",
-    },
+    group: t("globals_dashboard_assistant_group"),
+    description: t("globals_dashboard_assistant_description"),
   },
   access: { read: loggedIn, update: management },
   fields: [
     {
       name: "name",
       type: "text",
-      label: { en: "Name", ar: "الاسم" },
+      label: t("globals_dashboard_assistant_name_label"),
       required: true,
       defaultValue: "Assistant",
       admin: {
-        description: {
-          en: "What the helper calls itself in the chat panel.",
-          ar: "الاسم الذي يسمّي به المساعد نفسه في لوحة المحادثة.",
-        },
-        placeholder: { en: "e.g. Captain", ar: "مثال: الكابتن" },
+        description: t("globals_dashboard_assistant_name_description"),
+        placeholder: t("globals_dashboard_assistant_name_placeholder"),
       },
     },
     {
       name: "business",
       type: "text",
       localized: true,
-      label: { en: "What the business is", ar: "طبيعة العمل" },
+      label: t("globals_dashboard_assistant_business_label"),
       admin: {
-        description: {
-          en: "One phrase the AI prompts use to describe the business.",
-          ar: "عبارة واحدة تصف بها أوامر الذكاء الاصطناعي العمل.",
-        },
-        placeholder: { en: "e.g. a ship chandler in Egypt", ar: "مثال: مورّد سفن في مصر" },
+        description: t("globals_dashboard_assistant_business_description"),
+        placeholder: t("globals_dashboard_assistant_business_placeholder"),
       },
     },
     {
       name: "ask",
       type: "text",
-      label: { en: "Question endpoint", ar: "نقطة الأسئلة" },
+      label: t("globals_dashboard_assistant_ask_label"),
       defaultValue: "/ask",
       admin: {
-        description: {
-          en: "POST endpoint that answers business questions from records.",
-          ar: "نقطة POST تجيب عن أسئلة العمل من السجلات.",
-        },
-        placeholder: { en: "e.g. /ask", ar: "مثال: /ask" },
+        description: t("globals_dashboard_assistant_ask_description"),
+        placeholder: t("globals_dashboard_assistant_ask_placeholder"),
       },
     },
     {
       name: "roleNotes",
       type: "array",
-      label: { en: "What each role does", ar: "ما يفعله كل دور" },
+      label: t("globals_dashboard_assistant_role_notes_label"),
       admin: {
-        description: {
-          en: "A short job description per role, so answers fit who is asking.",
-          ar: "وصف وظيفي قصير لكل دور، لتناسب الإجابات السائل.",
-        },
+        description: t("globals_dashboard_assistant_role_notes_description"),
       },
       fields: [
         {
           name: "role",
           type: "select",
-          label: { en: "Role", ar: "الدور" },
+          label: t("globals_dashboard_assistant_role_notes_role_label"),
           options: ROLE_OPTIONS,
           required: true,
           admin: {
-            description: { en: "The role this note describes.", ar: "الدور الذي تصفه هذه الملاحظة." },
-            placeholder: words({ en: "Pick a role", ar: "اختر دورًا" }),
+            description: t("globals_dashboard_assistant_role_notes_role_description"),
+            placeholder: words(t("globals_dashboard_assistant_role_notes_role_placeholder")),
           },
         },
         {
           name: "note",
           type: "textarea",
-          label: { en: "Note", ar: "ملاحظة" },
+          label: t("globals_dashboard_assistant_role_notes_note_label"),
           localized: true,
           required: true,
           admin: {
-            description: { en: "What this role does day to day.", ar: "ما يفعله هذا الدور يوميًا." },
-            placeholder: {
-              en: "e.g. Sales prices quotes and follows up with captains.",
-              ar: "مثال: المبيعات تسعّر العروض وتتابع مع القباطنة.",
-            },
+            description: t("globals_dashboard_assistant_role_notes_note_description"),
+            placeholder: t("globals_dashboard_assistant_role_notes_note_placeholder"),
           },
         },
         {
@@ -94,13 +77,10 @@ export const Assistant: GlobalConfig = {
           type: "text",
           localized: true,
           hasMany: true,
-          label: { en: "Starter questions", ar: "أسئلة البداية" },
+          label: t("globals_dashboard_assistant_role_notes_suggestions_label"),
           admin: {
-            description: {
-              en: "Offered when someone in this role opens the helper.",
-              ar: "تُعرض عندما يفتح شخص بهذا الدور المساعد.",
-            },
-            placeholder: { en: "e.g. Which quotes expire this week?", ar: "مثال: أي العروض تنتهي هذا الأسبوع؟" },
+            description: t("globals_dashboard_assistant_role_notes_suggestions_description"),
+            placeholder: t("globals_dashboard_assistant_role_notes_suggestions_placeholder"),
           },
         },
       ],
@@ -110,69 +90,54 @@ export const Assistant: GlobalConfig = {
       type: "text",
       localized: true,
       hasMany: true,
-      label: { en: "Starter questions (other roles)", ar: "أسئلة البداية (الأدوار الأخرى)" },
+      label: t("globals_dashboard_assistant_suggestions_label"),
       admin: {
-        description: {
-          en: "Offered to roles without starter questions of their own.",
-          ar: "تُعرض للأدوار التي ليس لها أسئلة بداية خاصة.",
-        },
-        placeholder: { en: "e.g. What needs my attention today?", ar: "مثال: ما الذي يحتاج انتباهي اليوم؟" },
+        description: t("globals_dashboard_assistant_suggestions_description"),
+        placeholder: t("globals_dashboard_assistant_suggestions_placeholder"),
       },
     },
     {
       type: "collapsible",
-      label: { en: "How the helper reads requests", ar: "كيف يقرأ المساعد الطلبات" },
+      label: t("globals_dashboard_assistant_5_label"),
       admin: { initCollapsed: true },
       fields: [
         {
           name: "mainRecord",
           type: "text",
-          label: { en: "Main record collection", ar: "مجموعة السجل الرئيسي" },
+          label: t("globals_dashboard_assistant_5_main_record_label"),
           admin: {
-            description: {
-              en: "Where status questions look records up first, as a collection slug.",
-              ar: "حيث تبحث أسئلة الحالة عن السجلات أولًا، كمعرّف مجموعة.",
-            },
-            placeholder: { en: "e.g. cases", ar: "مثال: cases" },
+            description: t("globals_dashboard_assistant_5_main_record_description"),
+            placeholder: t("globals_dashboard_assistant_5_main_record_placeholder"),
           },
         },
         {
           name: "recordPattern",
           type: "text",
-          label: { en: "Record number pattern", ar: "نمط رقم السجل" },
+          label: t("globals_dashboard_assistant_5_record_pattern_label"),
           admin: {
-            description: {
-              en: "What record numbers look like, as a regular expression.",
-              ar: "شكل أرقام السجلات، كتعبير نمطي.",
-            },
-            placeholder: { en: "e.g. GS-[A-Z]+-\\d+", ar: "مثال: GS-[A-Z]+-\\d+" },
+            description: t("globals_dashboard_assistant_5_record_pattern_description"),
+            placeholder: t("globals_dashboard_assistant_5_record_pattern_placeholder"),
           },
         },
         {
           name: "businessKeywords",
           type: "text",
           hasMany: true,
-          label: { en: "Business words", ar: "كلمات العمل" },
+          label: t("globals_dashboard_assistant_5_business_keywords_label"),
           admin: {
-            description: {
-              en: "Words or word starts that make a message a question for the records.",
-              ar: "كلمات أو بدايات كلمات تجعل الرسالة سؤالًا للسجلات.",
-            },
-            placeholder: { en: "e.g. approv", ar: "مثال: approv" },
+            description: t("globals_dashboard_assistant_5_business_keywords_description"),
+            placeholder: t("globals_dashboard_assistant_5_business_keywords_placeholder"),
           },
         },
         {
           name: "examples",
           type: "array",
-          label: { en: "Example requests", ar: "أمثلة الطلبات" },
+          label: t("globals_dashboard_assistant_5_examples_label"),
           admin: {
-            description: { en: "One or two requests per kind of question.", ar: "طلب أو طلبان لكل نوع من الأسئلة." },
+            description: t("globals_dashboard_assistant_5_examples_description"),
           },
           custom: {
-            about: {
-              en: "The on-device model follows examples better than rules, so show it real requests.",
-              ar: "النموذج على الجهاز يتبع الأمثلة أفضل من القواعد، فأرِه طلبات حقيقية.",
-            },
+            about: t("globals_dashboard_assistant_5_examples_custom_about"),
           },
           fields: [
             {
@@ -181,42 +146,57 @@ export const Assistant: GlobalConfig = {
                 {
                   name: "question",
                   type: "text",
-                  label: { en: "Question", ar: "السؤال" },
+                  label: t("globals_dashboard_assistant_5_examples_question_label"),
                   required: true,
                   admin: {
                     width: "50%",
-                    description: { en: "What someone might type.", ar: "ما قد يكتبه شخص." },
-                    placeholder: { en: "e.g. Status of GS-RFQ-1042", ar: "مثال: حالة GS-RFQ-1042" },
+                    description: t("globals_dashboard_assistant_5_examples_question_description"),
+                    placeholder: t("globals_dashboard_assistant_5_examples_question_placeholder"),
                   },
                 },
                 {
                   name: "kind",
                   type: "select",
-                  label: { en: "Kind", ar: "النوع" },
+                  label: t("globals_dashboard_assistant_5_examples_kind_label"),
                   required: true,
                   admin: {
                     width: "25%",
-                    description: { en: "Which tool answers it.", ar: "الأداة التي تجيب عنه." },
-                    placeholder: words({ en: "Pick a kind", ar: "اختر نوعًا" }),
+                    description: t("globals_dashboard_assistant_5_examples_kind_description"),
+                    placeholder: words(t("globals_dashboard_assistant_5_examples_kind_placeholder")),
                   },
                   options: [
-                    { label: { en: "Open a page", ar: "فتح صفحة" }, value: "open_page" },
-                    { label: { en: "What's on screen", ar: "ما على الشاشة" }, value: "what_is_on_screen" },
-                    { label: { en: "My day", ar: "يومي" }, value: "my_day" },
-                    { label: { en: "Record status", ar: "حالة السجل" }, value: "record_status" },
-                    { label: { en: "Find", ar: "بحث" }, value: "find" },
-                    { label: { en: "Ask the records", ar: "اسأل السجلات" }, value: "ask_records" },
-                    { label: { en: "Platform guide", ar: "دليل المنصة" }, value: "platform_guide" },
+                    {
+                      label: t("globals_dashboard_assistant_5_examples_kind_options_open_page_label"),
+                      value: "open_page",
+                    },
+                    {
+                      label: t("globals_dashboard_assistant_5_examples_kind_options_what_is_on_screen_label"),
+                      value: "what_is_on_screen",
+                    },
+                    { label: t("globals_dashboard_assistant_5_examples_kind_options_my_day_label"), value: "my_day" },
+                    {
+                      label: t("globals_dashboard_assistant_5_examples_kind_options_record_status_label"),
+                      value: "record_status",
+                    },
+                    { label: t("globals_dashboard_assistant_5_examples_kind_options_find_label"), value: "find" },
+                    {
+                      label: t("globals_dashboard_assistant_5_examples_kind_options_ask_records_label"),
+                      value: "ask_records",
+                    },
+                    {
+                      label: t("globals_dashboard_assistant_5_examples_kind_options_platform_guide_label"),
+                      value: "platform_guide",
+                    },
                   ],
                 },
                 {
                   name: "argument",
                   type: "text",
-                  label: { en: "What the tool gets", ar: "ما تتلقاه الأداة" },
+                  label: t("globals_dashboard_assistant_5_examples_argument_label"),
                   admin: {
                     width: "25%",
-                    description: { en: "The value passed to the tool.", ar: "القيمة الممررة إلى الأداة." },
-                    placeholder: { en: "e.g. GS-RFQ-1042", ar: "مثال: GS-RFQ-1042" },
+                    description: t("globals_dashboard_assistant_5_examples_argument_description"),
+                    placeholder: t("globals_dashboard_assistant_5_examples_argument_placeholder"),
                   },
                 },
               ],

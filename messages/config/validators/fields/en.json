@@ -1,0 +1,4 @@
+{
+  "validators_fields_imo": "IMO numbers have 7 digits.",
+  "validators_fields_client_hidden": "Supplier RFQs never carry the client's identity."
+}

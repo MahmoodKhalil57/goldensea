@@ -1,7 +1,7 @@
 import { chart, figures, gauges, header, steps, table, text, widgets } from "saastemlycrm-design-system/contracts";
 import * as fmt from "../../transformers/views/inbox-history.ts";
 import { history } from "../queries/inbox-history.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 const NOT_ORGANISED = m.page_history_not_organised();
 

@@ -21,7 +21,7 @@ import type {
   CorrectionDraft,
   QuoteView,
 } from "../../payloadcms-config/endpoints/commercial.ts";
-import { m } from "../../payloadcms-config/i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import * as link from "../../payloadcms-config/links.ts";
 import {
   cmpLine,

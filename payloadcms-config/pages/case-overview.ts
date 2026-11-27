@@ -1,7 +1,7 @@
 import { custom, gauges, steps, widgets } from "saastemlycrm-design-system/contracts";
 import * as fmt from "../../transformers/views/case-overview.ts";
 import { caseOverview as overview } from "../queries/case-overview.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 export const caseOverview = widgets({
   widgets: [

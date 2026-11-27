@@ -9,7 +9,7 @@ import {
 } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
 import type { CrWidget, Unit } from "../../payloadcms-config/endpoints/control-room.ts";
-import { m } from "../../payloadcms-config/i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import * as link from "../../payloadcms-config/links.ts";
 import { briefing as briefingSchema, controlRoom, crChart, crRanked } from "../../validators/control-room.ts";
 import { dateFormat } from "../intl.ts";

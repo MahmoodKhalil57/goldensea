@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.ts";
 import type { Endpoint, PayloadRequest } from "payload";
 import type { Doc } from "saastemlycrm-design-system/contracts";
 import { activeRate, type FxRate, logActivity } from "../collections/shared.ts";
@@ -22,7 +23,7 @@ import {
   str,
   unauthorized,
 } from "./insights-shared.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 interface Text {
   en: string;
@@ -66,46 +67,40 @@ export const COSTING: Record<string, Costing> = {
     goods: [],
     charges: [
       {
-        label: { en: "Road freight Cairo → Suez", ar: "نقل بري القاهرة ← السويس" },
+        label: t("endpoints_profit_costing_gs_rfq_0131_charges_0_label"),
         expected: 4_500,
         actual: 4_200,
-        source: { en: "Bill HZ-118", ar: "فاتورة HZ-118" },
+        source: t("endpoints_profit_costing_gs_rfq_0131_charges_0_source"),
       },
       {
-        label: { en: "Launch delivery to vessel, Suez anchorage", ar: "تسليم بلنش إلى السفينة، مخطاف السويس" },
+        label: t("endpoints_profit_costing_gs_rfq_0131_charges_1_label"),
         expected: 3_800,
         actual: 6_900,
-        source: { en: "Launch invoice SCL-2241", ar: "فاتورة البلنش SCL-2241" },
-        note: {
-          en: "ETA moved at short notice — launch re-booked with a waiting-time charge, plus boarding-staff overtime",
-          ar: "تغيّر موعد الوصول المتوقع في وقت قصير، فأُعيد حجز البلنش مع رسوم انتظار، إضافة إلى ساعات عمل إضافية لفريق الصعود",
-        },
+        source: t("endpoints_profit_costing_gs_rfq_0131_charges_1_source"),
+        note: t("endpoints_profit_costing_gs_rfq_0131_charges_1_note"),
       },
       {
-        label: { en: "Port agent fee & gate pass", ar: "أتعاب الوكيل الملاحي وتصريح البوابة" },
+        label: t("endpoints_profit_costing_gs_rfq_0131_charges_2_label"),
         expected: 2_000,
         actual: 2_000,
-        source: { en: "Agent invoice CLA-7731", ar: "فاتورة الوكيل CLA-7731" },
+        source: t("endpoints_profit_costing_gs_rfq_0131_charges_2_source"),
       },
       {
-        label: { en: "Bank transfer charges", ar: "رسوم التحويل البنكي" },
+        label: t("endpoints_profit_costing_gs_rfq_0131_charges_3_label"),
         expected: 350,
         actual: 410,
-        source: { en: "Bank statement 12 Nov", ar: "كشف الحساب البنكي 12 نوفمبر" },
+        source: t("endpoints_profit_costing_gs_rfq_0131_charges_3_source"),
       },
     ],
     receiptRates: { "TRX-77120": 48.8 },
     claims: [
       {
         ref: "CLM-0131-1",
-        title: { en: "2 safety helmets cracked in the launch transfer", ar: "خوذتا سلامة تشققتا أثناء النقل بالبلنش" },
+        title: t("endpoints_profit_costing_gs_rfq_0131_claims_title"),
         against: "S1",
         amountEGP: 1_240,
         creditNote: "CN-DM-031",
-        note: {
-          en: "Replaced on board from Alexandria stock; Delta Marine Stores accepted the packaging claim.",
-          ar: "استُبدلتا على متن السفينة من مخزون الإسكندرية، وقبلت Delta Marine Stores مطالبة التغليف.",
-        },
+        note: t("endpoints_profit_costing_gs_rfq_0131_claims_note"),
       },
     ],
   },
@@ -113,33 +108,30 @@ export const COSTING: Record<string, Costing> = {
     quoteRate: 48.6,
     goods: [
       {
-        label: { en: "Rig-support stores from own stock (5 lines)", ar: "مستلزمات دعم المنصة من مخزوننا (5 بنود)" },
+        label: t("endpoints_profit_costing_gs_rfq_0133_goods_label"),
         supplier: "Golden Sea stock — Alexandria",
         expected: 470_000,
         actual: 470_000,
-        bill: { en: "stock issue SI-0133 at average cost", ar: "صرف مخزني SI-0133 بمتوسط التكلفة" },
+        bill: t("endpoints_profit_costing_gs_rfq_0133_goods_bill"),
       },
     ],
     charges: [
       {
-        label: { en: "Supply-boat transfer, drop 1", ar: "نقل بقارب الإمداد، الدفعة 1" },
+        label: t("endpoints_profit_costing_gs_rfq_0133_charges_0_label"),
         expected: 4_500,
         actual: 4_500,
-        source: { en: "Boat invoice AQ-5521", ar: "فاتورة القارب AQ-5521" },
+        source: t("endpoints_profit_costing_gs_rfq_0133_charges_0_source"),
       },
       {
-        label: { en: "Supply-boat transfer, drop 2", ar: "نقل بقارب الإمداد، الدفعة 2" },
+        label: t("endpoints_profit_costing_gs_rfq_0133_charges_1_label"),
         expected: 4_500,
-        source: { en: "Estimate — drop planned 21 Nov", ar: "تقدير، والدفعة مخططة في 21 نوفمبر" },
-        note: {
-          en: "ETA moved +1 day: standby may be charged",
-          ar: "تأخر موعد الوصول المتوقع يومًا: قد تُحتسب رسوم انتظار",
-        },
+        source: t("endpoints_profit_costing_gs_rfq_0133_charges_1_source"),
+        note: t("endpoints_profit_costing_gs_rfq_0133_charges_1_note"),
       },
       {
-        label: { en: "Bank transfer charges", ar: "رسوم التحويل البنكي" },
+        label: t("endpoints_profit_costing_gs_rfq_0133_charges_2_label"),
         expected: 350,
-        source: { en: "Estimate", ar: "تقدير" },
+        source: t("endpoints_profit_costing_gs_rfq_0133_charges_2_source"),
       },
     ],
     receiptRates: {},

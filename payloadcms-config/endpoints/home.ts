@@ -2,7 +2,7 @@ import type { Endpoint, PayloadRequest } from "payload";
 import type { Doc } from "saastemlycrm-design-system/contracts";
 import { WAITS, relativeDue } from "../collections/cases.ts";
 import { TODAY } from "../collections/shared.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { history as H, historyLabel } from "./history.ts";
 import { intlLocale, langOf, optionLabel, quoteDue, relativeArrival } from "./insights-shared.ts";
 import { pendingApproval } from "../queries/aside.ts";

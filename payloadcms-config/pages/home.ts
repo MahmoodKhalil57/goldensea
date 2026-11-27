@@ -21,7 +21,7 @@ import { myDecisions, ROLES, toCollect } from "../queries/aside.ts";
 import { BY_RISK, LIVE, mine, type Where } from "../queries/cases.ts";
 import { home, unread } from "../queries/home.ts";
 import { dueToday, toTriage } from "../queries/work.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 const to =
   (...roles: string[]) =>

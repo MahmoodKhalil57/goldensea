@@ -1,6 +1,6 @@
 import type { Endpoint, PayloadRequest } from "payload";
 import { TODAY } from "../collections/shared.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { fail, intlLocale, langOf, meOf } from "./insights-shared.ts";
 
 export interface UsageLine {

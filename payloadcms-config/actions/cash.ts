@@ -1,5 +1,5 @@
 import type { Action } from "saastemlycrm-design-system/contracts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import type { BankChange, Decision } from "../endpoints/cash.ts";
 import { dayTime } from "../../transformers/intl.ts";
 

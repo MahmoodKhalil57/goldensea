@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.ts";
 import type { Endpoint, PayloadRequest } from "payload";
 import { reminderDraft } from "../collections/finance.ts";
 import { backorderOf, payableOf } from "../collections/fulfilment.ts";
@@ -7,7 +8,7 @@ import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastem
 import { DEMO_NOW } from "./home.ts";
 import { STAGE_STEP } from "./platform.ts";
 import * as link from "../links.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { type Lang, intlLocale, langOf, optionLabel } from "./insights-shared.ts";
 
 type Cur = "USD" | "EGP" | "EUR";
@@ -335,26 +336,11 @@ export const ORDER_BOOK: Record<string, Plan> = {
 };
 
 const SUGGESTIONS: Record<string, { en: string; ar: string }> = {
-  "NSM-PO-77104|1|Pack size": {
-    en: "Customer amendment: PO line 1 → 48 × 400 ml (email Ingrid L. 17 Nov 08:40)",
-    ar: "تعديل من العميل: بند أمر الشراء 1 ← 48 × 400 مل (بريد Ingrid L. في 17 نوفمبر 08:40)",
-  },
-  "NSM-PO-77104|3|Price": {
-    en: "Customer accepted the v2 price USD 11.20 for line 3 (email Ingrid L. 17 Nov 08:40)",
-    ar: "قبل العميل سعر النسخة v2 وهو USD 11.20 للبند 3 (بريد Ingrid L. في 17 نوفمبر 08:40)",
-  },
-  "NSM-PO-77104|3|Quantity": {
-    en: "Customer confirmed 10 EA, as quoted — not 15 (email Ingrid L. 17 Nov 08:40)",
-    ar: "أكّد العميل 10 قطع كما في العرض، وليس 15 (بريد Ingrid L. في 17 نوفمبر 08:40)",
-  },
-  "NSM-PO-77231|3|Pack size": {
-    en: "Customer amendment: PO line 3 → 100 × 500 ml (email 17 Nov 11:02)",
-    ar: "تعديل من العميل: بند أمر الشراء 3 ← 100 × 500 مل (بريد في 17 نوفمبر 11:02)",
-  },
-  "NSM-PO-77231|5|Quantity": {
-    en: "Customer confirmed 15 EA (email 17 Nov 11:02)",
-    ar: "أكّد العميل 15 قطعة (بريد في 17 نوفمبر 11:02)",
-  },
+  "NSM-PO-77104|1|Pack size": t("endpoints_operations_suggestions_nsm_po_77104_1_pack_size"),
+  "NSM-PO-77104|3|Price": t("endpoints_operations_suggestions_nsm_po_77104_3_price"),
+  "NSM-PO-77104|3|Quantity": t("endpoints_operations_suggestions_nsm_po_77104_3_quantity"),
+  "NSM-PO-77231|3|Pack size": t("endpoints_operations_suggestions_nsm_po_77231_3_pack_size"),
+  "NSM-PO-77231|5|Quantity": t("endpoints_operations_suggestions_nsm_po_77231_5_quantity"),
 };
 
 const ETA_UPDATES: Record<string, { eta: string; from: string; text: string }> = {

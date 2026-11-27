@@ -2,7 +2,7 @@ import { custom, list, table, widgets } from "saastemlycrm-design-system/contrac
 import * as fmt from "../../transformers/views/growth.ts";
 import * as link from "../links.ts";
 import { growth, nextSteps, openOpportunities, registrationsInProgress, funnelStages } from "../queries/growth.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 export const growthPage = widgets({
   header: {

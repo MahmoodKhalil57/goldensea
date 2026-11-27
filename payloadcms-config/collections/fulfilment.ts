@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.ts";
 import type { CollectionConfig, PayloadRequest, TextFieldSingleValidation } from "payload";
 import { formats, tones, type CollectionSettings } from "saastemlycrm-design-system/contracts";
 import {
@@ -63,7 +64,7 @@ const QC_AR: Record<string, string> = {
   "Certificate missing": "الشهادة ناقصة",
 };
 
-export const CASE_PLACEHOLDER = { en: "e.g. GS-RFQ-0142", ar: "مثال: GS-RFQ-0142" };
+export const CASE_PLACEHOLDER = t("collections_fulfilment_case_placeholder");
 
 const BILL_STATUS_AR: Record<string, string> = {
   Received: "مستلمة",
@@ -221,38 +222,29 @@ export function backorderOf(r: Doc, deliveries: Doc[]) {
 export const PurchaseOrders: CollectionConfig = {
   slug: "purchase-orders",
   labels: {
-    singular: { en: "Purchase order", ar: "أمر شراء" },
-    plural: { en: "Purchase orders", ar: "أوامر الشراء" },
+    singular: t("collections_fulfilment_purchase_orders_labels_singular"),
+    plural: t("collections_fulfilment_purchase_orders_labels_plural"),
   },
   custom: {
     actions: [
       {
-        label: words({ en: "Request payment approval", ar: "طلب اعتماد الدفعة" }),
+        label: words(t("collections_fulfilment_purchase_orders_custom_actions_label")),
         when: { "payable.requestable": { equals: true } },
         roles: FINANCE_ROLES,
         call: { path: "/cash/request-approval", body: { payable: "$row.id" } },
         confirm: {
-          heading: words({
-            en: "Request payment approval — $row.supplier.name",
-            ar: "طلب اعتماد الدفعة — $row.supplier.name",
-          }),
-          text: words({
-            en: "$row.payable.summary.\nRouted to Mohamed Helmy (Financial Director) or Karim Balbaa (CEO).",
-            ar: "$row.payable.summary.\nيُحال إلى Mohamed Helmy (المدير المالي) أو Karim Balbaa (الرئيس التنفيذي).",
-          }),
-          label: words({ en: "Request approval", ar: "طلب الاعتماد" }),
+          heading: words(t("collections_fulfilment_purchase_orders_custom_actions_confirm_heading")),
+          text: words(t("collections_fulfilment_purchase_orders_custom_actions_confirm_text")),
+          label: words(t("collections_fulfilment_purchase_orders_custom_actions_confirm_label")),
         },
-        done: words({
-          en: "Payment approval requested from Mohamed Helmy or Karim Balbaa.",
-          ar: "طُلب اعتماد الدفعة من Mohamed Helmy أو Karim Balbaa.",
-        }),
+        done: words(t("collections_fulfilment_purchase_orders_custom_actions_done")),
       },
     ],
   } satisfies CollectionSettings,
   admin: {
     useAsTitle: "number",
     defaultColumns: ["number", "case", "supplier", "total", "currency", "status"],
-    group: { en: "Fulfilment", ar: "التنفيذ" },
+    group: t("collections_fulfilment_purchase_orders_group"),
   },
   access: {
     read: ({ req }) => Boolean(req.user),
@@ -291,31 +283,25 @@ export const PurchaseOrders: CollectionConfig = {
           name: "number",
           type: "text",
           unique: true,
-          label: { en: "Number", ar: "الرقم" },
+          label: t("collections_fulfilment_purchase_orders_0_number_label"),
           admin: {
             readOnly: true,
-            description: {
-              en: "Numbered automatically when the order is saved, like PO/2026/0214.",
-              ar: "يُرقَّم تلقائيًا عند حفظ الأمر، مثل PO/2026/0214.",
-            },
+            description: t("collections_fulfilment_purchase_orders_0_number_description"),
           },
         },
         caseRef(true, {
           placeholder: CASE_PLACEHOLDER,
-          hint: {
-            en: "The customer case this supplier order is placed for.",
-            ar: "ملف العميل الذي صدر له أمر الشراء من المورّد.",
-          },
+          hint: t("collections_fulfilment_purchase_orders_0_1_hint"),
         }),
         {
           name: "supplier",
           type: "relationship",
           relationTo: "suppliers",
           required: true,
-          label: { en: "Supplier", ar: "المورّد" },
+          label: t("collections_fulfilment_purchase_orders_0_supplier_label"),
           admin: {
-            description: { en: "The supplier the goods are ordered from.", ar: "المورّد الذي تُطلب منه البضاعة." },
-            placeholder: words({ en: "e.g. Delta Marine Stores", ar: "مثال: Delta Marine Stores" }),
+            description: t("collections_fulfilment_purchase_orders_0_supplier_description"),
+            placeholder: words(t("collections_fulfilment_purchase_orders_0_supplier_placeholder")),
           },
         },
       ],
@@ -324,12 +310,9 @@ export const PurchaseOrders: CollectionConfig = {
       name: "lines",
       type: "array",
       minRows: 1,
-      label: { en: "Lines", ar: "البنود" },
+      label: t("collections_fulfilment_purchase_orders_lines_label"),
       admin: {
-        description: {
-          en: "What is ordered from the supplier, one row per item.",
-          ar: "ما يُطلب من المورّد، صف لكل صنف.",
-        },
+        description: t("collections_fulfilment_purchase_orders_lines_description"),
       },
       fields: [
         {
@@ -340,26 +323,20 @@ export const PurchaseOrders: CollectionConfig = {
               type: "number",
               min: 1,
               required: true,
-              label: { en: "Line No", ar: "رقم البند" },
+              label: t("collections_fulfilment_purchase_orders_lines_0_line_no_label"),
               admin: {
-                description: {
-                  en: "The line's position on the order, starting at 1.",
-                  ar: "ترتيب البند في الأمر، بدءًا من 1.",
-                },
-                placeholder: words({ en: "e.g. 1", ar: "مثال: 1" }),
+                description: t("collections_fulfilment_purchase_orders_lines_0_line_no_description"),
+                placeholder: words(t("collections_fulfilment_purchase_orders_lines_0_line_no_placeholder")),
               },
             },
             {
               name: "offer",
               type: "relationship",
               relationTo: "offers",
-              label: { en: "Offer", ar: "العرض" },
+              label: t("collections_fulfilment_purchase_orders_lines_0_offer_label"),
               admin: {
-                description: {
-                  en: "The accepted supplier offer this line was ordered from.",
-                  ar: "عرض المورّد المقبول الذي طُلب منه هذا البند.",
-                },
-                placeholder: words({ en: "Search offers", ar: "ابحث في العروض" }),
+                description: t("collections_fulfilment_purchase_orders_lines_0_offer_description"),
+                placeholder: words(t("collections_fulfilment_purchase_orders_lines_0_offer_placeholder")),
               },
             },
             {
@@ -367,10 +344,10 @@ export const PurchaseOrders: CollectionConfig = {
               type: "text",
               required: true,
               localized: true,
-              label: { en: "Description", ar: "الوصف" },
+              label: t("collections_fulfilment_purchase_orders_lines_0_description_label"),
               admin: {
-                description: { en: "The item as the supplier will read it.", ar: "الصنف كما سيقرؤه المورّد." },
-                placeholder: words({ en: "e.g. Coverall FR, size L", ar: "مثال: أفرول مقاوم للهب، مقاس L" }),
+                description: t("collections_fulfilment_purchase_orders_lines_0_description_description"),
+                placeholder: words(t("collections_fulfilment_purchase_orders_lines_0_description_placeholder")),
               },
             },
           ],
@@ -383,13 +360,10 @@ export const PurchaseOrders: CollectionConfig = {
               type: "number",
               min: 0,
               required: true,
-              label: { en: "Qty", ar: "الكمية" },
+              label: t("collections_fulfilment_purchase_orders_lines_1_qty_label"),
               admin: {
-                description: {
-                  en: "How many units are ordered. Receipts and bills are matched against it.",
-                  ar: "عدد الوحدات المطلوبة، وتُطابَق عليه إيصالات الاستلام والفواتير.",
-                },
-                placeholder: words({ en: "e.g. 40", ar: "مثال: 40" }),
+                description: t("collections_fulfilment_purchase_orders_lines_1_qty_description"),
+                placeholder: words(t("collections_fulfilment_purchase_orders_lines_1_qty_placeholder")),
               },
             },
             {
@@ -398,24 +372,18 @@ export const PurchaseOrders: CollectionConfig = {
               min: 0,
               required: true,
               access: { read: costVisible },
-              label: { en: "Unit Price", ar: "سعر الوحدة" },
+              label: t("collections_fulfilment_purchase_orders_lines_1_unit_price_label"),
               admin: {
-                description: {
-                  en: "The supplier's price per unit, in the order's currency, before VAT.",
-                  ar: "سعر المورّد للوحدة بعملة الأمر، قبل ضريبة القيمة المضافة.",
-                },
-                placeholder: words({ en: "e.g. 1,650", ar: "مثال: 1,650" }),
+                description: t("collections_fulfilment_purchase_orders_lines_1_unit_price_description"),
+                placeholder: words(t("collections_fulfilment_purchase_orders_lines_1_unit_price_placeholder")),
               },
             },
             {
               name: "scheduledFor",
               type: "date",
-              label: { en: "Scheduled for", ar: "موعد التوريد" },
+              label: t("collections_fulfilment_purchase_orders_lines_1_scheduled_for_label"),
               admin: {
-                description: {
-                  en: "The date the supplier promises to deliver this line.",
-                  ar: "التاريخ الذي يتعهد فيه المورّد بتوريد هذا البند.",
-                },
+                description: t("collections_fulfilment_purchase_orders_lines_1_scheduled_for_description"),
               },
             },
           ],
@@ -431,13 +399,10 @@ export const PurchaseOrders: CollectionConfig = {
           options: CURRENCIES,
           required: true,
           defaultValue: "EGP",
-          label: { en: "Currency", ar: "العملة" },
+          label: t("collections_fulfilment_purchase_orders_2_currency_label"),
           admin: {
-            description: {
-              en: "The currency the supplier invoices this order in.",
-              ar: "العملة التي يصدر بها المورّد فاتورة هذا الأمر.",
-            },
-            placeholder: words({ en: "EGP", ar: "EGP" }),
+            description: t("collections_fulfilment_purchase_orders_2_currency_description"),
+            placeholder: words(t("collections_fulfilment_purchase_orders_2_currency_placeholder")),
           },
         },
         {
@@ -445,33 +410,30 @@ export const PurchaseOrders: CollectionConfig = {
           type: "number",
           min: 0,
           access: { read: costVisible },
-          label: { en: "Total", ar: "الإجمالي" },
+          label: t("collections_fulfilment_purchase_orders_2_total_label"),
           admin: {
             readOnly: true,
-            description: {
-              en: "Quantity times unit price, summed over all lines.",
-              ar: "الكمية مضروبة في سعر الوحدة، مجموعة لكل البنود.",
-            },
+            description: t("collections_fulfilment_purchase_orders_2_total_description"),
           },
           custom: formats.money("currency"),
         },
         {
           name: "deliverTo",
           type: "select",
-          label: { en: "Route", ar: "المسار" },
+          label: t("collections_fulfilment_purchase_orders_2_deliver_to_label"),
           admin: {
-            description: {
-              en: "Where the goods go: a Golden Sea warehouse, or straight to the vessel.",
-              ar: "وجهة البضاعة: أحد مخازن Golden Sea أو مباشرة إلى السفينة.",
-            },
-            placeholder: words({ en: "e.g. Warehouse · Alexandria", ar: "مثال: مخزن · الإسكندرية" }),
+            description: t("collections_fulfilment_purchase_orders_2_deliver_to_description"),
+            placeholder: words(t("collections_fulfilment_purchase_orders_2_deliver_to_placeholder")),
           },
           options: [
             ...WAREHOUSE_OPTIONS.map((o) => ({
               label: { en: `Warehouse · ${o.label.en}`, ar: `مخزن · ${o.label.ar}` },
               value: o.value,
             })),
-            { label: { en: "Drop-ship to vessel", ar: "شحن مباشر إلى السفينة" }, value: "Direct to vessel (dropship)" },
+            {
+              label: t("collections_fulfilment_purchase_orders_2_deliver_to_options_direct_to_vessel_dropship_label"),
+              value: "Direct to vessel (dropship)",
+            },
           ],
           custom: tones({
             ...Object.fromEntries(WAREHOUSES.map((w) => [w, "neutral" as const])),
@@ -484,12 +446,9 @@ export const PurchaseOrders: CollectionConfig = {
       {
         name: "linesSummary",
         type: "text",
-        label: { en: "Lines", ar: "البنود" },
+        label: t("collections_fulfilment_purchase_orders_3_label"),
         admin: {
-          description: {
-            en: "Every line in one row, for lists and the case page.",
-            ar: "كل البنود في سطر واحد، للقوائم وصفحة الملف.",
-          },
+          description: t("collections_fulfilment_purchase_orders_3_description"),
         },
       },
       (po, req) =>
@@ -503,16 +462,13 @@ export const PurchaseOrders: CollectionConfig = {
     {
       name: "recheck",
       type: "array",
-      label: { en: "Recheck", ar: "إعادة التحقق" },
+      label: t("collections_fulfilment_purchase_orders_recheck_label"),
       labels: {
-        singular: { en: "Re-check", ar: "إعادة تحقق" },
-        plural: { en: "Re-check before approval", ar: "إعادة التحقق قبل الاعتماد" },
+        singular: t("collections_fulfilment_purchase_orders_recheck_labels_singular"),
+        plural: t("collections_fulfilment_purchase_orders_recheck_labels_plural"),
       },
       admin: {
-        description: {
-          en: "What is checked against the supplier again before the order is approved.",
-          ar: "ما يُراجَع مع المورّد مرة أخرى قبل اعتماد الأمر.",
-        },
+        description: t("collections_fulfilment_purchase_orders_recheck_description"),
       },
       fields: [
         {
@@ -523,43 +479,37 @@ export const PurchaseOrders: CollectionConfig = {
               type: "text",
               required: true,
               localized: true,
-              label: { en: "Item", ar: "البند" },
+              label: t("collections_fulfilment_purchase_orders_recheck_item_label"),
               admin: {
-                description: {
-                  en: "The price, stock or lead time being re-checked.",
-                  ar: "السعر أو المخزون أو مدة التوريد قيد إعادة التحقق.",
-                },
-                placeholder: words({ en: "e.g. Unit price, Coverall FR", ar: "مثال: سعر الوحدة، أفرول مقاوم للهب" }),
+                description: t("collections_fulfilment_purchase_orders_recheck_item_description"),
+                placeholder: words(t("collections_fulfilment_purchase_orders_recheck_item_placeholder")),
               },
             },
             {
               name: "atQuotation",
               type: "text",
-              label: { en: "At Quotation", ar: "عند التسعير" },
+              label: t("collections_fulfilment_purchase_orders_recheck_at_quotation_label"),
               admin: {
-                description: { en: "The value when the supplier quoted.", ar: "القيمة وقت عرض المورّد." },
-                placeholder: words({ en: "e.g. EGP 1,650", ar: "مثال: EGP 1,650" }),
+                description: t("collections_fulfilment_purchase_orders_recheck_at_quotation_description"),
+                placeholder: words(t("collections_fulfilment_purchase_orders_recheck_at_quotation_placeholder")),
               },
             },
             {
               name: "now",
               type: "text",
-              label: { en: "Now", ar: "الآن" },
+              label: t("collections_fulfilment_purchase_orders_recheck_now_label"),
               admin: {
-                description: { en: "The value the supplier gives today.", ar: "القيمة التي يعطيها المورّد اليوم." },
-                placeholder: words({ en: "e.g. EGP 1,720", ar: "مثال: EGP 1,720" }),
+                description: t("collections_fulfilment_purchase_orders_recheck_now_description"),
+                placeholder: words(t("collections_fulfilment_purchase_orders_recheck_now_placeholder")),
               },
             },
             {
               name: "ok",
               type: "checkbox",
               defaultValue: true,
-              label: { en: "Ok", ar: "سليم" },
+              label: t("collections_fulfilment_purchase_orders_recheck_ok_label"),
               admin: {
-                description: {
-                  en: "Untick when the value changed and needs a decision.",
-                  ar: "أزل العلامة إذا تغيّرت القيمة واحتاجت إلى قرار.",
-                },
+                description: t("collections_fulfilment_purchase_orders_recheck_ok_description"),
               },
             },
           ],
@@ -569,24 +519,18 @@ export const PurchaseOrders: CollectionConfig = {
     {
       name: "recheckDone",
       type: "checkbox",
-      label: { en: "Re-check completed", ar: "اكتملت إعادة التحقق" },
+      label: t("collections_fulfilment_purchase_orders_recheck_done_label"),
       defaultValue: false,
       admin: {
-        description: {
-          en: "Tick once every re-check row has been confirmed with the supplier.",
-          ar: "ضع علامة بعد تأكيد كل صفوف إعادة التحقق مع المورّد.",
-        },
+        description: t("collections_fulfilment_purchase_orders_recheck_done_description"),
       },
     },
     {
       name: "supplierSide",
       type: "group",
-      label: { en: "Supplier documents", ar: "مستندات المورّد" },
+      label: t("collections_fulfilment_purchase_orders_supplier_side_label"),
       admin: {
-        description: {
-          en: "The supplier's acknowledgement, pro forma and deposit terms.",
-          ar: "إقرار المورّد والفاتورة المبدئية وشروط الدفعة المقدمة.",
-        },
+        description: t("collections_fulfilment_purchase_orders_supplier_side_description"),
       },
       fields: [
         {
@@ -595,36 +539,23 @@ export const PurchaseOrders: CollectionConfig = {
             {
               name: "acknowledgedAt",
               type: "date",
-              label: { en: "Acknowledged At", ar: "تاريخ الإقرار" },
+              label: t("collections_fulfilment_purchase_orders_supplier_side_0_acknowledged_at_label"),
               admin: {
-                description: {
-                  en: "The day the supplier confirmed they accept the order.",
-                  ar: "اليوم الذي أكّد فيه المورّد قبول الأمر.",
-                },
+                description: t("collections_fulfilment_purchase_orders_supplier_side_0_acknowledged_at_description"),
               },
             },
             {
               name: "proforma",
               type: "text",
-              label: { en: "Pro forma no.", ar: "رقم الفاتورة المبدئية" },
+              label: t("collections_fulfilment_purchase_orders_supplier_side_0_proforma_label"),
               admin: {
-                description: {
-                  en: "The number printed on the supplier's pro forma invoice.",
-                  ar: "الرقم المطبوع على الفاتورة المبدئية للمورّد.",
-                },
-                placeholder: words({ en: "e.g. PF-2026-0387", ar: "مثال: PF-2026-0387" }),
+                description: t("collections_fulfilment_purchase_orders_supplier_side_0_proforma_description"),
+                placeholder: words(t("collections_fulfilment_purchase_orders_supplier_side_0_proforma_placeholder")),
               },
             },
-            evidence(
-              "proformaFile",
-              { en: "Pro forma", ar: "الفاتورة المبدئية" },
-              {
-                hint: {
-                  en: "The supplier's pro forma invoice, as a scan or PDF.",
-                  ar: "الفاتورة المبدئية للمورّد، صورة ممسوحة أو PDF.",
-                },
-              },
-            ),
+            evidence("proformaFile", t("collections_fulfilment_purchase_orders_supplier_side_0_2"), {
+              hint: t("collections_fulfilment_purchase_orders_supplier_side_0_2_hint"),
+            }),
           ],
         },
         {
@@ -635,37 +566,30 @@ export const PurchaseOrders: CollectionConfig = {
               type: "number",
               min: 0,
               max: 100,
-              label: { en: "Deposit %", ar: "نسبة المقدّم %" },
+              label: t("collections_fulfilment_purchase_orders_supplier_side_1_deposit_pct_label"),
               admin: {
-                description: {
-                  en: "Share of the total the supplier wants up front, from 0 to 100.",
-                  ar: "نسبة الإجمالي التي يطلبها المورّد مقدمًا، من 0 إلى 100.",
-                },
-                placeholder: words({ en: "e.g. 30", ar: "مثال: 30" }),
+                description: t("collections_fulfilment_purchase_orders_supplier_side_1_deposit_pct_description"),
+                placeholder: words(t("collections_fulfilment_purchase_orders_supplier_side_1_deposit_pct_placeholder")),
               },
             },
             {
               name: "depositPayment",
               type: "relationship",
               relationTo: "payments",
-              label: { en: "Deposit Payment", ar: "دفعة المقدّم" },
+              label: t("collections_fulfilment_purchase_orders_supplier_side_1_deposit_payment_label"),
               admin: {
-                description: {
-                  en: "The recorded payment that covered the deposit.",
-                  ar: "الدفعة المسجلة التي غطّت المقدّم.",
-                },
-                placeholder: words({ en: "Search payments", ar: "ابحث في الدفعات" }),
+                description: t("collections_fulfilment_purchase_orders_supplier_side_1_deposit_payment_description"),
+                placeholder: words(
+                  t("collections_fulfilment_purchase_orders_supplier_side_1_deposit_payment_placeholder"),
+                ),
               },
             },
             {
               name: "balanceDue",
               type: "date",
-              label: { en: "Balance Due", ar: "استحقاق الرصيد" },
+              label: t("collections_fulfilment_purchase_orders_supplier_side_1_balance_due_label"),
               admin: {
-                description: {
-                  en: "When the rest is due, usually on delivery.",
-                  ar: "موعد استحقاق الباقي، عادةً عند التسليم.",
-                },
+                description: t("collections_fulfilment_purchase_orders_supplier_side_1_balance_due_description"),
               },
             },
           ],
@@ -677,7 +601,7 @@ export const PurchaseOrders: CollectionConfig = {
       type: "select",
       required: true,
       defaultValue: "Draft",
-      label: { en: "Status", ar: "الحالة" },
+      label: t("collections_fulfilment_purchase_orders_status_label"),
       options: labelled(PO_STATUS_AR),
       custom: tones({
         Draft: "neutral",
@@ -693,17 +617,17 @@ export const PurchaseOrders: CollectionConfig = {
       }),
       admin: {
         position: "sidebar",
-        description: { en: "Where the order is, from draft to closed.", ar: "مرحلة الأمر، من المسودة إلى الإغلاق." },
-        placeholder: words({ en: "Pick a status", ar: "اختر الحالة" }),
+        description: t("collections_fulfilment_purchase_orders_status_description"),
+        placeholder: words(t("collections_fulfilment_purchase_orders_status_placeholder")),
       },
     },
     computed(
       {
         name: "statusNote",
         type: "text",
-        label: { en: "Progress", ar: "التقدّم" },
+        label: t("collections_fulfilment_purchase_orders_8_label"),
         admin: {
-          description: { en: "Acknowledgement and re-check in one line.", ar: "الإقرار وإعادة التحقق في سطر واحد." },
+          description: t("collections_fulfilment_purchase_orders_8_description"),
         },
         custom: {
           toneWhen: [{ when: { recheckDone: { equals: true }, "recheck.ok": { equals: false } }, tone: "warning" }],
@@ -731,38 +655,29 @@ export const PurchaseOrders: CollectionConfig = {
       {
         name: "deposit",
         type: "group",
-        label: { en: "Pro forma · deposit", ar: "الفاتورة المبدئية · المقدّم" },
+        label: t("collections_fulfilment_purchase_orders_9_label"),
         admin: {
           condition: () => false,
-          description: {
-            en: "The pro forma deposit and where its payment stands.",
-            ar: "مقدّم الفاتورة المبدئية وموقف دفعه.",
-          },
+          description: t("collections_fulfilment_purchase_orders_9_description"),
         },
         fields: [
           {
             name: "text",
             type: "text",
-            label: { en: "Pro forma · deposit", ar: "الفاتورة المبدئية · المقدّم" },
+            label: t("collections_fulfilment_purchase_orders_9_text_label"),
             admin: {
-              description: {
-                en: "Deposit share, amount and pro forma number.",
-                ar: "نسبة المقدّم ومبلغه ورقم الفاتورة المبدئية.",
-              },
-              placeholder: words({ en: "e.g. 30% · EGP 49,500", ar: "مثال: 30% · EGP 49,500" }),
+              description: t("collections_fulfilment_purchase_orders_9_text_description"),
+              placeholder: words(t("collections_fulfilment_purchase_orders_9_text_placeholder")),
             },
             custom: { href: "$row.deposit.href" },
           },
           {
             name: "note",
             type: "text",
-            label: { en: "Note", ar: "ملاحظة" },
+            label: t("collections_fulfilment_purchase_orders_9_note_label"),
             admin: {
-              description: {
-                en: "Whether the deposit is paid or waiting for approval.",
-                ar: "هل دُفع المقدّم أم ينتظر الاعتماد.",
-              },
-              placeholder: words({ en: "e.g. Needs payment approval", ar: "مثال: يحتاج إلى اعتماد الدفع" }),
+              description: t("collections_fulfilment_purchase_orders_9_note_description"),
+              placeholder: words(t("collections_fulfilment_purchase_orders_9_note_placeholder")),
             },
             custom: {
               toneWhen: [
@@ -775,7 +690,7 @@ export const PurchaseOrders: CollectionConfig = {
           {
             name: "state",
             type: "select",
-            label: { en: "State", ar: "المرحلة" },
+            label: t("collections_fulfilment_purchase_orders_9_state_label"),
             options: labelled({
               Paid: "مدفوع",
               Approved: "معتمد",
@@ -784,20 +699,17 @@ export const PurchaseOrders: CollectionConfig = {
               "Needs approval": "يحتاج إلى اعتماد",
             }),
             admin: {
-              description: { en: "The deposit payment stage.", ar: "مرحلة دفع المقدّم." },
-              placeholder: words({ en: "Pick a stage", ar: "اختر المرحلة" }),
+              description: t("collections_fulfilment_purchase_orders_9_state_description"),
+              placeholder: words(t("collections_fulfilment_purchase_orders_9_state_placeholder")),
             },
           },
           {
             name: "href",
             type: "text",
-            label: { en: "Href", ar: "الرابط" },
+            label: t("collections_fulfilment_purchase_orders_9_href_label"),
             admin: {
-              description: {
-                en: "Link to the cash page while the payment is in approval.",
-                ar: "رابط صفحة النقدية أثناء اعتماد الدفع.",
-              },
-              placeholder: words({ en: "e.g. /cash", ar: "مثال: /cash" }),
+              description: t("collections_fulfilment_purchase_orders_9_href_description"),
+              placeholder: words(t("collections_fulfilment_purchase_orders_9_href_placeholder")),
             },
           },
         ],
@@ -858,19 +770,16 @@ export const PurchaseOrders: CollectionConfig = {
       {
         name: "payable",
         type: "group",
-        label: { en: "Payable", ar: "المستحق للمورّد" },
+        label: t("collections_fulfilment_purchase_orders_10_label"),
         admin: {
           condition: () => false,
-          description: {
-            en: "What Golden Sea still owes the supplier on this order.",
-            ar: "ما زال على Golden Sea للمورّد عن هذا الأمر.",
-          },
+          description: t("collections_fulfilment_purchase_orders_10_description"),
         },
         fields: [
           {
             name: "stage",
             type: "select",
-            label: { en: "Stage", ar: "المرحلة" },
+            label: t("collections_fulfilment_purchase_orders_10_stage_label"),
             options: labelled({
               "Deposit to pay": "مقدّم مستحق الدفع",
               "Balance due": "رصيد مستحق",
@@ -880,11 +789,8 @@ export const PurchaseOrders: CollectionConfig = {
               "Bill on hold": "فاتورة معلّقة",
             } satisfies Record<(typeof PAYABLE_STAGES)[number], string>),
             admin: {
-              description: {
-                en: "How far the payable has got, from awaiting bill to balance due.",
-                ar: "مرحلة المستحق، من انتظار الفاتورة إلى استحقاق الرصيد.",
-              },
-              placeholder: words({ en: "e.g. Balance due", ar: "مثال: رصيد مستحق" }),
+              description: t("collections_fulfilment_purchase_orders_10_stage_description"),
+              placeholder: words(t("collections_fulfilment_purchase_orders_10_stage_placeholder")),
             },
             custom: tones({
               "Deposit to pay": "warning",
@@ -898,49 +804,49 @@ export const PurchaseOrders: CollectionConfig = {
           {
             name: "currency",
             type: "text",
-            label: { en: "Currency", ar: "العملة" },
+            label: t("collections_fulfilment_purchase_orders_10_currency_label"),
             admin: {
-              description: { en: "The currency the order is payable in.", ar: "العملة المستحق بها الأمر." },
-              placeholder: words({ en: "e.g. USD", ar: "مثال: USD" }),
+              description: t("collections_fulfilment_purchase_orders_10_currency_description"),
+              placeholder: words(t("collections_fulfilment_purchase_orders_10_currency_placeholder")),
             },
           },
           {
             name: "total",
             type: "number",
-            label: { en: "Total", ar: "الإجمالي" },
+            label: t("collections_fulfilment_purchase_orders_10_total_label"),
             admin: {
-              description: { en: "The order total in its own currency.", ar: "إجمالي الأمر بعملته." },
-              placeholder: words({ en: "e.g. 49,500", ar: "مثال: 49,500" }),
+              description: t("collections_fulfilment_purchase_orders_10_total_description"),
+              placeholder: words(t("collections_fulfilment_purchase_orders_10_total_placeholder")),
             },
             custom: formats.money("currency"),
           },
           {
             name: "paid",
             type: "number",
-            label: { en: "Paid", ar: "المدفوع" },
+            label: t("collections_fulfilment_purchase_orders_10_paid_label"),
             admin: {
-              description: { en: "What has been paid to the supplier so far.", ar: "ما دُفع للمورّد حتى الآن." },
-              placeholder: words({ en: "e.g. 14,850", ar: "مثال: 14,850" }),
+              description: t("collections_fulfilment_purchase_orders_10_paid_description"),
+              placeholder: words(t("collections_fulfilment_purchase_orders_10_paid_placeholder")),
             },
             custom: formats.money("currency"),
           },
           {
             name: "balance",
             type: "number",
-            label: { en: "Balance", ar: "الرصيد" },
+            label: t("collections_fulfilment_purchase_orders_10_balance_label"),
             admin: {
-              description: { en: "What is still owed, in the order's currency.", ar: "المتبقي المستحق بعملة الأمر." },
-              placeholder: words({ en: "e.g. 34,650", ar: "مثال: 34,650" }),
+              description: t("collections_fulfilment_purchase_orders_10_balance_description"),
+              placeholder: words(t("collections_fulfilment_purchase_orders_10_balance_placeholder")),
             },
             custom: formats.money("currency"),
           },
           {
             name: "balanceEgp",
             type: "number",
-            label: { en: "Balance (EGP)", ar: "الرصيد (EGP)" },
+            label: t("collections_fulfilment_purchase_orders_10_balance_egp_label"),
             admin: {
-              description: { en: "The balance at today's FX rate, in pounds.", ar: "الرصيد بسعر صرف اليوم، بالجنيه." },
-              placeholder: words({ en: "e.g. 1,684,000", ar: "مثال: 1,684,000" }),
+              description: t("collections_fulfilment_purchase_orders_10_balance_egp_description"),
+              placeholder: words(t("collections_fulfilment_purchase_orders_10_balance_egp_placeholder")),
             },
             custom: formats.money("EGP"),
           },
@@ -948,82 +854,64 @@ export const PurchaseOrders: CollectionConfig = {
             name: "due",
             type: "date",
             virtual: true,
-            label: { en: "Due", ar: "الاستحقاق" },
+            label: t("collections_fulfilment_purchase_orders_10_due_label"),
             admin: {
-              description: {
-                en: "When the next payment to the supplier falls due.",
-                ar: "موعد استحقاق الدفعة التالية للمورّد.",
-              },
+              description: t("collections_fulfilment_purchase_orders_10_due_description"),
             },
           },
           {
             name: "supplier",
             type: "text",
-            label: { en: "Supplier", ar: "المورّد" },
+            label: t("collections_fulfilment_purchase_orders_10_supplier_label"),
             admin: {
-              description: {
-                en: "The supplier name, linking to the order on its case.",
-                ar: "اسم المورّد، مع رابط الأمر في ملفه.",
-              },
-              placeholder: words({ en: "e.g. Delta Marine Stores", ar: "مثال: Delta Marine Stores" }),
+              description: t("collections_fulfilment_purchase_orders_10_supplier_description"),
+              placeholder: words(t("collections_fulfilment_purchase_orders_10_supplier_placeholder")),
             },
             custom: { href: link.doc("cases", "$row.case", "order") },
           },
           {
             name: "ref",
             type: "text",
-            label: { en: "Reference", ar: "المرجع" },
+            label: t("collections_fulfilment_purchase_orders_10_ref_label"),
             admin: {
-              description: {
-                en: "Order number, case and bill in one line.",
-                ar: "رقم الأمر والملف والفاتورة في سطر واحد.",
-              },
-              placeholder: words({ en: "e.g. PO/2026/0214 · GS-0142", ar: "مثال: PO/2026/0214 · GS-0142" }),
+              description: t("collections_fulfilment_purchase_orders_10_ref_description"),
+              placeholder: words(t("collections_fulfilment_purchase_orders_10_ref_placeholder")),
             },
           },
           {
             name: "note",
             type: "text",
-            label: { en: "Note", ar: "ملاحظة" },
+            label: t("collections_fulfilment_purchase_orders_10_note_label"),
             admin: {
-              description: { en: "A bill hold reason or the deposit terms.", ar: "سبب تعليق الفاتورة أو شروط المقدّم." },
-              placeholder: words({ en: "e.g. Deposit 30% EGP 14,850 · paid", ar: "مثال: مقدّم 30% EGP 14,850 · مدفوع" }),
+              description: t("collections_fulfilment_purchase_orders_10_note_description"),
+              placeholder: words(t("collections_fulfilment_purchase_orders_10_note_placeholder")),
             },
             custom: { toneWhen: [{ when: { "payable.stage": { equals: "Bill on hold" } }, tone: "error" }] },
           },
           {
             name: "next",
             type: "text",
-            label: { en: "Next", ar: "التالي" },
+            label: t("collections_fulfilment_purchase_orders_10_next_label"),
             admin: {
-              description: { en: "What the payable is waiting for, if anything.", ar: "ما ينتظره المستحق، إن وُجد." },
-              placeholder: words({ en: "e.g. Approval in progress", ar: "مثال: الاعتماد جارٍ" }),
+              description: t("collections_fulfilment_purchase_orders_10_next_description"),
+              placeholder: words(t("collections_fulfilment_purchase_orders_10_next_placeholder")),
             },
           },
           {
             name: "requestable",
             type: "checkbox",
-            label: { en: "Requestable", ar: "قابل للطلب" },
+            label: t("collections_fulfilment_purchase_orders_10_requestable_label"),
             admin: {
-              description: {
-                en: "On when finance can ask for approval to pay it now.",
-                ar: "مفعّل حين تستطيع المالية طلب اعتماد دفعه الآن.",
-              },
+              description: t("collections_fulfilment_purchase_orders_10_requestable_description"),
             },
           },
           {
             name: "summary",
             type: "text",
-            label: { en: "Summary", ar: "الملخص" },
+            label: t("collections_fulfilment_purchase_orders_10_summary_label"),
             admin: {
-              description: {
-                en: "The payable in one line for the approval request.",
-                ar: "المستحق في سطر واحد لطلب الاعتماد.",
-              },
-              placeholder: words({
-                en: "e.g. Delta Marine Stores · PO/2026/0214 · balance EGP 34,650",
-                ar: "مثال: Delta Marine Stores · PO/2026/0214 · الرصيد EGP 34,650",
-              }),
+              description: t("collections_fulfilment_purchase_orders_10_summary_description"),
+              placeholder: words(t("collections_fulfilment_purchase_orders_10_summary_placeholder")),
             },
           },
         ],
@@ -1099,32 +987,29 @@ const uniqueBillNumber: TextFieldSingleValidation = async (value, { req, sibling
 export const SupplierBills: CollectionConfig = {
   slug: "supplier-bills",
   labels: {
-    singular: { en: "Supplier bill", ar: "فاتورة مورّد" },
-    plural: { en: "Supplier bills", ar: "فواتير الموردين" },
+    singular: t("collections_fulfilment_supplier_bills_labels_singular"),
+    plural: t("collections_fulfilment_supplier_bills_labels_plural"),
   },
   custom: {
     actions: [
       {
-        label: words({ en: "Book incoming bill", ar: "قيد فاتورة واردة" }),
+        label: words(t("collections_fulfilment_supplier_bills_custom_actions_label")),
         when: { status: { not_in: ["Paid", "Cancelled", "Credit note"] } },
         roles: FINANCE_ROLES,
         call: { path: "/case-order/book-bill", body: { bill: "$row.id" } },
         confirm: {
-          heading: words({ en: "Book incoming supplier bill", ar: "قيد فاتورة مورّد واردة" }),
-          text: words({
-            en: "Bill from $row.supplier.name received by email: $row.summary — read by AI (confidence 98%).\nBooking checks the bill number against this supplier's bills first.",
-            ar: "فاتورة من $row.supplier.name وصلت بالبريد: $row.summary — قرأها الذكاء الاصطناعي (الثقة 98%).\nيتحقق القيد أولًا من رقم الفاتورة مقابل فواتير هذا المورّد.",
-          }),
-          label: words({ en: "Book bill", ar: "قيد الفاتورة" }),
+          heading: words(t("collections_fulfilment_supplier_bills_custom_actions_confirm_heading")),
+          text: words(t("collections_fulfilment_supplier_bills_custom_actions_confirm_text")),
+          label: words(t("collections_fulfilment_supplier_bills_custom_actions_confirm_label")),
         },
-        done: words({ en: "Bill booked.", ar: "قُيّدت الفاتورة." }),
+        done: words(t("collections_fulfilment_supplier_bills_custom_actions_done")),
       },
     ],
   } satisfies CollectionSettings,
   admin: {
     useAsTitle: "billNumber",
     defaultColumns: ["billNumber", "supplier", "purchaseOrder", "amount", "status", "dueDate"],
-    group: { en: "Fulfilment", ar: "التنفيذ" },
+    group: t("collections_fulfilment_supplier_bills_group"),
   },
   access: financeAccess,
   hooks: {
@@ -1160,13 +1045,10 @@ export const SupplierBills: CollectionConfig = {
           type: "text",
           required: true,
           validate: uniqueBillNumber,
-          label: { en: "Bill Number", ar: "رقم الفاتورة" },
+          label: t("collections_fulfilment_supplier_bills_0_bill_number_label"),
           admin: {
-            description: {
-              en: "The number printed on the supplier's bill. Each supplier's number can be entered once.",
-              ar: "الرقم المطبوع على فاتورة المورّد، ويُسجَّل رقم كل مورّد مرة واحدة.",
-            },
-            placeholder: words({ en: "e.g. DM-5512", ar: "مثال: DM-5512" }),
+            description: t("collections_fulfilment_supplier_bills_0_bill_number_description"),
+            placeholder: words(t("collections_fulfilment_supplier_bills_0_bill_number_placeholder")),
           },
         },
         {
@@ -1174,23 +1056,20 @@ export const SupplierBills: CollectionConfig = {
           type: "relationship",
           relationTo: "suppliers",
           required: true,
-          label: { en: "Supplier", ar: "المورّد" },
+          label: t("collections_fulfilment_supplier_bills_0_supplier_label"),
           admin: {
-            description: { en: "The supplier who issued the bill.", ar: "المورّد الذي أصدر الفاتورة." },
-            placeholder: words({ en: "e.g. Delta Marine Stores", ar: "مثال: Delta Marine Stores" }),
+            description: t("collections_fulfilment_supplier_bills_0_supplier_description"),
+            placeholder: words(t("collections_fulfilment_supplier_bills_0_supplier_placeholder")),
           },
         },
         {
           name: "purchaseOrder",
           type: "relationship",
           relationTo: "purchase-orders",
-          label: { en: "PO", ar: "أمر الشراء" },
+          label: t("collections_fulfilment_supplier_bills_0_purchase_order_label"),
           admin: {
-            description: {
-              en: "The purchase order the bill is for, used for the 3-way match.",
-              ar: "أمر الشراء الخاص بالفاتورة، ويُستخدم للمطابقة الثلاثية.",
-            },
-            placeholder: words({ en: "e.g. PO/2026/0214", ar: "مثال: PO/2026/0214" }),
+            description: t("collections_fulfilment_supplier_bills_0_purchase_order_description"),
+            placeholder: words(t("collections_fulfilment_supplier_bills_0_purchase_order_placeholder")),
           },
         },
         {
@@ -1198,8 +1077,8 @@ export const SupplierBills: CollectionConfig = {
           type: "relationship",
           relationTo: "cases",
           index: true,
-          label: { en: "Case", ar: "الملف" },
-          admin: { readOnly: true, description: { en: "The PO's case.", ar: "ملف أمر الشراء." } },
+          label: t("collections_fulfilment_supplier_bills_0_case_label"),
+          admin: { readOnly: true, description: t("collections_fulfilment_supplier_bills_0_case_description") },
         },
       ],
     },
@@ -1212,13 +1091,10 @@ export const SupplierBills: CollectionConfig = {
           min: 0,
           required: true,
           access: { read: costVisible },
-          label: { en: "Amount", ar: "المبلغ" },
+          label: t("collections_fulfilment_supplier_bills_1_amount_label"),
           admin: {
-            description: {
-              en: "The bill total as printed, including VAT.",
-              ar: "إجمالي الفاتورة كما هو مطبوع، شاملًا ضريبة القيمة المضافة.",
-            },
-            placeholder: words({ en: "e.g. 96,400", ar: "مثال: 96,400" }),
+            description: t("collections_fulfilment_supplier_bills_1_amount_description"),
+            placeholder: words(t("collections_fulfilment_supplier_bills_1_amount_placeholder")),
           },
           custom: formats.money("currency"),
         },
@@ -1227,35 +1103,29 @@ export const SupplierBills: CollectionConfig = {
           type: "select",
           options: CURRENCIES,
           defaultValue: "EGP",
-          label: { en: "Currency", ar: "العملة" },
+          label: t("collections_fulfilment_supplier_bills_1_currency_label"),
           admin: {
-            description: { en: "The currency printed on the bill.", ar: "العملة المطبوعة على الفاتورة." },
-            placeholder: words({ en: "EGP", ar: "EGP" }),
+            description: t("collections_fulfilment_supplier_bills_1_currency_description"),
+            placeholder: words(t("collections_fulfilment_supplier_bills_1_currency_placeholder")),
           },
         },
         {
           name: "vatAmount",
           type: "number",
           min: 0,
-          label: { en: "Input VAT (recoverable)", ar: "ضريبة المدخلات (قابلة للاسترداد)" },
+          label: t("collections_fulfilment_supplier_bills_1_vat_amount_label"),
           access: { read: costVisible },
           admin: {
-            description: {
-              en: "The 14% VAT on the bill that Golden Sea can recover.",
-              ar: "ضريبة القيمة المضافة 14% على الفاتورة التي تستردها Golden Sea.",
-            },
-            placeholder: words({ en: "e.g. 11,838", ar: "مثال: 11,838" }),
+            description: t("collections_fulfilment_supplier_bills_1_vat_amount_description"),
+            placeholder: words(t("collections_fulfilment_supplier_bills_1_vat_amount_placeholder")),
           },
         },
         {
           name: "dueDate",
           type: "date",
-          label: { en: "Due Date", ar: "تاريخ الاستحقاق" },
+          label: t("collections_fulfilment_supplier_bills_1_due_date_label"),
           admin: {
-            description: {
-              en: "The date payment is due under the supplier's terms.",
-              ar: "تاريخ استحقاق الدفع وفق شروط المورّد.",
-            },
+            description: t("collections_fulfilment_supplier_bills_1_due_date_description"),
           },
         },
       ],
@@ -1263,22 +1133,16 @@ export const SupplierBills: CollectionConfig = {
     {
       name: "match",
       type: "array",
-      label: { en: "Match", ar: "المطابقة" },
+      label: t("collections_fulfilment_supplier_bills_match_label"),
       labels: {
-        singular: { en: "Line", ar: "بند" },
-        plural: { en: "PO / receipt / bill match", ar: "مطابقة أمر الشراء / الاستلام / الفاتورة" },
+        singular: t("collections_fulfilment_supplier_bills_match_labels_singular"),
+        plural: t("collections_fulfilment_supplier_bills_match_labels_plural"),
       },
       admin: {
-        description: {
-          en: "Ordered, received and billed quantities per line, side by side.",
-          ar: "الكميات المطلوبة والمستلمة والمفوترة لكل بند، جنبًا إلى جنب.",
-        },
+        description: t("collections_fulfilment_supplier_bills_match_description"),
       },
       custom: {
-        about: {
-          en: "A bill is matched when ordered, received and billed agree on every line. A mismatch puts the bill on hold until a receipt or credit note arrives.",
-          ar: "تكون الفاتورة مطابَقة حين تتفق الكميات المطلوبة والمستلمة والمفوترة في كل بند. أي اختلاف يعلّق الفاتورة حتى يصل إيصال استلام أو إشعار دائن.",
-        },
+        about: t("collections_fulfilment_supplier_bills_match_custom_about"),
       },
       fields: [
         {
@@ -1288,40 +1152,40 @@ export const SupplierBills: CollectionConfig = {
               name: "lineNo",
               type: "number",
               min: 1,
-              label: { en: "Line No", ar: "رقم البند" },
+              label: t("collections_fulfilment_supplier_bills_match_line_no_label"),
               admin: {
-                description: { en: "The PO line this row checks.", ar: "بند أمر الشراء الذي يفحصه هذا الصف." },
-                placeholder: words({ en: "e.g. 1", ar: "مثال: 1" }),
+                description: t("collections_fulfilment_supplier_bills_match_line_no_description"),
+                placeholder: words(t("collections_fulfilment_supplier_bills_match_line_no_placeholder")),
               },
             },
             {
               name: "ordered",
               type: "number",
               min: 0,
-              label: { en: "Ordered", ar: "المطلوب" },
+              label: t("collections_fulfilment_supplier_bills_match_ordered_label"),
               admin: {
-                description: { en: "Units on the purchase order.", ar: "الوحدات في أمر الشراء." },
-                placeholder: words({ en: "e.g. 40", ar: "مثال: 40" }),
+                description: t("collections_fulfilment_supplier_bills_match_ordered_description"),
+                placeholder: words(t("collections_fulfilment_supplier_bills_match_ordered_placeholder")),
               },
             },
             {
               name: "received",
               type: "number",
               min: 0,
-              label: { en: "Received", ar: "المستلم" },
+              label: t("collections_fulfilment_supplier_bills_match_received_label"),
               admin: {
-                description: { en: "Units received into the warehouse.", ar: "الوحدات المستلمة في المخزن." },
-                placeholder: words({ en: "e.g. 40", ar: "مثال: 40" }),
+                description: t("collections_fulfilment_supplier_bills_match_received_description"),
+                placeholder: words(t("collections_fulfilment_supplier_bills_match_received_placeholder")),
               },
             },
             {
               name: "billed",
               type: "number",
               min: 0,
-              label: { en: "Billed", ar: "المفوتر" },
+              label: t("collections_fulfilment_supplier_bills_match_billed_label"),
               admin: {
-                description: { en: "Units the supplier billed for.", ar: "الوحدات التي فوترها المورّد." },
-                placeholder: words({ en: "e.g. 40", ar: "مثال: 40" }),
+                description: t("collections_fulfilment_supplier_bills_match_billed_description"),
+                placeholder: words(t("collections_fulfilment_supplier_bills_match_billed_placeholder")),
               },
             },
           ],
@@ -1332,12 +1196,9 @@ export const SupplierBills: CollectionConfig = {
       {
         name: "matchLines",
         type: "text",
-        label: { en: "PO · receipt · bill", ar: "أمر الشراء · الاستلام · الفاتورة" },
+        label: t("collections_fulfilment_supplier_bills_3_label"),
         admin: {
-          description: {
-            en: "Ordered, received and billed per line, in that order.",
-            ar: "المطلوب والمستلم والمفوتر لكل بند، بهذا الترتيب.",
-          },
+          description: t("collections_fulfilment_supplier_bills_3_description"),
         },
         custom: { toneWhen: [{ when: { status: { equals: "On hold" } }, tone: "error" }] },
       },
@@ -1350,13 +1211,10 @@ export const SupplierBills: CollectionConfig = {
       {
         name: "summary",
         type: "text",
-        label: { en: "Summary", ar: "الملخص" },
+        label: t("collections_fulfilment_supplier_bills_4_label"),
         admin: {
           condition: () => false,
-          description: {
-            en: "The bill in one sentence: number, amount and PO.",
-            ar: "الفاتورة في جملة واحدة: الرقم والمبلغ وأمر الشراء.",
-          },
+          description: t("collections_fulfilment_supplier_bills_4_description"),
         },
       },
       async (b, req) => {
@@ -1368,25 +1226,20 @@ export const SupplierBills: CollectionConfig = {
     {
       name: "creditNote",
       type: "text",
-      label: { en: "Linked credit note", ar: "إشعار الدائن المرتبط" },
+      label: t("collections_fulfilment_supplier_bills_credit_note_label"),
       admin: {
-        description: {
-          en: "The supplier's credit note number that settles a mismatch.",
-          ar: "رقم إشعار الدائن من المورّد الذي يسوّي الاختلاف.",
-        },
-        placeholder: words({ en: "e.g. CN-2026-044", ar: "مثال: CN-2026-044" }),
+        description: t("collections_fulfilment_supplier_bills_credit_note_description"),
+        placeholder: words(t("collections_fulfilment_supplier_bills_credit_note_placeholder")),
       },
     },
-    evidence(
-      "file",
-      { en: "Bill document", ar: "مستند الفاتورة" },
-      { hint: { en: "The supplier's bill, as a scan or PDF.", ar: "فاتورة المورّد، صورة ممسوحة أو PDF." } },
-    ),
+    evidence("file", t("collections_fulfilment_supplier_bills_6"), {
+      hint: t("collections_fulfilment_supplier_bills_6_hint"),
+    }),
     {
       name: "status",
       type: "select",
       defaultValue: "Received",
-      label: { en: "Status", ar: "الحالة" },
+      label: t("collections_fulfilment_supplier_bills_status_label"),
       options: labelled(BILL_STATUS_AR),
       custom: tones({
         Received: "info",
@@ -1399,21 +1252,18 @@ export const SupplierBills: CollectionConfig = {
       }),
       admin: {
         position: "sidebar",
-        description: { en: "Where the bill is, from received to paid.", ar: "مرحلة الفاتورة، من الاستلام إلى الدفع." },
-        placeholder: words({ en: "Pick a status", ar: "اختر الحالة" }),
+        description: t("collections_fulfilment_supplier_bills_status_description"),
+        placeholder: words(t("collections_fulfilment_supplier_bills_status_placeholder")),
       },
     },
     {
       name: "holdReason",
       type: "text",
-      label: { en: "Hold Reason", ar: "سبب التعليق" },
+      label: t("collections_fulfilment_supplier_bills_hold_reason_label"),
       admin: {
         position: "sidebar",
         readOnly: true,
-        description: {
-          en: "Why the 3-way match failed, while the bill is on hold.",
-          ar: "سبب فشل المطابقة الثلاثية أثناء تعليق الفاتورة.",
-        },
+        description: t("collections_fulfilment_supplier_bills_hold_reason_description"),
       },
       custom: { toneWhen: [{ when: { status: { equals: "On hold" } }, tone: "error" }] },
     },
@@ -1423,13 +1273,13 @@ export const SupplierBills: CollectionConfig = {
 export const Receipts: CollectionConfig = {
   slug: "receipts",
   labels: {
-    singular: { en: "Receipt", ar: "إيصال استلام" },
-    plural: { en: "Receipts", ar: "إيصالات الاستلام" },
+    singular: t("collections_fulfilment_receipts_labels_singular"),
+    plural: t("collections_fulfilment_receipts_labels_plural"),
   },
   admin: {
     useAsTitle: "label",
     defaultColumns: ["label", "purchaseOrder", "received", "ordered", "qc"],
-    group: { en: "Fulfilment", ar: "التنفيذ" },
+    group: t("collections_fulfilment_receipts_group"),
   },
   access: deskAccess,
   hooks: {
@@ -1456,29 +1306,23 @@ export const Receipts: CollectionConfig = {
     ],
   },
   fields: [
-    { name: "label", type: "text", label: { en: "Label", ar: "التسمية" }, admin: { hidden: true } },
+    { name: "label", type: "text", label: t("collections_fulfilment_receipts_label_label"), admin: { hidden: true } },
     {
       type: "row",
       fields: [
         caseRef(true, {
           placeholder: CASE_PLACEHOLDER,
-          hint: {
-            en: "The customer case this delivery from the supplier is for.",
-            ar: "ملف العميل الذي وصلت له هذه الشحنة من المورّد.",
-          },
+          hint: t("collections_fulfilment_receipts_1_0_hint"),
         }),
         {
           name: "purchaseOrder",
           type: "relationship",
           relationTo: "purchase-orders",
           required: true,
-          label: { en: "Purchase Order", ar: "أمر الشراء" },
+          label: t("collections_fulfilment_receipts_1_purchase_order_label"),
           admin: {
-            description: {
-              en: "The purchase order the goods arrived against.",
-              ar: "أمر الشراء الذي وصلت البضاعة بموجبه.",
-            },
-            placeholder: words({ en: "e.g. PO/2026/0214", ar: "مثال: PO/2026/0214" }),
+            description: t("collections_fulfilment_receipts_1_purchase_order_description"),
+            placeholder: words(t("collections_fulfilment_receipts_1_purchase_order_placeholder")),
           },
         },
         {
@@ -1486,10 +1330,10 @@ export const Receipts: CollectionConfig = {
           type: "number",
           min: 1,
           required: true,
-          label: { en: "Line No", ar: "رقم البند" },
+          label: t("collections_fulfilment_receipts_1_line_no_label"),
           admin: {
-            description: { en: "The PO line number being received.", ar: "رقم بند أمر الشراء قيد الاستلام." },
-            placeholder: words({ en: "e.g. 2", ar: "مثال: 2" }),
+            description: t("collections_fulfilment_receipts_1_line_no_description"),
+            placeholder: words(t("collections_fulfilment_receipts_1_line_no_placeholder")),
           },
         },
       ],
@@ -1502,10 +1346,10 @@ export const Receipts: CollectionConfig = {
           type: "number",
           min: 0,
           required: true,
-          label: { en: "Ordered", ar: "المطلوب" },
+          label: t("collections_fulfilment_receipts_2_ordered_label"),
           admin: {
-            description: { en: "Units the PO line asked for.", ar: "الوحدات المطلوبة في بند أمر الشراء." },
-            placeholder: words({ en: "e.g. 200", ar: "مثال: 200" }),
+            description: t("collections_fulfilment_receipts_2_ordered_description"),
+            placeholder: words(t("collections_fulfilment_receipts_2_ordered_placeholder")),
           },
         },
         {
@@ -1513,38 +1357,29 @@ export const Receipts: CollectionConfig = {
           type: "number",
           min: 0,
           required: true,
-          label: { en: "Received", ar: "المستلم" },
+          label: t("collections_fulfilment_receipts_2_received_label"),
           admin: {
-            description: {
-              en: "Units that actually arrived and were counted.",
-              ar: "الوحدات التي وصلت فعلًا وعُدّت.",
-            },
-            placeholder: words({ en: "e.g. 180", ar: "مثال: 180" }),
+            description: t("collections_fulfilment_receipts_2_received_description"),
+            placeholder: words(t("collections_fulfilment_receipts_2_received_placeholder")),
           },
         },
         {
           name: "shortfall",
           type: "number",
           min: 0,
-          label: { en: "Shortfall", ar: "العجز" },
+          label: t("collections_fulfilment_receipts_2_shortfall_label"),
           admin: {
             readOnly: true,
-            description: {
-              en: "Ordered minus received. Anything above zero is a backorder.",
-              ar: "المطلوب ناقص المستلم، وأي قيمة فوق الصفر طلب متأخر التوريد.",
-            },
+            description: t("collections_fulfilment_receipts_2_shortfall_description"),
           },
           custom: { toneWhen: [{ when: { shortfall: { greater_than: 0 } }, tone: "warning" }] },
         },
         {
           name: "receivedAt",
           type: "date",
-          label: { en: "Received At", ar: "تاريخ الاستلام" },
+          label: t("collections_fulfilment_receipts_2_received_at_label"),
           admin: {
-            description: {
-              en: "The day the goods reached the warehouse or dock.",
-              ar: "اليوم الذي وصلت فيه البضاعة إلى المخزن أو الرصيف.",
-            },
+            description: t("collections_fulfilment_receipts_2_received_at_description"),
           },
         },
       ],
@@ -1555,40 +1390,34 @@ export const Receipts: CollectionConfig = {
         {
           name: "warehouse",
           type: "select",
-          label: { en: "Warehouse", ar: "المخزن" },
+          label: t("collections_fulfilment_receipts_3_warehouse_label"),
           options: [
             ...WAREHOUSE_OPTIONS,
-            { value: "Direct to vessel", label: { en: "Direct to vessel", ar: "مباشرة إلى السفينة" } },
+            {
+              value: "Direct to vessel",
+              label: t("collections_fulfilment_receipts_3_warehouse_options_direct_to_vessel_label"),
+            },
           ],
           admin: {
-            description: {
-              en: "Where the goods were put away, or straight to the vessel.",
-              ar: "مكان تخزين البضاعة، أو مباشرة إلى السفينة.",
-            },
-            placeholder: words({ en: "e.g. Alexandria", ar: "مثال: الإسكندرية" }),
+            description: t("collections_fulfilment_receipts_3_warehouse_description"),
+            placeholder: words(t("collections_fulfilment_receipts_3_warehouse_placeholder")),
           },
         },
         {
           name: "lot",
           type: "text",
-          label: { en: "Lot", ar: "التشغيلة" },
+          label: t("collections_fulfilment_receipts_3_lot_label"),
           admin: {
-            description: {
-              en: "The supplier's lot or batch number, for traceability.",
-              ar: "رقم التشغيلة أو الدفعة لدى المورّد، للتتبع.",
-            },
-            placeholder: words({ en: "e.g. LOT-24117", ar: "مثال: LOT-24117" }),
+            description: t("collections_fulfilment_receipts_3_lot_description"),
+            placeholder: words(t("collections_fulfilment_receipts_3_lot_placeholder")),
           },
         },
         {
           name: "expiry",
           type: "date",
-          label: { en: "Expiry", ar: "تاريخ الانتهاء" },
+          label: t("collections_fulfilment_receipts_3_expiry_label"),
           admin: {
-            description: {
-              en: "Best-before date for food and chemicals. Leave empty otherwise.",
-              ar: "تاريخ الصلاحية للأغذية والكيماويات، واتركه فارغًا لغيرها.",
-            },
+            description: t("collections_fulfilment_receipts_3_expiry_description"),
           },
         },
       ],
@@ -1599,12 +1428,12 @@ export const Receipts: CollectionConfig = {
         {
           name: "qc",
           type: "select",
-          label: { en: "Quality check", ar: "فحص الجودة" },
+          label: t("collections_fulfilment_receipts_4_qc_label"),
           options: labelled(QC_AR),
           defaultValue: "OK",
           admin: {
-            description: { en: "The result of inspecting the goods on arrival.", ar: "نتيجة فحص البضاعة عند الوصول." },
-            placeholder: words({ en: "Pick a result", ar: "اختر النتيجة" }),
+            description: t("collections_fulfilment_receipts_4_qc_description"),
+            placeholder: words(t("collections_fulfilment_receipts_4_qc_placeholder")),
           },
           custom: tones({
             OK: "success",
@@ -1619,24 +1448,18 @@ export const Receipts: CollectionConfig = {
           name: "claim",
           type: "text",
           localized: true,
-          label: { en: "Damage / shortage claim", ar: "مطالبة تلف / نقص" },
+          label: t("collections_fulfilment_receipts_4_claim_label"),
           admin: {
-            description: {
-              en: "The claim reference raised with the supplier, if any.",
-              ar: "مرجع المطالبة المقدمة للمورّد، إن وُجدت.",
-            },
-            placeholder: words({ en: "e.g. CLM-0092, 20 units short", ar: "مثال: CLM-0092، نقص 20 وحدة" }),
+            description: t("collections_fulfilment_receipts_4_claim_description"),
+            placeholder: words(t("collections_fulfilment_receipts_4_claim_placeholder")),
           },
         },
         {
           name: "backorderDate",
           type: "date",
-          label: { en: "Promised", ar: "الموعد المتعهَّد به" },
+          label: t("collections_fulfilment_receipts_4_backorder_date_label"),
           admin: {
-            description: {
-              en: "When the supplier promises to send the missing units.",
-              ar: "موعد تعهّد المورّد بإرسال الوحدات الناقصة.",
-            },
+            description: t("collections_fulfilment_receipts_4_backorder_date_description"),
           },
         },
       ],
@@ -1646,12 +1469,9 @@ export const Receipts: CollectionConfig = {
       type: "upload",
       relationTo: "media",
       hasMany: true,
-      label: { en: "Certificates", ar: "الشهادات" },
+      label: t("collections_fulfilment_receipts_certificates_label"),
       admin: {
-        description: {
-          en: "Test, origin or food-safety certificates that came with the goods.",
-          ar: "شهادات الاختبار أو المنشأ أو سلامة الغذاء المرفقة بالبضاعة.",
-        },
+        description: t("collections_fulfilment_receipts_certificates_description"),
       },
     },
     {
@@ -1661,8 +1481,8 @@ export const Receipts: CollectionConfig = {
           {
             name: "item",
             type: "text",
-            label: { en: "Line", ar: "البند" },
-            admin: { description: { en: "The PO line and its description.", ar: "بند أمر الشراء ووصفه." } },
+            label: t("collections_fulfilment_receipts_6_0_label"),
+            admin: { description: t("collections_fulfilment_receipts_6_0_description") },
           },
           async (r, req) => {
             const po = await related(req, "purchase-orders", r.purchaseOrder);
@@ -1674,8 +1494,8 @@ export const Receipts: CollectionConfig = {
           {
             name: "from",
             type: "text",
-            label: { en: "Supplier", ar: "المورّد" },
-            admin: { description: { en: "The supplier and the PO number.", ar: "المورّد ورقم أمر الشراء." } },
+            label: t("collections_fulfilment_receipts_6_1_label"),
+            admin: { description: t("collections_fulfilment_receipts_6_1_description") },
           },
           async (r, req) => {
             const po = await related(req, "purchase-orders", r.purchaseOrder);
@@ -1687,9 +1507,9 @@ export const Receipts: CollectionConfig = {
           {
             name: "quantity",
             type: "text",
-            label: { en: "Received", ar: "المستلم" },
+            label: t("collections_fulfilment_receipts_6_2_label"),
             admin: {
-              description: { en: "Units received out of units ordered.", ar: "الوحدات المستلمة من الوحدات المطلوبة." },
+              description: t("collections_fulfilment_receipts_6_2_description"),
             },
             custom: { toneWhen: [{ when: { shortfall: { greater_than: 0 } }, tone: "warning" }] },
           },
@@ -1701,46 +1521,37 @@ export const Receipts: CollectionConfig = {
       {
         name: "backorder",
         type: "group",
-        label: { en: "Backorder", ar: "الطلب المتأخر" },
+        label: t("collections_fulfilment_receipts_7_label"),
         admin: {
           condition: () => false,
-          description: {
-            en: "What happens to the missing units, and whether they are in time.",
-            ar: "مصير الوحدات الناقصة، وهل تصل في الموعد.",
-          },
+          description: t("collections_fulfilment_receipts_7_description"),
         },
         fields: [
           {
             name: "followsIn",
             type: "text",
-            label: { en: "Follows in", ar: "تُشحن ضمن" },
+            label: t("collections_fulfilment_receipts_7_follows_in_label"),
             admin: {
-              description: {
-                en: "The delivery the missing units will travel in.",
-                ar: "التسليم الذي ستُنقل فيه الوحدات الناقصة.",
-              },
-              placeholder: words({ en: "e.g. DN-0212", ar: "مثال: DN-0212" }),
+              description: t("collections_fulfilment_receipts_7_follows_in_description"),
+              placeholder: words(t("collections_fulfilment_receipts_7_follows_in_placeholder")),
             },
           },
           {
             name: "owner",
             type: "text",
-            label: { en: "Owner", ar: "المسؤول" },
+            label: t("collections_fulfilment_receipts_7_owner_label"),
             admin: {
-              description: { en: "The case owner who chases the supplier.", ar: "مسؤول الملف الذي يتابع المورّد." },
-              placeholder: words({ en: "e.g. Karim Balbaa", ar: "مثال: Karim Balbaa" }),
+              description: t("collections_fulfilment_receipts_7_owner_description"),
+              placeholder: words(t("collections_fulfilment_receipts_7_owner_placeholder")),
             },
           },
           {
             name: "risk",
             type: "select",
-            label: { en: "Risk", ar: "المخاطرة" },
+            label: t("collections_fulfilment_receipts_7_risk_label"),
             admin: {
-              description: {
-                en: "Whether the backorder lands before the vessel drop is packed.",
-                ar: "هل يصل الطلب المتأخر قبل تجهيز شحنة السفينة.",
-              },
-              placeholder: words({ en: "Pick a risk", ar: "اختر المخاطرة" }),
+              description: t("collections_fulfilment_receipts_7_risk_description"),
+              placeholder: words(t("collections_fulfilment_receipts_7_risk_placeholder")),
             },
             options: labelled({
               "Arrives after the drop is packed": "يصل بعد تجهيز الشحنة",
@@ -1771,13 +1582,13 @@ export const Receipts: CollectionConfig = {
 export const Deliveries: CollectionConfig = {
   slug: "deliveries",
   labels: {
-    singular: { en: "Delivery", ar: "تسليم" },
-    plural: { en: "Deliveries", ar: "عمليات التسليم" },
+    singular: t("collections_fulfilment_deliveries_labels_singular"),
+    plural: t("collections_fulfilment_deliveries_labels_plural"),
   },
   admin: {
     useAsTitle: "number",
     defaultColumns: ["number", "case", "plannedAt", "status"],
-    group: { en: "Fulfilment", ar: "التنفيذ" },
+    group: t("collections_fulfilment_deliveries_group"),
   },
   access: deskAccess,
   hooks: {
@@ -1802,34 +1613,25 @@ export const Deliveries: CollectionConfig = {
           name: "number",
           type: "text",
           unique: true,
-          label: { en: "Number", ar: "الرقم" },
+          label: t("collections_fulfilment_deliveries_0_number_label"),
           admin: {
             readOnly: true,
-            description: {
-              en: "Numbered automatically when saved, like DN-0212.",
-              ar: "يُرقَّم تلقائيًا عند الحفظ، مثل DN-0212.",
-            },
+            description: t("collections_fulfilment_deliveries_0_number_description"),
           },
         },
         caseRef(true, {
           placeholder: CASE_PLACEHOLDER,
-          hint: {
-            en: "The customer case this delivery to the vessel belongs to.",
-            ar: "ملف العميل الذي يخصه هذا التسليم إلى السفينة.",
-          },
+          hint: t("collections_fulfilment_deliveries_0_1_hint"),
         }),
         {
           name: "consolidatedWith",
           type: "relationship",
           relationTo: "cases",
           hasMany: true,
-          label: { en: "Also carries (e.g. cleared spares)", ar: "يحمل أيضًا (مثل قطع غيار مُفرج عنها)" },
+          label: t("collections_fulfilment_deliveries_0_consolidated_with_label"),
           admin: {
-            description: {
-              en: "Other cases whose goods travel on this same trip.",
-              ar: "ملفات أخرى تُنقل بضاعتها في الرحلة نفسها.",
-            },
-            placeholder: words({ en: "Search cases", ar: "ابحث في الملفات" }),
+            description: t("collections_fulfilment_deliveries_0_consolidated_with_description"),
+            placeholder: words(t("collections_fulfilment_deliveries_0_consolidated_with_placeholder")),
           },
         },
       ],
@@ -1841,9 +1643,9 @@ export const Deliveries: CollectionConfig = {
           name: "plannedAt",
           type: "date",
           required: true,
-          label: { en: "Planned At", ar: "الموعد المخطط" },
+          label: t("collections_fulfilment_deliveries_1_planned_at_label"),
           admin: {
-            description: { en: "The planned date and time of the handover.", ar: "تاريخ ووقت التسليم المخطط." },
+            description: t("collections_fulfilment_deliveries_1_planned_at_description"),
             date: { pickerAppearance: "dayAndTime" },
           },
         },
@@ -1852,13 +1654,10 @@ export const Deliveries: CollectionConfig = {
           type: "text",
           required: true,
           localized: true,
-          label: { en: "Place", ar: "المكان" },
+          label: t("collections_fulfilment_deliveries_1_place_label"),
           admin: {
-            description: {
-              en: "The port, berth or anchorage where the vessel takes delivery.",
-              ar: "الميناء أو الرصيف أو المخطاف حيث تتسلم السفينة.",
-            },
-            placeholder: words({ en: "e.g. Port Said anchorage 4", ar: "مثال: مخطاف بورسعيد 4" }),
+            description: t("collections_fulfilment_deliveries_1_place_description"),
+            placeholder: words(t("collections_fulfilment_deliveries_1_place_placeholder")),
           },
         },
       ],
@@ -1866,12 +1665,9 @@ export const Deliveries: CollectionConfig = {
     {
       name: "plan",
       type: "group",
-      label: { en: "Plan", ar: "الخطة" },
+      label: t("collections_fulfilment_deliveries_plan_label"),
       admin: {
-        description: {
-          en: "How the goods get to the vessel: transport, staff, clearance and cold chain.",
-          ar: "كيف تصل البضاعة إلى السفينة: النقل والطاقم والتخليص وسلسلة التبريد.",
-        },
+        description: t("collections_fulfilment_deliveries_plan_description"),
       },
       fields: [
         {
@@ -1881,35 +1677,29 @@ export const Deliveries: CollectionConfig = {
               name: "vehicle",
               type: "text",
               localized: true,
-              label: { en: "Vehicle", ar: "المركبة" },
+              label: t("collections_fulfilment_deliveries_plan_0_vehicle_label"),
               admin: {
-                description: {
-                  en: "The truck or van that carries the goods to the port.",
-                  ar: "الشاحنة أو الفان التي تنقل البضاعة إلى الميناء.",
-                },
-                placeholder: words({ en: "Golden Sea truck 3 (reefer)", ar: "شاحنة Golden Sea رقم 3 (مبردة)" }),
+                description: t("collections_fulfilment_deliveries_plan_0_vehicle_description"),
+                placeholder: words(t("collections_fulfilment_deliveries_plan_0_vehicle_placeholder")),
               },
             },
             {
               name: "boardingStaff",
               type: "text",
-              label: { en: "Boarding Staff", ar: "موظف الصعود" },
+              label: t("collections_fulfilment_deliveries_plan_0_boarding_staff_label"),
               admin: {
-                description: { en: "Who goes on board with the goods.", ar: "من يصعد إلى السفينة مع البضاعة." },
-                placeholder: words({ en: "e.g. Ahmed Fathy", ar: "مثال: Ahmed Fathy" }),
+                description: t("collections_fulfilment_deliveries_plan_0_boarding_staff_description"),
+                placeholder: words(t("collections_fulfilment_deliveries_plan_0_boarding_staff_placeholder")),
               },
             },
             {
               name: "launch",
               type: "text",
               localized: true,
-              label: { en: "Launch / boat booking", ar: "حجز اللنش / القارب" },
+              label: t("collections_fulfilment_deliveries_plan_0_launch_label"),
               admin: {
-                description: {
-                  en: "The launch or boat that takes the goods out to the vessel.",
-                  ar: "اللنش أو القارب الذي ينقل البضاعة إلى السفينة.",
-                },
-                placeholder: words({ en: "e.g. Launch Nour, 09:30", ar: "مثال: لنش نور، 09:30" }),
+                description: t("collections_fulfilment_deliveries_plan_0_launch_description"),
+                placeholder: words(t("collections_fulfilment_deliveries_plan_0_launch_placeholder")),
               },
             },
           ],
@@ -1920,37 +1710,28 @@ export const Deliveries: CollectionConfig = {
             {
               name: "readyAt",
               type: "date",
-              label: { en: "Goods ready", ar: "جاهزية البضاعة" },
+              label: t("collections_fulfilment_deliveries_plan_1_ready_at_label"),
               admin: {
-                description: {
-                  en: "When the goods are packed and ready to leave the warehouse.",
-                  ar: "موعد تعبئة البضاعة وجاهزيتها لمغادرة المخزن.",
-                },
+                description: t("collections_fulfilment_deliveries_plan_1_ready_at_description"),
               },
             },
             {
               name: "clearance",
               type: "text",
               localized: true,
-              label: { en: "Clearance / ship-stores declaration", ar: "التخليص / إقرار مؤن السفن" },
+              label: t("collections_fulfilment_deliveries_plan_1_clearance_label"),
               admin: {
-                description: {
-                  en: "The customs ship-stores declaration number for this drop.",
-                  ar: "رقم إقرار مؤن السفن الجمركي لهذه الشحنة.",
-                },
-                placeholder: words({ en: "e.g. SSD-2026-0381", ar: "مثال: SSD-2026-0381" }),
+                description: t("collections_fulfilment_deliveries_plan_1_clearance_description"),
+                placeholder: words(t("collections_fulfilment_deliveries_plan_1_clearance_placeholder")),
               },
             },
             {
               name: "coldChain",
               type: "checkbox",
-              label: { en: "Cold chain (temperature log)", ar: "سلسلة التبريد (سجل الحرارة)" },
+              label: t("collections_fulfilment_deliveries_plan_1_cold_chain_label"),
               defaultValue: false,
               admin: {
-                description: {
-                  en: "Tick for chilled or frozen goods. It adds a temperature log.",
-                  ar: "ضع علامة للبضائع المبردة أو المجمدة، فيُضاف سجل للحرارة.",
-                },
+                description: t("collections_fulfilment_deliveries_plan_1_cold_chain_description"),
               },
             },
           ],
@@ -1958,13 +1739,10 @@ export const Deliveries: CollectionConfig = {
         {
           name: "temperatureLog",
           type: "array",
-          label: { en: "Temperature Log", ar: "سجل الحرارة" },
+          label: t("collections_fulfilment_deliveries_plan_temperature_log_label"),
           admin: {
             condition: (_, s) => Boolean(s?.coldChain),
-            description: {
-              en: "Temperature readings taken along the trip.",
-              ar: "قراءات الحرارة المأخوذة خلال الرحلة.",
-            },
+            description: t("collections_fulfilment_deliveries_plan_temperature_log_description"),
           },
           fields: [
             {
@@ -1973,13 +1751,13 @@ export const Deliveries: CollectionConfig = {
                 {
                   name: "at",
                   type: "date",
-                  label: { en: "At", ar: "الوقت" },
-                  admin: { description: { en: "When the reading was taken.", ar: "وقت أخذ القراءة." } },
+                  label: t("collections_fulfilment_deliveries_plan_temperature_log_at_label"),
+                  admin: { description: t("collections_fulfilment_deliveries_plan_temperature_log_at_description") },
                 },
                 {
                   name: "point",
                   type: "select",
-                  label: { en: "Point", ar: "النقطة" },
+                  label: t("collections_fulfilment_deliveries_plan_temperature_log_point_label"),
                   options: labelled({
                     Loading: "التحميل",
                     Base: "القاعدة",
@@ -1987,23 +1765,17 @@ export const Deliveries: CollectionConfig = {
                     "On board": "على متن السفينة",
                   }),
                   admin: {
-                    description: {
-                      en: "The step of the trip where it was measured.",
-                      ar: "مرحلة الرحلة التي أُخذت فيها القراءة.",
-                    },
-                    placeholder: words({ en: "Pick a step", ar: "اختر المرحلة" }),
+                    description: t("collections_fulfilment_deliveries_plan_temperature_log_point_description"),
+                    placeholder: words(t("collections_fulfilment_deliveries_plan_temperature_log_point_placeholder")),
                   },
                 },
                 {
                   name: "celsius",
                   type: "number",
-                  label: { en: "Celsius", ar: "الحرارة (°م)" },
+                  label: t("collections_fulfilment_deliveries_plan_temperature_log_celsius_label"),
                   admin: {
-                    description: {
-                      en: "The reading in degrees Celsius. Chilled goods stay at 2 to 5.",
-                      ar: "القراءة بالدرجات المئوية، وتبقى البضائع المبردة بين 2 و5.",
-                    },
-                    placeholder: words({ en: "e.g. 4", ar: "مثال: 4" }),
+                    description: t("collections_fulfilment_deliveries_plan_temperature_log_celsius_description"),
+                    placeholder: words(t("collections_fulfilment_deliveries_plan_temperature_log_celsius_placeholder")),
                   },
                 },
               ],
@@ -2015,12 +1787,9 @@ export const Deliveries: CollectionConfig = {
     {
       name: "lines",
       type: "array",
-      label: { en: "Lines", ar: "البنود" },
+      label: t("collections_fulfilment_deliveries_lines_label"),
       admin: {
-        description: {
-          en: "The order lines and quantities loaded on this delivery.",
-          ar: "بنود الطلب وكمياتها المحمّلة في هذا التسليم.",
-        },
+        description: t("collections_fulfilment_deliveries_lines_description"),
       },
       fields: [
         {
@@ -2031,10 +1800,10 @@ export const Deliveries: CollectionConfig = {
               type: "number",
               min: 1,
               required: true,
-              label: { en: "Line No", ar: "رقم البند" },
+              label: t("collections_fulfilment_deliveries_lines_line_no_label"),
               admin: {
-                description: { en: "The order line being delivered.", ar: "بند الطلب قيد التسليم." },
-                placeholder: words({ en: "e.g. 1", ar: "مثال: 1" }),
+                description: t("collections_fulfilment_deliveries_lines_line_no_description"),
+                placeholder: words(t("collections_fulfilment_deliveries_lines_line_no_placeholder")),
               },
             },
             {
@@ -2042,22 +1811,19 @@ export const Deliveries: CollectionConfig = {
               type: "number",
               min: 0,
               required: true,
-              label: { en: "Qty", ar: "الكمية" },
+              label: t("collections_fulfilment_deliveries_lines_qty_label"),
               admin: {
-                description: { en: "Units of that line on this trip.", ar: "وحدات هذا البند في هذه الرحلة." },
-                placeholder: words({ en: "e.g. 40", ar: "مثال: 40" }),
+                description: t("collections_fulfilment_deliveries_lines_qty_description"),
+                placeholder: words(t("collections_fulfilment_deliveries_lines_qty_placeholder")),
               },
             },
             {
               name: "lot",
               type: "text",
-              label: { en: "Lot", ar: "التشغيلة" },
+              label: t("collections_fulfilment_deliveries_lines_lot_label"),
               admin: {
-                description: {
-                  en: "The lot the units come from, for traceability.",
-                  ar: "التشغيلة التي جاءت منها الوحدات، للتتبع.",
-                },
-                placeholder: words({ en: "e.g. LOT-24117", ar: "مثال: LOT-24117" }),
+                description: t("collections_fulfilment_deliveries_lines_lot_description"),
+                placeholder: words(t("collections_fulfilment_deliveries_lines_lot_placeholder")),
               },
             },
           ],
@@ -2070,57 +1836,41 @@ export const Deliveries: CollectionConfig = {
         {
           name: "dispatchedAt",
           type: "date",
-          label: { en: "Dispatched At", ar: "وقت الإرسال" },
+          label: t("collections_fulfilment_deliveries_4_dispatched_at_label"),
           admin: {
-            description: {
-              en: "When the goods left the warehouse for the port.",
-              ar: "وقت مغادرة البضاعة المخزن إلى الميناء.",
-            },
+            description: t("collections_fulfilment_deliveries_4_dispatched_at_description"),
           },
         },
         {
           name: "confirmedAt",
           type: "date",
-          label: { en: "Confirmed At", ar: "وقت التأكيد" },
+          label: t("collections_fulfilment_deliveries_4_confirmed_at_label"),
           admin: {
-            description: {
-              en: "When the vessel confirmed it received the goods.",
-              ar: "وقت تأكيد السفينة استلام البضاعة.",
-            },
+            description: t("collections_fulfilment_deliveries_4_confirmed_at_description"),
           },
         },
         {
           name: "confirmedBy",
           type: "text",
-          label: { en: "Signed by (vessel)", ar: "الموقّع (من السفينة)" },
+          label: t("collections_fulfilment_deliveries_4_confirmed_by_label"),
           admin: {
-            description: { en: "The crew member who signed for the goods.", ar: "فرد الطاقم الذي وقّع على الاستلام." },
-            placeholder: words({ en: "e.g. Chief Officer Petrov", ar: "مثال: Chief Officer Petrov" }),
+            description: t("collections_fulfilment_deliveries_4_confirmed_by_description"),
+            placeholder: words(t("collections_fulfilment_deliveries_4_confirmed_by_placeholder")),
           },
         },
       ],
     },
-    evidence(
-      "proof",
-      { en: "Signed delivery note / photo", ar: "إذن التسليم الموقّع / صورة" },
-      {
-        hint: {
-          en: "The signed delivery note or a photo. Needed to confirm delivery.",
-          ar: "إذن التسليم الموقّع أو صورة، وهو مطلوب لتأكيد التسليم.",
-        },
-      },
-    ),
+    evidence("proof", t("collections_fulfilment_deliveries_5"), {
+      hint: t("collections_fulfilment_deliveries_5_hint"),
+    }),
     {
       name: "shortages",
       type: "textarea",
       localized: true,
-      label: { en: "Shortages", ar: "النواقص" },
+      label: t("collections_fulfilment_deliveries_shortages_label"),
       admin: {
-        description: {
-          en: "Items missing or damaged on handover, one per line.",
-          ar: "الأصناف الناقصة أو التالفة عند التسليم، صنف في كل سطر.",
-        },
-        placeholder: words({ en: "e.g. 2 of 40 coveralls short", ar: "مثال: نقص 2 من 40 أفرول" }),
+        description: t("collections_fulfilment_deliveries_shortages_description"),
+        placeholder: words(t("collections_fulfilment_deliveries_shortages_placeholder")),
       },
     },
     {
@@ -2128,7 +1878,7 @@ export const Deliveries: CollectionConfig = {
       type: "select",
       required: true,
       defaultValue: "Planned",
-      label: { en: "Status", ar: "الحالة" },
+      label: t("collections_fulfilment_deliveries_status_label"),
       options: labelled({
         Planned: "مخطط",
         Ready: "جاهز",
@@ -2140,11 +1890,8 @@ export const Deliveries: CollectionConfig = {
       }),
       admin: {
         position: "sidebar",
-        description: {
-          en: "Where the delivery is, from planned to confirmed.",
-          ar: "مرحلة التسليم، من التخطيط إلى التأكيد.",
-        },
-        placeholder: words({ en: "Pick a status", ar: "اختر الحالة" }),
+        description: t("collections_fulfilment_deliveries_status_description"),
+        placeholder: words(t("collections_fulfilment_deliveries_status_placeholder")),
       },
     },
   ],

@@ -27,7 +27,7 @@ import {
   payables,
   paymentsToApprove,
 } from "../queries/cash.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 function demoDay(): string {
   if (IS_TEMP_MOCK) {

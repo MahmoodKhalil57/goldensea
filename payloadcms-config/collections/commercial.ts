@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.ts";
 import type { CollectionConfig, PayloadRequest } from "payload";
 import {
   activeRate,
@@ -58,14 +59,14 @@ function minMarginOf(req: PayloadRequest): Promise<number> {
 export const Quotations: CollectionConfig = {
   slug: "quotations",
   labels: {
-    singular: { en: "Quotation", ar: "عرض سعر" },
-    plural: { en: "Quotations", ar: "عروض الأسعار" },
+    singular: t("collections_commercial_quotations_labels_singular"),
+    plural: t("collections_commercial_quotations_labels_plural"),
   },
   custom: {
     edit: { steps: { field: "status", skip: ["Returned", "Superseded"] } },
     actions: [
       {
-        label: words({ en: "Pricing", ar: "التسعير" }),
+        label: words(t("collections_commercial_quotations_custom_actions_label")),
         roles: COST_ROLES,
         href: link.doc("cases", "$row.case", "pricing"),
       },
@@ -74,7 +75,7 @@ export const Quotations: CollectionConfig = {
   admin: {
     useAsTitle: "number",
     defaultColumns: ["number", "case", "version", "status", "decision", "totalExVat", "currency", "validUntil"],
-    group: { en: "Commercial", ar: "التجاري" },
+    group: t("collections_commercial_quotations_group"),
     components: {
       views: {
         edit: {
@@ -155,49 +156,37 @@ export const Quotations: CollectionConfig = {
           name: "number",
           type: "text",
           unique: true,
-          label: { en: "Number", ar: "الرقم" },
+          label: t("collections_commercial_quotations_0_number_label"),
           admin: {
             readOnly: true,
-            description: {
-              en: "The quotation reference, made from the case number and version.",
-              ar: "مرجع عرض السعر، مكوَّن من رقم الملف والإصدار.",
-            },
+            description: t("collections_commercial_quotations_0_number_description"),
           },
           custom: {
-            about: {
-              en: "Built as GS-Q-<case number> v<version> when the quotation is created, so every revision keeps a traceable number.",
-              ar: "يُبنى بالصيغة GS-Q-<رقم الملف> v<الإصدار> عند إنشاء عرض السعر، فيحتفظ كل إصدار معدَّل برقم يمكن تتبعه.",
-            },
+            about: t("collections_commercial_quotations_0_number_custom_about"),
           },
         },
         caseRef(true, {
-          hint: { en: "The customer case this belongs to.", ar: "ملف العميل الذي يتبعه عرض السعر." },
+          hint: t("collections_commercial_quotations_0_1_hint"),
           placeholder: CASE_PLACEHOLDER,
         }),
         {
           name: "version",
           type: "number",
           min: 1,
-          label: { en: "Version", ar: "الإصدار" },
+          label: t("collections_commercial_quotations_0_version_label"),
           admin: {
             readOnly: true,
-            description: {
-              en: "Revision count on this case, starting at 1.",
-              ar: "عدد الإصدارات في هذا الملف، بدءًا من 1.",
-            },
+            description: t("collections_commercial_quotations_0_version_description"),
           },
         },
         {
           name: "previousVersion",
           type: "relationship",
           relationTo: "quotations",
-          label: { en: "Previous Version", ar: "الإصدار السابق" },
+          label: t("collections_commercial_quotations_0_previous_version_label"),
           admin: {
-            description: {
-              en: "The earlier version this revision replaces.",
-              ar: "الإصدار الأقدم الذي يحل محله هذا الإصدار.",
-            },
-            placeholder: words({ en: "e.g. GS-Q-0142 v1", ar: "مثال: GS-Q-0142 v1" }),
+            description: t("collections_commercial_quotations_0_previous_version_description"),
+            placeholder: words(t("collections_commercial_quotations_0_previous_version_placeholder")),
           },
         },
       ],
@@ -205,13 +194,13 @@ export const Quotations: CollectionConfig = {
     {
       name: "lines",
       type: "array",
-      label: { en: "Lines", ar: "البنود" },
-      labels: { singular: { en: "Line", ar: "بند" }, plural: { en: "Lines", ar: "البنود" } },
+      label: t("collections_commercial_quotations_lines_label"),
+      labels: {
+        singular: t("collections_commercial_quotations_lines_labels_singular"),
+        plural: t("collections_commercial_quotations_lines_labels_plural"),
+      },
       admin: {
-        description: {
-          en: "What the customer sees: no supplier names, costs or margins.",
-          ar: "ما يراه العميل: بلا أسماء موردين أو تكاليف أو هوامش ربح.",
-        },
+        description: t("collections_commercial_quotations_lines_description"),
       },
       fields: [
         {
@@ -221,25 +210,19 @@ export const Quotations: CollectionConfig = {
               name: "lineNo",
               type: "number",
               min: 1,
-              label: { en: "Line No", ar: "رقم البند" },
+              label: t("collections_commercial_quotations_lines_0_line_no_label"),
               admin: {
-                description: {
-                  en: "Position on the quotation, as on the customer's RFQ.",
-                  ar: "ترتيب البند في عرض السعر، كما في طلب عرض أسعار العميل.",
-                },
-                placeholder: words({ en: "e.g. 3", ar: "مثال: 3" }),
+                description: t("collections_commercial_quotations_lines_0_line_no_description"),
+                placeholder: words(t("collections_commercial_quotations_lines_0_line_no_placeholder")),
               },
             },
             {
               name: "partNo",
               type: "text",
-              label: { en: "Part No", ar: "رقم القطعة" },
+              label: t("collections_commercial_quotations_lines_0_part_no_label"),
               admin: {
-                description: {
-                  en: "IMPA, ISSA or maker part number the customer asked for.",
-                  ar: "رقم IMPA أو ISSA أو رقم قطعة الصانع الذي طلبه العميل.",
-                },
-                placeholder: words({ en: "e.g. 232101", ar: "مثال: 232101" }),
+                description: t("collections_commercial_quotations_lines_0_part_no_description"),
+                placeholder: words(t("collections_commercial_quotations_lines_0_part_no_placeholder")),
               },
             },
             {
@@ -247,16 +230,10 @@ export const Quotations: CollectionConfig = {
               type: "text",
               required: true,
               localized: true,
-              label: { en: "Description", ar: "الوصف" },
+              label: t("collections_commercial_quotations_lines_0_description_label"),
               admin: {
-                description: {
-                  en: "The item as the customer reads it on the quotation.",
-                  ar: "الصنف كما يقرؤه العميل في عرض السعر.",
-                },
-                placeholder: words({
-                  en: "e.g. Welding electrodes E6013, 3.2 mm",
-                  ar: "مثال: أقطاب لحام E6013، 3.2 مم",
-                }),
+                description: t("collections_commercial_quotations_lines_0_description_description"),
+                placeholder: words(t("collections_commercial_quotations_lines_0_description_placeholder")),
               },
             },
           ],
@@ -268,13 +245,10 @@ export const Quotations: CollectionConfig = {
               name: "unit",
               type: "select",
               options: UNIT_OPTIONS,
-              label: { en: "Unit", ar: "الوحدة" },
+              label: t("collections_commercial_quotations_lines_1_unit_label"),
               admin: {
-                description: {
-                  en: "Unit the quantity and price are quoted in.",
-                  ar: "الوحدة التي تُسعَّر بها الكمية والسعر.",
-                },
-                placeholder: words({ en: "e.g. kg", ar: "مثال: kg" }),
+                description: t("collections_commercial_quotations_lines_1_unit_description"),
+                placeholder: words(t("collections_commercial_quotations_lines_1_unit_placeholder")),
               },
             },
             {
@@ -282,10 +256,10 @@ export const Quotations: CollectionConfig = {
               type: "number",
               min: 0,
               required: true,
-              label: { en: "Qty", ar: "الكمية" },
+              label: t("collections_commercial_quotations_lines_1_qty_label"),
               admin: {
-                description: { en: "How many units the customer gets.", ar: "عدد الوحدات التي يحصل عليها العميل." },
-                placeholder: words({ en: "e.g. 25", ar: "مثال: 25" }),
+                description: t("collections_commercial_quotations_lines_1_qty_description"),
+                placeholder: words(t("collections_commercial_quotations_lines_1_qty_placeholder")),
               },
             },
             {
@@ -293,13 +267,10 @@ export const Quotations: CollectionConfig = {
               type: "number",
               min: 0,
               required: true,
-              label: { en: "Unit Price", ar: "سعر الوحدة" },
+              label: t("collections_commercial_quotations_lines_1_unit_price_label"),
               admin: {
-                description: {
-                  en: "Price per unit before VAT, in the quotation currency.",
-                  ar: "سعر الوحدة قبل ضريبة القيمة المضافة، بعملة عرض السعر.",
-                },
-                placeholder: words({ en: "e.g. 18.50", ar: "مثال: 18.50" }),
+                description: t("collections_commercial_quotations_lines_1_unit_price_description"),
+                placeholder: words(t("collections_commercial_quotations_lines_1_unit_price_placeholder")),
               },
             },
             {
@@ -307,13 +278,10 @@ export const Quotations: CollectionConfig = {
               type: "text",
               defaultValue: "On arrival",
               localized: true,
-              label: { en: "Lead", ar: "مدة التوريد" },
+              label: t("collections_commercial_quotations_lines_1_lead_label"),
               admin: {
-                description: {
-                  en: "When the line can be delivered to the vessel.",
-                  ar: "متى يمكن تسليم البند إلى السفينة.",
-                },
-                placeholder: words({ en: "e.g. 5 days ex stock", ar: "مثال: 5 أيام من المخزون" }),
+                description: t("collections_commercial_quotations_lines_1_lead_description"),
+                placeholder: words(t("collections_commercial_quotations_lines_1_lead_placeholder")),
               },
             },
           ],
@@ -321,13 +289,10 @@ export const Quotations: CollectionConfig = {
         {
           name: "alternative",
           type: "checkbox",
-          label: { en: "Alternative (customer accepted)", ar: "بديل (وافق عليه العميل)" },
+          label: t("collections_commercial_quotations_lines_alternative_label"),
           defaultValue: false,
           admin: {
-            description: {
-              en: "Tick when the item replaces the one asked for and the customer agreed.",
-              ar: "ضع علامة إذا حل الصنف محل المطلوب ووافق العميل.",
-            },
+            description: t("collections_commercial_quotations_lines_alternative_description"),
           },
         },
       ],
@@ -340,23 +305,20 @@ export const Quotations: CollectionConfig = {
           type: "select",
           options: CURRENCIES,
           defaultValue: "USD",
-          label: { en: "Currency", ar: "العملة" },
+          label: t("collections_commercial_quotations_2_currency_label"),
           admin: {
-            description: { en: "The currency the customer is quoted in.", ar: "العملة التي يُسعَّر بها العميل." },
-            placeholder: words({ en: "e.g. USD", ar: "مثال: USD" }),
+            description: t("collections_commercial_quotations_2_currency_description"),
+            placeholder: words(t("collections_commercial_quotations_2_currency_placeholder")),
           },
         },
         {
           name: "fxRate",
           type: "number",
           min: 0,
-          label: { en: "FX (EGP per unit)", ar: "سعر الصرف (جنيه لكل وحدة)" },
+          label: t("collections_commercial_quotations_2_fx_rate_label"),
           admin: {
-            description: {
-              en: "EGP per one unit of the quotation currency.",
-              ar: "عدد الجنيهات لكل وحدة من عملة عرض السعر.",
-            },
-            placeholder: words({ en: "e.g. 48.50", ar: "مثال: 48.50" }),
+            description: t("collections_commercial_quotations_2_fx_rate_description"),
+            placeholder: words(t("collections_commercial_quotations_2_fx_rate_placeholder")),
           },
         },
         {
@@ -365,23 +327,20 @@ export const Quotations: CollectionConfig = {
           min: 0,
           max: 50,
           defaultValue: 0,
-          label: { en: "Discount Pct", ar: "نسبة الخصم" },
+          label: t("collections_commercial_quotations_2_discount_pct_label"),
           admin: {
-            description: { en: "Percent off the line total, up to 50.", ar: "نسبة الخصم من إجمالي البنود، حتى 50." },
-            placeholder: words({ en: "e.g. 5", ar: "مثال: 5" }),
+            description: t("collections_commercial_quotations_2_discount_pct_description"),
+            placeholder: words(t("collections_commercial_quotations_2_discount_pct_placeholder")),
           },
         },
         {
           name: "totalExVat",
           type: "number",
           min: 0,
-          label: { en: "Total Ex Vat", ar: "الإجمالي قبل الضريبة" },
+          label: t("collections_commercial_quotations_2_total_ex_vat_label"),
           admin: {
             readOnly: true,
-            description: {
-              en: "Line total after discount, before VAT.",
-              ar: "إجمالي البنود بعد الخصم، قبل ضريبة القيمة المضافة.",
-            },
+            description: t("collections_commercial_quotations_2_total_ex_vat_description"),
           },
           custom: formats.money("currency", { decimals: 2 }),
         },
@@ -390,12 +349,9 @@ export const Quotations: CollectionConfig = {
     {
       name: "internal",
       type: "group",
-      label: { en: "Internal (never printed)", ar: "داخلي (لا يُطبع أبدًا)" },
+      label: t("collections_commercial_quotations_internal_label"),
       admin: {
-        description: {
-          en: "Costs and margin for approvers; hidden from Sales and never on the PDF.",
-          ar: "التكاليف وهامش الربح للمعتمدين؛ مخفية عن المبيعات ولا تظهر في ملف PDF.",
-        },
+        description: t("collections_commercial_quotations_internal_description"),
       },
       access: { read: costVisible },
       fields: [
@@ -406,45 +362,33 @@ export const Quotations: CollectionConfig = {
               name: "landedCostEGP",
               type: "number",
               min: 0,
-              label: { en: "Landed cost", ar: "التكلفة الواصلة" },
+              label: t("collections_commercial_quotations_internal_0_landed_cost_egp_label"),
               admin: {
-                description: {
-                  en: "Supplier price plus freight and duties, in EGP.",
-                  ar: "سعر المورّد مضافًا إليه الشحن والرسوم، بالجنيه.",
-                },
-                placeholder: words({ en: "e.g. 84,000", ar: "مثال: 84,000" }),
+                description: t("collections_commercial_quotations_internal_0_landed_cost_egp_description"),
+                placeholder: words(t("collections_commercial_quotations_internal_0_landed_cost_egp_placeholder")),
               },
               custom: formats.money("EGP"),
             },
             {
               name: "grossProfitEGP",
               type: "number",
-              label: { en: "Gross profit", ar: "إجمالي الربح" },
+              label: t("collections_commercial_quotations_internal_0_gross_profit_egp_label"),
               admin: {
-                description: {
-                  en: "Sales total minus landed cost, in EGP.",
-                  ar: "إجمالي البيع ناقص التكلفة الواصلة، بالجنيه.",
-                },
-                placeholder: words({ en: "e.g. 16,500", ar: "مثال: 16,500" }),
+                description: t("collections_commercial_quotations_internal_0_gross_profit_egp_description"),
+                placeholder: words(t("collections_commercial_quotations_internal_0_gross_profit_egp_placeholder")),
               },
               custom: formats.money("EGP"),
             },
             {
               name: "marginPct",
               type: "number",
-              label: { en: "Margin", ar: "هامش الربح" },
+              label: t("collections_commercial_quotations_internal_0_margin_pct_label"),
               admin: {
-                description: {
-                  en: "Gross profit as a percent of the sales total.",
-                  ar: "إجمالي الربح نسبةً إلى إجمالي البيع.",
-                },
-                placeholder: words({ en: "e.g. 18", ar: "مثال: 18" }),
+                description: t("collections_commercial_quotations_internal_0_margin_pct_description"),
+                placeholder: words(t("collections_commercial_quotations_internal_0_margin_pct_placeholder")),
               },
               custom: {
-                about: {
-                  en: "Compared with the pricing policy's minimum margin; below it, the quotation needs a management exception.",
-                  ar: "يُقارَن بالحد الأدنى لهامش الربح في سياسة التسعير؛ وإذا قلّ عنه احتاج عرض السعر إلى استثناء من الإدارة.",
-                },
+                about: t("collections_commercial_quotations_internal_0_margin_pct_custom_about"),
                 ...formats.percent(),
                 toneWhen: [
                   { when: { "internal.belowMinimum": { equals: true } }, tone: "warning" },
@@ -458,22 +402,13 @@ export const Quotations: CollectionConfig = {
           name: "exceptions",
           type: "textarea",
           localized: true,
-          label: { en: "Exceptions", ar: "الاستثناءات" },
+          label: t("collections_commercial_quotations_internal_exceptions_label"),
           admin: {
-            description: {
-              en: "Why this needs a closer look: low margin, alternative pack, advance payment.",
-              ar: "سبب الحاجة إلى مراجعة أدق: هامش منخفض، عبوة بديلة، دفعة مقدمة.",
-            },
-            placeholder: words({
-              en: "e.g. Margin 11%, below the 15% minimum",
-              ar: "مثال: هامش 11%، أقل من الحد الأدنى 15%",
-            }),
+            description: t("collections_commercial_quotations_internal_exceptions_description"),
+            placeholder: words(t("collections_commercial_quotations_internal_exceptions_placeholder")),
           },
           custom: {
-            about: {
-              en: "The approver reads this first. Leave empty when the quotation is within policy.",
-              ar: "يقرأ المعتمد هذا أولًا. اتركه فارغًا إذا كان عرض السعر ضمن السياسة.",
-            },
+            about: t("collections_commercial_quotations_internal_exceptions_custom_about"),
           },
         },
         {
@@ -483,12 +418,9 @@ export const Quotations: CollectionConfig = {
               {
                 name: "minMarginPct",
                 type: "number",
-                label: { en: "Policy minimum", ar: "الحد الأدنى للسياسة" },
+                label: t("collections_commercial_quotations_internal_2_0_label"),
                 admin: {
-                  description: {
-                    en: "The lowest margin the pricing policy allows.",
-                    ar: "أدنى هامش ربح تسمح به سياسة التسعير.",
-                  },
+                  description: t("collections_commercial_quotations_internal_2_0_description"),
                 },
                 custom: formats.percent(0),
               },
@@ -498,12 +430,9 @@ export const Quotations: CollectionConfig = {
               {
                 name: "belowMinimum",
                 type: "checkbox",
-                label: { en: "Below the policy minimum", ar: "أقل من الحد الأدنى للسياسة" },
+                label: t("collections_commercial_quotations_internal_2_1_label"),
                 admin: {
-                  description: {
-                    en: "Ticked when the margin is under the policy minimum.",
-                    ar: "يُعلَّم حين يقل الهامش عن الحد الأدنى للسياسة.",
-                  },
+                  description: t("collections_commercial_quotations_internal_2_1_description"),
                 },
               },
               async (q, req) => num((q.internal as Json | undefined)?.marginPct) < (await minMarginOf(req)),
@@ -518,12 +447,9 @@ export const Quotations: CollectionConfig = {
         {
           name: "validUntil",
           type: "date",
-          label: { en: "Valid Until", ar: "صالح حتى" },
+          label: t("collections_commercial_quotations_4_valid_until_label"),
           admin: {
-            description: {
-              en: "Last day the customer can accept these prices.",
-              ar: "آخر يوم يمكن للعميل فيه قبول هذه الأسعار.",
-            },
+            description: t("collections_commercial_quotations_4_valid_until_description"),
           },
         },
         {
@@ -531,26 +457,20 @@ export const Quotations: CollectionConfig = {
           type: "text",
           defaultValue: "90 days from invoice date",
           localized: true,
-          label: { en: "Payment Terms", ar: "شروط الدفع" },
+          label: t("collections_commercial_quotations_4_payment_terms_label"),
           admin: {
-            description: { en: "When and how the customer pays.", ar: "متى وكيف يدفع العميل." },
-            placeholder: words({ en: "e.g. 60 days from invoice date", ar: "مثال: 60 يومًا من تاريخ الفاتورة" }),
+            description: t("collections_commercial_quotations_4_payment_terms_description"),
+            placeholder: words(t("collections_commercial_quotations_4_payment_terms_placeholder")),
           },
         },
         {
           name: "deliveryTerms",
           type: "text",
           localized: true,
-          label: { en: "Delivery Terms", ar: "شروط التسليم" },
+          label: t("collections_commercial_quotations_4_delivery_terms_label"),
           admin: {
-            description: {
-              en: "Where and on what terms stores are handed over.",
-              ar: "أين وبأي شروط تُسلَّم المؤن.",
-            },
-            placeholder: words({
-              en: "e.g. Delivered alongside, Port Said anchorage",
-              ar: "مثال: تسليم بجانب السفينة، مخطاف بورسعيد",
-            }),
+            description: t("collections_commercial_quotations_4_delivery_terms_description"),
+            placeholder: words(t("collections_commercial_quotations_4_delivery_terms_placeholder")),
           },
         },
       ],
@@ -559,75 +479,69 @@ export const Quotations: CollectionConfig = {
       name: "remarks",
       type: "textarea",
       localized: true,
-      label: { en: "Remarks", ar: "ملاحظات" },
+      label: t("collections_commercial_quotations_remarks_label"),
       admin: {
-        description: {
-          en: "Notes printed on the quotation for the customer.",
-          ar: "ملاحظات تُطبع في عرض السعر للعميل.",
-        },
-        placeholder: words({
-          en: "e.g. Prices exclude VAT and port dues.",
-          ar: "مثال: الأسعار لا تشمل ضريبة القيمة المضافة ورسوم الميناء.",
-        }),
+        description: t("collections_commercial_quotations_remarks_description"),
+        placeholder: words(t("collections_commercial_quotations_remarks_placeholder")),
       },
     },
     computed(
       {
         name: "versions",
         type: "array",
-        label: { en: "Versions", ar: "الإصدارات" },
+        label: t("collections_commercial_quotations_6_label"),
         admin: {
           position: "sidebar",
-          description: { en: "Every version on this case, oldest first.", ar: "كل إصدارات هذا الملف، الأقدم أولًا." },
+          description: t("collections_commercial_quotations_6_description"),
         },
         fields: [
           {
             name: "number",
             type: "text",
-            label: { en: "Number", ar: "الرقم" },
+            label: t("collections_commercial_quotations_6_number_label"),
             admin: {
-              description: { en: "Quotation reference of that version.", ar: "مرجع عرض السعر لذلك الإصدار." },
-              placeholder: words({ en: "e.g. GS-Q-0142 v2", ar: "مثال: GS-Q-0142 v2" }),
+              description: t("collections_commercial_quotations_6_number_description"),
+              placeholder: words(t("collections_commercial_quotations_6_number_placeholder")),
             },
             custom: { href: link.doc("quotations", "$row.id", "preview") },
           },
           {
             name: "version",
             type: "number",
-            label: { en: "Version", ar: "الإصدار" },
+            label: t("collections_commercial_quotations_6_version_label"),
             admin: {
-              description: { en: "Revision number of that version.", ar: "رقم ذلك الإصدار." },
-              placeholder: words({ en: "e.g. 2", ar: "مثال: 2" }),
+              description: t("collections_commercial_quotations_6_version_description"),
+              placeholder: words(t("collections_commercial_quotations_6_version_placeholder")),
             },
           },
           {
             name: "status",
             type: "select",
             options: QUOTE_STATUSES,
-            label: { en: "Status", ar: "الحالة" },
+            label: t("collections_commercial_quotations_6_status_label"),
             admin: {
-              description: { en: "Where that version stands.", ar: "موقف ذلك الإصدار." },
-              placeholder: words({ en: "e.g. Approved", ar: "مثال: معتمد" }),
+              description: t("collections_commercial_quotations_6_status_description"),
+              placeholder: words(t("collections_commercial_quotations_6_status_placeholder")),
             },
             custom: QUOTE_TONES,
           },
           {
             name: "totalExVat",
             type: "number",
-            label: { en: "Total", ar: "الإجمالي" },
+            label: t("collections_commercial_quotations_6_total_ex_vat_label"),
             admin: {
-              description: { en: "That version's total before VAT.", ar: "إجمالي ذلك الإصدار قبل الضريبة." },
-              placeholder: words({ en: "e.g. 4,250", ar: "مثال: 4,250" }),
+              description: t("collections_commercial_quotations_6_total_ex_vat_description"),
+              placeholder: words(t("collections_commercial_quotations_6_total_ex_vat_placeholder")),
             },
             custom: formats.money("currency", { decimals: 2 }),
           },
           {
             name: "currency",
             type: "text",
-            label: { en: "Currency", ar: "العملة" },
+            label: t("collections_commercial_quotations_6_currency_label"),
             admin: {
-              description: { en: "Currency of that version.", ar: "عملة ذلك الإصدار." },
-              placeholder: words({ en: "e.g. USD", ar: "مثال: USD" }),
+              description: t("collections_commercial_quotations_6_currency_description"),
+              placeholder: words(t("collections_commercial_quotations_6_currency_placeholder")),
             },
           },
         ],
@@ -656,12 +570,9 @@ export const Quotations: CollectionConfig = {
     {
       name: "submission",
       type: "group",
-      label: { en: "Submission", ar: "الإرسال" },
+      label: t("collections_commercial_quotations_submission_label"),
       admin: {
-        description: {
-          en: "How and when the quotation went to the customer.",
-          ar: "كيف ومتى أُرسل عرض السعر إلى العميل.",
-        },
+        description: t("collections_commercial_quotations_submission_description"),
       },
       fields: [
         {
@@ -675,27 +586,24 @@ export const Quotations: CollectionConfig = {
                 "Customer procurement portal": "بوابة مشتريات العميل",
               }),
               defaultValue: "Email from Odoo",
-              label: { en: "Method", ar: "الطريقة" },
+              label: t("collections_commercial_quotations_submission_0_method_label"),
               admin: {
-                description: {
-                  en: "How the customer received the quotation.",
-                  ar: "كيف تسلّم العميل عرض السعر.",
-                },
-                placeholder: words({ en: "e.g. Email from Odoo", ar: "مثال: بريد إلكتروني من Odoo" }),
+                description: t("collections_commercial_quotations_submission_0_method_description"),
+                placeholder: words(t("collections_commercial_quotations_submission_0_method_placeholder")),
               },
             },
             {
               name: "submittedAt",
               type: "date",
-              label: { en: "Submitted At", ar: "تاريخ الإرسال" },
-              admin: { description: { en: "When the quotation was sent.", ar: "متى أُرسل عرض السعر." } },
+              label: t("collections_commercial_quotations_submission_0_submitted_at_label"),
+              admin: { description: t("collections_commercial_quotations_submission_0_submitted_at_description") },
             },
             {
               name: "followUpAt",
               type: "date",
-              label: { en: "Follow Up At", ar: "موعد المتابعة" },
+              label: t("collections_commercial_quotations_submission_0_follow_up_at_label"),
               admin: {
-                description: { en: "When to chase the customer for an answer.", ar: "متى نتابع العميل للحصول على رد." },
+                description: t("collections_commercial_quotations_submission_0_follow_up_at_description"),
               },
             },
           ],
@@ -703,16 +611,13 @@ export const Quotations: CollectionConfig = {
         {
           name: "portalCheck",
           type: "array",
-          label: { en: "Portal Check", ar: "مراجعة البوابة" },
+          label: t("collections_commercial_quotations_submission_portal_check_label"),
           labels: {
-            singular: { en: "Checked field", ar: "حقل مُراجَع" },
-            plural: { en: "Portal vs quote", ar: "البوابة مقابل العرض" },
+            singular: t("collections_commercial_quotations_submission_portal_check_labels_singular"),
+            plural: t("collections_commercial_quotations_submission_portal_check_labels_plural"),
           },
           admin: {
-            description: {
-              en: "Compare what the portal shows with the quotation.",
-              ar: "قارن ما تعرضه البوابة بعرض السعر.",
-            },
+            description: t("collections_commercial_quotations_submission_portal_check_description"),
             condition: (_, s) => s?.method === "Customer procurement portal",
           },
           fields: [
@@ -724,56 +629,52 @@ export const Quotations: CollectionConfig = {
                   type: "text",
                   required: true,
                   localized: true,
-                  label: { en: "Field", ar: "الحقل" },
+                  label: t("collections_commercial_quotations_submission_portal_check_field_label"),
                   admin: {
-                    description: { en: "The portal field being checked.", ar: "حقل البوابة قيد المراجعة." },
-                    placeholder: words({ en: "e.g. Total price", ar: "مثال: السعر الإجمالي" }),
+                    description: t("collections_commercial_quotations_submission_portal_check_field_description"),
+                    placeholder: words(
+                      t("collections_commercial_quotations_submission_portal_check_field_placeholder"),
+                    ),
                   },
                 },
                 {
                   name: "portal",
                   type: "text",
-                  label: { en: "Portal", ar: "البوابة" },
+                  label: t("collections_commercial_quotations_submission_portal_check_portal_label"),
                   admin: {
-                    description: { en: "The value as entered in the portal.", ar: "القيمة كما أُدخلت في البوابة." },
-                    placeholder: words({ en: "e.g. USD 4,250.00", ar: "مثال: USD 4,250.00" }),
+                    description: t("collections_commercial_quotations_submission_portal_check_portal_description"),
+                    placeholder: words(
+                      t("collections_commercial_quotations_submission_portal_check_portal_placeholder"),
+                    ),
                   },
                 },
                 {
                   name: "quote",
                   type: "text",
-                  label: { en: "Quote", ar: "العرض" },
+                  label: t("collections_commercial_quotations_submission_portal_check_quote_label"),
                   admin: {
-                    description: { en: "The value on our quotation.", ar: "القيمة في عرض السعر الخاص بنا." },
-                    placeholder: words({ en: "e.g. USD 4,250.00", ar: "مثال: USD 4,250.00" }),
+                    description: t("collections_commercial_quotations_submission_portal_check_quote_description"),
+                    placeholder: words(
+                      t("collections_commercial_quotations_submission_portal_check_quote_placeholder"),
+                    ),
                   },
                 },
                 {
                   name: "matches",
                   type: "checkbox",
                   defaultValue: false,
-                  label: { en: "Matches", ar: "مطابق" },
+                  label: t("collections_commercial_quotations_submission_portal_check_matches_label"),
                   admin: {
-                    description: {
-                      en: "Tick when the portal value equals the quotation.",
-                      ar: "ضع علامة إذا طابقت قيمة البوابة عرض السعر.",
-                    },
+                    description: t("collections_commercial_quotations_submission_portal_check_matches_description"),
                   },
                 },
               ],
             },
           ],
         },
-        evidence(
-          "receipt",
-          { en: "Portal receipt / screenshot", ar: "إيصال البوابة / لقطة شاشة" },
-          {
-            hint: {
-              en: "The portal's confirmation that the quotation was received.",
-              ar: "تأكيد البوابة استلام عرض السعر.",
-            },
-          },
-        ),
+        evidence("receipt", t("collections_commercial_quotations_submission_2"), {
+          hint: t("collections_commercial_quotations_submission_2_hint"),
+        }),
       ],
     },
     {
@@ -783,47 +684,44 @@ export const Quotations: CollectionConfig = {
       defaultValue: "Draft",
       options: QUOTE_STATUSES,
       custom: QUOTE_TONES,
-      label: { en: "Status", ar: "الحالة" },
+      label: t("collections_commercial_quotations_status_label"),
       admin: {
         position: "sidebar",
-        description: {
-          en: "Where this version is in approval and sending.",
-          ar: "موقع هذا الإصدار في الاعتماد والإرسال.",
-        },
-        placeholder: words({ en: "Pick a status", ar: "اختر الحالة" }),
+        description: t("collections_commercial_quotations_status_description"),
+        placeholder: words(t("collections_commercial_quotations_status_placeholder")),
       },
     },
     {
       name: "decision",
       type: "select",
       options: QUOTE_DECISION_OPTIONS,
-      label: { en: "Decision", ar: "القرار" },
+      label: t("collections_commercial_quotations_decision_label"),
       admin: {
         position: "sidebar",
-        description: { en: "The customer's answer to this quotation.", ar: "رد العميل على عرض السعر هذا." },
-        placeholder: words({ en: "Pick the outcome", ar: "اختر النتيجة" }),
+        description: t("collections_commercial_quotations_decision_description"),
+        placeholder: words(t("collections_commercial_quotations_decision_placeholder")),
       },
     },
     {
       name: "preparedBy",
       type: "relationship",
       relationTo: "users",
-      label: { en: "Prepared By", ar: "أعدّه" },
+      label: t("collections_commercial_quotations_prepared_by_label"),
       admin: {
         position: "sidebar",
-        description: { en: "The salesperson who priced this quotation.", ar: "مندوب المبيعات الذي سعّر عرض السعر هذا." },
-        placeholder: words({ en: "Search people", ar: "ابحث عن الأشخاص" }),
+        description: t("collections_commercial_quotations_prepared_by_description"),
+        placeholder: words(t("collections_commercial_quotations_prepared_by_placeholder")),
       },
     },
     {
       name: "approvedBy",
       type: "relationship",
       relationTo: "users",
-      label: { en: "Approved By", ar: "اعتمده" },
+      label: t("collections_commercial_quotations_approved_by_label"),
       admin: {
         position: "sidebar",
         readOnly: true,
-        description: { en: "The manager who approved this version.", ar: "المدير الذي اعتمد هذا الإصدار." },
+        description: t("collections_commercial_quotations_approved_by_description"),
       },
     },
   ],
@@ -867,12 +765,12 @@ export const PAYMENT_APPROVALS = ["Supplier deposit (payment)", "Supplier paymen
 const FINANCE_ROLES = ["management", "finance-director", "operations"];
 
 const ROLE_LABEL: Record<string, { en: string; ar: string }> = {
-  management: { en: "management", ar: "الإدارة" },
-  "finance-director": { en: "finance", ar: "المالية" },
-  "supply-chain": { en: "supply chain", ar: "سلسلة الإمداد" },
-  sales: { en: "sales", ar: "المبيعات" },
-  operations: { en: "operations", ar: "العمليات" },
-  "office-admin": { en: "office admin", ar: "الشؤون الإدارية" },
+  management: t("collections_commercial_role_label_management"),
+  "finance-director": t("collections_commercial_role_label_finance_director"),
+  "supply-chain": t("collections_commercial_role_label_supply_chain"),
+  sales: t("collections_commercial_role_label_sales"),
+  operations: t("collections_commercial_role_label_operations"),
+  "office-admin": t("collections_commercial_role_label_office_admin"),
 };
 
 const all = async (req: PayloadRequest, collection: string, where?: Json): Promise<Json[]> =>
@@ -1225,139 +1123,121 @@ const view =
   async (a: Json, req: PayloadRequest) =>
     (await approvalView(a, req))[key];
 
-const RECORDED = {
-  en: "Recorded under your name with the time, on the request and the case timeline.",
-  ar: "يُسجَّل باسمك مع الوقت، على الطلب وعلى سجل الملف.",
-};
+const RECORDED = t("collections_commercial_recorded");
 const decide = (decision: "Approve" | "Reject") => ({
   path: "/commercial/approvals/$row.id/decide",
   body: { decision },
 });
-const PEOPLE = words({ en: "Search people", ar: "ابحث عن الأشخاص" });
+const PEOPLE = words(t("collections_commercial_people"));
 
 export const Approvals: CollectionConfig = {
   slug: "approvals",
   labels: {
-    singular: { en: "Approval", ar: "طلب اعتماد" },
-    plural: { en: "Approvals", ar: "طلبات الاعتماد" },
+    singular: t("collections_commercial_approvals_labels_singular"),
+    plural: t("collections_commercial_approvals_labels_plural"),
   },
   custom: {
     actions: [
       {
-        label: words({ en: "Open $row.case.caseId", ar: "فتح $row.case.caseId" }),
+        label: words(t("collections_commercial_approvals_custom_actions_0_label")),
         href: link.doc("cases", "$row.case", "overview"),
         when: { case: { exists: true } },
       },
       {
-        label: words({ en: "Preview quotation", ar: "معاينة عرض السعر" }),
+        label: words(t("collections_commercial_approvals_custom_actions_1_label")),
         href: link.doc("quotations", "$row.quotation", "preview"),
         when: { quotation: { exists: true } },
       },
       {
-        label: words({ en: "Pricing", ar: "التسعير" }),
+        label: words(t("collections_commercial_approvals_custom_actions_2_label")),
         roles: COST_ROLES,
         href: link.doc("cases", "$row.case", "pricing"),
         when: { quotation: { exists: true }, case: { exists: true } },
       },
       {
-        label: words({ en: "Exchange rates", ar: "أسعار الصرف" }),
+        label: words(t("collections_commercial_approvals_custom_actions_3_label")),
         href: link.global("fx-rates"),
         when: { type: { equals: "Exchange rate" } },
       },
       {
-        label: words({ en: "Supplier record", ar: "سجل المورّد" }),
+        label: words(t("collections_commercial_approvals_custom_actions_4_label")),
         href: bankChangeSupplierHref(),
         when: { type: { equals: "Bank detail change" } },
       },
       {
-        label: words({ en: "PO $row.payment.purchaseOrder", ar: "أمر الشراء $row.payment.purchaseOrder" }),
+        label: words(t("collections_commercial_approvals_custom_actions_5_label")),
         href: link.doc("purchase-orders", "$row.payment.po"),
         when: { "payment.po": { exists: true } },
       },
       {
-        label: words({ en: "Record payment", ar: "تسجيل الدفعة" }),
+        label: words(t("collections_commercial_approvals_custom_actions_6_label")),
         roles: FINANCE_ROLES,
         when: { status: { equals: "Approved" }, "payment.recorded": { equals: false } },
         call: { path: "/cash/record-payment", body: { approval: "$row.id" } },
         confirm: {
-          heading: words({
-            en: "Record supplier payment — $row.payment.purchaseOrder",
-            ar: "تسجيل دفعة المورّد — $row.payment.purchaseOrder",
-          }),
-          text: words({
-            en: "$row.payment.amountText to $row.payment.supplier ($row.payment.kind) — approved. Pay it in the bank first, then record the bank reference here.",
-            ar: "$row.payment.amountText إلى $row.payment.supplier ($row.payment.kind) — معتمدة. ادفعها في البنك أولًا، ثم سجّل مرجع البنك هنا.",
-          }),
-          label: words({ en: "Record payment", ar: "تسجيل الدفعة" }),
+          heading: words(t("collections_commercial_approvals_custom_actions_6_confirm_heading")),
+          text: words(t("collections_commercial_approvals_custom_actions_6_confirm_text")),
+          label: words(t("collections_commercial_approvals_custom_actions_6_confirm_label")),
         },
         fields: [
           {
             type: "text",
             name: "reference",
-            label: words({ en: "Bank reference", ar: "مرجع البنك" }),
+            label: words(t("collections_commercial_approvals_custom_actions_6_reference_label")),
             required: true,
             defaultValue: "$row.payment.reference",
           },
         ],
-        done: words({
-          en: "Payment $row.payment.amountText to $row.payment.supplier recorded against $row.payment.purchaseOrder.",
-          ar: "سُجّلت دفعة $row.payment.amountText إلى $row.payment.supplier على أمر الشراء $row.payment.purchaseOrder.",
-        }),
+        done: words(t("collections_commercial_approvals_custom_actions_6_done")),
       },
       {
-        label: words({ en: "Return", ar: "إعادة" }),
+        label: words(t("collections_commercial_approvals_custom_actions_7_label")),
         tone: "error",
         when: { canDecide: { equals: true } },
         call: decide("Reject"),
         confirm: {
-          heading: words({ en: "Return with a reason", ar: "إعادة مع ذكر السبب" }),
+          heading: words(t("collections_commercial_approvals_custom_actions_7_confirm_heading")),
           text: words({ en: `$row.title\n${RECORDED.en}`, ar: `$row.title\n${RECORDED.ar}` }),
-          label: words({ en: "Return", ar: "إعادة" }),
+          label: words(t("collections_commercial_approvals_custom_actions_7_confirm_label")),
           tone: "error",
         },
         fields: [
           {
             type: "textarea",
             name: "reason",
-            label: words({ en: "Reason (required)", ar: "السبب (مطلوب)" }),
+            label: words(t("collections_commercial_approvals_custom_actions_7_reason_label")),
             required: true,
             admin: {
-              placeholder: words({
-                en: "e.g. Margin too thin — ask the customer to accept v1 prices",
-                ar: "مثال: الهامش ضئيل جدًا — اطلب من العميل قبول أسعار الإصدار 1",
-              }),
+              placeholder: words(t("collections_commercial_approvals_custom_actions_7_reason_placeholder")),
             },
           },
         ],
         reply: true,
       },
       {
-        label: words({ en: "Approve", ar: "اعتماد" }),
+        label: words(t("collections_commercial_approvals_custom_actions_8_label")),
         main: true,
         when: { canDecide: { equals: true }, twoPerson: { not_equals: true } },
         call: decide("Approve"),
         reply: true,
       },
       {
-        label: words({ en: "Approve", ar: "اعتماد" }),
+        label: words(t("collections_commercial_approvals_custom_actions_9_label")),
         main: true,
         when: { canDecide: { equals: true }, twoPerson: { equals: true } },
         call: decide("Approve"),
         confirm: {
-          heading: words({ en: "Approve request", ar: "اعتماد الطلب" }),
+          heading: words(t("collections_commercial_approvals_custom_actions_9_confirm_heading")),
           text: words({ en: `$row.title$row.afterYou\n${RECORDED.en}`, ar: `$row.title$row.afterYou\n${RECORDED.ar}` }),
-          label: words({ en: "Approve", ar: "اعتماد" }),
+          label: words(t("collections_commercial_approvals_custom_actions_9_confirm_label")),
         },
         fields: [
           {
             type: "textarea",
             name: "reason",
-            label: words({ en: "Note for the other approver (optional)", ar: "ملاحظة للمعتمد الآخر (اختياري)" }),
+            label: words(t("collections_commercial_approvals_custom_actions_9_reason_label")),
             admin: {
-              placeholder: words({
-                en: "e.g. Call-back done on the number on file",
-                ar: "مثال: تم الاتصال على الرقم المسجّل",
-              }),
+              placeholder: words(t("collections_commercial_approvals_custom_actions_9_reason_placeholder")),
             },
           },
         ],
@@ -1368,7 +1248,7 @@ export const Approvals: CollectionConfig = {
   admin: {
     useAsTitle: "title",
     defaultColumns: ["title", "type", "status", "requestedBy", "createdAt"],
-    group: { en: "Commercial", ar: "التجاري" },
+    group: t("collections_commercial_approvals_group"),
   },
   defaultSort: "-createdAt",
   access: {
@@ -1428,16 +1308,10 @@ export const Approvals: CollectionConfig = {
       type: "text",
       required: true,
       localized: true,
-      label: { en: "Title", ar: "العنوان" },
+      label: t("collections_commercial_approvals_title_label"),
       admin: {
-        description: {
-          en: "A one-line summary the approver reads in the queue.",
-          ar: "ملخص في سطر واحد يقرؤه المعتمد في قائمة الانتظار.",
-        },
-        placeholder: words({
-          en: "e.g. Quote GS-Q-0142 v2 to Nordvik Ship Management",
-          ar: "مثال: عرض السعر GS-Q-0142 v2 إلى Nordvik Ship Management",
-        }),
+        description: t("collections_commercial_approvals_title_description"),
+        placeholder: words(t("collections_commercial_approvals_title_placeholder")),
       },
     },
     {
@@ -1448,16 +1322,16 @@ export const Approvals: CollectionConfig = {
           type: "select",
           required: true,
           access: { read: hiddenFromSales },
-          label: { en: "Type", ar: "النوع" },
+          label: t("collections_commercial_approvals_1_type_label"),
           admin: {
-            description: { en: "What kind of decision is being asked for.", ar: "نوع القرار المطلوب." },
-            placeholder: words({ en: "e.g. Quotation margin exception", ar: "مثال: استثناء هامش ربح عرض السعر" }),
+            description: t("collections_commercial_approvals_1_type_description"),
+            placeholder: words(t("collections_commercial_approvals_1_type_placeholder")),
           },
           custom: tones(Object.fromEntries(APPROVAL_TYPES.map((t) => [t, "primary" as const]))),
           options: labelled(APPROVAL_TYPES_AR),
         },
         caseRef(false, {
-          hint: { en: "The customer case this belongs to.", ar: "ملف العميل الذي يتبعه هذا الطلب." },
+          hint: t("collections_commercial_approvals_1_1_hint"),
           placeholder: CASE_PLACEHOLDER,
         }),
       ],
@@ -1467,26 +1341,20 @@ export const Approvals: CollectionConfig = {
       type: "textarea",
       localized: true,
       access: { read: hiddenFromSales },
-      label: { en: "Detail", ar: "التفاصيل" },
+      label: t("collections_commercial_approvals_detail_label"),
       admin: {
-        description: { en: "Context the approver needs to decide.", ar: "السياق الذي يحتاجه المعتمد ليقرّر." },
-        placeholder: words({
-          en: "e.g. Customer wants the ESAB alternative and accepts the longer lead time.",
-          ar: "مثال: العميل يريد بديل ESAB ويقبل مدة التوريد الأطول.",
-        }),
+        description: t("collections_commercial_approvals_detail_description"),
+        placeholder: words(t("collections_commercial_approvals_detail_placeholder")),
       },
     },
     {
       name: "subject",
       type: "relationship",
       relationTo: ["quotations", "purchase-orders", "payments", "suppliers", "pricelists"],
-      label: { en: "Record to approve", ar: "السجل المطلوب اعتماده" },
+      label: t("collections_commercial_approvals_subject_label"),
       admin: {
-        description: {
-          en: "The quotation, PO, payment, supplier or pricelist being decided.",
-          ar: "عرض السعر أو أمر الشراء أو الدفعة أو المورّد أو قائمة الأسعار قيد القرار.",
-        },
-        placeholder: words({ en: "Search records", ar: "ابحث في السجلات" }),
+        description: t("collections_commercial_approvals_subject_description"),
+        placeholder: words(t("collections_commercial_approvals_subject_placeholder")),
       },
     },
     {
@@ -1497,9 +1365,9 @@ export const Approvals: CollectionConfig = {
           type: "relationship",
           relationTo: "users",
           defaultValue: ({ user }: { user?: { id?: string } }) => user?.id,
-          label: { en: "Requested By", ar: "مقدّم الطلب" },
+          label: t("collections_commercial_approvals_4_requested_by_label"),
           admin: {
-            description: { en: "Who is asking for the approval.", ar: "من يطلب الاعتماد." },
+            description: t("collections_commercial_approvals_4_requested_by_description"),
             placeholder: PEOPLE,
           },
         },
@@ -1508,25 +1376,19 @@ export const Approvals: CollectionConfig = {
           type: "relationship",
           relationTo: "users",
           hasMany: true,
-          label: { en: "Approvers", ar: "المعتمدون" },
+          label: t("collections_commercial_approvals_4_approvers_label"),
           admin: {
-            description: {
-              en: "People allowed to decide; empty means management.",
-              ar: "الأشخاص المسموح لهم بالقرار؛ إن تُرك فارغًا فالإدارة.",
-            },
+            description: t("collections_commercial_approvals_4_approvers_description"),
             placeholder: PEOPLE,
           },
         },
         {
           name: "twoPerson",
           type: "checkbox",
-          label: { en: "Two-person rule", ar: "قاعدة الشخصين" },
+          label: t("collections_commercial_approvals_4_two_person_label"),
           defaultValue: false,
           admin: {
-            description: {
-              en: "Tick when two different approvers must both approve.",
-              ar: "ضع علامة إذا وجب أن يعتمد معتمدان مختلفان.",
-            },
+            description: t("collections_commercial_approvals_4_two_person_description"),
           },
         },
       ],
@@ -1534,13 +1396,13 @@ export const Approvals: CollectionConfig = {
     {
       name: "decisions",
       type: "array",
-      label: { en: "Decisions", ar: "القرارات" },
-      labels: { singular: { en: "Decision", ar: "قرار" }, plural: { en: "Decisions", ar: "القرارات" } },
+      label: t("collections_commercial_approvals_decisions_label"),
+      labels: {
+        singular: t("collections_commercial_approvals_decisions_labels_singular"),
+        plural: t("collections_commercial_approvals_decisions_labels_plural"),
+      },
       admin: {
-        description: {
-          en: "Each approver's answer, recorded under their own name.",
-          ar: "رد كل معتمد، مسجّلًا باسمه.",
-        },
+        description: t("collections_commercial_approvals_decisions_description"),
       },
       fields: [
         {
@@ -1550,9 +1412,9 @@ export const Approvals: CollectionConfig = {
               name: "user",
               type: "relationship",
               relationTo: "users",
-              label: { en: "User", ar: "المستخدم" },
+              label: t("collections_commercial_approvals_decisions_0_user_label"),
               admin: {
-                description: { en: "The approver who decided.", ar: "المعتمد الذي قرّر." },
+                description: t("collections_commercial_approvals_decisions_0_user_description"),
                 placeholder: PEOPLE,
               },
             },
@@ -1561,17 +1423,17 @@ export const Approvals: CollectionConfig = {
               type: "select",
               options: labelled({ Approve: "اعتماد", Reject: "إعادة" }),
               required: true,
-              label: { en: "Decision", ar: "القرار" },
+              label: t("collections_commercial_approvals_decisions_0_decision_label"),
               admin: {
-                description: { en: "Approve it, or return it with a reason.", ar: "اعتمده، أو أعِده مع ذكر السبب." },
-                placeholder: words({ en: "Pick a decision", ar: "اختر القرار" }),
+                description: t("collections_commercial_approvals_decisions_0_decision_description"),
+                placeholder: words(t("collections_commercial_approvals_decisions_0_decision_placeholder")),
               },
             },
             {
               name: "at",
               type: "date",
-              label: { en: "At", ar: "الوقت" },
-              admin: { description: { en: "When the decision was recorded.", ar: "وقت تسجيل القرار." } },
+              label: t("collections_commercial_approvals_decisions_0_at_label"),
+              admin: { description: t("collections_commercial_approvals_decisions_0_at_description") },
             },
           ],
         },
@@ -1579,16 +1441,10 @@ export const Approvals: CollectionConfig = {
           name: "reason",
           type: "textarea",
           localized: true,
-          label: { en: "Reason", ar: "السبب" },
+          label: t("collections_commercial_approvals_decisions_reason_label"),
           admin: {
-            description: {
-              en: "Why it was returned, or a note for the other approver.",
-              ar: "سبب الإعادة، أو ملاحظة للمعتمد الآخر.",
-            },
-            placeholder: words({
-              en: "e.g. Margin too thin, ask for v1 prices.",
-              ar: "مثال: الهامش ضئيل جدًا، اطلب أسعار الإصدار 1.",
-            }),
+            description: t("collections_commercial_approvals_decisions_reason_description"),
+            placeholder: words(t("collections_commercial_approvals_decisions_reason_placeholder")),
           },
         },
       ],
@@ -1598,25 +1454,22 @@ export const Approvals: CollectionConfig = {
       type: "select",
       options: labelled(APPROVAL_STATUS_AR),
       defaultValue: "Pending",
-      label: { en: "Status", ar: "الحالة" },
+      label: t("collections_commercial_approvals_status_label"),
       custom: tones({ Pending: "warning", "Approved 1 of 2": "info", Approved: "success", Rejected: "error" }),
       admin: {
         position: "sidebar",
         readOnly: true,
-        description: { en: "Worked out from the decisions below.", ar: "تُستنتج من القرارات أدناه." },
+        description: t("collections_commercial_approvals_status_description"),
       },
     },
     computed(
       {
         name: "canDecide",
         type: "checkbox",
-        label: { en: "You can decide", ar: "يمكنك القرار" },
+        label: t("collections_commercial_approvals_7_label"),
         admin: {
           position: "sidebar",
-          description: {
-            en: "Ticked when you are a listed approver who has not decided.",
-            ar: "يُعلَّم حين تكون معتمدًا مدرجًا لم يقرّر بعد.",
-          },
+          description: t("collections_commercial_approvals_7_description"),
         },
       },
       view("canDecide"),
@@ -1625,10 +1478,10 @@ export const Approvals: CollectionConfig = {
       {
         name: "progress",
         type: "text",
-        label: { en: "Progress", ar: "التقدّم" },
+        label: t("collections_commercial_approvals_8_label"),
         admin: {
           position: "sidebar",
-          description: { en: "Who has decided and who is still awaited.", ar: "من قرّر ومن لا يزال منتظرًا." },
+          description: t("collections_commercial_approvals_8_description"),
         },
       },
       view("progress"),
@@ -1637,10 +1490,10 @@ export const Approvals: CollectionConfig = {
       {
         name: "whoDecides",
         type: "text",
-        label: { en: "Who decides", ar: "من يقرّر" },
+        label: t("collections_commercial_approvals_9_label"),
         admin: {
           position: "sidebar",
-          description: { en: "The approvers for this kind of request.", ar: "معتمدو هذا النوع من الطلبات." },
+          description: t("collections_commercial_approvals_9_description"),
         },
       },
       view("whoDecides"),
@@ -1649,13 +1502,10 @@ export const Approvals: CollectionConfig = {
       {
         name: "why",
         type: "text",
-        label: { en: "Why you can't decide", ar: "لماذا لا يمكنك القرار" },
+        label: t("collections_commercial_approvals_10_label"),
         admin: {
           position: "sidebar",
-          description: {
-            en: "The reason this request is not yours to decide.",
-            ar: "سبب عدم اختصاصك بالقرار في هذا الطلب.",
-          },
+          description: t("collections_commercial_approvals_10_description"),
         },
       },
       view("why"),
@@ -1665,7 +1515,7 @@ export const Approvals: CollectionConfig = {
       {
         name: "rule",
         type: "text",
-        label: { en: "Rule", ar: "القاعدة" },
+        label: t("collections_commercial_approvals_12_label"),
         admin: { hidden: true },
         custom: { toneWhen: [{ when: { twoPerson: { equals: true } }, tone: "warning" }] },
       },
@@ -1675,12 +1525,9 @@ export const Approvals: CollectionConfig = {
       {
         name: "evidence",
         type: "textarea",
-        label: { en: "Evidence", ar: "الأدلة" },
+        label: t("collections_commercial_approvals_13_label"),
         admin: {
-          description: {
-            en: "Figures from the quotation, rates, PO or supplier behind the request.",
-            ar: "أرقام من عرض السعر أو أسعار الصرف أو أمر الشراء أو المورّد وراء الطلب.",
-          },
+          description: t("collections_commercial_approvals_13_description"),
         },
       },
       view("evidence"),
@@ -1690,10 +1537,10 @@ export const Approvals: CollectionConfig = {
         name: "quotation",
         type: "relationship",
         relationTo: "quotations",
-        label: { en: "Quotation", ar: "عرض السعر" },
+        label: t("collections_commercial_approvals_14_label"),
         admin: {
           position: "sidebar",
-          description: { en: "The quotation this request decides on.", ar: "عرض السعر الذي يقرّر فيه هذا الطلب." },
+          description: t("collections_commercial_approvals_14_description"),
         },
       },
       view("quotation"),
@@ -1702,9 +1549,9 @@ export const Approvals: CollectionConfig = {
       {
         name: "payment",
         type: "group",
-        label: { en: "Supplier payment", ar: "دفعة المورّد" },
+        label: t("collections_commercial_approvals_15_label"),
         admin: {
-          description: { en: "The supplier PO this request pays.", ar: "أمر شراء المورّد الذي يدفعه هذا الطلب." },
+          description: t("collections_commercial_approvals_15_description"),
           condition: (data) => Boolean(data?.payment),
         },
         fields: [
@@ -1714,37 +1561,37 @@ export const Approvals: CollectionConfig = {
               {
                 name: "purchaseOrder",
                 type: "text",
-                label: { en: "PO", ar: "أمر الشراء" },
+                label: t("collections_commercial_approvals_15_0_purchase_order_label"),
                 admin: {
-                  description: { en: "Supplier PO being paid.", ar: "أمر شراء المورّد قيد الدفع." },
-                  placeholder: words({ en: "e.g. GS-PO-0087", ar: "مثال: GS-PO-0087" }),
+                  description: t("collections_commercial_approvals_15_0_purchase_order_description"),
+                  placeholder: words(t("collections_commercial_approvals_15_0_purchase_order_placeholder")),
                 },
               },
               {
                 name: "supplier",
                 type: "text",
-                label: { en: "Supplier", ar: "المورّد" },
+                label: t("collections_commercial_approvals_15_0_supplier_label"),
                 admin: {
-                  description: { en: "Who gets the money.", ar: "من يتسلّم المبلغ." },
-                  placeholder: words({ en: "e.g. Port Said Welding Co.", ar: "مثال: Port Said Welding Co." }),
+                  description: t("collections_commercial_approvals_15_0_supplier_description"),
+                  placeholder: words(t("collections_commercial_approvals_15_0_supplier_placeholder")),
                 },
               },
               {
                 name: "currency",
                 type: "text",
-                label: { en: "Currency", ar: "العملة" },
+                label: t("collections_commercial_approvals_15_0_currency_label"),
                 admin: {
-                  description: { en: "Currency of the payment.", ar: "عملة الدفعة." },
-                  placeholder: words({ en: "e.g. USD", ar: "مثال: USD" }),
+                  description: t("collections_commercial_approvals_15_0_currency_description"),
+                  placeholder: words(t("collections_commercial_approvals_15_0_currency_placeholder")),
                 },
               },
               {
                 name: "amount",
                 type: "number",
-                label: { en: "Amount", ar: "المبلغ" },
+                label: t("collections_commercial_approvals_15_0_amount_label"),
                 admin: {
-                  description: { en: "How much is due now.", ar: "المبلغ المستحق الآن." },
-                  placeholder: words({ en: "e.g. 5,000", ar: "مثال: 5,000" }),
+                  description: t("collections_commercial_approvals_15_0_amount_description"),
+                  placeholder: words(t("collections_commercial_approvals_15_0_amount_placeholder")),
                 },
                 custom: formats.money("currency"),
               },
@@ -1756,39 +1603,38 @@ export const Approvals: CollectionConfig = {
               {
                 name: "kind",
                 type: "text",
-                label: { en: "Kind", ar: "النوع" },
+                label: t("collections_commercial_approvals_15_1_kind_label"),
                 admin: {
-                  description: { en: "Deposit or balance.", ar: "مقدّم أو رصيد." },
-                  placeholder: words({ en: "e.g. Deposit / advance", ar: "مثال: مقدّم / دفعة مسبقة" }),
+                  description: t("collections_commercial_approvals_15_1_kind_description"),
+                  placeholder: words(t("collections_commercial_approvals_15_1_kind_placeholder")),
                 },
               },
               {
                 name: "recorded",
                 type: "checkbox",
-                label: { en: "Payment recorded", ar: "سُجّلت الدفعة" },
+                label: t("collections_commercial_approvals_15_1_recorded_label"),
                 admin: {
-                  description: {
-                    en: "Ticked once finance has booked the bank payment.",
-                    ar: "يُعلَّم بعد أن تسجّل المالية الدفعة البنكية.",
-                  },
+                  description: t("collections_commercial_approvals_15_1_recorded_description"),
                 },
               },
               {
                 name: "open",
                 type: "checkbox",
-                label: { en: "Still to pay", ar: "لم تُدفع بعد" },
+                label: t("collections_commercial_approvals_15_1_open_label"),
                 admin: {
-                  description: {
-                    en: "Ticked while the payment is still outstanding.",
-                    ar: "يُعلَّم ما دامت الدفعة مستحقة.",
-                  },
+                  description: t("collections_commercial_approvals_15_1_open_description"),
                 },
               },
             ],
           },
           { name: "po", type: "text", admin: { hidden: true } },
           { name: "amountText", type: "text", admin: { hidden: true } },
-          { name: "reference", type: "text", label: { en: "Reference", ar: "المرجع" }, admin: { hidden: true } },
+          {
+            name: "reference",
+            type: "text",
+            label: t("collections_commercial_approvals_15_reference_label"),
+            admin: { hidden: true },
+          },
         ],
       },
       view("payment"),
@@ -1799,13 +1645,13 @@ export const Approvals: CollectionConfig = {
 export const CustomerPOs: CollectionConfig = {
   slug: "customer-pos",
   labels: {
-    singular: { en: "Customer PO", ar: "أمر شراء العميل" },
-    plural: { en: "Customer POs", ar: "أوامر شراء العملاء" },
+    singular: t("collections_commercial_customer_pos_labels_singular"),
+    plural: t("collections_commercial_customer_pos_labels_plural"),
   },
   admin: {
     useAsTitle: "number",
     defaultColumns: ["number", "case", "quotation", "status", "receivedAt"],
-    group: { en: "Commercial", ar: "التجاري" },
+    group: t("collections_commercial_customer_pos_group"),
   },
   access: deskAccess,
   hooks: {
@@ -1828,14 +1674,14 @@ export const CustomerPOs: CollectionConfig = {
           type: "text",
           required: true,
           unique: true,
-          label: { en: "Number", ar: "الرقم" },
+          label: t("collections_commercial_customer_pos_0_number_label"),
           admin: {
-            description: { en: "The customer's own PO number.", ar: "رقم أمر الشراء لدى العميل." },
-            placeholder: words({ en: "e.g. NVK-PO-77412", ar: "مثال: NVK-PO-77412" }),
+            description: t("collections_commercial_customer_pos_0_number_description"),
+            placeholder: words(t("collections_commercial_customer_pos_0_number_placeholder")),
           },
         },
         caseRef(true, {
-          hint: { en: "The customer case this belongs to.", ar: "ملف العميل الذي يتبعه أمر الشراء." },
+          hint: t("collections_commercial_customer_pos_0_1_hint"),
           placeholder: CASE_PLACEHOLDER,
         }),
         {
@@ -1843,13 +1689,10 @@ export const CustomerPOs: CollectionConfig = {
           type: "relationship",
           relationTo: "quotations",
           required: true,
-          label: { en: "Quotation", ar: "عرض السعر" },
+          label: t("collections_commercial_customer_pos_0_quotation_label"),
           admin: {
-            description: {
-              en: "The approved version this PO orders against.",
-              ar: "الإصدار المعتمد الذي يطلب بموجبه أمر الشراء.",
-            },
-            placeholder: words({ en: "e.g. GS-Q-0142 v2", ar: "مثال: GS-Q-0142 v2" }),
+            description: t("collections_commercial_customer_pos_0_quotation_description"),
+            placeholder: words(t("collections_commercial_customer_pos_0_quotation_placeholder")),
           },
         },
       ],
@@ -1860,28 +1703,25 @@ export const CustomerPOs: CollectionConfig = {
         {
           name: "receivedAt",
           type: "date",
-          label: { en: "Received At", ar: "تاريخ الاستلام" },
-          admin: { description: { en: "The day the PO reached us.", ar: "اليوم الذي وصلنا فيه أمر الشراء." } },
+          label: t("collections_commercial_customer_pos_1_received_at_label"),
+          admin: { description: t("collections_commercial_customer_pos_1_received_at_description") },
         },
         {
           name: "billingEntity",
           type: "text",
-          label: { en: "Billing Entity", ar: "جهة الفوترة" },
+          label: t("collections_commercial_customer_pos_1_billing_entity_label"),
           admin: {
-            description: {
-              en: "The company we invoice, as named on the PO.",
-              ar: "الشركة التي نصدر لها الفاتورة، كما وردت في أمر الشراء.",
-            },
-            placeholder: words({ en: "e.g. Nordvik Ship Management Ltd", ar: "مثال: Nordvik Ship Management Ltd" }),
+            description: t("collections_commercial_customer_pos_1_billing_entity_description"),
+            placeholder: words(t("collections_commercial_customer_pos_1_billing_entity_placeholder")),
           },
         },
         {
           name: "file",
           type: "upload",
           relationTo: "media",
-          label: { en: "File", ar: "الملف" },
+          label: t("collections_commercial_customer_pos_1_file_label"),
           admin: {
-            description: { en: "The PO as received, PDF or scan.", ar: "أمر الشراء كما وصل، PDF أو صورة ممسوحة." },
+            description: t("collections_commercial_customer_pos_1_file_description"),
           },
         },
       ],
@@ -1889,16 +1729,13 @@ export const CustomerPOs: CollectionConfig = {
     {
       name: "checks",
       type: "array",
-      label: { en: "Checks", ar: "المراجعات" },
+      label: t("collections_commercial_customer_pos_checks_label"),
       labels: {
-        singular: { en: "Check", ar: "مراجعة" },
-        plural: { en: "PO vs quotation", ar: "أمر الشراء مقابل عرض السعر" },
+        singular: t("collections_commercial_customer_pos_checks_labels_singular"),
+        plural: t("collections_commercial_customer_pos_checks_labels_plural"),
       },
       admin: {
-        description: {
-          en: "Each PO line compared with the approved quotation.",
-          ar: "كل بند في أمر الشراء مقارنًا بعرض السعر المعتمد.",
-        },
+        description: t("collections_commercial_customer_pos_checks_description"),
       },
       fields: [
         {
@@ -1908,20 +1745,20 @@ export const CustomerPOs: CollectionConfig = {
               name: "lineNo",
               type: "number",
               min: 0,
-              label: { en: "Line No", ar: "رقم البند" },
+              label: t("collections_commercial_customer_pos_checks_0_line_no_label"),
               admin: {
-                description: { en: "Line number; 0 for the PO header.", ar: "رقم البند؛ 0 لرأس أمر الشراء." },
-                placeholder: words({ en: "e.g. 3", ar: "مثال: 3" }),
+                description: t("collections_commercial_customer_pos_checks_0_line_no_description"),
+                placeholder: words(t("collections_commercial_customer_pos_checks_0_line_no_placeholder")),
               },
             },
             {
               name: "field",
               type: "select",
               required: true,
-              label: { en: "Field", ar: "الحقل" },
+              label: t("collections_commercial_customer_pos_checks_0_field_label"),
               admin: {
-                description: { en: "What is being compared.", ar: "ما تجري مقارنته." },
-                placeholder: words({ en: "e.g. Price", ar: "مثال: السعر" }),
+                description: t("collections_commercial_customer_pos_checks_0_field_description"),
+                placeholder: words(t("collections_commercial_customer_pos_checks_0_field_placeholder")),
               },
               options: labelled({
                 Price: "السعر",
@@ -1940,12 +1777,9 @@ export const CustomerPOs: CollectionConfig = {
               name: "matches",
               type: "checkbox",
               defaultValue: false,
-              label: { en: "Matches", ar: "مطابق" },
+              label: t("collections_commercial_customer_pos_checks_0_matches_label"),
               admin: {
-                description: {
-                  en: "Tick when the PO equals the quotation.",
-                  ar: "ضع علامة إذا طابق أمر الشراء عرض السعر.",
-                },
+                description: t("collections_commercial_customer_pos_checks_0_matches_description"),
               },
             },
           ],
@@ -1956,19 +1790,19 @@ export const CustomerPOs: CollectionConfig = {
             {
               name: "po",
               type: "text",
-              label: { en: "On the PO", ar: "في أمر الشراء" },
+              label: t("collections_commercial_customer_pos_checks_1_po_label"),
               admin: {
-                description: { en: "The value the customer wrote.", ar: "القيمة التي كتبها العميل." },
-                placeholder: words({ en: "e.g. USD 18.50", ar: "مثال: USD 18.50" }),
+                description: t("collections_commercial_customer_pos_checks_1_po_description"),
+                placeholder: words(t("collections_commercial_customer_pos_checks_1_po_placeholder")),
               },
             },
             {
               name: "quote",
               type: "text",
-              label: { en: "On the quotation", ar: "في عرض السعر" },
+              label: t("collections_commercial_customer_pos_checks_1_quote_label"),
               admin: {
-                description: { en: "The value we quoted.", ar: "القيمة التي عرضناها." },
-                placeholder: words({ en: "e.g. USD 18.50", ar: "مثال: USD 18.50" }),
+                description: t("collections_commercial_customer_pos_checks_1_quote_description"),
+                placeholder: words(t("collections_commercial_customer_pos_checks_1_quote_placeholder")),
               },
             },
           ],
@@ -1977,49 +1811,30 @@ export const CustomerPOs: CollectionConfig = {
           name: "resolution",
           type: "text",
           localized: true,
-          label: { en: "Resolution", ar: "التسوية" },
+          label: t("collections_commercial_customer_pos_checks_resolution_label"),
           admin: {
-            description: {
-              en: "Written customer agreement or approved exception.",
-              ar: "موافقة مكتوبة من العميل أو استثناء معتمد.",
-            },
-            placeholder: words({
-              en: "e.g. Customer accepted 18.50 by email, 12 Nov",
-              ar: "مثال: وافق العميل على 18.50 بالبريد الإلكتروني، 12 نوفمبر",
-            }),
+            description: t("collections_commercial_customer_pos_checks_resolution_description"),
+            placeholder: words(t("collections_commercial_customer_pos_checks_resolution_placeholder")),
           },
           custom: {
-            about: {
-              en: "A mismatch without a resolution blocks the PO from validating, so the order cannot go ahead.",
-              ar: "أي اختلاف بلا تسوية يمنع اعتماد أمر الشراء، فلا يمكن المضي في الطلب.",
-            },
+            about: t("collections_commercial_customer_pos_checks_resolution_custom_about"),
           },
         },
-        evidence(
-          "evidence",
-          { en: "Customer's written confirmation", ar: "التأكيد المكتوب من العميل" },
-          {
-            hint: {
-              en: "The email or letter where the customer accepts the difference.",
-              ar: "البريد الإلكتروني أو الخطاب الذي يقبل فيه العميل الاختلاف.",
-            },
-          },
-        ),
+        evidence("evidence", t("collections_commercial_customer_pos_checks_3"), {
+          hint: t("collections_commercial_customer_pos_checks_3_hint"),
+        }),
       ],
     },
     {
       name: "unawarded",
       type: "array",
-      label: { en: "Unawarded", ar: "البنود غير المُرسّاة" },
+      label: t("collections_commercial_customer_pos_unawarded_label"),
       labels: {
-        singular: { en: "Unawarded line", ar: "بند غير مُرسّى" },
-        plural: { en: "Unawarded lines", ar: "البنود غير المُرسّاة" },
+        singular: t("collections_commercial_customer_pos_unawarded_labels_singular"),
+        plural: t("collections_commercial_customer_pos_unawarded_labels_plural"),
       },
       admin: {
-        description: {
-          en: "Quotation lines the customer did not order on this PO.",
-          ar: "بنود عرض السعر التي لم يطلبها العميل في أمر الشراء هذا.",
-        },
+        description: t("collections_commercial_customer_pos_unawarded_description"),
       },
       fields: [
         {
@@ -2030,10 +1845,10 @@ export const CustomerPOs: CollectionConfig = {
               type: "number",
               min: 1,
               required: true,
-              label: { en: "Line No", ar: "رقم البند" },
+              label: t("collections_commercial_customer_pos_unawarded_line_no_label"),
               admin: {
-                description: { en: "The quotation line left out.", ar: "بند عرض السعر المستبعد." },
-                placeholder: words({ en: "e.g. 4", ar: "مثال: 4" }),
+                description: t("collections_commercial_customer_pos_unawarded_line_no_description"),
+                placeholder: words(t("collections_commercial_customer_pos_unawarded_line_no_placeholder")),
               },
             },
             {
@@ -2041,23 +1856,20 @@ export const CustomerPOs: CollectionConfig = {
               type: "select",
               options: labelled({ "Open — revision to follow": "مفتوح — يتبعه عرض معدَّل", Closed: "مغلق" }),
               required: true,
-              label: { en: "Outcome", ar: "النتيجة" },
+              label: t("collections_commercial_customer_pos_unawarded_outcome_label"),
               admin: {
-                description: {
-                  en: "Whether we expect a revised quotation for it.",
-                  ar: "هل نتوقع عرض سعر معدَّلًا له.",
-                },
-                placeholder: words({ en: "Pick an outcome", ar: "اختر النتيجة" }),
+                description: t("collections_commercial_customer_pos_unawarded_outcome_description"),
+                placeholder: words(t("collections_commercial_customer_pos_unawarded_outcome_placeholder")),
               },
             },
             {
               name: "reason",
               type: "text",
               localized: true,
-              label: { en: "Reason", ar: "السبب" },
+              label: t("collections_commercial_customer_pos_unawarded_reason_label"),
               admin: {
-                description: { en: "Why the customer left it out.", ar: "سبب استبعاد العميل له." },
-                placeholder: words({ en: "e.g. Bought locally by the vessel", ar: "مثال: اشترته السفينة محليًا" }),
+                description: t("collections_commercial_customer_pos_unawarded_reason_description"),
+                placeholder: words(t("collections_commercial_customer_pos_unawarded_reason_placeholder")),
               },
             },
           ],
@@ -2067,27 +1879,21 @@ export const CustomerPOs: CollectionConfig = {
     {
       name: "status",
       type: "text",
-      label: { en: "Status", ar: "الحالة" },
+      label: t("collections_commercial_customer_pos_status_label"),
       admin: {
         position: "sidebar",
         readOnly: true,
-        description: {
-          en: "Validated, or blocked while a mismatch is unresolved.",
-          ar: "معتمد، أو موقوف ما دام هناك اختلاف بلا تسوية.",
-        },
+        description: t("collections_commercial_customer_pos_status_description"),
       },
     },
     {
       name: "openMismatches",
       type: "number",
-      label: { en: "Open Mismatches", ar: "الاختلافات المفتوحة" },
+      label: t("collections_commercial_customer_pos_open_mismatches_label"),
       admin: {
         position: "sidebar",
         readOnly: true,
-        description: {
-          en: "Checks that differ and have no resolution yet.",
-          ar: "مراجعات بها اختلاف ولم تُسوَّ بعد.",
-        },
+        description: t("collections_commercial_customer_pos_open_mismatches_description"),
       },
     },
   ],

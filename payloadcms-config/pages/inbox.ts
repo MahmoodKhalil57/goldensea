@@ -2,7 +2,7 @@ import { actions, assists, details, message, table, text, tiles, widgets } from 
 import { simulations } from "../actions/inbox.ts";
 import * as fmt from "../../transformers/views/inbox.ts";
 import { RFQ_KINDS, inbox, liveMessages, messagesToReview, message as open, openMessage } from "../queries/inbox.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 export const inboxPage = widgets({
   params: { show: fmt.SHOWS.all, order: fmt.ORDERS.time, message: "" },

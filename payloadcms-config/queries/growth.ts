@@ -1,7 +1,7 @@
 import { query } from "saastemlycrm-design-system/contracts";
 import { GROWTH_STAGES } from "../collections/growth.ts";
 import type { Growth } from "../endpoints/growth-crm.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 export const growth = query.endpoint<Growth>("/growth");
 

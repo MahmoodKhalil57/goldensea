@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.ts";
 import type { CollectionConfig } from "payload";
 import {
   CURRENCIES,
@@ -13,11 +14,14 @@ import {
 
 export const Products: CollectionConfig = {
   slug: "products",
-  labels: { singular: { en: "Product", ar: "منتج" }, plural: { en: "Products", ar: "المنتجات" } },
+  labels: {
+    singular: t("collections_catalog_products_labels_singular"),
+    plural: t("collections_catalog_products_labels_plural"),
+  },
   admin: {
     useAsTitle: "name",
     defaultColumns: ["name", "store", "brand", "impa", "unit"],
-    group: { en: "Catalogue", ar: "الكتالوج" },
+    group: t("collections_catalog_products_group"),
     listSearchableFields: ["name", "impa", "issa", "oemPartNo"],
   },
   access: deskAccess,
@@ -26,42 +30,39 @@ export const Products: CollectionConfig = {
       type: "tabs",
       tabs: [
         {
-          label: { en: "Product", ar: "المنتج" },
+          label: t("collections_catalog_products_0_0_label"),
           fields: [
             {
               name: "name",
               type: "text",
-              label: { en: "Name", ar: "الاسم" },
+              label: t("collections_catalog_products_0_0_name_label"),
               localized: true,
               required: true,
               admin: {
-                description: { en: "The product name as stocked and quoted.", ar: "اسم المنتج كما يُخزَّن ويُسعَّر." },
-                placeholder: { en: "e.g. Welding electrode E6013, 3.2 mm", ar: "مثال: قطب لحام E6013، 3.2 مم" },
+                description: t("collections_catalog_products_0_0_name_description"),
+                placeholder: t("collections_catalog_products_0_0_name_placeholder"),
               },
             },
             {
               name: "aliases",
               type: "array",
-              label: { en: "Aliases", ar: "الأسماء البديلة" },
-              labels: { singular: { en: "Alias", ar: "اسم بديل" }, plural: { en: "Aliases", ar: "الأسماء البديلة" } },
+              label: t("collections_catalog_products_0_0_aliases_label"),
+              labels: {
+                singular: t("collections_catalog_products_0_0_aliases_labels_singular"),
+                plural: t("collections_catalog_products_0_0_aliases_labels_plural"),
+              },
               admin: {
-                description: {
-                  en: "Other names customers use, so any wording finds the item.",
-                  ar: "أسماء أخرى يستخدمها العملاء، ليُعثر على الصنف بأي صياغة.",
-                },
+                description: t("collections_catalog_products_0_0_aliases_description"),
               },
               fields: [
                 {
                   name: "alias",
                   type: "text",
-                  label: { en: "Alias", ar: "الاسم البديل" },
+                  label: t("collections_catalog_products_0_0_aliases_alias_label"),
                   required: true,
                   admin: {
-                    description: {
-                      en: "One alternative name a customer might type.",
-                      ar: "اسم بديل واحد قد يكتبه العميل.",
-                    },
-                    placeholder: { en: "e.g. Loctite blue", ar: "مثال: لوكتايت أزرق" },
+                    description: t("collections_catalog_products_0_0_aliases_alias_description"),
+                    placeholder: t("collections_catalog_products_0_0_aliases_alias_placeholder"),
                   },
                 },
               ],
@@ -72,24 +73,21 @@ export const Products: CollectionConfig = {
                 {
                   name: "store",
                   type: "select",
-                  label: { en: "Store", ar: "القسم" },
+                  label: t("collections_catalog_products_0_0_2_store_label"),
                   options: STORE_OPTIONS,
                   required: true,
                   admin: {
-                    description: {
-                      en: "The ship store section the item belongs to.",
-                      ar: "قسم مستلزمات السفينة الذي ينتمي إليه الصنف.",
-                    },
-                    placeholder: words({ en: "Pick a store", ar: "اختر قسمًا" }),
+                    description: t("collections_catalog_products_0_0_2_store_description"),
+                    placeholder: words(t("collections_catalog_products_0_0_2_store_placeholder")),
                   },
                 },
                 {
                   name: "impaSeries",
                   type: "text",
-                  label: { en: "IMPA series / section", ar: "سلسلة / قسم IMPA" },
+                  label: t("collections_catalog_products_0_0_2_impa_series_label"),
                   admin: {
-                    description: { en: "IMPA series the item is filed under.", ar: "سلسلة IMPA المصنّف تحتها الصنف." },
-                    placeholder: { en: "e.g. 23 Welding", ar: "مثال: 23 لحام" },
+                    description: t("collections_catalog_products_0_0_2_impa_series_description"),
+                    placeholder: t("collections_catalog_products_0_0_2_impa_series_placeholder"),
                   },
                 },
               ],
@@ -100,19 +98,19 @@ export const Products: CollectionConfig = {
                 {
                   name: "brand",
                   type: "text",
-                  label: { en: "Brand", ar: "العلامة التجارية" },
+                  label: t("collections_catalog_products_0_0_3_brand_label"),
                   admin: {
-                    description: { en: "The maker or brand.", ar: "الشركة المصنّعة أو العلامة التجارية." },
-                    placeholder: { en: "e.g. ESAB", ar: "مثال: ESAB" },
+                    description: t("collections_catalog_products_0_0_3_brand_description"),
+                    placeholder: t("collections_catalog_products_0_0_3_brand_placeholder"),
                   },
                 },
                 {
                   name: "oemPartNo",
                   type: "text",
-                  label: { en: "OEM part no.", ar: "رقم قطعة المصنّع" },
+                  label: t("collections_catalog_products_0_0_3_oem_part_no_label"),
                   admin: {
-                    description: { en: "The maker's own part number.", ar: "رقم القطعة الخاص بالمصنّع." },
-                    placeholder: { en: "e.g. OK 46.00", ar: "مثال: OK 46.00" },
+                    description: t("collections_catalog_products_0_0_3_oem_part_no_description"),
+                    placeholder: t("collections_catalog_products_0_0_3_oem_part_no_placeholder"),
                   },
                 },
               ],
@@ -123,35 +121,29 @@ export const Products: CollectionConfig = {
                 {
                   name: "impa",
                   type: "text",
-                  label: { en: "IMPA", ar: "IMPA" },
+                  label: t("collections_catalog_products_0_0_4_impa_label"),
                   index: true,
                   admin: {
-                    description: {
-                      en: "Six-digit IMPA code vessels order by.",
-                      ar: "رمز IMPA من ستة أرقام تطلب به السفن.",
-                    },
-                    placeholder: { en: "e.g. 232101", ar: "مثال: 232101" },
+                    description: t("collections_catalog_products_0_0_4_impa_description"),
+                    placeholder: t("collections_catalog_products_0_0_4_impa_placeholder"),
                   },
                 },
                 {
                   name: "issa",
                   type: "text",
-                  label: { en: "ISSA", ar: "ISSA" },
+                  label: t("collections_catalog_products_0_0_4_issa_label"),
                   admin: {
-                    description: { en: "ISSA code, where the customer uses it.", ar: "رمز ISSA، حين يستخدمه العميل." },
-                    placeholder: { en: "e.g. 54.011.02", ar: "مثال: 54.011.02" },
+                    description: t("collections_catalog_products_0_0_4_issa_description"),
+                    placeholder: t("collections_catalog_products_0_0_4_issa_placeholder"),
                   },
                 },
                 {
                   name: "hsCode",
                   type: "text",
-                  label: { en: "HS code", ar: "رمز النظام المنسّق (HS)" },
+                  label: t("collections_catalog_products_0_0_4_hs_code_label"),
                   admin: {
-                    description: {
-                      en: "Customs tariff code used for import and duty.",
-                      ar: "رمز التعريفة الجمركية للاستيراد والرسوم.",
-                    },
-                    placeholder: { en: "e.g. 8311.10", ar: "مثال: 8311.10" },
+                    description: t("collections_catalog_products_0_0_4_hs_code_description"),
+                    placeholder: t("collections_catalog_products_0_0_4_hs_code_placeholder"),
                   },
                 },
               ],
@@ -159,23 +151,17 @@ export const Products: CollectionConfig = {
             {
               name: "specification",
               type: "textarea",
-              label: { en: "Specification", ar: "المواصفات" },
+              label: t("collections_catalog_products_0_0_specification_label"),
               localized: true,
               admin: {
-                description: {
-                  en: "Size, grade, standard and anything a buyer must match.",
-                  ar: "المقاس والدرجة والمعيار وكل ما يجب أن يطابقه المشتري.",
-                },
-                placeholder: {
-                  en: "e.g. AWS E6013, 3.2 mm x 350 mm, 5 kg pack",
-                  ar: "مثال: AWS E6013، 3.2 × 350 مم، عبوة 5 كجم",
-                },
+                description: t("collections_catalog_products_0_0_specification_description"),
+                placeholder: t("collections_catalog_products_0_0_specification_placeholder"),
               },
             },
           ],
         },
         {
-          label: { en: "Units & packs", ar: "الوحدات والعبوات" },
+          label: t("collections_catalog_products_0_1_label"),
           fields: [
             {
               name: "unit",
@@ -183,34 +169,25 @@ export const Products: CollectionConfig = {
               options: UNIT_OPTIONS,
               required: true,
               defaultValue: "EA",
-              label: { en: "Base unit", ar: "الوحدة الأساسية" },
+              label: t("collections_catalog_products_0_1_unit_label"),
               admin: {
-                description: {
-                  en: "The smallest unit stock and prices are counted in.",
-                  ar: "أصغر وحدة يُعدّ بها المخزون والأسعار.",
-                },
-                placeholder: words({ en: "e.g. EA", ar: "مثال: EA" }),
+                description: t("collections_catalog_products_0_1_unit_description"),
+                placeholder: words(t("collections_catalog_products_0_1_unit_placeholder")),
               },
             },
             {
               name: "packs",
               type: "array",
-              label: { en: "Packs", ar: "العبوات" },
+              label: t("collections_catalog_products_0_1_packs_label"),
               labels: {
-                singular: { en: "Pack size", ar: "حجم العبوة" },
-                plural: { en: "Pack sizes", ar: "أحجام العبوات" },
+                singular: t("collections_catalog_products_0_1_packs_labels_singular"),
+                plural: t("collections_catalog_products_0_1_packs_labels_plural"),
               },
               admin: {
-                description: {
-                  en: "Pack sizes and their base units, to compare offers.",
-                  ar: "أحجام العبوات ووحداتها الأساسية، لمقارنة العروض.",
-                },
+                description: t("collections_catalog_products_0_1_packs_description"),
               },
               custom: {
-                about: {
-                  en: "Lets 200 cans of 250 ml match 100 cans of 500 ml: both are 50 L in base units.",
-                  ar: "يجعل 200 علبة سعة 250 مل تطابق 100 علبة سعة 500 مل: كلاهما 50 لترًا بالوحدات الأساسية.",
-                },
+                about: t("collections_catalog_products_0_1_packs_custom_about"),
               },
               fields: [
                 {
@@ -219,12 +196,12 @@ export const Products: CollectionConfig = {
                     {
                       name: "label",
                       type: "text",
-                      label: { en: "Label", ar: "التسمية" },
+                      label: t("collections_catalog_products_0_1_packs_label_label"),
                       localized: true,
                       required: true,
                       admin: {
-                        description: { en: "How the pack is sold.", ar: "طريقة بيع العبوة." },
-                        placeholder: { en: "e.g. Can 250 ml", ar: "مثال: علبة 250 مل" },
+                        description: t("collections_catalog_products_0_1_packs_label_description"),
+                        placeholder: t("collections_catalog_products_0_1_packs_label_placeholder"),
                       },
                     },
                     {
@@ -232,13 +209,10 @@ export const Products: CollectionConfig = {
                       type: "number",
                       required: true,
                       min: 0,
-                      label: { en: "Base units per pack", ar: "الوحدات الأساسية في كل عبوة" },
+                      label: t("collections_catalog_products_0_1_packs_base_qty_label"),
                       admin: {
-                        description: {
-                          en: "How many base units one pack holds.",
-                          ar: "عدد الوحدات الأساسية في العبوة الواحدة.",
-                        },
-                        placeholder: { en: "e.g. 0.25", ar: "مثال: 0.25" },
+                        description: t("collections_catalog_products_0_1_packs_base_qty_description"),
+                        placeholder: t("collections_catalog_products_0_1_packs_base_qty_placeholder"),
                       },
                     },
                   ],
@@ -248,31 +222,46 @@ export const Products: CollectionConfig = {
           ],
         },
         {
-          label: { en: "Compliance", ar: "المطابقة" },
+          label: t("collections_catalog_products_0_2_label"),
           fields: [
             {
               name: "certificates",
               type: "select",
-              label: { en: "Certificates", ar: "الشهادات" },
+              label: t("collections_catalog_products_0_2_certificates_label"),
               hasMany: true,
               admin: {
-                description: {
-                  en: "Documents that must come with this item.",
-                  ar: "المستندات التي يجب أن ترافق هذا الصنف.",
-                },
-                placeholder: words({ en: "e.g. Mill certificate", ar: "مثال: شهادة المصنع" }),
+                description: t("collections_catalog_products_0_2_certificates_description"),
+                placeholder: words(t("collections_catalog_products_0_2_certificates_placeholder")),
               },
               options: [
-                { value: "SDS", label: { en: "SDS", ar: "SDS" } },
-                { value: "TDS", label: { en: "TDS", ar: "TDS" } },
-                { value: "Mill certificate", label: { en: "Mill certificate", ar: "شهادة المصنع" } },
-                { value: "EN 397", label: { en: "EN 397", ar: "EN 397" } },
-                { value: "EN ISO 11612", label: { en: "EN ISO 11612", ar: "EN ISO 11612" } },
-                { value: "MED / SOLAS", label: { en: "MED / SOLAS", ar: "MED / SOLAS" } },
-                { value: "Test certificate", label: { en: "Test certificate", ar: "شهادة اختبار" } },
-                { value: "Health certificate", label: { en: "Health certificate", ar: "شهادة صحية" } },
-                { value: "Halal", label: { en: "Halal", ar: "حلال" } },
-                { value: "Customs bond release", label: { en: "Customs bond release", ar: "إفراج من الإيداع الجمركي" } },
+                { value: "SDS", label: t("collections_catalog_products_0_2_certificates_options_sds_label") },
+                { value: "TDS", label: t("collections_catalog_products_0_2_certificates_options_tds_label") },
+                {
+                  value: "Mill certificate",
+                  label: t("collections_catalog_products_0_2_certificates_options_mill_certificate_label"),
+                },
+                { value: "EN 397", label: t("collections_catalog_products_0_2_certificates_options_en_397_label") },
+                {
+                  value: "EN ISO 11612",
+                  label: t("collections_catalog_products_0_2_certificates_options_en_iso_11612_label"),
+                },
+                {
+                  value: "MED / SOLAS",
+                  label: t("collections_catalog_products_0_2_certificates_options_med_solas_label"),
+                },
+                {
+                  value: "Test certificate",
+                  label: t("collections_catalog_products_0_2_certificates_options_test_certificate_label"),
+                },
+                {
+                  value: "Health certificate",
+                  label: t("collections_catalog_products_0_2_certificates_options_health_certificate_label"),
+                },
+                { value: "Halal", label: t("collections_catalog_products_0_2_certificates_options_halal_label") },
+                {
+                  value: "Customs bond release",
+                  label: t("collections_catalog_products_0_2_certificates_options_customs_bond_release_label"),
+                },
               ],
             },
             {
@@ -282,26 +271,20 @@ export const Products: CollectionConfig = {
                   name: "shelfLifeMonths",
                   type: "number",
                   min: 0,
-                  label: { en: "Shelf life (months)", ar: "مدة الصلاحية (أشهر)" },
+                  label: t("collections_catalog_products_0_2_1_shelf_life_months_label"),
                   admin: {
-                    description: {
-                      en: "Months the item lasts from manufacture.",
-                      ar: "عدد أشهر صلاحية الصنف من تاريخ التصنيع.",
-                    },
-                    placeholder: { en: "e.g. 24", ar: "مثال: 24" },
+                    description: t("collections_catalog_products_0_2_1_shelf_life_months_description"),
+                    placeholder: t("collections_catalog_products_0_2_1_shelf_life_months_placeholder"),
                   },
                 },
                 {
                   name: "minShelfLifeMonths",
                   type: "number",
                   min: 0,
-                  label: { en: "Min. at delivery (months)", ar: "الحد الأدنى عند التسليم (أشهر)" },
+                  label: t("collections_catalog_products_0_2_1_min_shelf_life_months_label"),
                   admin: {
-                    description: {
-                      en: "Shelf life the vessel requires on arrival.",
-                      ar: "مدة الصلاحية التي تشترطها السفينة عند الوصول.",
-                    },
-                    placeholder: { en: "e.g. 12", ar: "مثال: 12" },
+                    description: t("collections_catalog_products_0_2_1_min_shelf_life_months_description"),
+                    placeholder: t("collections_catalog_products_0_2_1_min_shelf_life_months_placeholder"),
                   },
                 },
               ],
@@ -312,37 +295,28 @@ export const Products: CollectionConfig = {
                 {
                   name: "coldChain",
                   type: "checkbox",
-                  label: { en: "Cold chain (reefer)", ar: "سلسلة التبريد" },
+                  label: t("collections_catalog_products_0_2_2_cold_chain_label"),
                   defaultValue: false,
                   admin: {
-                    description: {
-                      en: "Tick when it must travel and stay chilled.",
-                      ar: "حدّد عندما يجب نقله وحفظه مبرّدًا.",
-                    },
+                    description: t("collections_catalog_products_0_2_2_cold_chain_description"),
                   },
                 },
                 {
                   name: "bonded",
                   type: "checkbox",
-                  label: { en: "Bond store (customs)", ar: "مخزن الإيداع الجمركي" },
+                  label: t("collections_catalog_products_0_2_2_bonded_label"),
                   defaultValue: false,
                   admin: {
-                    description: {
-                      en: "Tick when it ships from the customs bond store.",
-                      ar: "حدّد عندما يُشحن من مخزن الإيداع الجمركي.",
-                    },
+                    description: t("collections_catalog_products_0_2_2_bonded_description"),
                   },
                 },
                 {
                   name: "licensed",
                   type: "checkbox",
-                  label: { en: "Licensed (medicine)", ar: "مرخّص (أدوية)" },
+                  label: t("collections_catalog_products_0_2_2_licensed_label"),
                   defaultValue: false,
                   admin: {
-                    description: {
-                      en: "Tick when a licence is needed to supply it.",
-                      ar: "حدّد عندما يلزم ترخيص لتوريده.",
-                    },
+                    description: t("collections_catalog_products_0_2_2_licensed_description"),
                   },
                 },
               ],
@@ -354,29 +328,23 @@ export const Products: CollectionConfig = {
     {
       name: "agency",
       type: "relationship",
-      label: { en: "Agency", ar: "الوكالة" },
+      label: t("collections_catalog_products_agency_label"),
       relationTo: "suppliers",
       filterOptions: { kind: { equals: "agency" } },
       admin: {
         position: "sidebar",
-        description: {
-          en: "Agency principal whose pricelist prices this item.",
-          ar: "الوكيل الأصلي الذي تحدد قائمة أسعاره سعر هذا الصنف.",
-        },
-        placeholder: words({ en: "e.g. Vecom Marine", ar: "مثال: Vecom Marine" }),
+        description: t("collections_catalog_products_agency_description"),
+        placeholder: words(t("collections_catalog_products_agency_placeholder")),
       },
     },
     {
       name: "active",
       type: "checkbox",
-      label: { en: "Active", ar: "نشط" },
+      label: t("collections_catalog_products_active_label"),
       defaultValue: true,
       admin: {
         position: "sidebar",
-        description: {
-          en: "Untick to stop offering it on new quotations.",
-          ar: "ألغِ التحديد لإيقاف عرضه في عروض الأسعار الجديدة.",
-        },
+        description: t("collections_catalog_products_active_description"),
       },
     },
   ],
@@ -385,13 +353,13 @@ export const Products: CollectionConfig = {
 export const SupplierPrices: CollectionConfig = {
   slug: "supplier-prices",
   labels: {
-    singular: { en: "Supplier price", ar: "سعر مورّد" },
-    plural: { en: "Supplier prices", ar: "أسعار الموردين" },
+    singular: t("collections_catalog_supplier_prices_labels_singular"),
+    plural: t("collections_catalog_supplier_prices_labels_plural"),
   },
   admin: {
     useAsTitle: "label",
     defaultColumns: ["product", "supplier", "price", "currency", "quotedAt", "validUntil", "source"],
-    group: { en: "Catalogue", ar: "الكتالوج" },
+    group: t("collections_catalog_supplier_prices_group"),
   },
   defaultSort: "-quotedAt",
   access: { ...deskAccess, read: ({ req }) => Boolean(req.user) && req.user?.role !== "sales" },
@@ -409,29 +377,34 @@ export const SupplierPrices: CollectionConfig = {
     ],
   },
   fields: [
-    { name: "label", type: "text", label: { en: "Label", ar: "التسمية" }, admin: { hidden: true } },
+    {
+      name: "label",
+      type: "text",
+      label: t("collections_catalog_supplier_prices_label_label"),
+      admin: { hidden: true },
+    },
     {
       type: "row",
       fields: [
         {
           name: "product",
           type: "relationship",
-          label: { en: "Product", ar: "المنتج" },
+          label: t("collections_catalog_supplier_prices_1_product_label"),
           relationTo: "products",
           admin: {
-            description: { en: "The catalogue item this price is for.", ar: "صنف الكتالوج الذي يخصه هذا السعر." },
-            placeholder: words({ en: "Search products", ar: "ابحث في المنتجات" }),
+            description: t("collections_catalog_supplier_prices_1_product_description"),
+            placeholder: words(t("collections_catalog_supplier_prices_1_product_placeholder")),
           },
         },
         {
           name: "supplier",
           type: "relationship",
-          label: { en: "Supplier", ar: "المورّد" },
+          label: t("collections_catalog_supplier_prices_1_supplier_label"),
           relationTo: "suppliers",
           required: true,
           admin: {
-            description: { en: "Who quoted the price.", ar: "من قدّم السعر." },
-            placeholder: words({ en: "e.g. Port Said Welding Co.", ar: "مثال: Port Said Welding Co." }),
+            description: t("collections_catalog_supplier_prices_1_supplier_description"),
+            placeholder: words(t("collections_catalog_supplier_prices_1_supplier_placeholder")),
           },
         },
       ],
@@ -439,13 +412,10 @@ export const SupplierPrices: CollectionConfig = {
     {
       name: "description",
       type: "text",
-      label: { en: "Description", ar: "الوصف" },
+      label: t("collections_catalog_supplier_prices_description_label"),
       admin: {
-        description: {
-          en: "Supplier's own wording when not matched to a product.",
-          ar: "صياغة المورّد نفسه عندما لا يُطابَق بمنتج.",
-        },
-        placeholder: { en: "e.g. Electrode 3.2 mm, 5 kg box", ar: "مثال: قطب 3.2 مم، صندوق 5 كجم" },
+        description: t("collections_catalog_supplier_prices_description_description"),
+        placeholder: t("collections_catalog_supplier_prices_description_placeholder"),
       },
     },
     {
@@ -454,34 +424,34 @@ export const SupplierPrices: CollectionConfig = {
         {
           name: "price",
           type: "number",
-          label: { en: "Price", ar: "السعر" },
+          label: t("collections_catalog_supplier_prices_3_price_label"),
           required: true,
           min: 0,
           admin: {
-            description: { en: "The supplier's price for one unit or pack.", ar: "سعر المورّد للوحدة أو العبوة." },
-            placeholder: { en: "e.g. 18.50", ar: "مثال: 18.50" },
+            description: t("collections_catalog_supplier_prices_3_price_description"),
+            placeholder: t("collections_catalog_supplier_prices_3_price_placeholder"),
           },
         },
         {
           name: "currency",
           type: "select",
-          label: { en: "Currency", ar: "العملة" },
+          label: t("collections_catalog_supplier_prices_3_currency_label"),
           options: CURRENCIES,
           required: true,
           defaultValue: "EGP",
           admin: {
-            description: { en: "Currency the supplier quoted in.", ar: "العملة التي سعّر بها المورّد." },
-            placeholder: words({ en: "e.g. EGP", ar: "مثال: EGP" }),
+            description: t("collections_catalog_supplier_prices_3_currency_description"),
+            placeholder: words(t("collections_catalog_supplier_prices_3_currency_placeholder")),
           },
         },
         {
           name: "per",
           type: "text",
-          label: { en: "Per (unit / pack)", ar: "لكل (وحدة / عبوة)" },
+          label: t("collections_catalog_supplier_prices_3_per_label"),
           defaultValue: "EA",
           admin: {
-            description: { en: "What one price covers.", ar: "ما يغطيه السعر الواحد." },
-            placeholder: { en: "e.g. kg", ar: "مثال: كجم" },
+            description: t("collections_catalog_supplier_prices_3_per_description"),
+            placeholder: t("collections_catalog_supplier_prices_3_per_placeholder"),
           },
         },
       ],
@@ -492,17 +462,17 @@ export const SupplierPrices: CollectionConfig = {
         {
           name: "quotedAt",
           type: "date",
-          label: { en: "Quoted At", ar: "تاريخ التسعير" },
+          label: t("collections_catalog_supplier_prices_4_quoted_at_label"),
           required: true,
           admin: {
-            description: { en: "The day the supplier gave this price.", ar: "اليوم الذي قدّم فيه المورّد هذا السعر." },
+            description: t("collections_catalog_supplier_prices_4_quoted_at_description"),
           },
         },
         {
           name: "validUntil",
           type: "date",
-          label: { en: "Valid Until", ar: "ساري حتى" },
-          admin: { description: { en: "Last day the supplier honours it.", ar: "آخر يوم يلتزم فيه المورّد بالسعر." } },
+          label: t("collections_catalog_supplier_prices_4_valid_until_label"),
+          admin: { description: t("collections_catalog_supplier_prices_4_valid_until_description") },
         },
       ],
     },
@@ -512,36 +482,48 @@ export const SupplierPrices: CollectionConfig = {
         {
           name: "source",
           type: "select",
-          label: { en: "Source", ar: "المصدر" },
+          label: t("collections_catalog_supplier_prices_5_source_label"),
           options: [
-            { value: "Case offer", label: { en: "Case offer", ar: "عرض ملف" } },
-            { value: "Email reply", label: { en: "Email reply", ar: "رد بالبريد" } },
-            { value: "WhatsApp / phone", label: { en: "WhatsApp / phone", ar: "WhatsApp / هاتف" } },
-            { value: "Purchase order", label: { en: "Purchase order", ar: "أمر شراء" } },
-            { value: "Agency pricelist", label: { en: "Agency pricelist", ar: "قائمة أسعار وكالة" } },
+            { value: "Case offer", label: t("collections_catalog_supplier_prices_5_source_options_case_offer_label") },
+            {
+              value: "Email reply",
+              label: t("collections_catalog_supplier_prices_5_source_options_email_reply_label"),
+            },
+            {
+              value: "WhatsApp / phone",
+              label: t("collections_catalog_supplier_prices_5_source_options_whats_app_phone_label"),
+            },
+            {
+              value: "Purchase order",
+              label: t("collections_catalog_supplier_prices_5_source_options_purchase_order_label"),
+            },
+            {
+              value: "Agency pricelist",
+              label: t("collections_catalog_supplier_prices_5_source_options_agency_pricelist_label"),
+            },
           ],
           required: true,
           admin: {
-            description: { en: "How we got the price.", ar: "كيف حصلنا على السعر." },
-            placeholder: words({ en: "e.g. Email reply", ar: "مثال: رد بالبريد" }),
+            description: t("collections_catalog_supplier_prices_5_source_description"),
+            placeholder: words(t("collections_catalog_supplier_prices_5_source_placeholder")),
           },
         },
         {
           name: "case",
           type: "relationship",
-          label: { en: "Case", ar: "الملف" },
+          label: t("collections_catalog_supplier_prices_5_case_label"),
           relationTo: "cases",
           admin: {
-            description: { en: "The customer case it was asked for.", ar: "ملف العميل الذي طُلب السعر من أجله." },
-            placeholder: words({ en: "e.g. GS-RFQ-0142", ar: "مثال: GS-RFQ-0142" }),
+            description: t("collections_catalog_supplier_prices_5_case_description"),
+            placeholder: words(t("collections_catalog_supplier_prices_5_case_placeholder")),
           },
         },
         {
           name: "ordered",
           type: "checkbox",
-          label: { en: "Ordered", ar: "تم الطلب" },
+          label: t("collections_catalog_supplier_prices_5_ordered_label"),
           defaultValue: false,
-          admin: { description: { en: "Tick when we bought at this price.", ar: "حدّد عندما اشترينا بهذا السعر." } },
+          admin: { description: t("collections_catalog_supplier_prices_5_ordered_description") },
         },
       ],
     },
@@ -550,11 +532,14 @@ export const SupplierPrices: CollectionConfig = {
 
 export const Pricelists: CollectionConfig = {
   slug: "pricelists",
-  labels: { singular: { en: "Pricelist", ar: "قائمة أسعار" }, plural: { en: "Pricelists", ar: "قوائم الأسعار" } },
+  labels: {
+    singular: t("collections_catalog_pricelists_labels_singular"),
+    plural: t("collections_catalog_pricelists_labels_plural"),
+  },
   admin: {
     useAsTitle: "title",
     defaultColumns: ["title", "principal", "currency", "discountPct", "validUntil", "status"],
-    group: { en: "Catalogue", ar: "الكتالوج" },
+    group: t("collections_catalog_pricelists_group"),
   },
   access: {
     read: ({ req }) => Boolean(req.user),
@@ -566,26 +551,23 @@ export const Pricelists: CollectionConfig = {
     {
       name: "title",
       type: "text",
-      label: { en: "Title", ar: "العنوان" },
+      label: t("collections_catalog_pricelists_title_label"),
       localized: true,
       required: true,
       admin: {
-        description: {
-          en: "Principal and period, so versions are easy to tell apart.",
-          ar: "الوكيل والفترة، ليسهل التمييز بين الإصدارات.",
-        },
-        placeholder: { en: "e.g. Vecom 2026 price list", ar: "مثال: قائمة أسعار Vecom 2026" },
+        description: t("collections_catalog_pricelists_title_description"),
+        placeholder: t("collections_catalog_pricelists_title_placeholder"),
       },
     },
     {
       name: "principal",
       type: "relationship",
-      label: { en: "Principal", ar: "الشركة الأم" },
+      label: t("collections_catalog_pricelists_principal_label"),
       relationTo: "suppliers",
       required: true,
       admin: {
-        description: { en: "The agency principal who issued the list.", ar: "الوكيل الأصلي الذي أصدر القائمة." },
-        placeholder: words({ en: "e.g. Vecom Marine", ar: "مثال: Vecom Marine" }),
+        description: t("collections_catalog_pricelists_principal_description"),
+        placeholder: words(t("collections_catalog_pricelists_principal_placeholder")),
       },
       filterOptions: { kind: { equals: "agency" } },
     },
@@ -595,33 +577,33 @@ export const Pricelists: CollectionConfig = {
         {
           name: "currency",
           type: "select",
-          label: { en: "Currency", ar: "العملة" },
+          label: t("collections_catalog_pricelists_2_currency_label"),
           options: CURRENCIES,
           required: true,
           admin: {
-            description: { en: "Currency the list prices are in.", ar: "عملة أسعار القائمة." },
-            placeholder: words({ en: "e.g. EUR", ar: "مثال: EUR" }),
+            description: t("collections_catalog_pricelists_2_currency_description"),
+            placeholder: words(t("collections_catalog_pricelists_2_currency_placeholder")),
           },
         },
         {
           name: "discountPct",
           type: "number",
-          label: { en: "Agency discount %", ar: "خصم الوكالة %" },
+          label: t("collections_catalog_pricelists_2_discount_pct_label"),
           min: 0,
           max: 100,
           admin: {
-            description: { en: "Our discount off list price.", ar: "خصمنا من سعر القائمة." },
-            placeholder: { en: "e.g. 20", ar: "مثال: 20" },
+            description: t("collections_catalog_pricelists_2_discount_pct_description"),
+            placeholder: t("collections_catalog_pricelists_2_discount_pct_placeholder"),
           },
         },
         {
           name: "leadDays",
           type: "number",
-          label: { en: "Import lead time (days)", ar: "مدة توريد الاستيراد (أيام)" },
+          label: t("collections_catalog_pricelists_2_lead_days_label"),
           min: 0,
           admin: {
-            description: { en: "Days from order to arrival in Egypt.", ar: "الأيام من الطلب حتى الوصول إلى مصر." },
-            placeholder: { en: "e.g. 21", ar: "مثال: 21" },
+            description: t("collections_catalog_pricelists_2_lead_days_description"),
+            placeholder: t("collections_catalog_pricelists_2_lead_days_placeholder"),
           },
         },
       ],
@@ -632,14 +614,14 @@ export const Pricelists: CollectionConfig = {
         {
           name: "validFrom",
           type: "date",
-          label: { en: "Valid From", ar: "ساري من" },
-          admin: { description: { en: "First day the list applies.", ar: "أول يوم تسري فيه القائمة." } },
+          label: t("collections_catalog_pricelists_3_valid_from_label"),
+          admin: { description: t("collections_catalog_pricelists_3_valid_from_description") },
         },
         {
           name: "validUntil",
           type: "date",
-          label: { en: "Valid Until", ar: "ساري حتى" },
-          admin: { description: { en: "Last day the list applies.", ar: "آخر يوم تسري فيه القائمة." } },
+          label: t("collections_catalog_pricelists_3_valid_until_label"),
+          admin: { description: t("collections_catalog_pricelists_3_valid_until_description") },
         },
       ],
     },
@@ -647,15 +629,18 @@ export const Pricelists: CollectionConfig = {
       name: "file",
       type: "upload",
       relationTo: "media",
-      label: { en: "Source file (XLSX / CSV / PDF)", ar: "الملف المصدر (XLSX / CSV / PDF)" },
-      admin: { description: { en: "The list as the principal sent it.", ar: "القائمة كما أرسلها الوكيل." } },
+      label: t("collections_catalog_pricelists_file_label"),
+      admin: { description: t("collections_catalog_pricelists_file_description") },
     },
     {
       name: "items",
       type: "array",
-      label: { en: "Items", ar: "البنود" },
-      labels: { singular: { en: "Item", ar: "صنف" }, plural: { en: "Items", ar: "الأصناف" } },
-      admin: { description: { en: "Each product on the list with its list price.", ar: "كل منتج في القائمة بسعره." } },
+      label: t("collections_catalog_pricelists_items_label"),
+      labels: {
+        singular: t("collections_catalog_pricelists_items_labels_singular"),
+        plural: t("collections_catalog_pricelists_items_labels_plural"),
+      },
+      admin: { description: t("collections_catalog_pricelists_items_description") },
       fields: [
         {
           type: "row",
@@ -663,31 +648,31 @@ export const Pricelists: CollectionConfig = {
             {
               name: "product",
               type: "relationship",
-              label: { en: "Product", ar: "المنتج" },
+              label: t("collections_catalog_pricelists_items_product_label"),
               relationTo: "products",
               admin: {
-                description: { en: "The catalogue item this line prices.", ar: "صنف الكتالوج الذي يسعّره هذا البند." },
-                placeholder: words({ en: "Search products", ar: "ابحث في المنتجات" }),
+                description: t("collections_catalog_pricelists_items_product_description"),
+                placeholder: words(t("collections_catalog_pricelists_items_product_placeholder")),
               },
             },
             {
               name: "code",
               type: "text",
-              label: { en: "Principal code", ar: "رمز الوكيل" },
+              label: t("collections_catalog_pricelists_items_code_label"),
               admin: {
-                description: { en: "The principal's own code for it.", ar: "الرمز الخاص بالوكيل لهذا الصنف." },
-                placeholder: { en: "e.g. VC-10452", ar: "مثال: VC-10452" },
+                description: t("collections_catalog_pricelists_items_code_description"),
+                placeholder: t("collections_catalog_pricelists_items_code_placeholder"),
               },
             },
             {
               name: "listPrice",
               type: "number",
-              label: { en: "List Price", ar: "سعر القائمة" },
+              label: t("collections_catalog_pricelists_items_list_price_label"),
               min: 0,
               required: true,
               admin: {
-                description: { en: "Price before our agency discount.", ar: "السعر قبل خصم الوكالة." },
-                placeholder: { en: "e.g. 120.00", ar: "مثال: 120.00" },
+                description: t("collections_catalog_pricelists_items_list_price_description"),
+                placeholder: t("collections_catalog_pricelists_items_list_price_placeholder"),
               },
             },
           ],
@@ -697,22 +682,19 @@ export const Pricelists: CollectionConfig = {
     {
       name: "status",
       type: "select",
-      label: { en: "Status", ar: "الحالة" },
+      label: t("collections_catalog_pricelists_status_label"),
       defaultValue: "Draft",
       options: [
-        { value: "Draft", label: { en: "Draft", ar: "مسودة" } },
-        { value: "Approved", label: { en: "Approved", ar: "معتمد" } },
-        { value: "Superseded", label: { en: "Superseded", ar: "مُستبدَل" } },
-        { value: "Expired", label: { en: "Expired", ar: "منتهي" } },
+        { value: "Draft", label: t("collections_catalog_pricelists_status_options_draft_label") },
+        { value: "Approved", label: t("collections_catalog_pricelists_status_options_approved_label") },
+        { value: "Superseded", label: t("collections_catalog_pricelists_status_options_superseded_label") },
+        { value: "Expired", label: t("collections_catalog_pricelists_status_options_expired_label") },
       ],
       access: { update: isManagement },
       admin: {
         position: "sidebar",
-        description: {
-          en: "Only approved pricelists price lines automatically.",
-          ar: "قوائم الأسعار المعتمدة وحدها تسعّر البنود تلقائيًا.",
-        },
-        placeholder: words({ en: "Pick a status", ar: "اختر حالة" }),
+        description: t("collections_catalog_pricelists_status_description"),
+        placeholder: words(t("collections_catalog_pricelists_status_placeholder")),
       },
     },
   ],
@@ -720,11 +702,14 @@ export const Pricelists: CollectionConfig = {
 
 export const Stock: CollectionConfig = {
   slug: "stock",
-  labels: { singular: { en: "Stock item", ar: "صنف مخزون" }, plural: { en: "Stock", ar: "المخزون" } },
+  labels: {
+    singular: t("collections_catalog_stock_labels_singular"),
+    plural: t("collections_catalog_stock_labels_plural"),
+  },
   admin: {
     useAsTitle: "label",
     defaultColumns: ["product", "warehouse", "onHand", "reserved", "available"],
-    group: { en: "Catalogue", ar: "الكتالوج" },
+    group: t("collections_catalog_stock_group"),
   },
   access: deskAccess,
   hooks: {
@@ -744,39 +729,39 @@ export const Stock: CollectionConfig = {
     ],
   },
   fields: [
-    { name: "label", type: "text", label: { en: "Label", ar: "التسمية" }, admin: { hidden: true } },
+    { name: "label", type: "text", label: t("collections_catalog_stock_label_label"), admin: { hidden: true } },
     {
       type: "row",
       fields: [
         {
           name: "product",
           type: "relationship",
-          label: { en: "Product", ar: "المنتج" },
+          label: t("collections_catalog_stock_1_product_label"),
           relationTo: "products",
           required: true,
           admin: {
-            description: { en: "The catalogue item held.", ar: "صنف الكتالوج المحفوظ." },
-            placeholder: words({ en: "Search products", ar: "ابحث في المنتجات" }),
+            description: t("collections_catalog_stock_1_product_description"),
+            placeholder: words(t("collections_catalog_stock_1_product_placeholder")),
           },
         },
         {
           name: "warehouse",
           type: "select",
-          label: { en: "Warehouse", ar: "المستودع" },
+          label: t("collections_catalog_stock_1_warehouse_label"),
           options: WAREHOUSE_OPTIONS,
           required: true,
           admin: {
-            description: { en: "Which warehouse holds it.", ar: "المستودع الذي يحفظه." },
-            placeholder: words({ en: "e.g. Alexandria", ar: "مثال: الإسكندرية" }),
+            description: t("collections_catalog_stock_1_warehouse_description"),
+            placeholder: words(t("collections_catalog_stock_1_warehouse_placeholder")),
           },
         },
         {
           name: "bin",
           type: "text",
-          label: { en: "Location / bin", ar: "الموقع / الرف" },
+          label: t("collections_catalog_stock_1_bin_label"),
           admin: {
-            description: { en: "Shelf or bin where it sits.", ar: "الرف أو الخانة التي يوجد فيها." },
-            placeholder: { en: "e.g. A-03-2", ar: "مثال: A-03-2" },
+            description: t("collections_catalog_stock_1_bin_description"),
+            placeholder: t("collections_catalog_stock_1_bin_placeholder"),
           },
         },
       ],
@@ -787,61 +772,55 @@ export const Stock: CollectionConfig = {
         {
           name: "onHand",
           type: "number",
-          label: { en: "On Hand", ar: "المتوفر" },
+          label: t("collections_catalog_stock_2_on_hand_label"),
           min: 0,
           defaultValue: 0,
           admin: {
-            description: {
-              en: "Units physically in the warehouse; the lots add up to it.",
-              ar: "الوحدات الموجودة فعليًا في المستودع؛ مجموع الدفعات يساويها.",
-            },
-            placeholder: { en: "e.g. 120", ar: "مثال: 120" },
+            description: t("collections_catalog_stock_2_on_hand_description"),
+            placeholder: t("collections_catalog_stock_2_on_hand_placeholder"),
           },
         },
         {
           name: "reserved",
           type: "number",
-          label: { en: "Reserved", ar: "المحجوز" },
+          label: t("collections_catalog_stock_2_reserved_label"),
           min: 0,
           defaultValue: 0,
           admin: {
-            description: {
-              en: "Units promised to cases and not yet shipped.",
-              ar: "الوحدات المحجوزة لملفات ولم تُشحن بعد.",
-            },
-            placeholder: { en: "e.g. 20", ar: "مثال: 20" },
+            description: t("collections_catalog_stock_2_reserved_description"),
+            placeholder: t("collections_catalog_stock_2_reserved_placeholder"),
           },
         },
         {
           name: "available",
           type: "number",
-          label: { en: "Available", ar: "المتاح" },
+          label: t("collections_catalog_stock_2_available_label"),
           min: 0,
-          admin: { readOnly: true, description: { en: "On hand minus reserved.", ar: "المتاح ناقص المحجوز." } },
+          admin: { readOnly: true, description: t("collections_catalog_stock_2_available_description") },
         },
       ],
     },
     {
       name: "avgCostEGP",
       type: "number",
-      label: { en: "Average cost (EGP)", ar: "متوسط التكلفة (EGP)" },
+      label: t("collections_catalog_stock_avg_cost_egp_label"),
       min: 0,
       access: { read: costVisible },
       admin: {
-        description: { en: "What one unit cost us on average, in EGP.", ar: "متوسط تكلفة الوحدة علينا بالجنيه." },
-        placeholder: { en: "e.g. 42.80", ar: "مثال: 42.80" },
+        description: t("collections_catalog_stock_avg_cost_egp_description"),
+        placeholder: t("collections_catalog_stock_avg_cost_egp_placeholder"),
       },
     },
     {
       name: "lots",
       type: "array",
-      label: { en: "Lots", ar: "الدفعات" },
-      labels: { singular: { en: "Lot", ar: "دفعة" }, plural: { en: "Lots", ar: "الدفعات" } },
+      label: t("collections_catalog_stock_lots_label"),
+      labels: {
+        singular: t("collections_catalog_stock_lots_labels_singular"),
+        plural: t("collections_catalog_stock_lots_labels_plural"),
+      },
       admin: {
-        description: {
-          en: "Batches with their expiry, issued oldest first.",
-          ar: "الدفعات بتواريخ انتهائها، يُصرف الأقدم أولًا.",
-        },
+        description: t("collections_catalog_stock_lots_description"),
       },
       fields: [
         {
@@ -850,30 +829,30 @@ export const Stock: CollectionConfig = {
             {
               name: "lot",
               type: "text",
-              label: { en: "Lot", ar: "الدفعة" },
+              label: t("collections_catalog_stock_lots_lot_label"),
               required: true,
               admin: {
-                description: { en: "Batch number from the label.", ar: "رقم الدفعة من الملصق." },
-                placeholder: { en: "e.g. LT-2511-04", ar: "مثال: LT-2511-04" },
+                description: t("collections_catalog_stock_lots_lot_description"),
+                placeholder: t("collections_catalog_stock_lots_lot_placeholder"),
               },
             },
             {
               name: "expiry",
               type: "date",
-              label: { en: "Expiry", ar: "تاريخ الانتهاء" },
+              label: t("collections_catalog_stock_lots_expiry_label"),
               admin: {
-                description: { en: "Expiry date printed on the batch.", ar: "تاريخ الانتهاء المطبوع على الدفعة." },
+                description: t("collections_catalog_stock_lots_expiry_description"),
               },
             },
             {
               name: "qty",
               type: "number",
-              label: { en: "Qty", ar: "الكمية" },
+              label: t("collections_catalog_stock_lots_qty_label"),
               min: 0,
               required: true,
               admin: {
-                description: { en: "Units left in this batch.", ar: "الوحدات المتبقية في هذه الدفعة." },
-                placeholder: { en: "e.g. 60", ar: "مثال: 60" },
+                description: t("collections_catalog_stock_lots_qty_description"),
+                placeholder: t("collections_catalog_stock_lots_qty_placeholder"),
               },
             },
           ],
@@ -883,12 +862,12 @@ export const Stock: CollectionConfig = {
     {
       name: "heldFor",
       type: "relationship",
-      label: { en: "Held For", ar: "محجوز لـ" },
+      label: t("collections_catalog_stock_held_for_label"),
       relationTo: "cases",
       admin: {
         position: "sidebar",
-        description: { en: "Held stores reserved for a vessel's case.", ar: "مستلزمات محتجزة مخصصة لملف سفينة." },
-        placeholder: words({ en: "e.g. GS-RFQ-0142", ar: "مثال: GS-RFQ-0142" }),
+        description: t("collections_catalog_stock_held_for_description"),
+        placeholder: words(t("collections_catalog_stock_held_for_placeholder")),
       },
     },
   ],

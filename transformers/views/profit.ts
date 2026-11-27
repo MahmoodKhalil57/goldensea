@@ -9,7 +9,7 @@ import {
 import { z } from "zod";
 import { checkAction, profitActions } from "../../payloadcms-config/actions/case-profit.ts";
 import type { CaseProfit, LineState } from "../../payloadcms-config/endpoints/profit.ts";
-import { m } from "../../payloadcms-config/i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { caseProfit } from "../../validators/profit.ts";
 import { dateFormat, money, numberFormat } from "../intl.ts";
 

@@ -6,7 +6,7 @@ import { IS_MOCK, NotConnectedError } from "saastemlycrm-design-system/env";
 import { forward } from "./forward.ts";
 import { cash, collectionDraftFor, operationsEndpoints } from "./operations.ts";
 import * as link from "../links.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { type Lang, intlLocale, langOf } from "./insights-shared.ts";
 
 export interface Receivable {

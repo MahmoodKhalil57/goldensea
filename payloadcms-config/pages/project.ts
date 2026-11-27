@@ -2,7 +2,7 @@ import { gantt, gauges, list, steps, table, tiles, widgets } from "saastemlycrm-
 import * as fmt from "../../transformers/views/project.ts";
 import * as link from "../links.ts";
 import { plan } from "../queries/project.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 export const projectPage = widgets({
   header: {

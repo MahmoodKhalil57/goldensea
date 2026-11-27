@@ -21,7 +21,7 @@ import type { CrChart, CrRanked } from "../endpoints/control-room.ts";
 import * as fmt from "../../transformers/views/control-room.ts";
 import { LIVE } from "../queries/cases.ts";
 import { briefing, room } from "../queries/control-room.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 const SUPPLIERS = { kind: { not_equals: "own-stock" } };
 const COMPACT: NonNullable<CollectionViewSpec["hide"]> = [

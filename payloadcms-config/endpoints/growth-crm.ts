@@ -2,7 +2,7 @@ import type { Endpoint, PayloadRequest } from "payload";
 import type { Doc } from "saastemlycrm-design-system/contracts";
 import { GROWTH_STAGES, SALES_RESULTS } from "../collections/growth.ts";
 import { logActivity } from "../collections/shared.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import {
   type Tone,
   all,

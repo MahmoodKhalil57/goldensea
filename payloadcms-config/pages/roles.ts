@@ -3,7 +3,7 @@ import * as fmt from "../../transformers/views/roles.ts";
 import * as link from "../links.ts";
 import { roles, routing } from "../queries/roles.ts";
 import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 function simulatorStart(): string {
   if (IS_TEMP_MOCK) {

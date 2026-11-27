@@ -24,7 +24,7 @@ import {
   type Scenario,
 } from "./sourcing-data.ts";
 import * as link from "../links.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { type Lang, intlLocale, langOf, optionLabel } from "./insights-shared.ts";
 import { sourcingInArabic } from "./sourcing-ar.ts";
 import { OPEN_RFQ_STATUSES, WAITING_RFQ_STATUSES } from "../collections/shared.ts";

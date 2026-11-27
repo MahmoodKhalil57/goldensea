@@ -2,7 +2,7 @@ import { view, type Action, type Figure, type KindData, type WidgetScope } from 
 import { z } from "zod";
 import { decideActions, decisionLines } from "../../payloadcms-config/actions/cash.ts";
 import type { BankChange, CashPayables } from "../../payloadcms-config/endpoints/cash.ts";
-import { m } from "../../payloadcms-config/i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { bankChange as bankChangeSchema, cash, cashPayables } from "../../validators/cash.ts";
 import { numberFormat, statusTone, thousands } from "../intl.ts";
 

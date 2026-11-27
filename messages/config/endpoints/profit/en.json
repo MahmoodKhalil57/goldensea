@@ -1,0 +1,22 @@
+{
+  "endpoints_profit_costing_gs_rfq_0131_charges_0_label": "Road freight Cairo → Suez",
+  "endpoints_profit_costing_gs_rfq_0131_charges_0_source": "Bill HZ-118",
+  "endpoints_profit_costing_gs_rfq_0131_charges_1_label": "Launch delivery to vessel, Suez anchorage",
+  "endpoints_profit_costing_gs_rfq_0131_charges_1_source": "Launch invoice SCL-2241",
+  "endpoints_profit_costing_gs_rfq_0131_charges_1_note": "ETA moved at short notice — launch re-booked with a waiting-time charge, plus boarding-staff overtime",
+  "endpoints_profit_costing_gs_rfq_0131_charges_2_label": "Port agent fee & gate pass",
+  "endpoints_profit_costing_gs_rfq_0131_charges_2_source": "Agent invoice CLA-7731",
+  "endpoints_profit_costing_gs_rfq_0131_charges_3_label": "Bank transfer charges",
+  "endpoints_profit_costing_gs_rfq_0131_charges_3_source": "Bank statement 12 Nov",
+  "endpoints_profit_costing_gs_rfq_0131_claims_title": "2 safety helmets cracked in the launch transfer",
+  "endpoints_profit_costing_gs_rfq_0131_claims_note": "Replaced on board from Alexandria stock; Delta Marine Stores accepted the packaging claim.",
+  "endpoints_profit_costing_gs_rfq_0133_goods_label": "Rig-support stores from own stock (5 lines)",
+  "endpoints_profit_costing_gs_rfq_0133_goods_bill": "stock issue SI-0133 at average cost",
+  "endpoints_profit_costing_gs_rfq_0133_charges_0_label": "Supply-boat transfer, drop 1",
+  "endpoints_profit_costing_gs_rfq_0133_charges_0_source": "Boat invoice AQ-5521",
+  "endpoints_profit_costing_gs_rfq_0133_charges_1_label": "Supply-boat transfer, drop 2",
+  "endpoints_profit_costing_gs_rfq_0133_charges_1_source": "Estimate — drop planned 21 Nov",
+  "endpoints_profit_costing_gs_rfq_0133_charges_1_note": "ETA moved +1 day: standby may be charged",
+  "endpoints_profit_costing_gs_rfq_0133_charges_2_label": "Bank transfer charges",
+  "endpoints_profit_costing_gs_rfq_0133_charges_2_source": "Estimate"
+}

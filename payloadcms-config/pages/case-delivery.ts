@@ -1,7 +1,7 @@
 import { actions, alert, details, entries, widgets } from "saastemlycrm-design-system/contracts";
 import * as fmt from "../../transformers/views/order-to-cash.ts";
 import { caseOpenInvoices, caseOps, caseShortfalls, ofCase } from "../queries/case-ops.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 export const caseDelivery = widgets({
   widgets: [

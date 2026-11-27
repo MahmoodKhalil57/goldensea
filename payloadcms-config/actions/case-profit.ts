@@ -3,7 +3,7 @@ import type { CaseProfit, CloseCheck } from "../endpoints/profit.ts";
 import { numberFormat } from "../../transformers/intl.ts";
 import { IS_MOCK } from "saastemlycrm-design-system/env";
 import { egp, pct } from "../../transformers/views/profit.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 const money = (amount: number, currency: string) => m.action_money({ currency, amount: numberFormat().format(amount) });
 

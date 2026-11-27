@@ -6,7 +6,7 @@ import { PERMISSIONS } from "../globals/index.ts";
 import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastemlycrm-design-system/env";
 import { DEMO_NOW } from "./home.ts";
 import * as link from "../links.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { type Lang, intlLocale, langOf, optionLabel } from "./insights-shared.ts";
 import { inArabic } from "./platform-ar.ts";
 

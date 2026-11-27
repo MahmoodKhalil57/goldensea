@@ -14,7 +14,7 @@ import * as shapes from "../../transformers/views/visuals.ts";
 import * as fmt from "../../transformers/views/commercial.ts";
 import type { Pricing } from "../endpoints/commercial.ts";
 import { latestQuotation, pricing } from "../queries/commercial.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 const NOT_PRICED = {
   when: (P: Pricing) => !P.totals.landedEGP,

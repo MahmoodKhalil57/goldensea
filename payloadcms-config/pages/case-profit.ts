@@ -2,7 +2,7 @@ import { alert, custom, figures, gauges, list, table, widgets } from "saastemlyc
 import * as fmt from "../../transformers/views/profit.ts";
 import type { CaseProfit } from "../endpoints/profit.ts";
 import { caseProfit as profit } from "../queries/case-profit.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 const notCosted = (p: CaseProfit) => !p.costed;
 

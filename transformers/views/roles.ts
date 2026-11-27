@@ -2,8 +2,8 @@ import { view, type KindData } from "saastemlycrm-design-system/contracts";
 import { IS_MOCK, IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 import { z } from "zod";
 import type { Routing } from "../../payloadcms-config/endpoints/platform.ts";
-import { m } from "../../payloadcms-config/i18n/paraglide/messages.js";
-import { getLocale } from "../../payloadcms-config/i18n/paraglide/runtime.js";
+import { m } from "#i18n/messages.js";
+import { getLocale } from "#i18n/runtime.js";
 import * as link from "../../payloadcms-config/links.ts";
 import { rolesView, routing } from "../../validators/roles.ts";
 

@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.ts";
 import type { CollectionConfig, PayloadRequest } from "payload";
 import {
   CURRENCIES,
@@ -151,14 +152,14 @@ function incomingBankReference(inv: Record<string, unknown>): string {
 export const Invoices: CollectionConfig = {
   slug: "invoices",
   labels: {
-    singular: { en: "Invoice", ar: "فاتورة" },
-    plural: { en: "Invoices", ar: "الفواتير" },
+    singular: t("collections_finance_invoices_labels_singular"),
+    plural: t("collections_finance_invoices_labels_plural"),
   },
   custom: {
     edit: { steps: { field: "status", skip: ["Overdue", "Cancelled"] } },
     actions: [
       {
-        label: words({ en: "Draft reminder", ar: "صياغة تذكير" }),
+        label: words(t("collections_finance_invoices_custom_actions_0_label")),
         when: {
           "reminder.mode": { equals: "customer" },
           daysOverdue: { greater_than: -6 },
@@ -167,30 +168,24 @@ export const Invoices: CollectionConfig = {
         roles: ["management", "finance-director", "operations"],
         call: { path: "/cash/reminder", body: { invoice: "$row.id" } },
         confirm: {
-          heading: words({ en: "Collection reminder — $row.number", ar: "تذكير تحصيل — $row.number" }),
-          text: words({
-            en: "AI draft · $row.reminder.note\nTo: $row.reminder.to · Subject: $row.reminder.subject",
-            ar: "مسودة بالذكاء الاصطناعي · $row.reminder.note\nإلى: $row.reminder.to · الموضوع: $row.reminder.subject",
-          }),
-          label: words({ en: "Send reminder", ar: "إرسال التذكير" }),
+          heading: words(t("collections_finance_invoices_custom_actions_0_confirm_heading")),
+          text: words(t("collections_finance_invoices_custom_actions_0_confirm_text")),
+          label: words(t("collections_finance_invoices_custom_actions_0_confirm_label")),
         },
         fields: [
           {
             type: "textarea",
             name: "body",
-            label: words({ en: "Email (edit before sending)", ar: "البريد (عدّله قبل الإرسال)" }),
+            label: words(t("collections_finance_invoices_custom_actions_0_body_label")),
             required: true,
             defaultValue: "$row.reminder.body",
             admin: { rows: 10 },
           },
         ],
-        done: words({
-          en: "Reminder sent to $row.customer.name by you (logged on the account).",
-          ar: "أرسلتَ التذكير إلى $row.customer.name (سُجّل على الحساب).",
-        }),
+        done: words(t("collections_finance_invoices_custom_actions_0_done")),
       },
       {
-        label: words({ en: "Internal reminder", ar: "تذكير داخلي" }),
+        label: words(t("collections_finance_invoices_custom_actions_1_label")),
         when: {
           "reminder.mode": { equals: "internal" },
           daysOverdue: { greater_than: -6 },
@@ -199,51 +194,39 @@ export const Invoices: CollectionConfig = {
         roles: ["management", "finance-director", "operations"],
         call: { path: "/cash/reminder", body: { invoice: "$row.id" } },
         confirm: {
-          heading: words({ en: "Collection reminder — $row.number", ar: "تذكير تحصيل — $row.number" }),
-          text: words({
-            en: "$row.customer.name must not be chased: no customer message is drafted — an internal reminder for the account owner instead.",
-            ar: "لا تجوز مطالبة $row.customer.name: لا تُصاغ رسالة للعميل — بل تذكير داخلي لمسؤول الحساب.",
-          }),
-          label: words({ en: "Create internal reminder", ar: "إنشاء تذكير داخلي" }),
+          heading: words(t("collections_finance_invoices_custom_actions_1_confirm_heading")),
+          text: words(t("collections_finance_invoices_custom_actions_1_confirm_text")),
+          label: words(t("collections_finance_invoices_custom_actions_1_confirm_label")),
         },
         fields: [
           {
             type: "textarea",
             name: "body",
-            label: words({ en: "Internal reminder", ar: "تذكير داخلي" }),
+            label: words(t("collections_finance_invoices_custom_actions_1_body_label")),
             required: true,
             defaultValue: "$row.reminder.body",
             admin: { rows: 6 },
           },
         ],
-        done: words({
-          en: "Internal reminder created — nothing sent to $row.customer.name.",
-          ar: "أُنشئ تذكير داخلي — لم يُرسل شيء إلى $row.customer.name.",
-        }),
+        done: words(t("collections_finance_invoices_custom_actions_1_done")),
       },
       {
-        label: words({ en: "Refresh status · $row.number", ar: "تحديث الحالة · $row.number" }),
+        label: words(t("collections_finance_invoices_custom_actions_2_label")),
         when: { "eInvoiceNext.mode": { equals: "refresh" } },
         roles: FINANCE_ROLES,
         call: { path: "/cash/einvoice", body: { invoice: "$row.id" } },
         reply: true,
       },
       ...(["foreign", "local"] as const).map((mode): CollectionAction => ({
-        label: words({ en: "$row.eInvoiceNext.label · $row.number", ar: "$row.eInvoiceNext.label · $row.number" }),
+        label: words(t("collections_finance_invoices_custom_actions_3_label")),
         when: { "eInvoiceNext.mode": { equals: mode } },
         roles: FINANCE_ROLES,
         call: { path: "/cash/einvoice", body: { invoice: "$row.id" } },
-        prompt: words({
-          en: "Sign & submit $row.number to the tax authority",
-          ar: "توقيع $row.number وتقديمها إلى مصلحة الضرائب",
-        }),
+        prompt: words(t("collections_finance_invoices_custom_actions_3_prompt")),
         confirm: {
-          heading: words({
-            en: "Sign & submit $row.number to the tax authority",
-            ar: "توقيع $row.number وتقديمها إلى مصلحة الضرائب",
-          }),
-          text: words({ en: "$row.eInvoiceNext.summary", ar: "$row.eInvoiceNext.summary" }),
-          label: words({ en: "Sign & submit", ar: "توقيع وتقديم" }),
+          heading: words(t("collections_finance_invoices_custom_actions_3_confirm_heading")),
+          text: words(t("collections_finance_invoices_custom_actions_3_confirm_text")),
+          label: words(t("collections_finance_invoices_custom_actions_3_confirm_label")),
           tone: "primary",
         },
         fields:
@@ -252,7 +235,7 @@ export const Invoices: CollectionConfig = {
                 {
                   type: "text",
                   name: "taxId",
-                  label: words({ en: "Buyer tax registration number", ar: "رقم التسجيل الضريبي للمشتري" }),
+                  label: words(t("collections_finance_invoices_custom_actions_3_tax_id_label")),
                   defaultValue: "$row.billing.taxId",
                   admin: { description: "9 digits, from the customer's tax card on file." },
                 },
@@ -261,16 +244,16 @@ export const Invoices: CollectionConfig = {
         reply: true,
       })),
       {
-        label: words({ en: "Record payment · $row.number", ar: "تسجيل دفعة · $row.number" }),
+        label: words(t("collections_finance_invoices_custom_actions_4_label")),
         when: { balance: { greater_than: 0 }, status: { not_in: ["Draft", "Cancelled"] } },
         roles: FINANCE_ROLES,
         call: { path: "/cash/payment", body: { invoice: "$row.id" } },
-        prompt: words({ en: "Record customer payment — $row.number", ar: "تسجيل دفعة العميل — $row.number" }),
+        prompt: words(t("collections_finance_invoices_custom_actions_4_prompt")),
         fields: [
           {
             type: "number",
             name: "amount",
-            label: words({ en: "Amount received ($row.currency)", ar: "المبلغ المستلم ($row.currency)" }),
+            label: words(t("collections_finance_invoices_custom_actions_4_amount_label")),
             required: true,
             defaultValue: "$row.balance",
             admin: { description: "$row.paymentDraft.note" },
@@ -278,7 +261,7 @@ export const Invoices: CollectionConfig = {
           {
             type: "text",
             name: "reference",
-            label: words({ en: "Bank reference", ar: "مرجع البنك" }),
+            label: words(t("collections_finance_invoices_custom_actions_4_reference_label")),
             defaultValue: "$row.paymentDraft.reference",
           },
         ],
@@ -292,7 +275,7 @@ export const Invoices: CollectionConfig = {
     },
     useAsTitle: "number",
     defaultColumns: ["number", "case", "amount", "currency", "paid", "dueDate", "status"],
-    group: { en: "Finance", ar: "المالية" },
+    group: t("collections_finance_invoices_group"),
   },
   access: financeAccess,
   hooks: {
@@ -352,17 +335,14 @@ export const Invoices: CollectionConfig = {
           name: "number",
           type: "text",
           unique: true,
-          label: { en: "Number", ar: "الرقم" },
+          label: t("collections_finance_invoices_0_number_label"),
           admin: {
             readOnly: true,
-            description: {
-              en: "Numbered automatically when saved, like INV/2026/0412.",
-              ar: "يُرقَّم تلقائيًا عند الحفظ، مثل INV/2026/0412.",
-            },
+            description: t("collections_finance_invoices_0_number_description"),
           },
         },
         caseRef(true, {
-          hint: { en: "The customer case this invoice bills.", ar: "ملف العميل الذي تُصدر عنه هذه الفاتورة." },
+          hint: t("collections_finance_invoices_0_1_hint"),
           placeholder: CASE_PLACEHOLDER,
         }),
         {
@@ -370,13 +350,10 @@ export const Invoices: CollectionConfig = {
           type: "relationship",
           relationTo: "customers",
           required: true,
-          label: { en: "Customer", ar: "العميل" },
+          label: t("collections_finance_invoices_0_customer_label"),
           admin: {
-            description: {
-              en: "The shipping company or owner who pays this invoice.",
-              ar: "شركة الشحن أو المالك الذي يسدد هذه الفاتورة.",
-            },
-            placeholder: words({ en: "e.g. Nile Maritime Co.", ar: "مثال: Nile Maritime Co." }),
+            description: t("collections_finance_invoices_0_customer_description"),
+            placeholder: words(t("collections_finance_invoices_0_customer_placeholder")),
           },
         },
       ],
@@ -389,26 +366,20 @@ export const Invoices: CollectionConfig = {
           type: "select",
           options: labelled(BASIS_AR),
           defaultValue: "Delivery",
-          label: { en: "Basis", ar: "الأساس" },
+          label: t("collections_finance_invoices_1_basis_label"),
           admin: {
-            description: {
-              en: "Why this invoice is raised: a delivery, a deposit or a milestone.",
-              ar: "سبب إصدار الفاتورة: تسليم أو مقدّم أو مرحلة إنجاز.",
-            },
-            placeholder: words({ en: "Pick a basis", ar: "اختر الأساس" }),
+            description: t("collections_finance_invoices_1_basis_description"),
+            placeholder: words(t("collections_finance_invoices_1_basis_placeholder")),
           },
         },
         {
           name: "delivery",
           type: "relationship",
           relationTo: "deliveries",
-          label: { en: "Delivery", ar: "التسليم" },
+          label: t("collections_finance_invoices_1_delivery_label"),
           admin: {
-            description: {
-              en: "The delivery being billed, when the basis is a delivery.",
-              ar: "التسليم المفوتر، حين يكون الأساس تسليمًا.",
-            },
-            placeholder: words({ en: "e.g. DN-0212", ar: "مثال: DN-0212" }),
+            description: t("collections_finance_invoices_1_delivery_description"),
+            placeholder: words(t("collections_finance_invoices_1_delivery_placeholder")),
           },
         },
       ],
@@ -416,15 +387,12 @@ export const Invoices: CollectionConfig = {
     {
       name: "lines",
       type: "array",
-      label: { en: "Lines", ar: "البنود" },
+      label: t("collections_finance_invoices_lines_label"),
       admin: {
-        description: { en: "What is billed, one row per item delivered.", ar: "ما تجري فوترته، صف لكل صنف مسلَّم." },
+        description: t("collections_finance_invoices_lines_description"),
       },
       custom: {
-        about: {
-          en: "A line's total invoiced quantity across all invoices cannot exceed what was delivered, so the same quantity is never billed twice.",
-          ar: "لا يتجاوز إجمالي الكمية المفوترة لأي بند عبر كل الفواتير ما سُلّم منه، فلا تُفوتر الكمية نفسها مرتين.",
-        },
+        about: t("collections_finance_invoices_lines_custom_about"),
       },
       fields: [
         {
@@ -434,10 +402,10 @@ export const Invoices: CollectionConfig = {
               name: "lineNo",
               type: "number",
               min: 1,
-              label: { en: "Line No", ar: "رقم البند" },
+              label: t("collections_finance_invoices_lines_line_no_label"),
               admin: {
-                description: { en: "The order line this row bills.", ar: "بند الطلب الذي يفوتره هذا الصف." },
-                placeholder: words({ en: "e.g. 1", ar: "مثال: 1" }),
+                description: t("collections_finance_invoices_lines_line_no_description"),
+                placeholder: words(t("collections_finance_invoices_lines_line_no_placeholder")),
               },
             },
             {
@@ -445,10 +413,10 @@ export const Invoices: CollectionConfig = {
               type: "text",
               required: true,
               localized: true,
-              label: { en: "Description", ar: "الوصف" },
+              label: t("collections_finance_invoices_lines_description_label"),
               admin: {
-                description: { en: "The item as it appears on the invoice.", ar: "الصنف كما يظهر في الفاتورة." },
-                placeholder: words({ en: "e.g. Coverall FR, size L", ar: "مثال: أفرول مقاوم للهب، مقاس L" }),
+                description: t("collections_finance_invoices_lines_description_description"),
+                placeholder: words(t("collections_finance_invoices_lines_description_placeholder")),
               },
             },
             {
@@ -456,23 +424,20 @@ export const Invoices: CollectionConfig = {
               type: "number",
               min: 0,
               required: true,
-              label: { en: "Qty", ar: "الكمية" },
+              label: t("collections_finance_invoices_lines_qty_label"),
               admin: {
-                description: { en: "Units billed on this invoice.", ar: "الوحدات المفوترة في هذه الفاتورة." },
-                placeholder: words({ en: "e.g. 40", ar: "مثال: 40" }),
+                description: t("collections_finance_invoices_lines_qty_description"),
+                placeholder: words(t("collections_finance_invoices_lines_qty_placeholder")),
               },
             },
             {
               name: "deliveredQty",
               type: "number",
               min: 0,
-              label: { en: "Delivered Qty", ar: "الكمية المسلّمة" },
+              label: t("collections_finance_invoices_lines_delivered_qty_label"),
               admin: {
-                description: {
-                  en: "Units delivered to the vessel. Billing cannot go above it.",
-                  ar: "الوحدات المسلّمة إلى السفينة، ولا تتجاوزها الفوترة.",
-                },
-                placeholder: words({ en: "e.g. 40", ar: "مثال: 40" }),
+                description: t("collections_finance_invoices_lines_delivered_qty_description"),
+                placeholder: words(t("collections_finance_invoices_lines_delivered_qty_placeholder")),
               },
             },
             {
@@ -480,13 +445,10 @@ export const Invoices: CollectionConfig = {
               type: "number",
               min: 0,
               required: true,
-              label: { en: "Unit Price", ar: "سعر الوحدة" },
+              label: t("collections_finance_invoices_lines_unit_price_label"),
               admin: {
-                description: {
-                  en: "The selling price per unit, before VAT.",
-                  ar: "سعر بيع الوحدة، قبل ضريبة القيمة المضافة.",
-                },
-                placeholder: words({ en: "e.g. 1,950", ar: "مثال: 1,950" }),
+                description: t("collections_finance_invoices_lines_unit_price_description"),
+                placeholder: words(t("collections_finance_invoices_lines_unit_price_placeholder")),
               },
             },
           ],
@@ -501,23 +463,20 @@ export const Invoices: CollectionConfig = {
           type: "select",
           options: CURRENCIES,
           defaultValue: "USD",
-          label: { en: "Currency", ar: "العملة" },
+          label: t("collections_finance_invoices_3_currency_label"),
           admin: {
-            description: { en: "The currency the customer is billed in.", ar: "العملة التي يُفوتر بها العميل." },
-            placeholder: words({ en: "USD", ar: "USD" }),
+            description: t("collections_finance_invoices_3_currency_description"),
+            placeholder: words(t("collections_finance_invoices_3_currency_placeholder")),
           },
         },
         {
           name: "amount",
           type: "number",
           min: 0,
-          label: { en: "Amount", ar: "المبلغ" },
+          label: t("collections_finance_invoices_3_amount_label"),
           admin: {
-            description: {
-              en: "The invoice total. It is worked out from the lines.",
-              ar: "إجمالي الفاتورة، ويُحسب من البنود.",
-            },
-            placeholder: words({ en: "e.g. 48,200", ar: "مثال: 48,200" }),
+            description: t("collections_finance_invoices_3_amount_description"),
+            placeholder: words(t("collections_finance_invoices_3_amount_placeholder")),
           },
           custom: formats.money("currency"),
         },
@@ -526,13 +485,10 @@ export const Invoices: CollectionConfig = {
           type: "number",
           min: 0,
           defaultValue: 0,
-          label: { en: "Paid", ar: "المدفوع" },
+          label: t("collections_finance_invoices_3_paid_label"),
           admin: {
-            description: {
-              en: "Payments received so far. It grows as customer receipts are recorded.",
-              ar: "المدفوعات المستلمة حتى الآن، وتزيد مع تسجيل تحصيلات العميل.",
-            },
-            placeholder: words({ en: "e.g. 10,000", ar: "مثال: 10,000" }),
+            description: t("collections_finance_invoices_3_paid_description"),
+            placeholder: words(t("collections_finance_invoices_3_paid_placeholder")),
           },
           custom: formats.money("currency"),
         },
@@ -540,13 +496,10 @@ export const Invoices: CollectionConfig = {
           name: "balance",
           type: "number",
           min: 0,
-          label: { en: "Balance", ar: "الرصيد" },
+          label: t("collections_finance_invoices_3_balance_label"),
           admin: {
             readOnly: true,
-            description: {
-              en: "Amount minus paid. It reaches zero when the invoice is settled.",
-              ar: "المبلغ ناقص المدفوع، ويصل إلى الصفر عند تسوية الفاتورة.",
-            },
+            description: t("collections_finance_invoices_3_balance_description"),
           },
           custom: formats.money("currency"),
         },
@@ -559,12 +512,9 @@ export const Invoices: CollectionConfig = {
           {
             name: "balanceUsd",
             type: "number",
-            label: { en: "Balance (USD)", ar: "الرصيد (USD)" },
+            label: t("collections_finance_invoices_4_0_label"),
             admin: {
-              description: {
-                en: "The open balance at today's FX rate, so invoices compare.",
-                ar: "الرصيد المفتوح بسعر صرف اليوم، لتسهل المقارنة بين الفواتير.",
-              },
+              description: t("collections_finance_invoices_4_0_description"),
             },
             custom: formats.money("USD"),
           },
@@ -578,12 +528,9 @@ export const Invoices: CollectionConfig = {
           {
             name: "daysOverdue",
             type: "number",
-            label: { en: "Days overdue", ar: "أيام التأخير" },
+            label: t("collections_finance_invoices_4_1_label"),
             admin: {
-              description: {
-                en: "Days past the due date. Zero or less means not yet due.",
-                ar: "الأيام بعد تاريخ الاستحقاق، والصفر أو أقل يعني أنها لم تستحق بعد.",
-              },
+              description: t("collections_finance_invoices_4_1_description"),
             },
             custom: formats.days(),
           },
@@ -593,7 +540,7 @@ export const Invoices: CollectionConfig = {
           {
             name: "ageBucket",
             type: "select",
-            label: { en: "Age", ar: "العمر" },
+            label: t("collections_finance_invoices_4_2_label"),
             options: labelled({
               "Not due": "غير مستحقة",
               "1–30 days": "1–30 يومًا",
@@ -601,10 +548,7 @@ export const Invoices: CollectionConfig = {
               "60+ days": "أكثر من 60 يومًا",
             } satisfies Record<(typeof AGE_BUCKETS)[number], string>),
             admin: {
-              description: {
-                en: "How late the invoice is, in the buckets finance reads receivables by.",
-                ar: "مدى تأخر الفاتورة، بالفئات التي تقرأ بها المالية الذمم المدينة.",
-              },
+              description: t("collections_finance_invoices_4_2_description"),
             },
             custom: tones({ "Not due": "success", "1–30 days": "warning", "31–60 days": "error", "60+ days": "error" }),
           },
@@ -616,76 +560,55 @@ export const Invoices: CollectionConfig = {
       {
         name: "reminder",
         type: "group",
-        label: { en: "Reminder", ar: "التذكير" },
+        label: t("collections_finance_invoices_5_label"),
         admin: {
           condition: () => false,
-          description: {
-            en: "The collection reminder the AI drafts for this invoice.",
-            ar: "تذكير التحصيل الذي يصوغه الذكاء الاصطناعي لهذه الفاتورة.",
-          },
+          description: t("collections_finance_invoices_5_description"),
         },
         fields: [
           {
             name: "mode",
             type: "text",
-            label: { en: "Mode", ar: "النوع" },
+            label: t("collections_finance_invoices_5_mode_label"),
             admin: {
-              description: {
-                en: "Customer email, or internal only for a do-not-chase account.",
-                ar: "بريد للعميل، أو داخلي فقط لحساب لا تجوز مطالبته.",
-              },
-              placeholder: words({ en: "e.g. customer", ar: "مثال: customer" }),
+              description: t("collections_finance_invoices_5_mode_description"),
+              placeholder: words(t("collections_finance_invoices_5_mode_placeholder")),
             },
           },
           {
             name: "to",
             type: "text",
-            label: { en: "To", ar: "إلى" },
+            label: t("collections_finance_invoices_5_to_label"),
             admin: {
-              description: {
-                en: "The customer contact the email goes to.",
-                ar: "جهة اتصال العميل التي يُرسل إليها البريد.",
-              },
-              placeholder: words({ en: "e.g. accounts@nilemaritime.com", ar: "مثال: accounts@nilemaritime.com" }),
+              description: t("collections_finance_invoices_5_to_description"),
+              placeholder: words(t("collections_finance_invoices_5_to_placeholder")),
             },
           },
           {
             name: "subject",
             type: "text",
-            label: { en: "Subject", ar: "الموضوع" },
+            label: t("collections_finance_invoices_5_subject_label"),
             admin: {
-              description: { en: "The email subject line.", ar: "سطر موضوع البريد." },
-              placeholder: words({
-                en: "e.g. Golden Sea invoice INV/2026/0412, overdue",
-                ar: "مثال: فاتورة Golden Sea رقم INV/2026/0412، متأخرة",
-              }),
+              description: t("collections_finance_invoices_5_subject_description"),
+              placeholder: words(t("collections_finance_invoices_5_subject_placeholder")),
             },
           },
           {
             name: "body",
             type: "textarea",
-            label: { en: "Body", ar: "النص" },
+            label: t("collections_finance_invoices_5_body_label"),
             admin: {
-              description: {
-                en: "The drafted message a person reviews before sending.",
-                ar: "الرسالة المصاغة التي يراجعها شخص قبل الإرسال.",
-              },
-              placeholder: words({ en: "Dear accounts team,", ar: "السادة فريق الحسابات المحترمون،" }),
+              description: t("collections_finance_invoices_5_body_description"),
+              placeholder: words(t("collections_finance_invoices_5_body_placeholder")),
             },
           },
           {
             name: "note",
             type: "text",
-            label: { en: "Note", ar: "ملاحظة" },
+            label: t("collections_finance_invoices_5_note_label"),
             admin: {
-              description: {
-                en: "The account's contact rule that shaped the draft.",
-                ar: "قاعدة التواصل مع الحساب التي شكّلت المسودة.",
-              },
-              placeholder: words({
-                en: "e.g. Account rule: follow-ups allowed.",
-                ar: "مثال: قاعدة الحساب: المتابعات مسموحة.",
-              }),
+              description: t("collections_finance_invoices_5_note_description"),
+              placeholder: words(t("collections_finance_invoices_5_note_placeholder")),
             },
           },
         ],
@@ -700,12 +623,9 @@ export const Invoices: CollectionConfig = {
           {
             name: "basisNote",
             type: "text",
-            label: { en: "Basis", ar: "الأساس" },
+            label: t("collections_finance_invoices_6_0_label"),
             admin: {
-              description: {
-                en: "Basis, delivery and issue date in one line.",
-                ar: "الأساس والتسليم وتاريخ الإصدار في سطر واحد.",
-              },
+              description: t("collections_finance_invoices_6_0_description"),
             },
           },
           async (inv, req) => {
@@ -718,12 +638,9 @@ export const Invoices: CollectionConfig = {
           {
             name: "linesSummary",
             type: "text",
-            label: { en: "Invoiced lines", ar: "البنود المفوترة" },
+            label: t("collections_finance_invoices_6_1_label"),
             admin: {
-              description: {
-                en: "Each billed line against what was delivered.",
-                ar: "كل بند مفوتر مقابل ما سُلّم منه.",
-              },
+              description: t("collections_finance_invoices_6_1_description"),
             },
           },
           (inv, req) =>
@@ -738,12 +655,9 @@ export const Invoices: CollectionConfig = {
           {
             name: "eInvoiceNote",
             type: "text",
-            label: { en: "E-invoice note", ar: "ملاحظة الفاتورة الإلكترونية" },
+            label: t("collections_finance_invoices_6_2_label"),
             admin: {
-              description: {
-                en: "The tax authority's error, or the UUID it issued.",
-                ar: "خطأ مصلحة الضرائب، أو المعرّف الفريد الذي أصدرته.",
-              },
+              description: t("collections_finance_invoices_6_2_description"),
             },
           },
           (inv) => {
@@ -755,9 +669,9 @@ export const Invoices: CollectionConfig = {
           {
             name: "paymentsNote",
             type: "text",
-            label: { en: "Payments", ar: "المدفوعات" },
+            label: t("collections_finance_invoices_6_3_label"),
             admin: {
-              description: { en: "The open balance and each payment received.", ar: "الرصيد المفتوح وكل دفعة مستلمة." },
+              description: t("collections_finance_invoices_6_3_description"),
             },
           },
           async (inv, req) => {
@@ -787,49 +701,37 @@ export const Invoices: CollectionConfig = {
       {
         name: "eInvoiceNext",
         type: "group",
-        label: { en: "E Invoice Next", ar: "الخطوة التالية للفاتورة الإلكترونية" },
+        label: t("collections_finance_invoices_7_label"),
         admin: {
           condition: () => false,
-          description: {
-            en: "The next step with the tax authority for this invoice.",
-            ar: "الخطوة التالية مع مصلحة الضرائب لهذه الفاتورة.",
-          },
+          description: t("collections_finance_invoices_7_description"),
         },
         fields: [
           {
             name: "mode",
             type: "text",
-            label: { en: "Mode", ar: "النوع" },
+            label: t("collections_finance_invoices_7_mode_label"),
             admin: {
-              description: {
-                en: "Local buyer, foreign buyer, or a status refresh.",
-                ar: "مشترٍ محلي أو أجنبي، أو تحديث للحالة.",
-              },
-              placeholder: words({ en: "e.g. local", ar: "مثال: local" }),
+              description: t("collections_finance_invoices_7_mode_description"),
+              placeholder: words(t("collections_finance_invoices_7_mode_placeholder")),
             },
           },
           {
             name: "label",
             type: "text",
-            label: { en: "Label", ar: "التسمية" },
+            label: t("collections_finance_invoices_7_label_label"),
             admin: {
-              description: { en: "The action's name on the button.", ar: "اسم الإجراء على الزر." },
-              placeholder: words({ en: "e.g. Sign & submit", ar: "مثال: توقيع وإرسال" }),
+              description: t("collections_finance_invoices_7_label_description"),
+              placeholder: words(t("collections_finance_invoices_7_label_placeholder")),
             },
           },
           {
             name: "summary",
             type: "textarea",
-            label: { en: "Summary", ar: "الملخص" },
+            label: t("collections_finance_invoices_7_summary_label"),
             admin: {
-              description: {
-                en: "What the submission contains, shown before sending.",
-                ar: "محتوى الإرسال، يُعرض قبل الإرسال.",
-              },
-              placeholder: words({
-                en: "e.g. Nile Maritime Co. · EGP 48,200 · 14% standard",
-                ar: "مثال: Nile Maritime Co. · EGP 48,200 · 14% قياسي",
-              }),
+              description: t("collections_finance_invoices_7_summary_description"),
+              placeholder: words(t("collections_finance_invoices_7_summary_placeholder")),
             },
           },
         ],
@@ -872,34 +774,28 @@ export const Invoices: CollectionConfig = {
       {
         name: "paymentDraft",
         type: "group",
-        label: { en: "Payment Draft", ar: "مسودة الدفعة" },
+        label: t("collections_finance_invoices_8_label"),
         admin: {
           condition: () => false,
-          description: { en: "What recording a payment starts from.", ar: "ما يبدأ منه تسجيل الدفعة." },
+          description: t("collections_finance_invoices_8_description"),
         },
         fields: [
           {
             name: "reference",
             type: "text",
-            label: { en: "Reference", ar: "المرجع" },
+            label: t("collections_finance_invoices_8_reference_label"),
             admin: {
-              description: { en: "A sample bank reference to start from.", ar: "مرجع بنكي نموذجي للبدء منه." },
-              placeholder: words({ en: "e.g. TRX-77412", ar: "مثال: TRX-77412" }),
+              description: t("collections_finance_invoices_8_reference_description"),
+              placeholder: words(t("collections_finance_invoices_8_reference_placeholder")),
             },
           },
           {
             name: "note",
             type: "text",
-            label: { en: "Note", ar: "ملاحظة" },
+            label: t("collections_finance_invoices_8_note_label"),
             admin: {
-              description: {
-                en: "The open balance and due date, as a reminder.",
-                ar: "الرصيد المفتوح وتاريخ الاستحقاق، للتذكير.",
-              },
-              placeholder: words({
-                en: "e.g. Balance EGP 48,200 · due 17 Nov",
-                ar: "مثال: الرصيد EGP 48,200 · مستحق 17 نوفمبر",
-              }),
+              description: t("collections_finance_invoices_8_note_description"),
+              placeholder: words(t("collections_finance_invoices_8_note_placeholder")),
             },
           },
         ],
@@ -920,20 +816,17 @@ export const Invoices: CollectionConfig = {
         {
           name: "issuedAt",
           type: "date",
-          label: { en: "Issued At", ar: "تاريخ الإصدار" },
+          label: t("collections_finance_invoices_9_issued_at_label"),
           admin: {
-            description: { en: "The invoice date printed on the document.", ar: "تاريخ الفاتورة المطبوع على المستند." },
+            description: t("collections_finance_invoices_9_issued_at_description"),
           },
         },
         {
           name: "dueDate",
           type: "date",
-          label: { en: "Due Date", ar: "تاريخ الاستحقاق" },
+          label: t("collections_finance_invoices_9_due_date_label"),
           admin: {
-            description: {
-              en: "The date payment is due under the customer's terms.",
-              ar: "تاريخ استحقاق الدفع وفق شروط العميل.",
-            },
+            description: t("collections_finance_invoices_9_due_date_description"),
           },
         },
         {
@@ -941,19 +834,13 @@ export const Invoices: CollectionConfig = {
           type: "select",
           options: labelled(VAT_AR),
           defaultValue: "0% — foreign vessel in transit",
-          label: { en: "Vat Treatment", ar: "المعاملة الضريبية" },
+          label: t("collections_finance_invoices_9_vat_treatment_label"),
           admin: {
-            description: {
-              en: "The VAT rate applied. Foreign vessels in transit are usually 0%.",
-              ar: "نسبة ضريبة القيمة المضافة المطبقة، وتكون عادةً 0% للسفن الأجنبية العابرة.",
-            },
-            placeholder: words({ en: "Pick a VAT treatment", ar: "اختر المعاملة الضريبية" }),
+            description: t("collections_finance_invoices_9_vat_treatment_description"),
+            placeholder: words(t("collections_finance_invoices_9_vat_treatment_placeholder")),
           },
           custom: {
-            about: {
-              en: "A 14% standard invoice goes to a local buyer and needs their tax registration number when submitted to the tax authority.",
-              ar: "تصدر فاتورة 14% القياسية لمشترٍ محلي، وتحتاج إلى رقم تسجيله الضريبي عند إرسالها إلى مصلحة الضرائب.",
-            },
+            about: t("collections_finance_invoices_9_vat_treatment_custom_about"),
           },
         },
       ],
@@ -961,12 +848,9 @@ export const Invoices: CollectionConfig = {
     {
       name: "billing",
       type: "group",
-      label: { en: "Billing", ar: "الفوترة" },
+      label: t("collections_finance_invoices_billing_label"),
       admin: {
-        description: {
-          en: "The legal entity and tax number the invoice is issued to.",
-          ar: "الكيان القانوني والرقم الضريبي اللذان تصدر لهما الفاتورة.",
-        },
+        description: t("collections_finance_invoices_billing_description"),
       },
       fields: [
         {
@@ -975,25 +859,19 @@ export const Invoices: CollectionConfig = {
             {
               name: "legalEntity",
               type: "text",
-              label: { en: "Legal Entity", ar: "الكيان القانوني" },
+              label: t("collections_finance_invoices_billing_legal_entity_label"),
               admin: {
-                description: {
-                  en: "The company name as it appears on its tax card.",
-                  ar: "اسم الشركة كما يظهر في بطاقتها الضريبية.",
-                },
-                placeholder: words({ en: "e.g. Nile Maritime Co. S.A.E.", ar: "مثال: Nile Maritime Co. S.A.E." }),
+                description: t("collections_finance_invoices_billing_legal_entity_description"),
+                placeholder: words(t("collections_finance_invoices_billing_legal_entity_placeholder")),
               },
             },
             {
               name: "taxId",
               type: "text",
-              label: { en: "Tax Id", ar: "الرقم الضريبي" },
+              label: t("collections_finance_invoices_billing_tax_id_label"),
               admin: {
-                description: {
-                  en: "The buyer's tax registration number, 9 digits.",
-                  ar: "رقم التسجيل الضريبي للمشتري، 9 أرقام.",
-                },
-                placeholder: words({ en: "e.g. 100-200-300", ar: "مثال: 100-200-300" }),
+                description: t("collections_finance_invoices_billing_tax_id_description"),
+                placeholder: words(t("collections_finance_invoices_billing_tax_id_placeholder")),
               },
             },
           ],
@@ -1003,12 +881,9 @@ export const Invoices: CollectionConfig = {
     {
       name: "eInvoice",
       type: "group",
-      label: { en: "Egyptian e-invoice (tax authority)", ar: "الفاتورة الإلكترونية المصرية (مصلحة الضرائب)" },
+      label: t("collections_finance_invoices_e_invoice_label"),
       admin: {
-        description: {
-          en: "Where the invoice stands with the Egyptian tax authority.",
-          ar: "موقف الفاتورة لدى مصلحة الضرائب المصرية.",
-        },
+        description: t("collections_finance_invoices_e_invoice_description"),
       },
       fields: [
         {
@@ -1017,7 +892,7 @@ export const Invoices: CollectionConfig = {
             {
               name: "status",
               type: "select",
-              label: { en: "E-invoice (tax authority)", ar: "الفاتورة الإلكترونية (مصلحة الضرائب)" },
+              label: t("collections_finance_invoices_e_invoice_0_status_label"),
               options: labelled({
                 "Not submitted": "لم تُرسل",
                 Submitted: "مُرسَلة",
@@ -1028,11 +903,8 @@ export const Invoices: CollectionConfig = {
               }),
               defaultValue: "Not submitted",
               admin: {
-                description: {
-                  en: "The tax authority's verdict on the submitted invoice.",
-                  ar: "قرار مصلحة الضرائب بشأن الفاتورة المرسلة.",
-                },
-                placeholder: words({ en: "Pick a status", ar: "اختر الحالة" }),
+                description: t("collections_finance_invoices_e_invoice_0_status_description"),
+                placeholder: words(t("collections_finance_invoices_e_invoice_0_status_placeholder")),
               },
               custom: tones({
                 "Not submitted": "neutral",
@@ -1046,24 +918,18 @@ export const Invoices: CollectionConfig = {
             {
               name: "uuid",
               type: "text",
-              label: { en: "UUID", ar: "المعرّف الفريد (UUID)" },
+              label: t("collections_finance_invoices_e_invoice_0_uuid_label"),
               admin: {
-                description: {
-                  en: "The unique ID the tax authority gave the invoice.",
-                  ar: "المعرّف الفريد الذي منحته مصلحة الضرائب للفاتورة.",
-                },
-                placeholder: words({ en: "e.g. 7K3M9X2P4Q8R", ar: "مثال: 7K3M9X2P4Q8R" }),
+                description: t("collections_finance_invoices_e_invoice_0_uuid_description"),
+                placeholder: words(t("collections_finance_invoices_e_invoice_0_uuid_placeholder")),
               },
             },
             {
               name: "submittedAt",
               type: "date",
-              label: { en: "Submitted At", ar: "تاريخ الإرسال" },
+              label: t("collections_finance_invoices_e_invoice_0_submitted_at_label"),
               admin: {
-                description: {
-                  en: "When the invoice was sent to the tax authority.",
-                  ar: "متى أُرسلت الفاتورة إلى مصلحة الضرائب.",
-                },
+                description: t("collections_finance_invoices_e_invoice_0_submitted_at_description"),
               },
             },
           ],
@@ -1071,13 +937,10 @@ export const Invoices: CollectionConfig = {
         {
           name: "error",
           type: "text",
-          label: { en: "Error", ar: "الخطأ" },
+          label: t("collections_finance_invoices_e_invoice_error_label"),
           admin: {
-            description: {
-              en: "The reason the tax authority gave when it refused the invoice.",
-              ar: "السبب الذي ذكرته مصلحة الضرائب عند رفض الفاتورة.",
-            },
-            placeholder: words({ en: "e.g. Buyer tax ID not found", ar: "مثال: الرقم الضريبي للمشتري غير موجود" }),
+            description: t("collections_finance_invoices_e_invoice_error_description"),
+            placeholder: words(t("collections_finance_invoices_e_invoice_error_placeholder")),
           },
         },
       ],
@@ -1086,7 +949,7 @@ export const Invoices: CollectionConfig = {
       name: "status",
       type: "select",
       defaultValue: "Draft",
-      label: { en: "Status", ar: "الحالة" },
+      label: t("collections_finance_invoices_status_label"),
       options: labelled({
         Draft: "مسودة",
         Open: "مفتوحة",
@@ -1105,21 +968,18 @@ export const Invoices: CollectionConfig = {
       }),
       admin: {
         position: "sidebar",
-        description: {
-          en: "Where the invoice is. It moves on its own as payments arrive.",
-          ar: "موقف الفاتورة، ويتغير تلقائيًا مع وصول المدفوعات.",
-        },
-        placeholder: words({ en: "Pick a status", ar: "اختر الحالة" }),
+        description: t("collections_finance_invoices_status_description"),
+        placeholder: words(t("collections_finance_invoices_status_placeholder")),
       },
     },
     {
       name: "collectionRule",
       type: "text",
-      label: { en: "Collection Rule", ar: "قاعدة التحصيل" },
+      label: t("collections_finance_invoices_collection_rule_label"),
       admin: {
         position: "sidebar",
         readOnly: true,
-        description: { en: "From the customer's contact rule.", ar: "من قاعدة التواصل مع العميل." },
+        description: t("collections_finance_invoices_collection_rule_description"),
       },
     },
   ],
@@ -1128,13 +988,13 @@ export const Invoices: CollectionConfig = {
 export const Payments: CollectionConfig = {
   slug: "payments",
   labels: {
-    singular: { en: "Payment", ar: "دفعة" },
-    plural: { en: "Payments", ar: "الدفعات" },
+    singular: t("collections_finance_payments_labels_singular"),
+    plural: t("collections_finance_payments_labels_plural"),
   },
   admin: {
     useAsTitle: "reference",
     defaultColumns: ["reference", "direction", "amount", "currency", "paidAt", "status"],
-    group: { en: "Finance", ar: "المالية" },
+    group: t("collections_finance_payments_group"),
   },
   defaultSort: "-paidAt",
   access: financeAccess,
@@ -1174,10 +1034,11 @@ export const Payments: CollectionConfig = {
         });
         await logActivity(req, {
           case: idOf(inv.case),
-          text: {
-            en: `Payment ${doc.currency} ${doc.amount} allocated to ${inv.number}.`,
-            ar: `خُصّصت دفعة ${doc.currency} ${doc.amount} للفاتورة ${inv.number}.`,
-          },
+          text: t("collections_finance_payments_after_change_text", {
+            currency: doc.currency,
+            amount: doc.amount,
+            number: inv.number,
+          }),
         });
         return doc;
       },
@@ -1191,39 +1052,33 @@ export const Payments: CollectionConfig = {
           name: "direction",
           type: "select",
           required: true,
-          label: { en: "Direction", ar: "الاتجاه" },
+          label: t("collections_finance_payments_0_direction_label"),
           options: [
-            { label: { en: "Customer receipt", ar: "تحصيل من عميل" }, value: "in" },
-            { label: { en: "Supplier payment", ar: "دفعة لمورّد" }, value: "out" },
+            { label: t("collections_finance_payments_0_direction_options_in_label"), value: "in" },
+            { label: t("collections_finance_payments_0_direction_options_out_label"), value: "out" },
           ],
           admin: {
-            description: {
-              en: "Money in from a customer, or money out to a supplier.",
-              ar: "مبلغ وارد من عميل، أو صادر إلى مورّد.",
-            },
-            placeholder: words({ en: "Pick a direction", ar: "اختر الاتجاه" }),
+            description: t("collections_finance_payments_0_direction_description"),
+            placeholder: words(t("collections_finance_payments_0_direction_placeholder")),
           },
         },
         {
           name: "reference",
           type: "text",
           required: true,
-          label: { en: "Bank reference", ar: "المرجع البنكي" },
+          label: t("collections_finance_payments_0_reference_label"),
           admin: {
-            description: {
-              en: "The reference on the bank transfer or cheque.",
-              ar: "المرجع على التحويل البنكي أو الشيك.",
-            },
-            placeholder: words({ en: "e.g. TRX-77412", ar: "مثال: TRX-77412" }),
+            description: t("collections_finance_payments_0_reference_description"),
+            placeholder: words(t("collections_finance_payments_0_reference_placeholder")),
           },
         },
         {
           name: "paidAt",
           type: "date",
           required: true,
-          label: { en: "Paid At", ar: "تاريخ الدفع" },
+          label: t("collections_finance_payments_0_paid_at_label"),
           admin: {
-            description: { en: "The day the money moved at the bank.", ar: "اليوم الذي تحرّك فيه المبلغ في البنك." },
+            description: t("collections_finance_payments_0_paid_at_description"),
           },
         },
       ],
@@ -1236,10 +1091,10 @@ export const Payments: CollectionConfig = {
           type: "number",
           min: 0,
           required: true,
-          label: { en: "Amount", ar: "المبلغ" },
+          label: t("collections_finance_payments_1_amount_label"),
           admin: {
-            description: { en: "The amount that moved at the bank.", ar: "المبلغ الذي تحرّك في البنك." },
-            placeholder: words({ en: "e.g. 48,200", ar: "مثال: 48,200" }),
+            description: t("collections_finance_payments_1_amount_description"),
+            placeholder: words(t("collections_finance_payments_1_amount_placeholder")),
           },
           custom: formats.money("currency"),
         },
@@ -1248,23 +1103,20 @@ export const Payments: CollectionConfig = {
           type: "select",
           options: CURRENCIES,
           required: true,
-          label: { en: "Currency", ar: "العملة" },
+          label: t("collections_finance_payments_1_currency_label"),
           admin: {
-            description: { en: "The currency of the transfer.", ar: "عملة التحويل." },
-            placeholder: words({ en: "EGP", ar: "EGP" }),
+            description: t("collections_finance_payments_1_currency_description"),
+            placeholder: words(t("collections_finance_payments_1_currency_placeholder")),
           },
         },
         {
           name: "fxRate",
           type: "number",
           min: 0,
-          label: { en: "Actual FX", ar: "سعر الصرف الفعلي" },
+          label: t("collections_finance_payments_1_fx_rate_label"),
           admin: {
-            description: {
-              en: "The rate the bank applied, in pounds per unit.",
-              ar: "السعر الذي طبّقه البنك، بالجنيه لكل وحدة.",
-            },
-            placeholder: words({ en: "e.g. 48.6", ar: "مثال: 48.6" }),
+            description: t("collections_finance_payments_1_fx_rate_description"),
+            placeholder: words(t("collections_finance_payments_1_fx_rate_placeholder")),
           },
         },
       ],
@@ -1276,39 +1128,33 @@ export const Payments: CollectionConfig = {
           name: "invoice",
           type: "relationship",
           relationTo: "invoices",
-          label: { en: "Invoice", ar: "الفاتورة" },
+          label: t("collections_finance_payments_2_invoice_label"),
           admin: {
             condition: (_, s) => s?.direction === "in",
-            description: {
-              en: "The customer invoice this receipt is allocated to.",
-              ar: "فاتورة العميل المخصص لها هذا التحصيل.",
-            },
-            placeholder: words({ en: "e.g. INV/2026/0412", ar: "مثال: INV/2026/0412" }),
+            description: t("collections_finance_payments_2_invoice_description"),
+            placeholder: words(t("collections_finance_payments_2_invoice_placeholder")),
           },
         },
         {
           name: "bill",
           type: "relationship",
           relationTo: "supplier-bills",
-          label: { en: "Bill", ar: "فاتورة المورّد" },
+          label: t("collections_finance_payments_2_bill_label"),
           admin: {
             condition: (_, s) => s?.direction === "out",
-            description: { en: "The supplier bill this payment settles.", ar: "فاتورة المورّد التي تسددها هذه الدفعة." },
-            placeholder: words({ en: "e.g. DM-5512", ar: "مثال: DM-5512" }),
+            description: t("collections_finance_payments_2_bill_description"),
+            placeholder: words(t("collections_finance_payments_2_bill_placeholder")),
           },
         },
         {
           name: "purchaseOrder",
           type: "relationship",
           relationTo: "purchase-orders",
-          label: { en: "Purchase Order", ar: "أمر الشراء" },
+          label: t("collections_finance_payments_2_purchase_order_label"),
           admin: {
             condition: (_, s) => s?.direction === "out",
-            description: {
-              en: "The purchase order a deposit or advance is paid against.",
-              ar: "أمر الشراء الذي يُدفع عنه المقدّم أو الدفعة المسبقة.",
-            },
-            placeholder: words({ en: "e.g. PO/2026/0214", ar: "مثال: PO/2026/0214" }),
+            description: t("collections_finance_payments_2_purchase_order_description"),
+            placeholder: words(t("collections_finance_payments_2_purchase_order_placeholder")),
           },
         },
       ],
@@ -1316,7 +1162,7 @@ export const Payments: CollectionConfig = {
     {
       name: "kind",
       type: "select",
-      label: { en: "Kind", ar: "النوع" },
+      label: t("collections_finance_payments_kind_label"),
       options: labelled({
         "Deposit / advance": "مقدّم / دفعة مسبقة",
         Installment: "قسط",
@@ -1325,40 +1171,31 @@ export const Payments: CollectionConfig = {
       }),
       defaultValue: "Full",
       admin: {
-        description: {
-          en: "Whether this covers the whole amount or only a part.",
-          ar: "هل تغطي الدفعة المبلغ كله أم جزءًا منه.",
-        },
-        placeholder: words({ en: "Pick a kind", ar: "اختر النوع" }),
+        description: t("collections_finance_payments_kind_description"),
+        placeholder: words(t("collections_finance_payments_kind_placeholder")),
       },
     },
     {
       name: "approval",
       type: "relationship",
       relationTo: "approvals",
-      label: { en: "Approval", ar: "طلب الاعتماد" },
+      label: t("collections_finance_payments_approval_label"),
       admin: {
         condition: (_, s) => s?.direction === "out",
-        description: {
-          en: "The approved payment approval. A supplier payment cannot be recorded without it.",
-          ar: "طلب اعتماد الدفع المعتمد، ولا تُسجَّل دفعة لمورّد بدونه.",
-        },
-        placeholder: words({ en: "Search approvals", ar: "ابحث في طلبات الاعتماد" }),
+        description: t("collections_finance_payments_approval_description"),
+        placeholder: words(t("collections_finance_payments_approval_placeholder")),
       },
     },
     {
       name: "status",
       type: "select",
       defaultValue: "Recorded",
-      label: { en: "Status", ar: "الحالة" },
+      label: t("collections_finance_payments_status_label"),
       options: labelled({ Planned: "مخطط", Recorded: "مسجّل", Reconciled: "مسوّى", Reversed: "معكوس" }),
       admin: {
         position: "sidebar",
-        description: {
-          en: "Recorded once the bank movement happened, Reconciled once matched.",
-          ar: "مسجّل بعد حركة البنك، ومسوّى بعد المطابقة.",
-        },
-        placeholder: words({ en: "Pick a status", ar: "اختر الحالة" }),
+        description: t("collections_finance_payments_status_description"),
+        placeholder: words(t("collections_finance_payments_status_placeholder")),
       },
     },
   ],

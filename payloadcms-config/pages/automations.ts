@@ -2,7 +2,7 @@ import { figures, list, widgets } from "saastemlycrm-design-system/contracts";
 import * as fmt from "../../transformers/views/automations.ts";
 import * as link from "../links.ts";
 import { autoResolvedExceptions, automations, openExceptions } from "../queries/automations.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 export const automationsPage = widgets({
   header: {

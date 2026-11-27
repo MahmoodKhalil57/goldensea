@@ -2,7 +2,7 @@ import { actions, custom, list, message, table, text, widgets } from "saastemlyc
 import type { CmpLine } from "../endpoints/commercial.ts";
 import * as fmt from "../../transformers/views/commercial.ts";
 import { compare } from "../queries/commercial.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 export const caseCompare = widgets({
   params: { by: "unit" },

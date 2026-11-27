@@ -1,3 +1,4 @@
+import { t } from "./i18n/index.ts";
 import { defineConfig } from "saastemlycrm-design-system/contracts";
 import { aside } from "./pages/aside.ts";
 import { TODAY, words } from "./collections/shared.ts";
@@ -79,55 +80,59 @@ export default defineConfig({
       nav: {
         groups: [
           {
-            label: words({ en: "Sourcing desk", ar: "مكتب التوريد" }),
+            label: words(t("config_custom_nav_groups_0_label")),
             icon: "inbox",
-            section: words({ en: "Operations", ar: "العمليات" }),
+            section: words(t("config_custom_nav_groups_0_section")),
           },
           {
-            label: words({ en: "Commercial", ar: "التجاري" }),
+            label: words(t("config_custom_nav_groups_1_label")),
             icon: "briefcase",
-            section: words({ en: "Operations", ar: "العمليات" }),
+            section: words(t("config_custom_nav_groups_1_section")),
           },
           {
-            label: words({ en: "Fulfilment", ar: "التنفيذ" }),
+            label: words(t("config_custom_nav_groups_2_label")),
             icon: "truck",
-            section: words({ en: "Operations", ar: "العمليات" }),
+            section: words(t("config_custom_nav_groups_2_section")),
           },
           {
-            label: words({ en: "Finance", ar: "المالية" }),
+            label: words(t("config_custom_nav_groups_3_label")),
             icon: "banknotes",
-            section: words({ en: "Operations", ar: "العمليات" }),
+            section: words(t("config_custom_nav_groups_3_section")),
           },
           {
-            label: words({ en: "Insights", ar: "التحليلات" }),
+            label: words(t("config_custom_nav_groups_4_label")),
             icon: "chart",
-            section: words({ en: "Business", ar: "الأعمال" }),
+            section: words(t("config_custom_nav_groups_4_section")),
           },
           {
-            label: words({ en: "Growth", ar: "النمو" }),
+            label: words(t("config_custom_nav_groups_5_label")),
             icon: "trending-up",
-            section: words({ en: "Business", ar: "الأعمال" }),
+            section: words(t("config_custom_nav_groups_5_section")),
           },
           {
-            label: words({ en: "Work", ar: "العمل" }),
+            label: words(t("config_custom_nav_groups_6_label")),
             icon: "clipboard",
-            section: words({ en: "Business", ar: "الأعمال" }),
+            section: words(t("config_custom_nav_groups_6_section")),
           },
           {
-            label: words({ en: "Directory", ar: "الدليل" }),
+            label: words(t("config_custom_nav_groups_7_label")),
             icon: "users",
-            section: words({ en: "Records", ar: "السجلات" }),
+            section: words(t("config_custom_nav_groups_7_section")),
           },
           {
-            label: words({ en: "Catalogue", ar: "الكتالوج" }),
+            label: words(t("config_custom_nav_groups_8_label")),
             icon: "cube",
-            section: words({ en: "Records", ar: "السجلات" }),
+            section: words(t("config_custom_nav_groups_8_section")),
           },
-          { label: words({ en: "Team", ar: "الفريق" }), icon: "user", section: words({ en: "Setup", ar: "التهيئة" }) },
           {
-            label: words({ en: "Configuration", ar: "الإعدادات" }),
+            label: words(t("config_custom_nav_groups_9_label")),
+            icon: "user",
+            section: words(t("config_custom_nav_groups_9_section")),
+          },
+          {
+            label: words(t("config_custom_nav_groups_10_label")),
             icon: "settings",
-            section: words({ en: "Setup", ar: "التهيئة" }),
+            section: words(t("config_custom_nav_groups_10_section")),
           },
         ],
       },
@@ -196,162 +201,144 @@ export default defineConfig({
           Component: inboxPage,
           path: "/inbox",
           meta: {
-            title: words({ en: "Inbox", ar: "صندوق الوارد" }),
-            description: words({
-              en: "Every channel in one inbox; AI reads, people decide.",
-              ar: "كل القنوات في صندوق واحد؛ الذكاء الاصطناعي يقرأ والناس يقررون.",
-            }),
+            title: words(t("config_components_views_inbox_meta_title")),
+            description: words(t("config_components_views_inbox_meta_description")),
           },
           nav: {
-            group: words({ en: "Sourcing desk", ar: "مكتب التوريد" }),
-            label: words({ en: "Inbox", ar: "صندوق الوارد" }),
+            group: words(t("config_components_views_inbox_nav_group")),
+            label: words(t("config_components_views_inbox_nav_label")),
           },
         },
         history: {
           Component: inboxHistoryPage,
           path: "/inbox-history",
           meta: {
-            title: words({ en: "Inbox history", ar: "سجل الوارد" }),
-            description: words({
-              en: "Years of email organised into customers, vessels, suppliers and dated prices.",
-              ar: "سنوات من البريد منظمة في عملاء وسفن وموردين وأسعار مؤرخة.",
-            }),
+            title: words(t("config_components_views_history_meta_title")),
+            description: words(t("config_components_views_history_meta_description")),
           },
           nav: {
-            group: words({ en: "Sourcing desk", ar: "مكتب التوريد" }),
-            label: words({ en: "Inbox history", ar: "سجل الوارد" }),
+            group: words(t("config_components_views_history_nav_group")),
+            label: words(t("config_components_views_history_nav_label")),
           },
         },
         approvals: {
           Component: approvalsPage,
           path: "/approvals",
           meta: {
-            title: words({ en: "Approvals", ar: "الموافقات" }),
-            description: words({ en: "Decisions waiting for a named person.", ar: "قرارات تنتظر شخصًا محددًا." }),
+            title: words(t("config_components_views_approvals_meta_title")),
+            description: words(t("config_components_views_approvals_meta_description")),
           },
           nav: {
-            group: words({ en: "Commercial", ar: "التجاري" }),
-            label: words({ en: "Approvals queue", ar: "قائمة الموافقات" }),
+            group: words(t("config_components_views_approvals_nav_group")),
+            label: words(t("config_components_views_approvals_nav_label")),
           },
         },
         cash: {
           Component: cashPage,
           path: "/cash",
           meta: {
-            title: words({ en: "Receivables & payables", ar: "المستحقات والمدفوعات" }),
-            description: words({
-              en: "What customers owe, what we owe suppliers, and what needs approval.",
-              ar: "ما يدين به العملاء، وما ندين به للموردين، وما يحتاج موافقة.",
-            }),
+            title: words(t("config_components_views_cash_meta_title")),
+            description: words(t("config_components_views_cash_meta_description")),
           },
           nav: {
-            group: words({ en: "Finance", ar: "المالية" }),
-            label: words({ en: "Receivables & payables", ar: "المستحقات والمدفوعات" }),
+            group: words(t("config_components_views_cash_nav_group")),
+            label: words(t("config_components_views_cash_nav_label")),
           },
         },
         controlRoom: {
           Component: controlRoom,
           path: "/control-room",
           meta: {
-            title: words({ en: "Control room", ar: "غرفة التحكم" }),
-            description: words({ en: "The business, live. Briefed at 07:00.", ar: "العمل مباشرةً. ملخص الساعة 07:00." }),
+            title: words(t("config_components_views_control_room_meta_title")),
+            description: words(t("config_components_views_control_room_meta_description")),
           },
           nav: {
-            group: words({ en: "Insights", ar: "التحليلات" }),
-            label: words({ en: "Control room", ar: "غرفة التحكم" }),
+            group: words(t("config_components_views_control_room_nav_group")),
+            label: words(t("config_components_views_control_room_nav_label")),
           },
         },
         growth: {
           Component: growthPage,
           path: "/growth",
           meta: {
-            title: words({ en: "Growth board", ar: "لوحة النمو" }),
-            description: words({
-              en: "Prospects, fleets and vendor registrations.",
-              ar: "العملاء المحتملون والأساطيل وتسجيلات الموردين.",
-            }),
+            title: words(t("config_components_views_growth_meta_title")),
+            description: words(t("config_components_views_growth_meta_description")),
           },
-          nav: { group: words({ en: "Growth", ar: "النمو" }), label: words({ en: "Growth board", ar: "لوحة النمو" }) },
+          nav: {
+            group: words(t("config_components_views_growth_nav_group")),
+            label: words(t("config_components_views_growth_nav_label")),
+          },
         },
         automations: {
           Component: automationsPage,
           path: "/automations",
           meta: {
-            title: words({ en: "Automations", ar: "الأتمتة" }),
-            description: words({
-              en: "Every rule explicit, nothing failing silently.",
-              ar: "كل قاعدة صريحة، ولا شيء يفشل بصمت.",
-            }),
+            title: words(t("config_components_views_automations_meta_title")),
+            description: words(t("config_components_views_automations_meta_description")),
           },
-          nav: { group: words({ en: "Work", ar: "العمل" }), label: words({ en: "Automations", ar: "الأتمتة" }) },
+          nav: {
+            group: words(t("config_components_views_automations_nav_group")),
+            label: words(t("config_components_views_automations_nav_label")),
+          },
         },
         roles: {
           Component: rolesPage,
           path: "/roles",
           meta: {
-            title: words({ en: "Roles & permissions", ar: "الأدوار والصلاحيات" }),
-            description: words({ en: "Who can see and approve what.", ar: "من يمكنه رؤية ماذا واعتماده." }),
+            title: words(t("config_components_views_roles_meta_title")),
+            description: words(t("config_components_views_roles_meta_description")),
           },
           nav: {
-            group: words({ en: "Team", ar: "الفريق" }),
-            label: words({ en: "Roles & permissions", ar: "الأدوار والصلاحيات" }),
+            group: words(t("config_components_views_roles_nav_group")),
+            label: words(t("config_components_views_roles_nav_label")),
           },
         },
         integrations: {
           Component: integrationsPage,
           path: "/integrations",
           meta: {
-            title: words({ en: "Integrations", ar: "التكاملات" }),
-            description: words({
-              en: "Mailboxes, website form, WhatsApp, e-invoicing and Odoo.",
-              ar: "صناديق البريد ونموذج الموقع وواتساب والفاتورة الإلكترونية وOdoo.",
-            }),
+            title: words(t("config_components_views_integrations_meta_title")),
+            description: words(t("config_components_views_integrations_meta_description")),
           },
           nav: {
-            group: words({ en: "Configuration", ar: "الإعدادات" }),
-            label: words({ en: "Integrations", ar: "التكاملات" }),
+            group: words(t("config_components_views_integrations_nav_group")),
+            label: words(t("config_components_views_integrations_nav_label")),
           },
         },
         project: {
           Component: projectPage,
           path: "/project",
           meta: {
-            title: words({ en: "Delivery plan", ar: "خطة التنفيذ" }),
-            description: words({
-              en: "Phases, requirements coverage and acceptance tests.",
-              ar: "المراحل وتغطية المتطلبات واختبارات القبول.",
-            }),
+            title: words(t("config_components_views_project_meta_title")),
+            description: words(t("config_components_views_project_meta_description")),
           },
           nav: {
-            group: words({ en: "Insights", ar: "التحليلات" }),
-            label: words({ en: "Delivery plan", ar: "خطة التنفيذ" }),
+            group: words(t("config_components_views_project_nav_group")),
+            label: words(t("config_components_views_project_nav_label")),
           },
         },
         value: {
           Component: valuePage,
           path: "/value",
           meta: {
-            title: words({ en: "Value", ar: "القيمة" }),
-            description: words({
-              en: "When the platform pays for itself, in your own figures.",
-              ar: "متى تسدد المنصة تكلفتها، بأرقامكم أنتم.",
-            }),
+            title: words(t("config_components_views_value_meta_title")),
+            description: words(t("config_components_views_value_meta_description")),
           },
-          nav: { group: words({ en: "Insights", ar: "التحليلات" }), label: words({ en: "Value", ar: "القيمة" }) },
+          nav: {
+            group: words(t("config_components_views_value_nav_group")),
+            label: words(t("config_components_views_value_nav_label")),
+          },
         },
         usage: {
           Component: usagePage,
           path: "/usage",
           meta: {
-            title: words({ en: "Service usage", ar: "استخدام الخدمة" }),
-            description: words({
-              en: "This month's use of the service, counted in units.",
-              ar: "استخدام الخدمة هذا الشهر، محسوبًا بالوحدات.",
-            }),
+            title: words(t("config_components_views_usage_meta_title")),
+            description: words(t("config_components_views_usage_meta_description")),
           },
           nav: {
-            group: words({ en: "Configuration", ar: "الإعدادات" }),
-            label: words({ en: "Service usage", ar: "استخدام الخدمة" }),
+            group: words(t("config_components_views_usage_nav_group")),
+            label: words(t("config_components_views_usage_nav_label")),
           },
         },
         pipeline: sourcingPipeline,

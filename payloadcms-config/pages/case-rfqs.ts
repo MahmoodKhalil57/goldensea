@@ -11,7 +11,7 @@ import {
   rfqs,
   waitingRfqs,
 } from "../queries/sourcing.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 export const caseRfqs = widgets({
   params: { send: "split" },

@@ -1,0 +1,15 @@
+{
+  "collections_shared_case_types_rfq_label": "Stores / provisions RFQ",
+  "collections_shared_case_types_service_label": "Spare-parts clearance",
+  "collections_shared_case_types_held_label": "Held stores",
+  "collections_shared_money_0_description": "The amount, before VAT; its currency is beside it.",
+  "collections_shared_money_0_placeholder": "e.g. 12,500",
+  "collections_shared_money_1_label": "Currency",
+  "collections_shared_money_1_description": "The currency the amount is in.",
+  "collections_shared_money_1_placeholder": "EGP",
+  "collections_shared_evidence": "Evidence",
+  "collections_shared_evidence_description": "A photo, scan or PDF that backs this up.",
+  "collections_shared_case_ref_label": "Case",
+  "collections_shared_case_ref_description": "The customer case this belongs to.",
+  "collections_shared_case_ref_placeholder": "e.g. GS-RFQ-0142"
+}

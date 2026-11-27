@@ -2,7 +2,7 @@ import type { Endpoint, PayloadRequest } from "payload";
 import type { Doc } from "saastemlycrm-design-system/contracts";
 import { history as H } from "./history.ts";
 import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import {
   DAY,
   MONEY_ROLES,

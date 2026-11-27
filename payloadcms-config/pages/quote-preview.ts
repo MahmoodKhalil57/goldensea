@@ -1,7 +1,7 @@
 import { actions, document, steps, table, widgets } from "saastemlycrm-design-system/contracts";
 import * as fmt from "../../transformers/views/commercial.ts";
 import { quotation } from "../queries/commercial.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 export const quotePreview = widgets({
   params: { currency: "quote", lang: "en" },

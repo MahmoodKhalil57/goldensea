@@ -1,0 +1,4 @@
+{
+  "validators_fields_imo": "أرقام IMO مكوّنة من 7 أرقام.",
+  "validators_fields_client_hidden": "طلبات العروض المرسلة للموردين لا تحمل هوية العميل أبدًا."
+}

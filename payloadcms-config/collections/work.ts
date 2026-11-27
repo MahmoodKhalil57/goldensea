@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.ts";
 import type { CollectionConfig } from "payload";
 import {
   DAY,
@@ -22,10 +23,10 @@ const clock = (d: Date) => d.toLocaleTimeString("en-GB", { hour: "2-digit", minu
 export function dueLabel(iso: unknown, req?: { locale?: unknown }): string | null {
   if (typeof iso !== "string" || !iso) return null;
   const d = new Date(iso);
-  if (d < TODAY) return inLanguage(req, { en: "Overdue", ar: "متأخرة" });
+  if (d < TODAY) return inLanguage(req, t("collections_work"));
   const timed = d.getTime() % DAY !== 0;
   if (Math.floor(d.getTime() / DAY) === Math.floor(TODAY.getTime() / DAY))
-    return timed ? clock(d) : inLanguage(req, { en: "Today", ar: "اليوم" });
+    return timed ? clock(d) : inLanguage(req, t("collections_work_2"));
   const day = d.toLocaleDateString(req?.locale === "ar" ? "ar-u-nu-latn" : "en-GB", {
     weekday: "short",
     day: "numeric",
@@ -36,18 +37,21 @@ export function dueLabel(iso: unknown, req?: { locale?: unknown }): string | nul
 }
 
 const KIND_LABEL: Record<string, { en: string; ar: string }> = {
-  auto: { en: "Automatic", ar: "تلقائي" },
-  human: { en: "Human", ar: "بشري" },
-  alert: { en: "Alert", ar: "تنبيه" },
+  auto: t("collections_work_kind_label_auto"),
+  human: t("collections_work_kind_label_human"),
+  alert: t("collections_work_kind_label_alert"),
 };
 
 export const Activities: CollectionConfig = {
   slug: "activities",
-  labels: { singular: { en: "Activity", ar: "نشاط" }, plural: { en: "Activity log", ar: "سجل النشاط" } },
+  labels: {
+    singular: t("collections_work_activities_labels_singular"),
+    plural: t("collections_work_activities_labels_plural"),
+  },
   admin: {
     useAsTitle: "text",
     defaultColumns: ["at", "case", "kind", "text", "actor"],
-    group: { en: "Work", ar: "العمل" },
+    group: t("collections_work_activities_group"),
   },
   defaultSort: "-at",
   access: { read: loggedIn, create: loggedIn, update: () => false, delete: management },
@@ -58,42 +62,39 @@ export const Activities: CollectionConfig = {
         {
           name: "at",
           type: "date",
-          label: { en: "At", ar: "الوقت" },
+          label: t("collections_work_activities_0_at_label"),
           required: true,
           defaultValue: () => new Date().toISOString(),
           admin: {
             date: { pickerAppearance: "dayAndTime" },
-            description: { en: "When the step happened.", ar: "وقت حدوث الخطوة." },
+            description: t("collections_work_activities_0_at_description"),
           },
         },
         {
           name: "case",
           type: "relationship",
-          label: { en: "Case", ar: "الملف" },
+          label: t("collections_work_activities_0_case_label"),
           relationTo: "cases",
           index: true,
           admin: {
-            description: { en: "The customer case it belongs to.", ar: "ملف العميل الذي تتبعه." },
-            placeholder: words({ en: "e.g. GS-RFQ-0142", ar: "مثال: GS-RFQ-0142" }),
+            description: t("collections_work_activities_0_case_description"),
+            placeholder: words(t("collections_work_activities_0_case_placeholder")),
           },
         },
         {
           name: "kind",
           type: "select",
-          label: { en: "Kind", ar: "النوع" },
+          label: t("collections_work_activities_0_kind_label"),
           options: [
-            { label: { en: "Automatic", ar: "تلقائي" }, value: "auto" },
-            { label: { en: "Human", ar: "بشري" }, value: "human" },
-            { label: { en: "Alert", ar: "تنبيه" }, value: "alert" },
+            { label: t("collections_work_activities_0_kind_options_auto_label"), value: "auto" },
+            { label: t("collections_work_activities_0_kind_options_human_label"), value: "human" },
+            { label: t("collections_work_activities_0_kind_options_alert_label"), value: "alert" },
           ],
           custom: tones({ auto: "info", human: "success", alert: "warning" }),
           defaultValue: "auto",
           admin: {
-            description: {
-              en: "Whether the system, a person or a warning did it.",
-              ar: "هل قام بها النظام أم شخص أم تحذير.",
-            },
-            placeholder: words({ en: "Pick a kind", ar: "اختر نوعًا" }),
+            description: t("collections_work_activities_0_kind_description"),
+            placeholder: words(t("collections_work_activities_0_kind_placeholder")),
           },
         },
       ],
@@ -101,15 +102,12 @@ export const Activities: CollectionConfig = {
     {
       name: "text",
       type: "textarea",
-      label: { en: "Text", ar: "النص" },
+      label: t("collections_work_activities_text_label"),
       localized: true,
       required: true,
       admin: {
-        description: { en: "What happened, in plain words.", ar: "ما حدث، بكلمات بسيطة." },
-        placeholder: {
-          en: "e.g. Reminder sent to Delta Marine for RFQ 0142.",
-          ar: "مثال: أُرسل تذكير إلى Delta Marine بشأن طلب العرض 0142.",
-        },
+        description: t("collections_work_activities_text_description"),
+        placeholder: t("collections_work_activities_text_placeholder"),
       },
     },
     {
@@ -118,35 +116,29 @@ export const Activities: CollectionConfig = {
         {
           name: "actor",
           type: "relationship",
-          label: { en: "Actor", ar: "المنفّذ" },
+          label: t("collections_work_activities_2_actor_label"),
           relationTo: "users",
           admin: {
-            description: {
-              en: "The person who did it; empty for automatic steps.",
-              ar: "الشخص الذي قام بها؛ فارغ للخطوات التلقائية.",
-            },
-            placeholder: words({ en: "Search users", ar: "ابحث في المستخدمين" }),
+            description: t("collections_work_activities_2_actor_description"),
+            placeholder: words(t("collections_work_activities_2_actor_placeholder")),
           },
         },
         {
           name: "entity",
           type: "text",
-          label: { en: "Entity", ar: "الكيان" },
+          label: t("collections_work_activities_2_entity_label"),
           admin: {
-            description: {
-              en: "The record that changed, as collection/id.",
-              ar: "السجل الذي تغيّر، بصيغة collection/id.",
-            },
-            placeholder: { en: "e.g. suppliers/12", ar: "مثال: suppliers/12" },
+            description: t("collections_work_activities_2_entity_description"),
+            placeholder: t("collections_work_activities_2_entity_placeholder"),
           },
         },
         {
           name: "rule",
           type: "text",
-          label: { en: "Automation rule", ar: "قاعدة أتمتة" },
+          label: t("collections_work_activities_2_rule_label"),
           admin: {
-            description: { en: "Set when an automation did it.", ar: "يُضبط عندما تقوم بها أتمتة." },
-            placeholder: { en: "e.g. RFQ reminder", ar: "مثال: تذكير طلب العرض" },
+            description: t("collections_work_activities_2_rule_description"),
+            placeholder: t("collections_work_activities_2_rule_placeholder"),
           },
         },
       ],
@@ -155,30 +147,27 @@ export const Activities: CollectionConfig = {
       name: "undoOf",
       type: "relationship",
       relationTo: "activities",
-      label: { en: "Undoes", ar: "يلغي" },
+      label: t("collections_work_activities_undo_of_label"),
       admin: {
-        description: { en: "The earlier step this one reverses.", ar: "الخطوة السابقة التي تعكسها هذه الخطوة." },
-        placeholder: words({ en: "Search the activity log", ar: "ابحث في سجل النشاط" }),
+        description: t("collections_work_activities_undo_of_description"),
+        placeholder: words(t("collections_work_activities_undo_of_placeholder")),
       },
     },
     computed(
       {
         name: "byline",
         type: "text",
-        label: { en: "By", ar: "بواسطة" },
+        label: t("collections_work_activities_4_label"),
         admin: {
           condition: () => false,
-          description: {
-            en: "Who or what did it, with the rule if automatic.",
-            ar: "من أو ما قام بها، مع القاعدة إن كانت تلقائية.",
-          },
+          description: t("collections_work_activities_4_description"),
         },
       },
       async (a, req) => {
         const kind = inLanguage(req, KIND_LABEL[scalar(a.kind)] ?? KIND_LABEL.auto!);
         const actor = a.actor ? scalar((await related(req, "users", a.actor))?.name) : "";
-        const system = inLanguage(req, { en: "System", ar: "النظام" });
-        const rule = a.rule ? inLanguage(req, { en: `rule: ${scalar(a.rule)}`, ar: `القاعدة: ${scalar(a.rule)}` }) : "";
+        const system = inLanguage(req, t("collections_work_activities_4_system"));
+        const rule = a.rule ? inLanguage(req, t("collections_work_activities_rule", { rule: scalar(a.rule) })) : "";
         return [kind, actor || (a.kind === "human" ? "" : system), rule].filter(Boolean).join(" · ");
       },
     ),
@@ -187,12 +176,12 @@ export const Activities: CollectionConfig = {
 
 export const Tasks: CollectionConfig = {
   slug: "tasks",
-  labels: { singular: { en: "Task", ar: "مهمة" }, plural: { en: "Tasks", ar: "المهام" } },
+  labels: { singular: t("collections_work_tasks_labels_singular"), plural: t("collections_work_tasks_labels_plural") },
   custom: { list: { board: "status", cardFields: ["type", "due", "owner"] } } satisfies CollectionSettings,
   admin: {
     useAsTitle: "title",
     defaultColumns: ["title", "type", "channel", "due", "owner", "status"],
-    group: { en: "Work", ar: "العمل" },
+    group: t("collections_work_tasks_group"),
   },
   defaultSort: "due",
   access: deskAccess,
@@ -213,15 +202,12 @@ export const Tasks: CollectionConfig = {
     {
       name: "title",
       type: "text",
-      label: { en: "Title", ar: "العنوان" },
+      label: t("collections_work_tasks_title_label"),
       localized: true,
       required: true,
       admin: {
-        description: { en: "What has to be done, in a few words.", ar: "المطلوب إنجازه، في كلمات قليلة." },
-        placeholder: {
-          en: "e.g. Chase Delta Marine for RFQ 0142 prices",
-          ar: "مثال: متابعة أسعار Delta Marine لطلب العرض 0142",
-        },
+        description: t("collections_work_tasks_title_description"),
+        placeholder: t("collections_work_tasks_title_placeholder"),
       },
     },
     {
@@ -230,50 +216,47 @@ export const Tasks: CollectionConfig = {
         {
           name: "type",
           type: "select",
-          label: { en: "Type", ar: "النوع" },
+          label: t("collections_work_tasks_1_type_label"),
           required: true,
           options: [
-            { value: "Supplier reminder", label: { en: "Supplier reminder", ar: "تذكير مورّد" } },
-            { value: "Customer follow-up", label: { en: "Customer follow-up", ar: "متابعة عميل" } },
-            { value: "Internal reminder", label: { en: "Internal reminder", ar: "تذكير داخلي" } },
-            { value: "Sales next step", label: { en: "Sales next step", ar: "الخطوة التالية للمبيعات" } },
-            { value: "Collection", label: { en: "Collection", ar: "تحصيل" } },
-            { value: "Delivery task", label: { en: "Delivery task", ar: "مهمة تسليم" } },
-            { value: "Clarification", label: { en: "Clarification", ar: "توضيح" } },
+            { value: "Supplier reminder", label: t("collections_work_tasks_1_type_options_supplier_reminder_label") },
+            { value: "Customer follow-up", label: t("collections_work_tasks_1_type_options_customer_follow_up_label") },
+            { value: "Internal reminder", label: t("collections_work_tasks_1_type_options_internal_reminder_label") },
+            { value: "Sales next step", label: t("collections_work_tasks_1_type_options_sales_next_step_label") },
+            { value: "Collection", label: t("collections_work_tasks_1_type_options_collection_label") },
+            { value: "Delivery task", label: t("collections_work_tasks_1_type_options_delivery_task_label") },
+            { value: "Clarification", label: t("collections_work_tasks_1_type_options_clarification_label") },
           ],
           admin: {
-            description: {
-              en: "Decides who is contacted and how it is tracked.",
-              ar: "يحدد من يُتواصل معه وكيف يُتابع.",
-            },
-            placeholder: words({ en: "Pick a task type", ar: "اختر نوع المهمة" }),
+            description: t("collections_work_tasks_1_type_description"),
+            placeholder: words(t("collections_work_tasks_1_type_placeholder")),
           },
         },
         {
           name: "channel",
           type: "select",
-          label: { en: "Channel", ar: "القناة" },
+          label: t("collections_work_tasks_1_channel_label"),
           options: [
-            { value: "Email", label: { en: "Email", ar: "البريد الإلكتروني" } },
-            { value: "Call", label: { en: "Call", ar: "مكالمة" } },
-            { value: "WhatsApp", label: { en: "WhatsApp", ar: "WhatsApp" } },
-            { value: "Site visit", label: { en: "Site visit", ar: "زيارة موقع" } },
-            { value: "Meeting", label: { en: "Meeting", ar: "اجتماع" } },
-            { value: "Internal", label: { en: "Internal", ar: "داخلي" } },
+            { value: "Email", label: t("collections_work_tasks_1_channel_options_email_label") },
+            { value: "Call", label: t("collections_work_tasks_1_channel_options_call_label") },
+            { value: "WhatsApp", label: t("collections_work_tasks_1_channel_options_whats_app_label") },
+            { value: "Site visit", label: t("collections_work_tasks_1_channel_options_site_visit_label") },
+            { value: "Meeting", label: t("collections_work_tasks_1_channel_options_meeting_label") },
+            { value: "Internal", label: t("collections_work_tasks_1_channel_options_internal_label") },
           ],
           admin: {
-            description: { en: "How it will be done.", ar: "كيف ستُنجز." },
-            placeholder: words({ en: "Pick a channel", ar: "اختر قناة" }),
+            description: t("collections_work_tasks_1_channel_description"),
+            placeholder: words(t("collections_work_tasks_1_channel_placeholder")),
           },
         },
         {
           name: "due",
           type: "date",
-          label: { en: "Due", ar: "الاستحقاق" },
+          label: t("collections_work_tasks_1_due_label"),
           required: true,
           admin: {
             date: { pickerAppearance: "dayAndTime" },
-            description: { en: "When it must be done by.", ar: "موعد إنجازها النهائي." },
+            description: t("collections_work_tasks_1_due_description"),
           },
         },
       ],
@@ -282,11 +265,11 @@ export const Tasks: CollectionConfig = {
       {
         name: "when",
         type: "text",
-        label: { en: "When", ar: "متى" },
+        label: t("collections_work_tasks_2_label"),
         custom: { toneWhen: [{ when: { when: { in: ["Overdue", "متأخرة"] } }, tone: "error" }] },
         admin: {
           position: "sidebar",
-          description: { en: "Overdue, a time today, or the due day.", ar: "متأخرة، أو وقت اليوم، أو يوم الاستحقاق." },
+          description: t("collections_work_tasks_2_description"),
         },
       },
       (t, req) => (t.status === "Open" || !t.status ? dueLabel(t.due, req) : null),
@@ -297,41 +280,41 @@ export const Tasks: CollectionConfig = {
         {
           name: "case",
           type: "relationship",
-          label: { en: "Case", ar: "الملف" },
+          label: t("collections_work_tasks_3_case_label"),
           relationTo: "cases",
           admin: {
-            description: { en: "The case this task is about.", ar: "الملف الذي تخصه هذه المهمة." },
-            placeholder: words({ en: "e.g. GS-RFQ-0142", ar: "مثال: GS-RFQ-0142" }),
+            description: t("collections_work_tasks_3_case_description"),
+            placeholder: words(t("collections_work_tasks_3_case_placeholder")),
           },
         },
         {
           name: "customer",
           type: "relationship",
-          label: { en: "Customer", ar: "العميل" },
+          label: t("collections_work_tasks_3_customer_label"),
           relationTo: "customers",
           admin: {
-            description: { en: "The customer to contact, if any.", ar: "العميل المطلوب التواصل معه، إن وُجد." },
-            placeholder: words({ en: "Search customers", ar: "ابحث في العملاء" }),
+            description: t("collections_work_tasks_3_customer_description"),
+            placeholder: words(t("collections_work_tasks_3_customer_placeholder")),
           },
         },
         {
           name: "supplier",
           type: "relationship",
-          label: { en: "Supplier", ar: "المورّد" },
+          label: t("collections_work_tasks_3_supplier_label"),
           relationTo: "suppliers",
           admin: {
-            description: { en: "The supplier to contact, if any.", ar: "المورّد المطلوب التواصل معه، إن وُجد." },
-            placeholder: words({ en: "Search suppliers", ar: "ابحث في الموردين" }),
+            description: t("collections_work_tasks_3_supplier_description"),
+            placeholder: words(t("collections_work_tasks_3_supplier_placeholder")),
           },
         },
         {
           name: "opportunity",
           type: "relationship",
-          label: { en: "Opportunity", ar: "الفرصة" },
+          label: t("collections_work_tasks_3_opportunity_label"),
           relationTo: "opportunities",
           admin: {
-            description: { en: "The sales lead this belongs to.", ar: "فرصة البيع التي تتبعها." },
-            placeholder: words({ en: "Search opportunities", ar: "ابحث في فرص البيع" }),
+            description: t("collections_work_tasks_3_opportunity_description"),
+            placeholder: words(t("collections_work_tasks_3_opportunity_placeholder")),
           },
         },
       ],
@@ -339,59 +322,50 @@ export const Tasks: CollectionConfig = {
     {
       name: "who",
       type: "text",
-      label: { en: "Who (person / role)", ar: "من (شخص / دور)" },
+      label: t("collections_work_tasks_who_label"),
       admin: {
-        description: { en: "The person or role to reach.", ar: "الشخص أو الدور المطلوب الوصول إليه." },
-        placeholder: { en: "e.g. Purchasing manager", ar: "مثال: مدير المشتريات" },
+        description: t("collections_work_tasks_who_description"),
+        placeholder: t("collections_work_tasks_who_placeholder"),
       },
     },
     {
       name: "goal",
       type: "text",
-      label: { en: "Goal", ar: "الهدف" },
+      label: t("collections_work_tasks_goal_label"),
       localized: true,
       admin: {
-        description: { en: "What we want out of it.", ar: "ما نريد تحقيقه منها." },
-        placeholder: { en: "e.g. Get a firm price by Thursday", ar: "مثال: الحصول على سعر نهائي قبل الخميس" },
+        description: t("collections_work_tasks_goal_description"),
+        placeholder: t("collections_work_tasks_goal_placeholder"),
       },
     },
     {
       name: "script",
       type: "textarea",
       localized: true,
-      label: { en: "What to say / draft", ar: "ماذا نقول / مسودة" },
+      label: t("collections_work_tasks_script_label"),
       admin: {
-        description: { en: "Talking points or a draft message.", ar: "نقاط الحديث أو مسودة رسالة." },
-        placeholder: {
-          en: "e.g. Ask if the quote for 40 drums of lube oil still stands.",
-          ar: "مثال: اسأل إن كان عرض 40 برميل زيت تشحيم لا يزال قائمًا.",
-        },
+        description: t("collections_work_tasks_script_description"),
+        placeholder: t("collections_work_tasks_script_placeholder"),
       },
     },
     {
       name: "internalOnly",
       type: "checkbox",
-      label: { en: "Internal only (no customer contact)", ar: "داخلي فقط (دون تواصل مع العميل)" },
+      label: t("collections_work_tasks_internal_only_label"),
       defaultValue: false,
       admin: {
-        description: {
-          en: "Tick when nobody outside Golden Sea is contacted.",
-          ar: "حدّد عندما لا يُتواصل مع أحد خارج Golden Sea.",
-        },
+        description: t("collections_work_tasks_internal_only_description"),
       },
       custom: {
-        about: {
-          en: "Customers set to do not chase can only get internal tasks; customer follow-ups to them are refused.",
-          ar: "العملاء المضبوطون على «عدم المتابعة» لا تُنشأ لهم إلا مهام داخلية؛ وتُرفض متابعات العملاء لهم.",
-        },
+        about: t("collections_work_tasks_internal_only_custom_about"),
       },
     },
     {
       name: "outcome",
       type: "group",
-      label: { en: "Outcome", ar: "النتيجة" },
+      label: t("collections_work_tasks_outcome_label"),
       admin: {
-        description: { en: "How it went, once done or skipped.", ar: "كيف سارت، بعد إنجازها أو تخطيها." },
+        description: t("collections_work_tasks_outcome_description"),
         condition: (data) => data?.status === "Done" || data?.status === "Skipped",
       },
       fields: [
@@ -401,38 +375,44 @@ export const Tasks: CollectionConfig = {
             {
               name: "result",
               type: "select",
-              label: { en: "Result", ar: "النتيجة" },
+              label: t("collections_work_tasks_outcome_0_result_label"),
               options: [
-                { value: "Reached — positive", label: { en: "Reached — positive", ar: "تم الوصول — إيجابي" } },
-                { value: "Reached — call back", label: { en: "Reached — call back", ar: "تم الوصول — معاودة الاتصال" } },
-                { value: "No answer", label: { en: "No answer", ar: "لا رد" } },
-                { value: "Not interested", label: { en: "Not interested", ar: "غير مهتم" } },
-                { value: "Sent", label: { en: "Sent", ar: "مُرسل" } },
+                {
+                  value: "Reached — positive",
+                  label: t("collections_work_tasks_outcome_0_result_options_reached_positive_label"),
+                },
+                {
+                  value: "Reached — call back",
+                  label: t("collections_work_tasks_outcome_0_result_options_reached_call_back_label"),
+                },
+                { value: "No answer", label: t("collections_work_tasks_outcome_0_result_options_no_answer_label") },
+                {
+                  value: "Not interested",
+                  label: t("collections_work_tasks_outcome_0_result_options_not_interested_label"),
+                },
+                { value: "Sent", label: t("collections_work_tasks_outcome_0_result_options_sent_label") },
               ],
               admin: {
-                description: { en: "How the contact went.", ar: "كيف سار التواصل." },
-                placeholder: words({ en: "Pick an outcome", ar: "اختر نتيجة" }),
+                description: t("collections_work_tasks_outcome_0_result_description"),
+                placeholder: words(t("collections_work_tasks_outcome_0_result_placeholder")),
               },
             },
             {
               name: "nextDate",
               type: "date",
-              label: { en: "Next Date", ar: "التاريخ التالي" },
-              admin: { description: { en: "When to try again, if needed.", ar: "موعد المحاولة مجددًا، إن لزم." } },
+              label: t("collections_work_tasks_outcome_0_next_date_label"),
+              admin: { description: t("collections_work_tasks_outcome_0_next_date_description") },
             },
           ],
         },
         {
           name: "note",
           type: "textarea",
-          label: { en: "Note", ar: "ملاحظة" },
+          label: t("collections_work_tasks_outcome_note_label"),
           localized: true,
           admin: {
-            description: { en: "What was said or decided.", ar: "ما قيل أو تقرر." },
-            placeholder: {
-              en: "e.g. Left a voicemail, will call back tomorrow.",
-              ar: "مثال: تُركت رسالة صوتية، سأعاود الاتصال غدًا.",
-            },
+            description: t("collections_work_tasks_outcome_note_description"),
+            placeholder: t("collections_work_tasks_outcome_note_placeholder"),
           },
         },
       ],
@@ -440,52 +420,52 @@ export const Tasks: CollectionConfig = {
     {
       name: "owner",
       type: "relationship",
-      label: { en: "Owner", ar: "المسؤول" },
+      label: t("collections_work_tasks_owner_label"),
       relationTo: "users",
       required: true,
       admin: {
         position: "sidebar",
-        description: { en: "The person who has to do it.", ar: "الشخص المكلّف بها." },
-        placeholder: words({ en: "Search users", ar: "ابحث في المستخدمين" }),
+        description: t("collections_work_tasks_owner_description"),
+        placeholder: words(t("collections_work_tasks_owner_placeholder")),
       },
     },
     {
       name: "status",
       type: "select",
-      label: { en: "Status", ar: "الحالة" },
+      label: t("collections_work_tasks_status_label"),
       defaultValue: "Open",
       options: [
-        { value: "Open", label: { en: "Open", ar: "مفتوح" } },
-        { value: "Done", label: { en: "Done", ar: "تم" } },
-        { value: "Skipped", label: { en: "Skipped", ar: "تم التخطي" } },
-        { value: "Cancelled", label: { en: "Cancelled", ar: "ملغى" } },
+        { value: "Open", label: t("collections_work_tasks_status_options_open_label") },
+        { value: "Done", label: t("collections_work_tasks_status_options_done_label") },
+        { value: "Skipped", label: t("collections_work_tasks_status_options_skipped_label") },
+        { value: "Cancelled", label: t("collections_work_tasks_status_options_cancelled_label") },
       ],
       custom: tones({ Open: "info", Done: "success", Skipped: "neutral", Cancelled: "neutral" }),
       admin: {
         position: "sidebar",
-        description: { en: "Open until done, skipped or cancelled.", ar: "مفتوحة حتى تُنجز أو تُتخطى أو تُلغى." },
-        placeholder: words({ en: "Pick a status", ar: "اختر حالة" }),
+        description: t("collections_work_tasks_status_description"),
+        placeholder: words(t("collections_work_tasks_status_placeholder")),
       },
     },
     {
       name: "createdByRule",
       type: "text",
-      label: { en: "Created By Rule", ar: "أنشأته قاعدة" },
+      label: t("collections_work_tasks_created_by_rule_label"),
       admin: {
         position: "sidebar",
         readOnly: true,
-        description: { en: "The automation rule that created it, if any.", ar: "قاعدة الأتمتة التي أنشأتها، إن وُجدت." },
+        description: t("collections_work_tasks_created_by_rule_description"),
       },
     },
     {
       name: "stopCondition",
       type: "text",
-      label: { en: "Stop Condition", ar: "شرط التوقف" },
+      label: t("collections_work_tasks_stop_condition_label"),
       localized: true,
       admin: {
         position: "sidebar",
-        description: { en: "When to stop the task without doing it.", ar: "متى تُوقف المهمة دون إنجازها." },
-        placeholder: { en: "e.g. Reply received or case closed", ar: "مثال: وصل الرد أو أُغلق الملف" },
+        description: t("collections_work_tasks_stop_condition_description"),
+        placeholder: t("collections_work_tasks_stop_condition_placeholder"),
       },
     },
   ],
@@ -500,33 +480,32 @@ const retry = (label: Words, when: Record<string, unknown>): CollectionAction =>
 
 export const IntegrationExceptions: CollectionConfig = {
   slug: "integration-exceptions",
-  labels: { singular: { en: "Exception", ar: "استثناء" }, plural: { en: "Exception queue", ar: "قائمة الاستثناءات" } },
+  labels: {
+    singular: t("collections_work_integration_exceptions_labels_singular"),
+    plural: t("collections_work_integration_exceptions_labels_plural"),
+  },
   admin: {
     useAsTitle: "summary",
     defaultColumns: ["occurredAt", "source", "summary", "status", "retries"],
-    group: { en: "Work", ar: "العمل" },
+    group: t("collections_work_integration_exceptions_group"),
   },
   defaultSort: "-occurredAt",
   custom: {
     actions: [
-      retry({ en: "Safe retry", ar: "إعادة محاولة آمنة" }, { status: { equals: "Open" } }),
-      retry(
-        { en: "Retry again", ar: "إعادة المحاولة مجددًا" },
-        { status: { in: ["Resolved", "Auto-resolved", "Ignored"] } },
-      ),
+      retry(t("collections_work_integration_exceptions_custom_actions_0"), { status: { equals: "Open" } }),
+      retry(t("collections_work_integration_exceptions_custom_actions_1"), {
+        status: { in: ["Resolved", "Auto-resolved", "Ignored"] },
+      }),
       {
-        label: words({ en: "Mark reviewed", ar: "تعليم كمراجَع" }),
+        label: words(t("collections_work_integration_exceptions_custom_actions_2_label")),
         when: { status: { equals: "Waiting for review" } },
         call: { path: "/automations/review/$row.id", body: {} },
         confirm: {
-          heading: words({ en: "Mark as reviewed?", ar: "تعليم كمراجَع؟" }),
-          text: words({
-            en: "$row.source: $row.summary\nConfirm you checked the flagged fields at the source. Your name goes on the audit log; the AI's values are never applied without this.",
-            ar: "$row.source: $row.summary\\nأكّد أنك تحققت من الحقول المعلَّمة في المصدر. يُسجَّل اسمك في سجل التدقيق؛ ولا تُطبَّق قيم الذكاء الاصطناعي أبدًا دون ذلك.",
-          }),
-          label: words({ en: "Confirm reviewed", ar: "تأكيد المراجعة" }),
+          heading: words(t("collections_work_integration_exceptions_custom_actions_2_confirm_heading")),
+          text: words(t("collections_work_integration_exceptions_custom_actions_2_confirm_text")),
+          label: words(t("collections_work_integration_exceptions_custom_actions_2_confirm_label")),
         },
-        done: words({ en: "Reviewed — your name is on the audit log", ar: "تمت المراجعة — اسمك مسجّل في سجل التدقيق" }),
+        done: words(t("collections_work_integration_exceptions_custom_actions_2_done")),
         reply: true,
       },
     ],
@@ -539,30 +518,42 @@ export const IntegrationExceptions: CollectionConfig = {
         {
           name: "occurredAt",
           type: "date",
-          label: { en: "Occurred At", ar: "تاريخ الحدوث" },
+          label: t("collections_work_integration_exceptions_0_occurred_at_label"),
           required: true,
           admin: {
             date: { pickerAppearance: "dayAndTime" },
-            description: { en: "When the failure happened.", ar: "وقت حدوث الإخفاق." },
+            description: t("collections_work_integration_exceptions_0_occurred_at_description"),
           },
         },
         {
           name: "source",
           type: "select",
-          label: { en: "Source", ar: "المصدر" },
+          label: t("collections_work_integration_exceptions_0_source_label"),
           required: true,
           options: [
-            { value: "Outlook", label: { en: "Outlook", ar: "Outlook" } },
-            { value: "Gmail", label: { en: "Gmail", ar: "Gmail" } },
-            { value: "Website form", label: { en: "Website form", ar: "نموذج الموقع" } },
-            { value: "AI extraction", label: { en: "AI extraction", ar: "الاستخراج بالذكاء الاصطناعي" } },
-            { value: "E-invoicing", label: { en: "E-invoicing", ar: "الفاتورة الإلكترونية" } },
-            { value: "Automation rule", label: { en: "Automation rule", ar: "قاعدة أتمتة" } },
-            { value: "Import", label: { en: "Import", ar: "استيراد" } },
+            { value: "Outlook", label: t("collections_work_integration_exceptions_0_source_options_outlook_label") },
+            { value: "Gmail", label: t("collections_work_integration_exceptions_0_source_options_gmail_label") },
+            {
+              value: "Website form",
+              label: t("collections_work_integration_exceptions_0_source_options_website_form_label"),
+            },
+            {
+              value: "AI extraction",
+              label: t("collections_work_integration_exceptions_0_source_options_ai_extraction_label"),
+            },
+            {
+              value: "E-invoicing",
+              label: t("collections_work_integration_exceptions_0_source_options_e_invoicing_label"),
+            },
+            {
+              value: "Automation rule",
+              label: t("collections_work_integration_exceptions_0_source_options_automation_rule_label"),
+            },
+            { value: "Import", label: t("collections_work_integration_exceptions_0_source_options_import_label") },
           ],
           admin: {
-            description: { en: "Which integration raised it.", ar: "التكامل الذي أبلغ عنه." },
-            placeholder: words({ en: "Pick a source", ar: "اختر مصدرًا" }),
+            description: t("collections_work_integration_exceptions_0_source_description"),
+            placeholder: words(t("collections_work_integration_exceptions_0_source_placeholder")),
           },
         },
       ],
@@ -570,44 +561,41 @@ export const IntegrationExceptions: CollectionConfig = {
     {
       name: "summary",
       type: "text",
-      label: { en: "Summary", ar: "الملخص" },
+      label: t("collections_work_integration_exceptions_summary_label"),
       localized: true,
       required: true,
       admin: {
-        description: { en: "What went wrong, in one line.", ar: "ما الخطأ، في سطر واحد." },
-        placeholder: { en: "e.g. Supplier offer PDF could not be read", ar: "مثال: تعذّرت قراءة ملف PDF لعرض المورّد" },
+        description: t("collections_work_integration_exceptions_summary_description"),
+        placeholder: t("collections_work_integration_exceptions_summary_placeholder"),
       },
     },
     {
       name: "impact",
       type: "text",
-      label: { en: "Impact", ar: "الأثر" },
+      label: t("collections_work_integration_exceptions_impact_label"),
       localized: true,
       admin: {
-        description: { en: "What this blocks or delays.", ar: "ما يعيقه هذا أو يؤخره." },
-        placeholder: { en: "e.g. RFQ 0142 has no comparison yet", ar: "مثال: طلب العرض 0142 بلا مقارنة بعد" },
+        description: t("collections_work_integration_exceptions_impact_description"),
+        placeholder: t("collections_work_integration_exceptions_impact_placeholder"),
       },
     },
     {
       name: "idempotencyKey",
       type: "text",
-      label: { en: "Idempotency Key", ar: "مفتاح عدم التكرار" },
+      label: t("collections_work_integration_exceptions_idempotency_key_label"),
       admin: {
-        description: { en: "The message or document id behind it.", ar: "معرّف الرسالة أو المستند المرتبط." },
-        placeholder: { en: "e.g. msg-7f3a91", ar: "مثال: msg-7f3a91" },
+        description: t("collections_work_integration_exceptions_idempotency_key_description"),
+        placeholder: t("collections_work_integration_exceptions_idempotency_key_placeholder"),
       },
       custom: {
-        about: {
-          en: "A retry checks this id first, so nothing is created or sent twice.",
-          ar: "تتحقق إعادة المحاولة من هذا المعرّف أولًا، فلا يُنشأ أو يُرسل شيء مرتين.",
-        },
+        about: t("collections_work_integration_exceptions_idempotency_key_custom_about"),
       },
     },
     {
       name: "payload",
       type: "json",
-      label: { en: "Payload", ar: "البيانات" },
-      admin: { description: { en: "Technical detail kept for the retry.", ar: "تفاصيل تقنية محفوظة لإعادة المحاولة." } },
+      label: t("collections_work_integration_exceptions_payload_label"),
+      admin: { description: t("collections_work_integration_exceptions_payload_description") },
     },
     {
       type: "row",
@@ -615,33 +603,39 @@ export const IntegrationExceptions: CollectionConfig = {
         {
           name: "retries",
           type: "number",
-          label: { en: "Retries", ar: "المحاولات" },
+          label: t("collections_work_integration_exceptions_5_retries_label"),
           min: 0,
           defaultValue: 0,
           admin: {
-            description: { en: "How many times it was retried.", ar: "عدد مرات إعادة المحاولة." },
-            placeholder: { en: "e.g. 0", ar: "مثال: 0" },
+            description: t("collections_work_integration_exceptions_5_retries_description"),
+            placeholder: t("collections_work_integration_exceptions_5_retries_placeholder"),
           },
         },
         {
           name: "lastRetryAt",
           type: "date",
-          label: { en: "Last Retry At", ar: "آخر إعادة محاولة" },
-          admin: { description: { en: "When it was last retried.", ar: "آخر وقت لإعادة المحاولة." } },
+          label: t("collections_work_integration_exceptions_5_last_retry_at_label"),
+          admin: { description: t("collections_work_integration_exceptions_5_last_retry_at_description") },
         },
       ],
     },
     {
       name: "status",
       type: "select",
-      label: { en: "Status", ar: "الحالة" },
+      label: t("collections_work_integration_exceptions_status_label"),
       defaultValue: "Open",
       options: [
-        { value: "Open", label: { en: "Open", ar: "مفتوح" } },
-        { value: "Waiting for review", label: { en: "Waiting for review", ar: "بانتظار المراجعة" } },
-        { value: "Resolved", label: { en: "Resolved", ar: "تم الحل" } },
-        { value: "Auto-resolved", label: { en: "Auto-resolved", ar: "حُلّ تلقائيًا" } },
-        { value: "Ignored", label: { en: "Ignored", ar: "متجاهَل" } },
+        { value: "Open", label: t("collections_work_integration_exceptions_status_options_open_label") },
+        {
+          value: "Waiting for review",
+          label: t("collections_work_integration_exceptions_status_options_waiting_for_review_label"),
+        },
+        { value: "Resolved", label: t("collections_work_integration_exceptions_status_options_resolved_label") },
+        {
+          value: "Auto-resolved",
+          label: t("collections_work_integration_exceptions_status_options_auto_resolved_label"),
+        },
+        { value: "Ignored", label: t("collections_work_integration_exceptions_status_options_ignored_label") },
       ],
       custom: tones({
         Open: "error",
@@ -652,22 +646,19 @@ export const IntegrationExceptions: CollectionConfig = {
       }),
       admin: {
         position: "sidebar",
-        description: {
-          en: "Open until retried, reviewed or ignored.",
-          ar: "مفتوح حتى تُعاد المحاولة أو يُراجع أو يُتجاهل.",
-        },
-        placeholder: words({ en: "Pick a status", ar: "اختر حالة" }),
+        description: t("collections_work_integration_exceptions_status_description"),
+        placeholder: words(t("collections_work_integration_exceptions_status_placeholder")),
       },
     },
     {
       name: "resolvedBy",
       type: "relationship",
-      label: { en: "Resolved By", ar: "حلّه" },
+      label: t("collections_work_integration_exceptions_resolved_by_label"),
       relationTo: "users",
       admin: {
         position: "sidebar",
-        description: { en: "Who closed it.", ar: "من أغلقه." },
-        placeholder: words({ en: "Search users", ar: "ابحث في المستخدمين" }),
+        description: t("collections_work_integration_exceptions_resolved_by_description"),
+        placeholder: words(t("collections_work_integration_exceptions_resolved_by_placeholder")),
       },
     },
   ],
@@ -687,13 +678,13 @@ export const AI_TASKS = [
 export const AiCalls: CollectionConfig = {
   slug: "ai-calls",
   labels: {
-    singular: { en: "AI call", ar: "استدعاء ذكاء اصطناعي" },
-    plural: { en: "AI calls", ar: "استدعاءات الذكاء الاصطناعي" },
+    singular: t("collections_work_ai_calls_labels_singular"),
+    plural: t("collections_work_ai_calls_labels_plural"),
   },
   admin: {
     useAsTitle: "subject",
     defaultColumns: ["at", "task", "subject", "case", "confidence", "outcome"],
-    group: { en: "Work", ar: "العمل" },
+    group: t("collections_work_ai_calls_group"),
   },
   defaultSort: "-at",
   access: { read: loggedIn, create: loggedIn, update: management, delete: () => false },
@@ -704,17 +695,17 @@ export const AiCalls: CollectionConfig = {
         {
           name: "at",
           type: "date",
-          label: { en: "At", ar: "الوقت" },
+          label: t("collections_work_ai_calls_0_at_label"),
           required: true,
           admin: {
             date: { pickerAppearance: "dayAndTime" },
-            description: { en: "When the AI ran.", ar: "وقت تشغيل الذكاء الاصطناعي." },
+            description: t("collections_work_ai_calls_0_at_description"),
           },
         },
         {
           name: "task",
           type: "select",
-          label: { en: "Task", ar: "المهمة" },
+          label: t("collections_work_ai_calls_0_task_label"),
           required: true,
           options: choices(AI_TASKS, {
             "Read an email": "قراءة بريد",
@@ -727,8 +718,8 @@ export const AiCalls: CollectionConfig = {
             "Draft a reminder": "صياغة تذكير",
           }),
           admin: {
-            description: { en: "What the AI was asked to do.", ar: "ما طُلب من الذكاء الاصطناعي فعله." },
-            placeholder: words({ en: "Pick a task", ar: "اختر مهمة" }),
+            description: t("collections_work_ai_calls_0_task_description"),
+            placeholder: words(t("collections_work_ai_calls_0_task_placeholder")),
           },
         },
       ],
@@ -736,25 +727,22 @@ export const AiCalls: CollectionConfig = {
     {
       name: "subject",
       type: "text",
-      label: { en: "Subject", ar: "الموضوع" },
+      label: t("collections_work_ai_calls_subject_label"),
       localized: true,
       required: true,
       admin: {
-        description: { en: "What it read or answered, in one line.", ar: "ما قرأه أو أجاب عنه، في سطر واحد." },
-        placeholder: {
-          en: "e.g. RFQ email from Helios Bulk, 3 attachments",
-          ar: "مثال: بريد طلب عرض من Helios Bulk، 3 مرفقات",
-        },
+        description: t("collections_work_ai_calls_subject_description"),
+        placeholder: t("collections_work_ai_calls_subject_placeholder"),
       },
     },
     {
       name: "case",
       type: "relationship",
-      label: { en: "Case", ar: "الملف" },
+      label: t("collections_work_ai_calls_case_label"),
       relationTo: "cases",
       admin: {
-        description: { en: "The case it worked on, if any.", ar: "الملف الذي عمل عليه، إن وُجد." },
-        placeholder: words({ en: "Search cases", ar: "ابحث في الملفات" }),
+        description: t("collections_work_ai_calls_case_description"),
+        placeholder: words(t("collections_work_ai_calls_case_placeholder")),
       },
     },
     {
@@ -763,37 +751,34 @@ export const AiCalls: CollectionConfig = {
         {
           name: "confidence",
           type: "number",
-          label: { en: "Confidence", ar: "الثقة" },
+          label: t("collections_work_ai_calls_3_confidence_label"),
           min: 0,
           max: 1,
           admin: {
             step: 0.01,
-            description: {
-              en: "How sure the AI was, from 0 to 1. Under 0.85 waits for a person.",
-              ar: "مدى ثقة الذكاء الاصطناعي، من 0 إلى 1. ما دون 0.85 ينتظر شخصًا.",
-            },
-            placeholder: { en: "e.g. 0.92", ar: "مثال: 0.92" },
+            description: t("collections_work_ai_calls_3_confidence_description"),
+            placeholder: t("collections_work_ai_calls_3_confidence_placeholder"),
           },
         },
         {
           name: "values",
           type: "number",
-          label: { en: "Values", ar: "القيم" },
+          label: t("collections_work_ai_calls_3_values_label"),
           min: 0,
           admin: {
-            description: { en: "How many values it read or wrote.", ar: "عدد القيم التي قرأها أو كتبها." },
-            placeholder: { en: "e.g. 14", ar: "مثال: 14" },
+            description: t("collections_work_ai_calls_3_values_description"),
+            placeholder: t("collections_work_ai_calls_3_values_placeholder"),
           },
         },
         {
           name: "seconds",
           type: "number",
-          label: { en: "Seconds", ar: "الثواني" },
+          label: t("collections_work_ai_calls_3_seconds_label"),
           min: 0,
           admin: {
             step: 0.1,
-            description: { en: "How long the call took.", ar: "المدة التي استغرقها الاستدعاء." },
-            placeholder: { en: "e.g. 3.2", ar: "مثال: 3.2" },
+            description: t("collections_work_ai_calls_3_seconds_description"),
+            placeholder: t("collections_work_ai_calls_3_seconds_placeholder"),
           },
         },
       ],
@@ -801,24 +786,33 @@ export const AiCalls: CollectionConfig = {
     {
       name: "model",
       type: "text",
-      label: { en: "Model", ar: "الموديل" },
+      label: t("collections_work_ai_calls_model_label"),
       admin: {
-        description: { en: "The model and version that answered.", ar: "النموذج والإصدار الذي أجاب." },
-        placeholder: { en: "e.g. Demo stub (no live AI)", ar: "مثال: نموذج تجريبي (بلا ذكاء اصطناعي فعلي)" },
+        description: t("collections_work_ai_calls_model_description"),
+        placeholder: t("collections_work_ai_calls_model_placeholder"),
       },
     },
     {
       name: "outcome",
       type: "select",
-      label: { en: "Outcome", ar: "النتيجة" },
+      label: t("collections_work_ai_calls_outcome_label"),
       required: true,
       defaultValue: "Applied automatically",
       options: [
-        { value: "Applied automatically", label: { en: "Applied automatically", ar: "طُبّق تلقائيًا" } },
-        { value: "Confirmed by a person", label: { en: "Confirmed by a person", ar: "أكّده شخص" } },
-        { value: "Corrected by a person", label: { en: "Corrected by a person", ar: "صحّحه شخص" } },
-        { value: "Rejected", label: { en: "Rejected", ar: "مرفوض" } },
-        { value: "Waiting for review", label: { en: "Waiting for review", ar: "بانتظار المراجعة" } },
+        {
+          value: "Applied automatically",
+          label: t("collections_work_ai_calls_outcome_options_applied_automatically_label"),
+        },
+        {
+          value: "Confirmed by a person",
+          label: t("collections_work_ai_calls_outcome_options_confirmed_by_a_person_label"),
+        },
+        {
+          value: "Corrected by a person",
+          label: t("collections_work_ai_calls_outcome_options_corrected_by_a_person_label"),
+        },
+        { value: "Rejected", label: t("collections_work_ai_calls_outcome_options_rejected_label") },
+        { value: "Waiting for review", label: t("collections_work_ai_calls_outcome_options_waiting_for_review_label") },
       ],
       custom: tones({
         "Applied automatically": "success",
@@ -829,19 +823,19 @@ export const AiCalls: CollectionConfig = {
       }),
       admin: {
         position: "sidebar",
-        description: { en: "What happened to the result.", ar: "ما حدث للنتيجة." },
-        placeholder: words({ en: "Pick an outcome", ar: "اختر نتيجة" }),
+        description: t("collections_work_ai_calls_outcome_description"),
+        placeholder: words(t("collections_work_ai_calls_outcome_placeholder")),
       },
     },
     {
       name: "reviewedBy",
       type: "relationship",
-      label: { en: "Reviewed By", ar: "راجعه" },
+      label: t("collections_work_ai_calls_reviewed_by_label"),
       relationTo: "users",
       admin: {
         position: "sidebar",
-        description: { en: "Who confirmed, corrected or rejected it.", ar: "من أكّدها أو صحّحها أو رفضها." },
-        placeholder: words({ en: "Search users", ar: "ابحث في المستخدمين" }),
+        description: t("collections_work_ai_calls_reviewed_by_description"),
+        placeholder: words(t("collections_work_ai_calls_reviewed_by_placeholder")),
       },
     },
   ],

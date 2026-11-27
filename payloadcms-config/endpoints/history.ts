@@ -1,4 +1,4 @@
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 import { type Lang, intlLocale } from "./insights-shared.ts";
 

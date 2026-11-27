@@ -1,6 +1,6 @@
 import { view, type Figure, type KindData } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
-import { m } from "../../payloadcms-config/i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 import { usageView } from "../../validators/service.ts";
 import { money as amount, numberFormat } from "../intl.ts";

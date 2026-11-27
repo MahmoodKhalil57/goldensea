@@ -1,6 +1,6 @@
 import type { CollectionConfig, GlobalConfig } from "payload";
 import { collectionPage, documentPage, globalPage, widgets, type PageView } from "saastemlycrm-design-system/contracts";
-import { m } from "./i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { LIST_PAGES } from "./pages/records.ts";
 import { WAITING_RFQ_STATUSES } from "./collections/shared.ts";
 

@@ -1,0 +1,22 @@
+{
+  "endpoints_profit_costing_gs_rfq_0131_charges_0_label": "نقل بري القاهرة ← السويس",
+  "endpoints_profit_costing_gs_rfq_0131_charges_0_source": "فاتورة HZ-118",
+  "endpoints_profit_costing_gs_rfq_0131_charges_1_label": "تسليم بلنش إلى السفينة، مخطاف السويس",
+  "endpoints_profit_costing_gs_rfq_0131_charges_1_source": "فاتورة البلنش SCL-2241",
+  "endpoints_profit_costing_gs_rfq_0131_charges_1_note": "تغيّر موعد الوصول المتوقع في وقت قصير، فأُعيد حجز البلنش مع رسوم انتظار، إضافة إلى ساعات عمل إضافية لفريق الصعود",
+  "endpoints_profit_costing_gs_rfq_0131_charges_2_label": "أتعاب الوكيل الملاحي وتصريح البوابة",
+  "endpoints_profit_costing_gs_rfq_0131_charges_2_source": "فاتورة الوكيل CLA-7731",
+  "endpoints_profit_costing_gs_rfq_0131_charges_3_label": "رسوم التحويل البنكي",
+  "endpoints_profit_costing_gs_rfq_0131_charges_3_source": "كشف الحساب البنكي 12 نوفمبر",
+  "endpoints_profit_costing_gs_rfq_0131_claims_title": "خوذتا سلامة تشققتا أثناء النقل بالبلنش",
+  "endpoints_profit_costing_gs_rfq_0131_claims_note": "استُبدلتا على متن السفينة من مخزون الإسكندرية، وقبلت Delta Marine Stores مطالبة التغليف.",
+  "endpoints_profit_costing_gs_rfq_0133_goods_label": "مستلزمات دعم المنصة من مخزوننا (5 بنود)",
+  "endpoints_profit_costing_gs_rfq_0133_goods_bill": "صرف مخزني SI-0133 بمتوسط التكلفة",
+  "endpoints_profit_costing_gs_rfq_0133_charges_0_label": "نقل بقارب الإمداد، الدفعة 1",
+  "endpoints_profit_costing_gs_rfq_0133_charges_0_source": "فاتورة القارب AQ-5521",
+  "endpoints_profit_costing_gs_rfq_0133_charges_1_label": "نقل بقارب الإمداد، الدفعة 2",
+  "endpoints_profit_costing_gs_rfq_0133_charges_1_source": "تقدير، والدفعة مخططة في 21 نوفمبر",
+  "endpoints_profit_costing_gs_rfq_0133_charges_1_note": "تأخر موعد الوصول المتوقع يومًا: قد تُحتسب رسوم انتظار",
+  "endpoints_profit_costing_gs_rfq_0133_charges_2_label": "رسوم التحويل البنكي",
+  "endpoints_profit_costing_gs_rfq_0133_charges_2_source": "تقدير"
+}

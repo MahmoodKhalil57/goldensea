@@ -9,7 +9,7 @@ import type {
   HomeUnit,
   HomeWidget,
 } from "../../payloadcms-config/endpoints/home.ts";
-import { m } from "../../payloadcms-config/i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 import { home, homeChart as homeChartData, unread } from "../../validators/home.ts";
 
 export const HOME_FORMAT: Record<HomeUnit, NumberFormat> = {

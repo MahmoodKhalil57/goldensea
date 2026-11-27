@@ -1,14 +1,18 @@
+import { t } from "../i18n/index.ts";
 import type { CollectionConfig } from "payload";
 import { ROLE_OPTIONS, words } from "./shared.ts";
 
 export const Users: CollectionConfig = {
   slug: "users",
-  labels: { singular: { en: "User", ar: "مستخدم" }, plural: { en: "Users", ar: "المستخدمون" } },
+  labels: {
+    singular: t("collections_users_users_labels_singular"),
+    plural: t("collections_users_users_labels_plural"),
+  },
   auth: true,
   admin: {
     useAsTitle: "name",
     defaultColumns: ["name", "email", "role", "office"],
-    group: { en: "Team", ar: "الفريق" },
+    group: t("collections_users_users_group"),
   },
   access: {
     read: ({ req }) => Boolean(req.user),
@@ -20,41 +24,38 @@ export const Users: CollectionConfig = {
     {
       name: "name",
       type: "text",
-      label: { en: "Name", ar: "الاسم" },
+      label: t("collections_users_users_name_label"),
       required: true,
       admin: {
-        description: { en: "How this person appears across the dashboard.", ar: "كيف يظهر هذا الشخص في لوحة التحكم." },
-        placeholder: { en: "e.g. Karim Youssef", ar: "مثال: كريم يوسف" },
+        description: t("collections_users_users_name_description"),
+        placeholder: t("collections_users_users_name_placeholder"),
       },
     },
     {
       name: "initials",
       type: "text",
-      label: { en: "Initials", ar: "الأحرف الأولى" },
+      label: t("collections_users_users_initials_label"),
       maxLength: 3,
       admin: {
         position: "sidebar",
-        description: { en: "Two or three letters shown on avatars.", ar: "حرفان أو ثلاثة تظهر على الصورة الرمزية." },
-        placeholder: { en: "e.g. KY", ar: "مثال: KY" },
+        description: t("collections_users_users_initials_description"),
+        placeholder: t("collections_users_users_initials_placeholder"),
       },
     },
     {
       name: "role",
       type: "select",
-      label: { en: "Role", ar: "الدور" },
+      label: t("collections_users_users_role_label"),
       required: true,
       defaultValue: "sales",
       options: ROLE_OPTIONS,
       access: { update: ({ req }) => req.user?.role === "management" },
       admin: {
-        description: { en: "Decides what this person can see and do.", ar: "يحدد ما يمكن لهذا الشخص رؤيته وفعله." },
-        placeholder: words({ en: "Pick a role", ar: "اختر دورًا" }),
+        description: t("collections_users_users_role_description"),
+        placeholder: words(t("collections_users_users_role_placeholder")),
       },
       custom: {
-        about: {
-          en: "Only management can change a role. Sales never sees costs, margins or case values.",
-          ar: "الإدارة وحدها تغيّر الدور. المبيعات لا ترى التكاليف أو الهوامش أو قيم الملفات أبدًا.",
-        },
+        about: t("collections_users_users_role_custom_about"),
       },
     },
     {
@@ -63,31 +64,25 @@ export const Users: CollectionConfig = {
         {
           name: "phone",
           type: "text",
-          label: { en: "Phone", ar: "الهاتف" },
+          label: t("collections_users_users_3_phone_label"),
           admin: {
-            description: {
-              en: "Used for WhatsApp / SMS alerts (after-hours RFQs).",
-              ar: "يُستخدم لتنبيهات واتساب / الرسائل النصية (طلبات العروض بعد الدوام).",
-            },
-            placeholder: { en: "e.g. +20 100 123 4567", ar: "مثال: +20 100 123 4567" },
+            description: t("collections_users_users_3_phone_description"),
+            placeholder: t("collections_users_users_3_phone_placeholder"),
           },
         },
         {
           name: "office",
           type: "select",
-          label: { en: "Office", ar: "المكتب" },
+          label: t("collections_users_users_3_office_label"),
           options: [
-            { value: "Cairo", label: { en: "Cairo", ar: "القاهرة" } },
-            { value: "Alexandria", label: { en: "Alexandria", ar: "الإسكندرية" } },
-            { value: "Greece", label: { en: "Greece", ar: "اليونان" } },
-            { value: "US", label: { en: "US", ar: "الولايات المتحدة" } },
+            { value: "Cairo", label: t("collections_users_users_3_office_options_cairo_label") },
+            { value: "Alexandria", label: t("collections_users_users_3_office_options_alexandria_label") },
+            { value: "Greece", label: t("collections_users_users_3_office_options_greece_label") },
+            { value: "US", label: t("collections_users_users_3_office_options_us_label") },
           ],
           admin: {
-            description: {
-              en: "The office or warehouse this person works from.",
-              ar: "المكتب أو المستودع الذي يعمل منه هذا الشخص.",
-            },
-            placeholder: words({ en: "e.g. Alexandria", ar: "مثال: الإسكندرية" }),
+            description: t("collections_users_users_3_office_description"),
+            placeholder: words(t("collections_users_users_3_office_placeholder")),
           },
         },
       ],
@@ -95,46 +90,40 @@ export const Users: CollectionConfig = {
     {
       name: "language",
       type: "select",
-      label: { en: "Language", ar: "اللغة" },
+      label: t("collections_users_users_language_label"),
       defaultValue: "en",
       options: [
-        { label: { en: "English", ar: "الإنجليزية" }, value: "en" },
-        { label: { en: "العربية (Arabic)", ar: "العربية" }, value: "ar" },
+        { label: t("collections_users_users_language_options_en_label"), value: "en" },
+        { label: t("collections_users_users_language_options_ar_label"), value: "ar" },
       ],
       admin: {
         position: "sidebar",
-        description: { en: "Dashboard language for this person.", ar: "لغة لوحة التحكم لهذا الشخص." },
-        placeholder: words({ en: "English", ar: "الإنجليزية" }),
+        description: t("collections_users_users_language_description"),
+        placeholder: words(t("collections_users_users_language_placeholder")),
       },
     },
     {
       name: "notifications",
       type: "group",
-      label: { en: "Notifications", ar: "الإشعارات" },
-      admin: { description: { en: "Which alerts this person receives.", ar: "التنبيهات التي يتلقاها هذا الشخص." } },
+      label: t("collections_users_users_notifications_label"),
+      admin: { description: t("collections_users_users_notifications_description") },
       fields: [
         {
           name: "dailyBriefing",
           type: "checkbox",
-          label: { en: "Daily briefing at 07:00", ar: "الملخص اليومي الساعة 07:00" },
+          label: t("collections_users_users_notifications_daily_briefing_label"),
           defaultValue: true,
           admin: {
-            description: {
-              en: "Tick to get the morning summary of open cases.",
-              ar: "حدّد لتلقي ملخص الصباح للملفات المفتوحة.",
-            },
+            description: t("collections_users_users_notifications_daily_briefing_description"),
           },
         },
         {
           name: "afterHoursAlerts",
           type: "checkbox",
-          label: { en: "After-hours RFQ alerts when on call", ar: "تنبيهات طلبات العروض بعد الدوام أثناء المناوبة" },
+          label: t("collections_users_users_notifications_after_hours_alerts_label"),
           defaultValue: false,
           admin: {
-            description: {
-              en: "Tick to be alerted about RFQs that arrive outside office hours.",
-              ar: "حدّد لتلقي تنبيه بطلبات العروض الواردة خارج ساعات العمل.",
-            },
+            description: t("collections_users_users_notifications_after_hours_alerts_description"),
           },
         },
       ],
@@ -142,13 +131,10 @@ export const Users: CollectionConfig = {
     {
       name: "briefingSummarisedAt",
       type: "date",
-      label: { en: "Briefing summarised again at", ar: "أُعيد تلخيص الملخص في" },
+      label: t("collections_users_users_briefing_summarised_at_label"),
       admin: {
         hidden: true,
-        description: {
-          en: "When this person last asked for the morning briefing to be summarised again.",
-          ar: "آخر مرة طلب فيها هذا الشخص إعادة تلخيص ملخص الصباح.",
-        },
+        description: t("collections_users_users_briefing_summarised_at_description"),
       },
     },
   ],

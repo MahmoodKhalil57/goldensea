@@ -2,7 +2,7 @@ import { details, gauges, message, settings, widgets } from "saastemlycrm-design
 import * as fmt from "../../transformers/views/integrations.ts";
 import * as link from "../links.ts";
 import { integrations, integrationsGlobal } from "../queries/integrations.ts";
-import { m } from "../i18n/paraglide/messages.js";
+import { m } from "#i18n/messages.js";
 
 export const integrationsPage = widgets({
   params: { lang: "en" },

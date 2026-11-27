@@ -1,3 +1,4 @@
+import { t } from "../i18n/index.ts";
 import { field } from "saastemlycrm-design-system/payload";
 import * as fields from "../../validators/fields.ts";
 import type { CollectionConfig, PayloadRequest } from "payload";
@@ -64,13 +65,13 @@ const CATEGORY_OPTIONS = [
 const contactsField = {
   name: "contacts",
   type: "array" as const,
-  label: { en: "Contacts", ar: "جهات الاتصال" },
-  labels: { singular: { en: "Contact", ar: "جهة اتصال" }, plural: { en: "Contacts", ar: "جهات الاتصال" } },
+  label: t("collections_directory_contacts_field_label"),
+  labels: {
+    singular: t("collections_directory_contacts_field_labels_singular"),
+    plural: t("collections_directory_contacts_field_labels_plural"),
+  },
   admin: {
-    description: {
-      en: "People at the company we write to, with the channel they answer on.",
-      ar: "الأشخاص الذين نراسلهم في الشركة، مع القناة التي يردّون عليها.",
-    },
+    description: t("collections_directory_contacts_field_description"),
   },
   fields: [
     {
@@ -79,23 +80,20 @@ const contactsField = {
         {
           name: "name",
           type: "text" as const,
-          label: { en: "Name", ar: "الاسم" },
+          label: t("collections_directory_contacts_field_0_name_label"),
           required: true,
           admin: {
-            description: { en: "Full name of the person.", ar: "الاسم الكامل للشخص." },
-            placeholder: { en: "e.g. Anders Nordvik", ar: "مثال: Anders Nordvik" },
+            description: t("collections_directory_contacts_field_0_name_description"),
+            placeholder: t("collections_directory_contacts_field_0_name_placeholder"),
           },
         },
         {
           name: "role",
           type: "text" as const,
-          label: { en: "Role", ar: "الدور" },
+          label: t("collections_directory_contacts_field_0_role_label"),
           admin: {
-            description: {
-              en: "Their job title, so we know who decides what.",
-              ar: "المسمى الوظيفي، لنعرف من يقرر ماذا.",
-            },
-            placeholder: { en: "e.g. Purchasing manager", ar: "مثال: مدير المشتريات" },
+            description: t("collections_directory_contacts_field_0_role_description"),
+            placeholder: t("collections_directory_contacts_field_0_role_placeholder"),
           },
         },
       ],
@@ -106,43 +104,43 @@ const contactsField = {
         {
           name: "email",
           type: "email" as const,
-          label: { en: "Email", ar: "البريد الإلكتروني" },
+          label: t("collections_directory_contacts_field_1_email_label"),
           admin: {
-            description: {
-              en: "Where RFQs and quotations are sent.",
-              ar: "العنوان الذي تُرسل إليه طلبات العروض وعروض الأسعار.",
-            },
-            placeholder: { en: "e.g. purchasing@nordvik.example", ar: "مثال: purchasing@nordvik.example" },
+            description: t("collections_directory_contacts_field_1_email_description"),
+            placeholder: t("collections_directory_contacts_field_1_email_placeholder"),
           },
         },
         {
           name: "phone",
           type: "text" as const,
-          label: { en: "Phone", ar: "الهاتف" },
+          label: t("collections_directory_contacts_field_1_phone_label"),
           admin: {
-            description: {
-              en: "Direct line or mobile, with country code.",
-              ar: "الخط المباشر أو الجوال، مع رمز الدولة.",
-            },
-            placeholder: { en: "e.g. +47 22 33 44 55", ar: "مثال: +47 22 33 44 55" },
+            description: t("collections_directory_contacts_field_1_phone_description"),
+            placeholder: t("collections_directory_contacts_field_1_phone_placeholder"),
           },
         },
         {
           name: "preferredChannel",
           type: "select" as const,
-          label: { en: "Preferred Channel", ar: "القناة المفضلة" },
+          label: t("collections_directory_contacts_field_1_preferred_channel_label"),
           options: [
-            { value: "Email", label: { en: "Email", ar: "البريد الإلكتروني" } },
-            { value: "Phone", label: { en: "Phone", ar: "الهاتف" } },
-            { value: "WhatsApp", label: { en: "WhatsApp", ar: "WhatsApp" } },
+            {
+              value: "Email",
+              label: t("collections_directory_contacts_field_1_preferred_channel_options_email_label"),
+            },
+            {
+              value: "Phone",
+              label: t("collections_directory_contacts_field_1_preferred_channel_options_phone_label"),
+            },
+            {
+              value: "WhatsApp",
+              label: t("collections_directory_contacts_field_1_preferred_channel_options_whats_app_label"),
+            },
           ],
           defaultValue: "Email",
           admin: {
-            description: {
-              en: "How this person prefers to be reached first.",
-              ar: "الطريقة المفضلة للتواصل مع هذا الشخص أولًا.",
-            },
-            placeholder: words({ en: "Pick a channel", ar: "اختر قناة" }),
+            description: t("collections_directory_contacts_field_1_preferred_channel_description"),
+            placeholder: words(t("collections_directory_contacts_field_1_preferred_channel_placeholder")),
           },
         },
       ],
@@ -151,27 +149,21 @@ const contactsField = {
 };
 
 const CONTACT_NOTE: Record<string, { en: string; ar: string }> = {
-  allowed: {
-    en: "Follow-ups allowed, drafted for a person to send.",
-    ar: "المتابعات مسموحة، وتُصاغ ليرسلها شخص.",
-  },
-  "one-follow-up": {
-    en: "One customer follow-up per quotation; after that, internal reminders only.",
-    ar: "متابعة واحدة للعميل لكل عرض سعر؛ بعدها تذكيرات داخلية فقط.",
-  },
-  "do-not-chase": {
-    en: "Follow-ups for this customer are internal reminders only — the system refuses customer-facing chasers.",
-    ar: "متابعات هذا العميل تذكيرات داخلية فقط — ويرفض النظام أي متابعة موجّهة إلى العميل.",
-  },
+  allowed: t("collections_directory_contact_note_allowed"),
+  "one-follow-up": t("collections_directory_contact_note_one_follow_up"),
+  "do-not-chase": t("collections_directory_contact_note_do_not_chase"),
 };
 
 export const Customers: CollectionConfig = {
   slug: "customers",
-  labels: { singular: { en: "Customer", ar: "عميل" }, plural: { en: "Customers", ar: "العملاء" } },
+  labels: {
+    singular: t("collections_directory_customers_labels_singular"),
+    plural: t("collections_directory_customers_labels_plural"),
+  },
   admin: {
     useAsTitle: "name",
     defaultColumns: ["name", "type", "country", "contactRule", "doNotChase"],
-    group: { en: "Directory", ar: "الدليل" },
+    group: t("collections_directory_customers_group"),
   },
   access: deskAccess,
   hooks: {
@@ -188,17 +180,17 @@ export const Customers: CollectionConfig = {
       type: "tabs",
       tabs: [
         {
-          label: { en: "Account", ar: "الحساب" },
+          label: t("collections_directory_customers_0_0_label"),
           fields: [
             {
               name: "name",
               type: "text",
-              label: { en: "Name", ar: "الاسم" },
+              label: t("collections_directory_customers_0_0_name_label"),
               required: true,
               unique: true,
               admin: {
-                description: { en: "The company's registered trading name.", ar: "الاسم التجاري المسجّل للشركة." },
-                placeholder: { en: "e.g. Nordvik Ship Management", ar: "مثال: Nordvik Ship Management" },
+                description: t("collections_directory_customers_0_0_name_description"),
+                placeholder: t("collections_directory_customers_0_0_name_placeholder"),
               },
             },
             {
@@ -207,46 +199,73 @@ export const Customers: CollectionConfig = {
                 {
                   name: "type",
                   type: "select",
-                  label: { en: "Type", ar: "النوع" },
+                  label: t("collections_directory_customers_0_0_1_type_label"),
                   options: [
-                    { value: "Ship manager", label: { en: "Ship manager", ar: "مدير سفن" } },
-                    { value: "Shipowner", label: { en: "Shipowner", ar: "مالك سفن" } },
-                    { value: "Offshore / oil & gas", label: { en: "Offshore / oil & gas", ar: "أوفشور / نفط وغاز" } },
-                    { value: "Industrial", label: { en: "Industrial", ar: "صناعي" } },
-                    { value: "Shipyard / repair", label: { en: "Shipyard / repair", ar: "حوض بناء / إصلاح" } },
+                    {
+                      value: "Ship manager",
+                      label: t("collections_directory_customers_0_0_1_type_options_ship_manager_label"),
+                    },
+                    {
+                      value: "Shipowner",
+                      label: t("collections_directory_customers_0_0_1_type_options_shipowner_label"),
+                    },
+                    {
+                      value: "Offshore / oil & gas",
+                      label: t("collections_directory_customers_0_0_1_type_options_offshore_oil_gas_label"),
+                    },
+                    {
+                      value: "Industrial",
+                      label: t("collections_directory_customers_0_0_1_type_options_industrial_label"),
+                    },
+                    {
+                      value: "Shipyard / repair",
+                      label: t("collections_directory_customers_0_0_1_type_options_shipyard_repair_label"),
+                    },
                   ],
                   admin: {
-                    description: { en: "What kind of business they run.", ar: "نوع النشاط الذي تمارسه." },
-                    placeholder: words({ en: "Pick a type", ar: "اختر نوعًا" }),
+                    description: t("collections_directory_customers_0_0_1_type_description"),
+                    placeholder: words(t("collections_directory_customers_0_0_1_type_placeholder")),
                   },
                 },
                 {
                   name: "segment",
                   type: "select",
-                  label: { en: "Segment", ar: "الشريحة" },
+                  label: t("collections_directory_customers_0_0_1_segment_label"),
                   options: [
-                    { value: "Marine", label: { en: "Marine", ar: "بحري" } },
-                    { value: "Offshore", label: { en: "Offshore", ar: "أوفشور" } },
-                    { value: "Onshore", label: { en: "Onshore", ar: "بري" } },
-                    { value: "Oil & gas", label: { en: "Oil & gas", ar: "النفط والغاز" } },
-                    { value: "Shipbuilding & repair", label: { en: "Shipbuilding & repair", ar: "بناء وإصلاح السفن" } },
-                    { value: "Industrial", label: { en: "Industrial", ar: "صناعي" } },
+                    { value: "Marine", label: t("collections_directory_customers_0_0_1_segment_options_marine_label") },
+                    {
+                      value: "Offshore",
+                      label: t("collections_directory_customers_0_0_1_segment_options_offshore_label"),
+                    },
+                    {
+                      value: "Onshore",
+                      label: t("collections_directory_customers_0_0_1_segment_options_onshore_label"),
+                    },
+                    {
+                      value: "Oil & gas",
+                      label: t("collections_directory_customers_0_0_1_segment_options_oil_gas_label"),
+                    },
+                    {
+                      value: "Shipbuilding & repair",
+                      label: t("collections_directory_customers_0_0_1_segment_options_shipbuilding_repair_label"),
+                    },
+                    {
+                      value: "Industrial",
+                      label: t("collections_directory_customers_0_0_1_segment_options_industrial_label"),
+                    },
                   ],
                   admin: {
-                    description: {
-                      en: "The market they belong to, used for sales reporting.",
-                      ar: "السوق الذي تنتمي إليه، لتقارير المبيعات.",
-                    },
-                    placeholder: words({ en: "Pick a segment", ar: "اختر قطاعًا" }),
+                    description: t("collections_directory_customers_0_0_1_segment_description"),
+                    placeholder: words(t("collections_directory_customers_0_0_1_segment_placeholder")),
                   },
                 },
                 {
                   name: "country",
                   type: "text",
-                  label: { en: "Country", ar: "الدولة" },
+                  label: t("collections_directory_customers_0_0_1_country_label"),
                   admin: {
-                    description: { en: "Where the company is based.", ar: "مقر الشركة." },
-                    placeholder: { en: "e.g. Norway", ar: "مثال: النرويج" },
+                    description: t("collections_directory_customers_0_0_1_country_description"),
+                    placeholder: t("collections_directory_customers_0_0_1_country_placeholder"),
                   },
                 },
               ],
@@ -254,43 +273,37 @@ export const Customers: CollectionConfig = {
             {
               name: "contactEmail",
               type: "email",
-              label: { en: "Contact Email", ar: "بريد التواصل" },
+              label: t("collections_directory_customers_0_0_contact_email_label"),
               admin: {
-                description: {
-                  en: "The shared mailbox for quotations and invoices.",
-                  ar: "البريد المشترك لعروض الأسعار والفواتير.",
-                },
-                placeholder: { en: "e.g. purchasing@nordvik.example", ar: "مثال: purchasing@nordvik.example" },
+                description: t("collections_directory_customers_0_0_contact_email_description"),
+                placeholder: t("collections_directory_customers_0_0_contact_email_placeholder"),
               },
             },
             {
               name: "leadSource",
               type: "text",
-              label: { en: "Lead Source", ar: "مصدر العميل المحتمل" },
+              label: t("collections_directory_customers_0_0_lead_source_label"),
               admin: {
-                description: { en: "How we first met them.", ar: "كيف تعرّفنا عليهم أول مرة." },
-                placeholder: { en: "e.g. Port agent introduction", ar: "مثال: تعريف من وكيل الميناء" },
+                description: t("collections_directory_customers_0_0_lead_source_description"),
+                placeholder: t("collections_directory_customers_0_0_lead_source_placeholder"),
               },
             },
             {
               name: "portPreferences",
               type: "select",
-              label: { en: "Port Preferences", ar: "الموانئ المفضلة" },
+              label: t("collections_directory_customers_0_0_port_preferences_label"),
               hasMany: true,
               options: PORT_OPTIONS,
               admin: {
-                description: {
-                  en: "Ports where their vessels usually call for stores.",
-                  ar: "الموانئ التي ترسو فيها سفنهم عادةً للتزوّد.",
-                },
-                placeholder: words({ en: "e.g. Port Said", ar: "مثال: بورسعيد" }),
+                description: t("collections_directory_customers_0_0_port_preferences_description"),
+                placeholder: words(t("collections_directory_customers_0_0_port_preferences_placeholder")),
               },
             },
             contactsField,
           ],
         },
         {
-          label: { en: "Commercial", ar: "التجاري" },
+          label: t("collections_directory_customers_0_1_label"),
           fields: [
             {
               type: "row",
@@ -298,25 +311,19 @@ export const Customers: CollectionConfig = {
                 {
                   name: "billingEntity",
                   type: "text",
-                  label: { en: "Billing Entity", ar: "جهة الفوترة" },
+                  label: t("collections_directory_customers_0_1_0_billing_entity_label"),
                   admin: {
-                    description: {
-                      en: "The legal entity invoices are issued to.",
-                      ar: "الكيان القانوني الذي تصدر له الفواتير.",
-                    },
-                    placeholder: { en: "e.g. Nordvik Ship Management AS", ar: "مثال: Nordvik Ship Management AS" },
+                    description: t("collections_directory_customers_0_1_0_billing_entity_description"),
+                    placeholder: t("collections_directory_customers_0_1_0_billing_entity_placeholder"),
                   },
                 },
                 {
                   name: "taxId",
                   type: "text",
-                  label: { en: "Tax / VAT ID", ar: "الرقم الضريبي / ضريبة القيمة المضافة" },
+                  label: t("collections_directory_customers_0_1_0_tax_id_label"),
                   admin: {
-                    description: {
-                      en: "Their tax number, printed on every invoice.",
-                      ar: "رقمهم الضريبي، يُطبع على كل فاتورة.",
-                    },
-                    placeholder: { en: "e.g. NO 912 345 678 MVA", ar: "مثال: NO 912 345 678 MVA" },
+                    description: t("collections_directory_customers_0_1_0_tax_id_description"),
+                    placeholder: t("collections_directory_customers_0_1_0_tax_id_placeholder"),
                   },
                 },
               ],
@@ -327,41 +334,32 @@ export const Customers: CollectionConfig = {
                 {
                   name: "paymentTermsDays",
                   type: "number",
-                  label: { en: "Payment terms (days)", ar: "شروط الدفع (أيام)" },
+                  label: t("collections_directory_customers_0_1_1_payment_terms_days_label"),
                   min: 0,
                   admin: {
-                    description: {
-                      en: "Days after invoice date they agreed to pay.",
-                      ar: "الأيام بعد تاريخ الفاتورة التي اتفقوا على الدفع خلالها.",
-                    },
-                    placeholder: { en: "e.g. 30", ar: "مثال: 30" },
+                    description: t("collections_directory_customers_0_1_1_payment_terms_days_description"),
+                    placeholder: t("collections_directory_customers_0_1_1_payment_terms_days_placeholder"),
                   },
                 },
                 {
                   name: "currency",
                   type: "select",
-                  label: { en: "Currency", ar: "العملة" },
+                  label: t("collections_directory_customers_0_1_1_currency_label"),
                   options: CURRENCIES,
                   defaultValue: "USD",
                   admin: {
-                    description: {
-                      en: "The currency we quote and invoice them in.",
-                      ar: "العملة التي نسعّر ونفوتر بها.",
-                    },
-                    placeholder: words({ en: "USD", ar: "USD" }),
+                    description: t("collections_directory_customers_0_1_1_currency_description"),
+                    placeholder: words(t("collections_directory_customers_0_1_1_currency_placeholder")),
                   },
                 },
                 {
                   name: "creditLimit",
                   type: "number",
-                  label: { en: "Credit limit (USD)", ar: "حد الائتمان (USD)" },
+                  label: t("collections_directory_customers_0_1_1_credit_limit_label"),
                   min: 0,
                   admin: {
-                    description: {
-                      en: "The most we allow them to owe at once.",
-                      ar: "أقصى مبلغ نسمح بأن يكون مستحقًا عليهم في وقت واحد.",
-                    },
-                    placeholder: { en: "e.g. 50,000", ar: "مثال: 50,000" },
+                    description: t("collections_directory_customers_0_1_1_credit_limit_description"),
+                    placeholder: t("collections_directory_customers_0_1_1_credit_limit_placeholder"),
                   },
                 },
               ],
@@ -369,15 +367,9 @@ export const Customers: CollectionConfig = {
             {
               name: "registration",
               type: "group",
-              label: {
-                en: "Vendor registration (Golden Sea as their approved supplier)",
-                ar: "تسجيل المورّد (Golden Sea مورّدًا معتمدًا لديهم)",
-              },
+              label: t("collections_directory_customers_0_1_registration_label"),
               admin: {
-                description: {
-                  en: "Where we stand as an approved supplier on their vendor list.",
-                  ar: "موقفنا كمورّد معتمد في قائمة مورّديهم.",
-                },
+                description: t("collections_directory_customers_0_1_registration_description"),
               },
               fields: [
                 {
@@ -386,32 +378,51 @@ export const Customers: CollectionConfig = {
                     {
                       name: "status",
                       type: "select",
-                      label: { en: "Status", ar: "الحالة" },
+                      label: t("collections_directory_customers_0_1_registration_0_status_label"),
                       options: [
-                        { value: "Not registered", label: { en: "Not registered", ar: "غير مسجّل" } },
-                        { value: "Documents requested", label: { en: "Documents requested", ar: "طُلبت المستندات" } },
-                        { value: "Under review", label: { en: "Under review", ar: "قيد المراجعة" } },
-                        { value: "Approved vendor", label: { en: "Approved vendor", ar: "مورّد معتمد" } },
-                        { value: "Renewal overdue", label: { en: "Renewal overdue", ar: "التجديد متأخر" } },
+                        {
+                          value: "Not registered",
+                          label: t(
+                            "collections_directory_customers_0_1_registration_0_status_options_not_registered_label",
+                          ),
+                        },
+                        {
+                          value: "Documents requested",
+                          label: t(
+                            "collections_directory_customers_0_1_registration_0_status_options_documents_requested_label",
+                          ),
+                        },
+                        {
+                          value: "Under review",
+                          label: t(
+                            "collections_directory_customers_0_1_registration_0_status_options_under_review_label",
+                          ),
+                        },
+                        {
+                          value: "Approved vendor",
+                          label: t(
+                            "collections_directory_customers_0_1_registration_0_status_options_approved_vendor_label",
+                          ),
+                        },
+                        {
+                          value: "Renewal overdue",
+                          label: t(
+                            "collections_directory_customers_0_1_registration_0_status_options_renewal_overdue_label",
+                          ),
+                        },
                       ],
                       admin: {
-                        description: {
-                          en: "How far their vendor approval of us has got.",
-                          ar: "مدى تقدّم اعتمادهم لنا كمورّد.",
-                        },
-                        placeholder: words({ en: "Pick a status", ar: "اختر حالة" }),
+                        description: t("collections_directory_customers_0_1_registration_0_status_description"),
+                        placeholder: words(t("collections_directory_customers_0_1_registration_0_status_placeholder")),
                       },
                     },
                     {
                       name: "portal",
                       type: "text",
-                      label: { en: "Portal / method", ar: "البوابة / الطريقة" },
+                      label: t("collections_directory_customers_0_1_registration_0_portal_label"),
                       admin: {
-                        description: {
-                          en: "Where we keep our listing with them.",
-                          ar: "المكان الذي نحتفظ فيه بتسجيلنا لديهم.",
-                        },
-                        placeholder: { en: "e.g. Nordvik supplier portal", ar: "مثال: بوابة موردي Nordvik" },
+                        description: t("collections_directory_customers_0_1_registration_0_portal_description"),
+                        placeholder: t("collections_directory_customers_0_1_registration_0_portal_placeholder"),
                       },
                     },
                   ],
@@ -422,23 +433,17 @@ export const Customers: CollectionConfig = {
                     {
                       name: "since",
                       type: "date",
-                      label: { en: "Since", ar: "منذ" },
+                      label: t("collections_directory_customers_0_1_registration_1_since_label"),
                       admin: {
-                        description: {
-                          en: "The day they approved us as a vendor.",
-                          ar: "اليوم الذي اعتمدونا فيه كمورّد.",
-                        },
+                        description: t("collections_directory_customers_0_1_registration_1_since_description"),
                       },
                     },
                     {
                       name: "renewBy",
                       type: "date",
-                      label: { en: "Renew By", ar: "التجديد قبل" },
+                      label: t("collections_directory_customers_0_1_registration_1_renew_by_label"),
                       admin: {
-                        description: {
-                          en: "The date the approval lapses unless we renew.",
-                          ar: "تاريخ انتهاء الاعتماد ما لم نجدّده.",
-                        },
+                        description: t("collections_directory_customers_0_1_registration_1_renew_by_description"),
                       },
                     },
                   ],
@@ -452,33 +457,27 @@ export const Customers: CollectionConfig = {
     {
       name: "contactRule",
       type: "select",
-      label: { en: "Contact rule", ar: "قاعدة التواصل" },
+      label: t("collections_directory_customers_contact_rule_label"),
       options: CONTACT_RULE_OPTIONS,
       custom: {
         ...tones({ allowed: "success", "one-follow-up": "warning", "do-not-chase": "error" }),
-        about: {
-          en: "Applied to every follow-up and reminder automation, so no chaser goes out against this rule.",
-          ar: "تُطبَّق على كل متابعة وتذكير آلي، فلا تخرج متابعة تخالف هذه القاعدة.",
-        },
+        about: t("collections_directory_customers_contact_rule_custom_about"),
       },
       defaultValue: "allowed",
       admin: {
         position: "sidebar",
-        description: { en: "Sets how often we may chase this customer.", ar: "تحدد عدد مرات متابعة هذا العميل." },
-        placeholder: words({ en: "Pick a rule", ar: "اختر قاعدة" }),
+        description: t("collections_directory_customers_contact_rule_description"),
+        placeholder: words(t("collections_directory_customers_contact_rule_placeholder")),
       },
     },
     computed(
       {
         name: "contactNote",
         type: "text",
-        label: { en: "What it means", ar: "معناها" },
+        label: t("collections_directory_customers_2_label"),
         admin: {
           position: "sidebar",
-          description: {
-            en: "The contact rule in plain words, for whoever is about to write.",
-            ar: "قاعدة التواصل بكلمات بسيطة، لمن يوشك أن يكتب.",
-          },
+          description: t("collections_directory_customers_2_description"),
         },
       },
       (c, req) =>
@@ -490,48 +489,36 @@ export const Customers: CollectionConfig = {
     {
       name: "doNotChase",
       type: "checkbox",
-      label: { en: "Do not chase", ar: "عدم المتابعة" },
+      label: t("collections_directory_customers_do_not_chase_label"),
       defaultValue: false,
       admin: {
         position: "sidebar",
-        description: {
-          en: "Tick to stop all customer status requests.",
-          ar: "حدّد لإيقاف كل طلبات الاستفسار عن الحالة لدى العميل.",
-        },
+        description: t("collections_directory_customers_do_not_chase_description"),
       },
       custom: {
-        about: {
-          en: "Never send status requests to this customer; internal reminders only.",
-          ar: "لا تُرسل أبدًا استفسارات حالة لهذا العميل؛ تذكيرات داخلية فقط.",
-        },
+        about: t("collections_directory_customers_do_not_chase_custom_about"),
       },
     },
     {
       name: "accountOwner",
       type: "relationship",
-      label: { en: "Account Owner", ar: "مسؤول الحساب" },
+      label: t("collections_directory_customers_account_owner_label"),
       relationTo: "users",
       admin: {
         position: "sidebar",
-        description: {
-          en: "The Golden Sea person who looks after them.",
-          ar: "الشخص في Golden Sea الذي يتولى أمورهم.",
-        },
-        placeholder: words({ en: "Search users", ar: "ابحث في المستخدمين" }),
+        description: t("collections_directory_customers_account_owner_description"),
+        placeholder: words(t("collections_directory_customers_account_owner_placeholder")),
       },
     },
     {
       name: "fleetSize",
       type: "number",
-      label: { en: "Vessels in fleet (total)", ar: "السفن في الأسطول (الإجمالي)" },
+      label: t("collections_directory_customers_fleet_size_label"),
       min: 0,
       admin: {
         position: "sidebar",
-        description: {
-          en: "All vessels they own or manage, not only ours.",
-          ar: "كل السفن التي يملكونها أو يديرونها، لا سفننا فقط.",
-        },
-        placeholder: { en: "e.g. 14", ar: "مثال: 14" },
+        description: t("collections_directory_customers_fleet_size_description"),
+        placeholder: t("collections_directory_customers_fleet_size_placeholder"),
       },
     },
     {
@@ -541,7 +528,7 @@ export const Customers: CollectionConfig = {
       on: "customer",
       admin: {
         defaultColumns: ["name", "imo", "vesselType"],
-        description: { en: "The vessels we know for this customer.", ar: "السفن التي نعرفها لهذا العميل." },
+        description: t("collections_directory_customers_vessels_description"),
       },
     },
   ],
@@ -549,11 +536,14 @@ export const Customers: CollectionConfig = {
 
 export const Vessels: CollectionConfig = {
   slug: "vessels",
-  labels: { singular: { en: "Vessel", ar: "سفينة" }, plural: { en: "Vessels", ar: "السفن" } },
+  labels: {
+    singular: t("collections_directory_vessels_labels_singular"),
+    plural: t("collections_directory_vessels_labels_plural"),
+  },
   admin: {
     useAsTitle: "name",
     defaultColumns: ["name", "imo", "vesselType", "customer"],
-    group: { en: "Directory", ar: "الدليل" },
+    group: t("collections_directory_vessels_group"),
   },
   access: deskAccess,
   fields: [
@@ -563,24 +553,21 @@ export const Vessels: CollectionConfig = {
         {
           name: "name",
           type: "text",
-          label: { en: "Name", ar: "الاسم" },
+          label: t("collections_directory_vessels_0_name_label"),
           required: true,
           admin: {
-            description: { en: "The vessel's name as on her papers.", ar: "اسم السفينة كما في أوراقها." },
-            placeholder: { en: "e.g. MV Nordic Star", ar: "مثال: MV Nordic Star" },
+            description: t("collections_directory_vessels_0_name_description"),
+            placeholder: t("collections_directory_vessels_0_name_placeholder"),
           },
         },
         {
           name: "imo",
           type: "text",
-          label: { en: "IMO", ar: "IMO" },
+          label: t("collections_directory_vessels_0_imo_label"),
           unique: true,
           admin: {
-            description: {
-              en: "The 7-digit IMO number; it identifies the ship.",
-              ar: "رقم IMO المكوّن من 7 أرقام؛ يحدد هوية السفينة.",
-            },
-            placeholder: { en: "e.g. 9811204", ar: "مثال: 9811204" },
+            description: t("collections_directory_vessels_0_imo_description"),
+            placeholder: t("collections_directory_vessels_0_imo_placeholder"),
           },
           validate: field(fields.imo),
         },
@@ -592,32 +579,41 @@ export const Vessels: CollectionConfig = {
         {
           name: "vesselType",
           type: "select",
-          label: { en: "Vessel Type", ar: "نوع السفينة" },
+          label: t("collections_directory_vessels_1_vessel_type_label"),
           options: [
-            { value: "Bulk carrier", label: { en: "Bulk carrier", ar: "ناقلة بضائع سائبة" } },
-            { value: "Tanker", label: { en: "Tanker", ar: "ناقلة" } },
-            { value: "Container", label: { en: "Container", ar: "حاويات" } },
-            { value: "General cargo", label: { en: "General cargo", ar: "بضائع عامة" } },
-            { value: "Reefer", label: { en: "Reefer", ar: "سفينة مبرّدة" } },
-            { value: "Offshore supply", label: { en: "Offshore supply", ar: "إمداد بحري" } },
-            { value: "Platform / rig", label: { en: "Platform / rig", ar: "منصة / حفار" } },
-            { value: "Ferry", label: { en: "Ferry", ar: "عبّارة" } },
+            {
+              value: "Bulk carrier",
+              label: t("collections_directory_vessels_1_vessel_type_options_bulk_carrier_label"),
+            },
+            { value: "Tanker", label: t("collections_directory_vessels_1_vessel_type_options_tanker_label") },
+            { value: "Container", label: t("collections_directory_vessels_1_vessel_type_options_container_label") },
+            {
+              value: "General cargo",
+              label: t("collections_directory_vessels_1_vessel_type_options_general_cargo_label"),
+            },
+            { value: "Reefer", label: t("collections_directory_vessels_1_vessel_type_options_reefer_label") },
+            {
+              value: "Offshore supply",
+              label: t("collections_directory_vessels_1_vessel_type_options_offshore_supply_label"),
+            },
+            {
+              value: "Platform / rig",
+              label: t("collections_directory_vessels_1_vessel_type_options_platform_rig_label"),
+            },
+            { value: "Ferry", label: t("collections_directory_vessels_1_vessel_type_options_ferry_label") },
           ],
           admin: {
-            description: {
-              en: "Decides which stores she is likely to need.",
-              ar: "يحدد المستلزمات التي يُرجَّح أن تحتاجها.",
-            },
-            placeholder: words({ en: "Pick a vessel type", ar: "اختر نوع السفينة" }),
+            description: t("collections_directory_vessels_1_vessel_type_description"),
+            placeholder: words(t("collections_directory_vessels_1_vessel_type_placeholder")),
           },
         },
         {
           name: "flag",
           type: "text",
-          label: { en: "Flag", ar: "العلم" },
+          label: t("collections_directory_vessels_1_flag_label"),
           admin: {
-            description: { en: "The country she is registered in.", ar: "الدولة المسجّلة فيها." },
-            placeholder: { en: "e.g. Panama", ar: "مثال: بنما" },
+            description: t("collections_directory_vessels_1_flag_description"),
+            placeholder: t("collections_directory_vessels_1_flag_placeholder"),
           },
         },
       ],
@@ -627,38 +623,29 @@ export const Vessels: CollectionConfig = {
       type: "relationship",
       relationTo: "customers",
       required: true,
-      label: { en: "Manager / owner", ar: "المدير / المالك" },
+      label: t("collections_directory_vessels_customer_label"),
       admin: {
-        description: { en: "The customer who orders stores for her.", ar: "العميل الذي يطلب لها المستلزمات." },
-        placeholder: words({ en: "Search customers", ar: "ابحث في العملاء" }),
+        description: t("collections_directory_vessels_customer_description"),
+        placeholder: words(t("collections_directory_vessels_customer_placeholder")),
       },
     },
     {
       name: "manager",
       type: "text",
-      label: { en: "Managing office", ar: "المكتب المسؤول" },
+      label: t("collections_directory_vessels_manager_label"),
       admin: {
-        description: {
-          en: "The office or desk that handles her purchasing.",
-          ar: "المكتب أو القسم الذي يتولى مشترياتها.",
-        },
-        placeholder: { en: "e.g. Nordvik Oslo fleet desk", ar: "مثال: مكتب أسطول Nordvik في أوسلو" },
+        description: t("collections_directory_vessels_manager_description"),
+        placeholder: t("collections_directory_vessels_manager_placeholder"),
       },
     },
     {
       name: "notes",
       type: "textarea",
-      label: { en: "Notes", ar: "ملاحظات" },
+      label: t("collections_directory_vessels_notes_label"),
       localized: true,
       admin: {
-        description: {
-          en: "Anything useful at delivery, like berth or agent.",
-          ar: "أي معلومة مفيدة عند التسليم، مثل الرصيف أو الوكيل.",
-        },
-        placeholder: {
-          en: "e.g. Usually calls at Port Said, agent is Suez Marine.",
-          ar: "مثال: ترسو عادةً في بورسعيد، والوكيل Suez Marine.",
-        },
+        description: t("collections_directory_vessels_notes_description"),
+        placeholder: t("collections_directory_vessels_notes_placeholder"),
       },
     },
   ],
@@ -666,11 +653,14 @@ export const Vessels: CollectionConfig = {
 
 export const Suppliers: CollectionConfig = {
   slug: "suppliers",
-  labels: { singular: { en: "Supplier", ar: "مورّد" }, plural: { en: "Suppliers", ar: "الموردون" } },
+  labels: {
+    singular: t("collections_directory_suppliers_labels_singular"),
+    plural: t("collections_directory_suppliers_labels_plural"),
+  },
   admin: {
     useAsTitle: "name",
     defaultColumns: ["name", "kind", "city", "status", "onTime"],
-    group: { en: "Directory", ar: "الدليل" },
+    group: t("collections_directory_suppliers_group"),
   },
   access: deskAccess,
   hooks: {
@@ -681,10 +671,7 @@ export const Suppliers: CollectionConfig = {
           await logActivity(req, {
             kind: "alert",
             entity: `suppliers/${doc.id}`,
-            text: {
-              en: `Bank details changed for ${doc.name} — verification and two-person approval required before any payment.`,
-              ar: `تغيّرت البيانات البنكية لـ ${doc.name} — يلزم التحقق وموافقة شخصين قبل أي دفعة.`,
-            },
+            text: t("collections_directory_suppliers_after_change_text", { name: doc.name }),
           });
         }
         return doc;
@@ -704,7 +691,7 @@ export const Suppliers: CollectionConfig = {
       type: "tabs",
       tabs: [
         {
-          label: { en: "Supplier", ar: "المورّد" },
+          label: t("collections_directory_suppliers_0_0_label"),
           fields: [
             {
               type: "row",
@@ -712,31 +699,31 @@ export const Suppliers: CollectionConfig = {
                 {
                   name: "name",
                   type: "text",
-                  label: { en: "Name", ar: "الاسم" },
+                  label: t("collections_directory_suppliers_0_0_0_name_label"),
                   required: true,
                   unique: true,
                   admin: {
-                    description: { en: "The supplier's trading name.", ar: "الاسم التجاري للمورّد." },
-                    placeholder: { en: "e.g. Delta Marine Chandlers", ar: "مثال: Delta Marine Chandlers" },
+                    description: t("collections_directory_suppliers_0_0_0_name_description"),
+                    placeholder: t("collections_directory_suppliers_0_0_0_name_placeholder"),
                   },
                 },
                 {
                   name: "city",
                   type: "text",
-                  label: { en: "City", ar: "المدينة" },
+                  label: t("collections_directory_suppliers_0_0_0_city_label"),
                   admin: {
-                    description: { en: "Where their warehouse or office is.", ar: "موقع مستودعهم أو مكتبهم." },
-                    placeholder: { en: "e.g. Alexandria", ar: "مثال: الإسكندرية" },
+                    description: t("collections_directory_suppliers_0_0_0_city_description"),
+                    placeholder: t("collections_directory_suppliers_0_0_0_city_placeholder"),
                   },
                 },
                 {
                   name: "country",
                   type: "text",
-                  label: { en: "Country", ar: "الدولة" },
+                  label: t("collections_directory_suppliers_0_0_0_country_label"),
                   defaultValue: "Egypt",
                   admin: {
-                    description: { en: "The country they ship from.", ar: "الدولة التي يشحنون منها." },
-                    placeholder: { en: "e.g. Egypt", ar: "مثال: مصر" },
+                    description: t("collections_directory_suppliers_0_0_0_country_description"),
+                    placeholder: t("collections_directory_suppliers_0_0_0_country_placeholder"),
                   },
                 },
               ],
@@ -744,15 +731,12 @@ export const Suppliers: CollectionConfig = {
             {
               name: "categories",
               type: "select",
-              label: { en: "Categories", ar: "الفئات" },
+              label: t("collections_directory_suppliers_0_0_categories_label"),
               hasMany: true,
               options: CATEGORY_OPTIONS,
               admin: {
-                description: {
-                  en: "What they sell, used to pick who gets an RFQ.",
-                  ar: "ما يبيعونه، لاختيار من يتلقى طلب العرض.",
-                },
-                placeholder: words({ en: "e.g. Engine spares", ar: "مثال: قطع غيار المحركات" }),
+                description: t("collections_directory_suppliers_0_0_categories_description"),
+                placeholder: words(t("collections_directory_suppliers_0_0_categories_placeholder")),
               },
             },
             {
@@ -761,21 +745,21 @@ export const Suppliers: CollectionConfig = {
                 {
                   name: "currency",
                   type: "select",
-                  label: { en: "Currency", ar: "العملة" },
+                  label: t("collections_directory_suppliers_0_0_2_currency_label"),
                   options: CURRENCIES,
                   defaultValue: "EGP",
                   admin: {
-                    description: { en: "The currency they quote in.", ar: "العملة التي يسعّرون بها." },
-                    placeholder: words({ en: "EGP", ar: "EGP" }),
+                    description: t("collections_directory_suppliers_0_0_2_currency_description"),
+                    placeholder: words(t("collections_directory_suppliers_0_0_2_currency_placeholder")),
                   },
                 },
                 {
                   name: "terms",
                   type: "text",
-                  label: { en: "Payment terms", ar: "شروط الدفع" },
+                  label: t("collections_directory_suppliers_0_0_2_terms_label"),
                   admin: {
-                    description: { en: "When they expect to be paid.", ar: "متى يتوقعون الدفع." },
-                    placeholder: { en: "e.g. 30 days from delivery", ar: "مثال: 30 يومًا من التسليم" },
+                    description: t("collections_directory_suppliers_0_0_2_terms_description"),
+                    placeholder: t("collections_directory_suppliers_0_0_2_terms_placeholder"),
                   },
                 },
               ],
@@ -783,29 +767,26 @@ export const Suppliers: CollectionConfig = {
             {
               name: "contact",
               type: "text",
-              label: { en: "Main contact", ar: "جهة الاتصال الرئيسية" },
+              label: t("collections_directory_suppliers_0_0_contact_label"),
               admin: {
-                description: { en: "The person to call first.", ar: "الشخص الذي يُتصل به أولًا." },
-                placeholder: { en: "e.g. Hossam Fathy", ar: "مثال: حسام فتحي" },
+                description: t("collections_directory_suppliers_0_0_contact_description"),
+                placeholder: t("collections_directory_suppliers_0_0_contact_placeholder"),
               },
             },
             {
               name: "emailDomain",
               type: "text",
-              label: { en: "Email Domain", ar: "نطاق البريد" },
+              label: t("collections_directory_suppliers_0_0_email_domain_label"),
               admin: {
-                description: {
-                  en: "Lets us match incoming replies to this supplier.",
-                  ar: "يتيح مطابقة الردود الواردة بهذا المورّد.",
-                },
-                placeholder: { en: "e.g. deltamarine.example", ar: "مثال: deltamarine.example" },
+                description: t("collections_directory_suppliers_0_0_email_domain_description"),
+                placeholder: t("collections_directory_suppliers_0_0_email_domain_placeholder"),
               },
             },
             contactsField,
           ],
         },
         {
-          label: { en: "Performance", ar: "الأداء" },
+          label: t("collections_directory_suppliers_0_1_label"),
           fields: [
             {
               type: "row",
@@ -813,14 +794,11 @@ export const Suppliers: CollectionConfig = {
                 {
                   name: "replyHrs",
                   type: "number",
-                  label: { en: "Average reply (hours)", ar: "متوسط الرد (ساعات)" },
+                  label: t("collections_directory_suppliers_0_1_0_reply_hrs_label"),
                   min: 0,
                   admin: {
-                    description: {
-                      en: "How long they take to answer an RFQ.",
-                      ar: "المدة التي يستغرقونها للرد على طلب العرض.",
-                    },
-                    placeholder: { en: "e.g. 18", ar: "مثال: 18" },
+                    description: t("collections_directory_suppliers_0_1_0_reply_hrs_description"),
+                    placeholder: t("collections_directory_suppliers_0_1_0_reply_hrs_placeholder"),
                   },
                   custom: {
                     number: { unit: "hours" as const },
@@ -830,15 +808,12 @@ export const Suppliers: CollectionConfig = {
                 {
                   name: "onTime",
                   type: "number",
-                  label: { en: "On-time delivery %", ar: "التسليم في الموعد %" },
+                  label: t("collections_directory_suppliers_0_1_0_on_time_label"),
                   min: 0,
                   max: 100,
                   admin: {
-                    description: {
-                      en: "Share of orders delivered on the promised date.",
-                      ar: "نسبة الطلبات المسلّمة في الموعد المتفق عليه.",
-                    },
-                    placeholder: { en: "e.g. 92", ar: "مثال: 92" },
+                    description: t("collections_directory_suppliers_0_1_0_on_time_description"),
+                    placeholder: t("collections_directory_suppliers_0_1_0_on_time_placeholder"),
                   },
                   custom: {
                     ...formats.percent(0),
@@ -852,15 +827,12 @@ export const Suppliers: CollectionConfig = {
                 {
                   name: "compliance",
                   type: "number",
-                  label: { en: "Compliant offers %", ar: "العروض المطابقة %" },
+                  label: t("collections_directory_suppliers_0_1_0_compliance_label"),
                   min: 0,
                   max: 100,
                   admin: {
-                    description: {
-                      en: "Share of offers that matched the RFQ spec.",
-                      ar: "نسبة العروض المطابقة لمواصفات الطلب.",
-                    },
-                    placeholder: { en: "e.g. 88", ar: "مثال: 88" },
+                    description: t("collections_directory_suppliers_0_1_0_compliance_description"),
+                    placeholder: t("collections_directory_suppliers_0_1_0_compliance_placeholder"),
                   },
                 },
               ],
@@ -871,39 +843,30 @@ export const Suppliers: CollectionConfig = {
                 {
                   name: "rfqCount",
                   type: "number",
-                  label: { en: "RFQs received", ar: "طلبات العروض المستلمة" },
+                  label: t("collections_directory_suppliers_0_1_1_rfq_count_label"),
                   min: 0,
                   admin: {
                     readOnly: true,
-                    description: {
-                      en: "How many RFQs we have sent them.",
-                      ar: "عدد طلبات العروض التي أرسلناها إليهم.",
-                    },
+                    description: t("collections_directory_suppliers_0_1_1_rfq_count_description"),
                   },
                 },
                 {
                   name: "poCount",
                   type: "number",
-                  label: { en: "POs placed", ar: "أوامر الشراء الصادرة" },
+                  label: t("collections_directory_suppliers_0_1_1_po_count_label"),
                   min: 0,
                   admin: {
                     readOnly: true,
-                    description: {
-                      en: "How many purchase orders we gave them.",
-                      ar: "عدد أوامر الشراء التي أعطيناها لهم.",
-                    },
+                    description: t("collections_directory_suppliers_0_1_1_po_count_description"),
                   },
                 },
                 computed(
                   {
                     name: "openRfqs",
                     type: "number",
-                    label: { en: "Open RFQs", ar: "طلبات العروض المفتوحة" },
+                    label: t("collections_directory_suppliers_0_1_1_2_label"),
                     admin: {
-                      description: {
-                        en: "RFQs sent to them and not fully answered yet.",
-                        ar: "طلبات عروض أُرسلت إليهم ولم يُرد عليها كاملًا بعد.",
-                      },
+                      description: t("collections_directory_suppliers_0_1_1_2_description"),
                     },
                   },
                   async (s, req) => (await openRfqs(req)).filter((r) => idOf(r.supplier) === s.id).length,
@@ -913,17 +876,14 @@ export const Suppliers: CollectionConfig = {
           ],
         },
         {
-          label: { en: "Bank", ar: "البنك" },
+          label: t("collections_directory_suppliers_0_2_label"),
           fields: [
             {
               name: "bank",
               type: "group",
-              label: { en: "Bank", ar: "البنك" },
+              label: t("collections_directory_suppliers_0_2_bank_label"),
               admin: {
-                description: {
-                  en: "Where we pay them; a change needs verification first.",
-                  ar: "مكان دفعنا لهم؛ أي تغيير يحتاج تحققًا أولًا.",
-                },
+                description: t("collections_directory_suppliers_0_2_bank_description"),
               },
               access: { read: ({ req }) => Boolean(req.user) },
               fields: [
@@ -933,22 +893,19 @@ export const Suppliers: CollectionConfig = {
                     {
                       name: "beneficiary",
                       type: "text",
-                      label: { en: "Beneficiary", ar: "المستفيد" },
+                      label: t("collections_directory_suppliers_0_2_bank_0_beneficiary_label"),
                       admin: {
-                        description: {
-                          en: "The account holder's name, as the bank has it.",
-                          ar: "اسم صاحب الحساب كما لدى البنك.",
-                        },
-                        placeholder: { en: "e.g. Delta Marine Chandlers LLC", ar: "مثال: Delta Marine Chandlers LLC" },
+                        description: t("collections_directory_suppliers_0_2_bank_0_beneficiary_description"),
+                        placeholder: t("collections_directory_suppliers_0_2_bank_0_beneficiary_placeholder"),
                       },
                     },
                     {
                       name: "bankName",
                       type: "text",
-                      label: { en: "Bank Name", ar: "اسم البنك" },
+                      label: t("collections_directory_suppliers_0_2_bank_0_bank_name_label"),
                       admin: {
-                        description: { en: "The bank that holds the account.", ar: "البنك الذي يحتفظ بالحساب." },
-                        placeholder: { en: "e.g. Banque Misr", ar: "مثال: بنك مصر" },
+                        description: t("collections_directory_suppliers_0_2_bank_0_bank_name_description"),
+                        placeholder: t("collections_directory_suppliers_0_2_bank_0_bank_name_placeholder"),
                       },
                     },
                   ],
@@ -956,19 +913,13 @@ export const Suppliers: CollectionConfig = {
                 {
                   name: "iban",
                   type: "text",
-                  label: { en: "IBAN / account", ar: "IBAN / الحساب" },
+                  label: t("collections_directory_suppliers_0_2_bank_iban_label"),
                   admin: {
-                    description: { en: "Changing it resets verification.", ar: "تغييره يعيد التحقق من البداية." },
-                    placeholder: {
-                      en: "e.g. EG380019000500000000263180002",
-                      ar: "مثال: EG380019000500000000263180002",
-                    },
+                    description: t("collections_directory_suppliers_0_2_bank_iban_description"),
+                    placeholder: t("collections_directory_suppliers_0_2_bank_iban_placeholder"),
                   },
                   custom: {
-                    about: {
-                      en: "A change is logged as an alert and needs verification and two-person approval before any payment.",
-                      ar: "يُسجَّل أي تغيير كتنبيه ويحتاج تحققًا وموافقة شخصين قبل أي دفعة.",
-                    },
+                    about: t("collections_directory_suppliers_0_2_bank_iban_custom_about"),
                   },
                 },
                 {
@@ -977,34 +928,28 @@ export const Suppliers: CollectionConfig = {
                     {
                       name: "verified",
                       type: "checkbox",
-                      label: { en: "Verified", ar: "موثّق" },
+                      label: t("collections_directory_suppliers_0_2_bank_2_verified_label"),
                       defaultValue: false,
                       admin: {
-                        description: {
-                          en: "Tick once the details were confirmed with the supplier.",
-                          ar: "حدّد بعد تأكيد البيانات مع المورّد.",
-                        },
+                        description: t("collections_directory_suppliers_0_2_bank_2_verified_description"),
                       },
                     },
                     {
                       name: "verifiedBy",
                       type: "relationship",
-                      label: { en: "Verified By", ar: "وثّقه" },
+                      label: t("collections_directory_suppliers_0_2_bank_2_verified_by_label"),
                       relationTo: "users",
                       admin: {
-                        description: { en: "Who confirmed the bank details.", ar: "من أكّد البيانات البنكية." },
-                        placeholder: words({ en: "Search users", ar: "ابحث في المستخدمين" }),
+                        description: t("collections_directory_suppliers_0_2_bank_2_verified_by_description"),
+                        placeholder: words(t("collections_directory_suppliers_0_2_bank_2_verified_by_placeholder")),
                       },
                     },
                     {
                       name: "verifiedAt",
                       type: "date",
-                      label: { en: "Verified At", ar: "تاريخ التوثيق" },
+                      label: t("collections_directory_suppliers_0_2_bank_2_verified_at_label"),
                       admin: {
-                        description: {
-                          en: "The day the bank details were confirmed.",
-                          ar: "يوم تأكيد البيانات البنكية.",
-                        },
+                        description: t("collections_directory_suppliers_0_2_bank_2_verified_at_description"),
                       },
                     },
                   ],
@@ -1018,55 +963,46 @@ export const Suppliers: CollectionConfig = {
     {
       name: "kind",
       type: "select",
-      label: { en: "Kind", ar: "النوع" },
+      label: t("collections_directory_suppliers_kind_label"),
       defaultValue: "local",
       options: [
-        { label: { en: "Local / regional supplier", ar: "مورّد محلي / إقليمي" }, value: "local" },
-        { label: { en: "Agency principal (pricelist)", ar: "وكيل أصلي (قائمة أسعار)" }, value: "agency" },
-        { label: { en: "Own stock", ar: "مخزوننا" }, value: "own-stock" },
+        { label: t("collections_directory_suppliers_kind_options_local_label"), value: "local" },
+        { label: t("collections_directory_suppliers_kind_options_agency_label"), value: "agency" },
+        { label: t("collections_directory_suppliers_kind_options_own_stock_label"), value: "own-stock" },
       ],
       admin: {
         position: "sidebar",
-        description: {
-          en: "Local supplier, agency pricelist or our own stock.",
-          ar: "مورّد محلي، أو قائمة أسعار وكالة، أو مخزوننا.",
-        },
-        placeholder: words({ en: "Pick a kind", ar: "اختر نوعًا" }),
+        description: t("collections_directory_suppliers_kind_description"),
+        placeholder: words(t("collections_directory_suppliers_kind_placeholder")),
       },
     },
     {
       name: "status",
       type: "select",
-      label: { en: "Status", ar: "الحالة" },
+      label: t("collections_directory_suppliers_status_label"),
       defaultValue: "Approved",
       options: [
-        { value: "New", label: { en: "New", ar: "جديد" } },
-        { value: "Trial", label: { en: "Trial", ar: "تجريبي" } },
-        { value: "Approved", label: { en: "Approved", ar: "معتمد" } },
-        { value: "On watch", label: { en: "On watch", ar: "تحت المراقبة" } },
-        { value: "Blocked", label: { en: "Blocked", ar: "متوقف" } },
+        { value: "New", label: t("collections_directory_suppliers_status_options_new_label") },
+        { value: "Trial", label: t("collections_directory_suppliers_status_options_trial_label") },
+        { value: "Approved", label: t("collections_directory_suppliers_status_options_approved_label") },
+        { value: "On watch", label: t("collections_directory_suppliers_status_options_on_watch_label") },
+        { value: "Blocked", label: t("collections_directory_suppliers_status_options_blocked_label") },
       ],
       access: { update: isManagement },
       admin: {
         position: "sidebar",
-        description: {
-          en: "Only management can approve or block a supplier.",
-          ar: "الإدارة وحدها تعتمد المورّد أو تحظره.",
-        },
-        placeholder: words({ en: "Pick a status", ar: "اختر حالة" }),
+        description: t("collections_directory_suppliers_status_description"),
+        placeholder: words(t("collections_directory_suppliers_status_placeholder")),
       },
     },
     {
       name: "source",
       type: "text",
-      label: { en: "Source", ar: "المصدر" },
+      label: t("collections_directory_suppliers_source_label"),
       admin: {
         position: "sidebar",
         readOnly: true,
-        description: {
-          en: "How the record was created, like an email reply.",
-          ar: "طريقة إنشاء السجل، مثل رد بالبريد.",
-        },
+        description: t("collections_directory_suppliers_source_description"),
       },
     },
   ],
@@ -1074,37 +1010,40 @@ export const Suppliers: CollectionConfig = {
 
 export const Media: CollectionConfig = {
   slug: "media",
-  labels: { singular: { en: "Media", ar: "ملف وسائط" }, plural: { en: "Media", ar: "الوسائط" } },
+  labels: {
+    singular: t("collections_directory_media_labels_singular"),
+    plural: t("collections_directory_media_labels_plural"),
+  },
   upload: true,
-  admin: { useAsTitle: "filename", group: { en: "Directory", ar: "الدليل" } },
+  admin: { useAsTitle: "filename", group: t("collections_directory_media_group") },
   access: deskAccess,
   fields: [
     {
       name: "alt",
       type: "text",
-      label: { en: "Alt text", ar: "النص البديل" },
+      label: t("collections_directory_media_alt_label"),
       admin: {
-        description: { en: "A short description of what the file shows.", ar: "وصف قصير لما يعرضه الملف." },
-        placeholder: { en: "e.g. Signed delivery note, MV Nordic Star", ar: "مثال: إذن تسليم موقّع، MV Nordic Star" },
+        description: t("collections_directory_media_alt_description"),
+        placeholder: t("collections_directory_media_alt_placeholder"),
       },
     },
     {
       name: "kind",
       type: "select",
-      label: { en: "Kind", ar: "النوع" },
+      label: t("collections_directory_media_kind_label"),
       options: [
-        { value: "RFQ attachment", label: { en: "RFQ attachment", ar: "مرفق طلب العرض" } },
-        { value: "Supplier offer", label: { en: "Supplier offer", ar: "عرض مورّد" } },
-        { value: "Certificate", label: { en: "Certificate", ar: "شهادة" } },
-        { value: "SDS / TDS", label: { en: "SDS / TDS", ar: "SDS / TDS" } },
-        { value: "Delivery note / POD", label: { en: "Delivery note / POD", ar: "إذن تسليم / إثبات تسليم" } },
-        { value: "Customer PO", label: { en: "Customer PO", ar: "أمر شراء العميل" } },
-        { value: "Portal receipt", label: { en: "Portal receipt", ar: "إيصال البوابة" } },
-        { value: "Other", label: { en: "Other", ar: "أخرى" } },
+        { value: "RFQ attachment", label: t("collections_directory_media_kind_options_rfq_attachment_label") },
+        { value: "Supplier offer", label: t("collections_directory_media_kind_options_supplier_offer_label") },
+        { value: "Certificate", label: t("collections_directory_media_kind_options_certificate_label") },
+        { value: "SDS / TDS", label: t("collections_directory_media_kind_options_sds_tds_label") },
+        { value: "Delivery note / POD", label: t("collections_directory_media_kind_options_delivery_note_pod_label") },
+        { value: "Customer PO", label: t("collections_directory_media_kind_options_customer_po_label") },
+        { value: "Portal receipt", label: t("collections_directory_media_kind_options_portal_receipt_label") },
+        { value: "Other", label: t("collections_directory_media_kind_options_other_label") },
       ],
       admin: {
-        description: { en: "What the file is, so it can be found later.", ar: "ماهية الملف، ليُعثر عليه لاحقًا." },
-        placeholder: words({ en: "Pick a file kind", ar: "اختر نوع الملف" }),
+        description: t("collections_directory_media_kind_description"),
+        placeholder: words(t("collections_directory_media_kind_placeholder")),
       },
     },
   ],
