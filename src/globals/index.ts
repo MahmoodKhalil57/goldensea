@@ -16,7 +16,8 @@ import {
 } from "../collections/shared.ts";
 import { formats, tones, type CollectionAction, type CollectionSettings } from "saastemlycrm-design-system/contracts";
 import { approvalRulesBefore } from "../pages/approval-rules.ts";
-import { Assistant, Branding } from "./dashboard.ts";
+import { Assistant } from "./dashboard.ts";
+import { shellGlobals } from "../shell.ts";
 
 const managementOnly: GlobalConfig["access"] = { read: anyone, update: management };
 const staffRead: GlobalConfig["access"] = { read: loggedIn, update: management };
@@ -2475,7 +2476,7 @@ export const ServiceUsage: GlobalConfig = {
 };
 
 export const globals = [
-  Branding,
+  ...shellGlobals,
   Assistant,
   Settings,
   FxRates,

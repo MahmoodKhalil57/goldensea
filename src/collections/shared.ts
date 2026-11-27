@@ -1,20 +1,24 @@
 import type { Access, CollectionConfig, Field, PayloadRequest } from "payload";
 import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastemlycrm-design-system/env";
+import {
+  anyone,
+  asText,
+  idOf,
+  inLanguage,
+  loggedIn,
+  ruleError,
+  scalar,
+  words,
+  type Words,
+} from "saastemlycrm-design-system/payload";
 
-export type Words = string | { en: string; ar: string };
+export { anyone, asText, idOf, inLanguage, loggedIn, ruleError, scalar, words, type Words };
 
 export const choices = (values: readonly string[], ar: Record<string, string>) =>
   values.map((value) => {
     if (!ar[value]) throw new Error(`choices: no Arabic label for "${value}"`);
     return { value, label: { en: value, ar: ar[value] } };
   });
-
-export const words = (text: { en: string; ar: string }): string => text as unknown as string;
-
-export const asText = (text: Words): string => (typeof text === "string" ? text : words(text));
-
-export const inLanguage = (req: { locale?: unknown } | undefined, words: { en: string; ar: string }): string =>
-  req?.locale === "ar" ? words.ar : words.en;
 
 export const ROLES = [
   { label: "Supply chain & customer service", value: "supply-chain" },
@@ -169,8 +173,6 @@ export const CONTACT_RULE_OPTIONS = CONTACT_RULES.map((r) => ({
 type User = { id?: string; role?: string } | null | undefined;
 const role = (req: PayloadRequest): string | undefined => (req.user as User)?.role;
 
-export const loggedIn: Access = ({ req }) => Boolean(req.user);
-export const anyone: Access = () => true;
 export const hasRole =
   (...roles: Role[]): Access =>
   ({ req }) =>
@@ -442,10 +444,3 @@ function aiCallSeconds(): number {
     throw new TempMockError("logAiCall records a fixed 0.4 s: the caller should pass the call's measured duration");
   }
 }
-
-export const scalar = (v: unknown): string => (typeof v === "string" ? v : typeof v === "number" ? String(v) : "");
-
-export const idOf = (v: unknown): string | undefined =>
-  (v && typeof v === "object" ? scalar((v as { id?: unknown }).id) : scalar(v)) || undefined;
-
-export const ruleError = (message: string) => Object.assign(new Error(message), { status: 400, name: "APIError" });

@@ -25,10 +25,10 @@
     "cf:dev": "vp dev --mode cf.local",
     "cf:build": "tsc -p tsconfig.json && vp build --mode cf.remote",
     "cf:migrate": "wrangler d1 migrations apply golden-sea --local",
-    "cf:seed": "vpx cf-seed.ts --mode cf.local",
+    "cf:seed": "vpx node_modules/cf-runner/cli/seed.ts --mode cf.local",
     "cf:preview": "vp build --mode cf.local && wrangler dev -c dist/golden_sea/wrangler.json --persist-to .wrangler/state",
     "cf:migrate:remote": "wrangler d1 migrations apply golden-sea --remote",
-    "cf:seed:remote": "vpx cf-seed.ts --mode cf.remote",
+    "cf:seed:remote": "vpx node_modules/cf-runner/cli/seed.ts --mode cf.remote",
     "cf:deploy": "vp build --mode cf.remote && wrangler deploy",
     "cf:publish": "vpx ../../publish.ts cf",
     "test": "node node_modules/test-runner/src/impact/cli.ts --project checks --project features",
@@ -38,9 +38,9 @@
     "postinstall": "node -e \"try{require('../../link-siblings.cjs')}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}\""
   },
   "dependencies": {
-    "cf-runner": "git+https://github.com/MahmoodKhalil57/cf-runner.git#v1.0.2",
-    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.1.0",
-    "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.1.0",
+    "cf-runner": "git+https://github.com/MahmoodKhalil57/cf-runner.git#v1.1.0",
+    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.1.1",
+    "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.2.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -50,7 +50,7 @@
     "@vitest/coverage-v8": "5.1.0",
     "payload": "3.94.0",
     "playwright": "^1.65.1",
-    "test-runner": "git+https://github.com/MahmoodKhalil57/test-runner.git#v1.1.0",
+    "test-runner": "git+https://github.com/MahmoodKhalil57/test-runner.git#v1.1.1",
     "typescript": "~7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
     "vite-plus": "1.7.0",

@@ -23,10 +23,10 @@ import { Deliveries, PurchaseOrders, Receipts, SupplierBills } from "./collectio
 import { Campaigns, Opportunities, VendorRegistrations } from "./collections/growth.ts";
 import { IntakeMessages, Offers, SupplierRfqs } from "./collections/sourcing.ts";
 import { Users } from "./collections/users.ts";
-import { Activities, AiCalls, Bookmarks, IntegrationExceptions, Notifications, Tasks } from "./collections/work.ts";
+import { Activities, AiCalls, IntegrationExceptions, Tasks } from "./collections/work.ts";
 import { globals } from "./globals/index.ts";
 import { withLooks } from "./collections/looks.ts";
-import { GuideTopics, Tours } from "./globals/dashboard.ts";
+import { shellCollections } from "./shell.ts";
 import { endpoints } from "./endpoints/index.ts";
 import { pages, sourcingPipeline } from "./pages.ts";
 
@@ -57,13 +57,10 @@ const collections = withLooks([
   Activities,
   IntegrationExceptions,
   AiCalls,
-  Notifications,
-  Bookmarks,
   Opportunities,
   VendorRegistrations,
   Campaigns,
-  GuideTopics,
-  Tours,
+  ...shellCollections,
 ]);
 
 export default defineConfig({
