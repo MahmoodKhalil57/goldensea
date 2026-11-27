@@ -1,8 +1,10 @@
-import { t } from "../i18n/index.ts";
+import type { Config } from "../../lib/config.ts";
+import { t } from "../../lib/i18n.ts";
 import type { CollectionConfig } from "payload";
-import { ROLE_OPTIONS, words } from "./shared.ts";
+import { ROLE_OPTIONS } from "./shared.ts";
+import { words } from "../../lib/collections.ts";
 
-export const Users: CollectionConfig = {
+export const Users: Config<CollectionConfig> = {
   slug: "users",
   labels: {
     singular: t("collections_users_users_labels_singular"),
@@ -15,10 +17,10 @@ export const Users: CollectionConfig = {
     group: t("collections_users_users_group"),
   },
   access: {
-    read: ({ req }) => Boolean(req.user),
-    create: ({ req }) => req.user?.role === "management",
-    update: ({ req, id }) => req.user?.role === "management" || req.user?.id === id,
-    delete: ({ req }) => req.user?.role === "management",
+    read: "#collections.users.usersAccessRead",
+    create: "#collections.users.usersAccessCreate",
+    update: "#collections.users.usersAccessUpdate",
+    delete: "#collections.users.usersAccessDelete",
   },
   fields: [
     {
@@ -49,7 +51,7 @@ export const Users: CollectionConfig = {
       required: true,
       defaultValue: "sales",
       options: ROLE_OPTIONS,
-      access: { update: ({ req }) => req.user?.role === "management" },
+      access: { update: "#collections.users.usersRoleAccessUpdate" },
       admin: {
         description: t("collections_users_users_role_description"),
         placeholder: words(t("collections_users_users_role_placeholder")),

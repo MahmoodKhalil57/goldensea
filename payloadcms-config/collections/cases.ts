@@ -1,26 +1,10 @@
+import { t } from "../../lib/i18n.ts";
+import type { CollectionConfig } from "payload";
+import { TODAY, scalar, rowComputed, choices, computed, words } from "../../lib/collections.ts";
+import type { Config } from "../../lib/config.ts";
 import { statusStrip } from "../widgets/breakdowns.ts";
-import { t } from "../i18n/index.ts";
-import type { CollectionConfig, Field, PayloadRequest } from "payload";
 import { formats, tones, type CollectionSettings, type OptionTone } from "saastemlycrm-design-system/contracts";
-import {
-  CASE_TYPES,
-  CURRENCIES,
-  DAY,
-  PORT_OPTIONS,
-  QUOTE_DECISION_OPTIONS,
-  STORE_OPTIONS,
-  TODAY,
-  UNIT_OPTIONS,
-  autoNumber,
-  choices,
-  computed,
-  inLanguage,
-  costVisible,
-  idOf,
-  logActivity,
-  scalar,
-  words,
-} from "./shared.ts";
+import { CASE_TYPES, CURRENCIES, PORT_OPTIONS, QUOTE_DECISION_OPTIONS, STORE_OPTIONS, UNIT_OPTIONS } from "./shared.ts";
 import { caseDelivery } from "../pages/case-delivery.ts";
 import { caseOrder } from "../pages/case-order.ts";
 import { caseOverview } from "../pages/case-overview.ts";
@@ -28,6 +12,25 @@ import { caseRfqs } from "../pages/case-rfqs.ts";
 import { caseCompare } from "../pages/case-compare.ts";
 import { casePricing } from "../pages/case-pricing.ts";
 import { caseProfit } from "../pages/case-profit.ts";
+
+const NOW = TODAY.toISOString();
+
+export const bucketOf = (status: unknown): LineBucket => LINE_BUCKET[scalar(status) || "Not sourced"] ?? "noOffer";
+
+export const LINE_BUCKET: Record<string, LineBucket> = {
+  "Clarification needed": "blocked",
+  "Not sourced": "noOffer",
+  "Awaiting supplier": "waiting",
+  "Awaiting customer acceptance": "waiting",
+  "Ready to select": "ready",
+  "Offer selected": "ready",
+  "Split offer selected": "ready",
+  Ordered: "ready",
+  Received: "ready",
+  Delivered: "ready",
+  Invoiced: "ready",
+  "Closed — not awarded": "closed",
+};
 
 export const STAGES = [
   "New",
@@ -54,7 +57,7 @@ export const STAGES = [
   "Expired",
 ];
 
-const STAGE_AR: Record<string, string> = {
+export const STAGE_AR: Record<string, string> = {
   New: "جديد",
   Validating: "قيد التحقق",
   Sourcing: "قيد التوريد",
@@ -96,20 +99,6 @@ export const WAIT_OPTIONS = choices(WAITS, {
   "Awaiting delivery or payment": "بانتظار التسليم أو الدفع",
 });
 
-export const LINE_BUCKET: Record<string, LineBucket> = {
-  "Clarification needed": "blocked",
-  "Not sourced": "noOffer",
-  "Awaiting supplier": "waiting",
-  "Awaiting customer acceptance": "waiting",
-  "Ready to select": "ready",
-  "Offer selected": "ready",
-  "Split offer selected": "ready",
-  Ordered: "ready",
-  Received: "ready",
-  Delivered: "ready",
-  Invoiced: "ready",
-  "Closed — not awarded": "closed",
-};
 export type LineBucket = "ready" | "waiting" | "blocked" | "noOffer" | "closed";
 
 const BUCKET_TONE: Record<LineBucket, OptionTone> = {
@@ -120,85 +109,11 @@ const BUCKET_TONE: Record<LineBucket, OptionTone> = {
   closed: "neutral",
 };
 
-export const bucketOf = (status: unknown): LineBucket => LINE_BUCKET[scalar(status) || "Not sourced"] ?? "noOffer";
-
-export function lineCounts(c: Record<string, unknown>) {
-  const items = (c.items as { status?: string }[] | undefined) ?? [];
-  if (items.length) {
-    const count = (b: LineBucket) => items.filter((l) => bucketOf(l.status) === b).length;
-    return {
-      total: items.length,
-      ready: count("ready"),
-      waiting: count("waiting"),
-      blocked: count("blocked"),
-      noOffer: count("noOffer"),
-      closed: count("closed"),
-    };
-  }
-  const s = (c.lines as Record<string, number> | undefined) ?? {};
-  const n = (k: string) => Number(s[k]) || 0;
-  return {
-    total: n("ready") + n("waiting") + n("blocked") + n("noOffer"),
-    ready: n("ready"),
-    waiting: n("waiting"),
-    blocked: n("blocked"),
-    noOffer: n("noOffer"),
-    closed: 0,
-  };
-}
-
-const RISK_RANK: Record<string, number> = { danger: 0, warn: 1, info: 2, ok: 3, neutral: 4 };
-
-const time = (d: Date) => d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
-const arDays = (n: number) => (n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n <= 10 ? `${n} أيام` : `${n} يومًا`);
-export function relativeDue(iso: unknown, req?: { locale?: unknown }): string {
-  if (typeof iso !== "string" || !iso) return "";
-  const d = new Date(iso);
-  const days = Math.floor(d.getTime() / DAY) - Math.floor(TODAY.getTime() / DAY);
-  const say = (en: string, ar: string) => inLanguage(req, { en, ar });
-  if (days === 0)
-    return d < TODAY
-      ? say(`overdue since ${time(d)}`, `متأخر منذ ${time(d)}`)
-      : say(`today ${time(d)}`, `اليوم ${time(d)}`);
-  if (days === 1) return say(`tomorrow ${time(d)}`, `غدًا ${time(d)}`);
-  if (days > 1) return say(`in ${days} days`, `خلال ${arDays(days)}`);
-  return say(`${-days} day${days === -1 ? "" : "s"} overdue`, `متأخر ${arDays(-days)}`);
-}
-
-const rowComputed = <F extends Field>(field: F, compute: (row: Record<string, unknown>) => unknown): F =>
-  ({
-    ...field,
-    virtual: true,
-    admin: { readOnly: true, condition: () => false, ...(field as { admin?: object }).admin },
-    hooks: {
-      afterRead: [({ siblingData }: { siblingData?: Record<string, unknown> }) => compute(siblingData ?? {})],
-    },
-  }) as F;
-
 const LINE_GAUGES = [
   ["waiting", t("collections_cases_line_gauges_0_1"), t("collections_cases_line_gauges_0_2"), "warning"],
   ["blocked", t("collections_cases_line_gauges_1_1"), t("collections_cases_line_gauges_1_2"), "error"],
   ["noOffer", t("collections_cases_line_gauges_2_1"), t("collections_cases_line_gauges_2_2"), "neutral"],
 ] as const;
-
-const NOW = TODAY.toISOString();
-
-export const REASSIGN_ROLES = ["management", "supply-chain"];
-export const HANDOVER_ROLES = ["supply-chain", "sales", "operations", "management"];
-type Reader = { id?: unknown; role?: unknown } | null | undefined;
-export const mayReassign = (c: Record<string, unknown>, user: Reader) =>
-  !!user?.id && (REASSIGN_ROLES.includes(scalar(user.role)) || user.id === idOf(c.owner) || user.id === idOf(c.backup));
-
-async function desk(req: PayloadRequest): Promise<Record<string, unknown>[]> {
-  const ctx = (req.context ??= {}) as { desk?: Promise<Record<string, unknown>[]> };
-  ctx.desk ??= req.payload
-    .find({ collection: "users", limit: 0, depth: 0, pagination: false } as never)
-    .then((r) =>
-      (r.docs as unknown as Record<string, unknown>[]).filter((u) => HANDOVER_ROLES.includes(scalar(u.role))),
-    )
-    .catch(() => []);
-  return ctx.desk;
-}
 
 const LINE_STATUSES = [
   "Clarification needed",
@@ -230,7 +145,7 @@ const LINE_STATUS_OPTIONS = choices(LINE_STATUSES, {
   "Closed — not awarded": "مغلق — لم يُرسَ",
 });
 
-export const Cases: CollectionConfig = {
+export const Cases: Config<CollectionConfig> = {
   slug: "cases",
   labels: {
     singular: t("collections_cases_cases_labels_singular"),
@@ -357,77 +272,21 @@ export const Cases: CollectionConfig = {
     ],
   } satisfies CollectionSettings,
   access: {
-    read: () => true,
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => req.user?.role === "management",
+    read: "#collections.cases.casesAccessRead",
+    create: "#collections.cases.casesAccessCreate",
+    update: "#collections.cases.casesAccessUpdate",
+    delete: "#collections.cases.casesAccessDelete",
   },
   hooks: {
-    beforeChange: [
-      ({ data, originalDoc }) => {
-        if (data) data.riskRank = RISK_RANK[scalar(data.tone ?? originalDoc?.tone) || "info"] ?? 2;
-        return data;
-      },
-    ],
-    beforeValidate: [
-      async (args) => {
-        const { data } = args;
-        const prefix = data?.caseType === "service" ? "GS-SVC-" : data?.caseType === "held" ? "GS-HLD-" : "GS-RFQ-";
-        return autoNumber("cases", "caseId", prefix)(args);
-      },
-    ],
-    afterChange: [
-      async ({ doc, previousDoc, operation, req }) => {
-        if (req.context?.seed) return doc;
-        if (operation === "create")
-          await logActivity(req, {
-            case: doc.id,
-            text: t("collections_cases_cases_after_change_text", { caseId: doc.caseId }),
-          });
-        else {
-          if (previousDoc?.stage !== doc.stage)
-            await logActivity(req, {
-              case: doc.id,
-              text: {
-                en: `Stage: ${previousDoc?.stage ?? "—"} → ${doc.stage}.`,
-                ar: `المرحلة: ${STAGE_AR[previousDoc?.stage] ?? previousDoc?.stage ?? "—"} ← ${STAGE_AR[doc.stage] ?? doc.stage}.`,
-              },
-            });
-          const prevOwner = typeof previousDoc?.owner === "object" ? previousDoc?.owner?.id : previousDoc?.owner;
-          const owner = typeof doc.owner === "object" ? doc.owner?.id : doc.owner;
-          if (prevOwner && prevOwner !== owner) {
-            const user = await req.payload
-              .findByID({ collection: "users", id: String(owner), depth: 0 })
-              .catch(() => null);
-            const name = typeof user?.name === "string" ? user.name : String(owner);
-            const note = scalar(doc.handoverNote);
-            await logActivity(req, {
-              case: doc.id,
-              text: { en: `Reassigned to ${name}. ${note}`.trim(), ar: `أُعيد الإسناد إلى ${name}. ${note}`.trim() },
-            });
-          }
-        }
-        return doc;
-      },
-    ],
+    beforeChange: ["#collections.cases.casesBeforeChange"],
+    beforeValidate: ["#collections.cases.casesBeforeValidate"],
+    afterChange: ["#collections.cases.casesAfterChange"],
   },
   endpoints: [
     {
       path: "/:id/summary",
       method: "get",
-      handler: async (req) => {
-        const doc = await req.payload.findByID({
-          locale: req.locale,
-          collection: "cases",
-          id: String(req.routeParams?.id),
-          depth: 1,
-        });
-        const customer = typeof doc.customer === "object" && doc.customer ? doc.customer.name : doc.customer;
-        return Response.json({
-          id: doc.id,
-          summary: `${doc.caseId} · ${customer} · ${doc.vessel}: ${doc.stage}. Next: ${doc.nextAction}.`,
-        });
-      },
+      handler: "#collections.cases.casesEndpointsIdSummary",
     },
   ],
   fields: [
@@ -799,7 +658,7 @@ export const Cases: CollectionConfig = {
                           toneWhen: [{ when: { aiRead: { less_than: 85 } }, tone: "warning" }],
                         },
                       },
-                      (l) => (typeof l.confidence === "number" ? Math.round(l.confidence * 100) : null),
+                      "#collections.cases.casesItemsAiRead",
                     ),
                   ],
                 },
@@ -902,7 +761,7 @@ export const Cases: CollectionConfig = {
                       min: -50,
                       max: 90,
                       label: t("collections_cases_cases_0_1_items_selection_margin_pct_label"),
-                      access: { read: costVisible },
+                      access: { read: "#lib.collections.costVisible" },
                       admin: {
                         description: t("collections_cases_cases_0_1_items_selection_margin_pct_description"),
                         placeholder: t("collections_cases_cases_0_1_items_selection_margin_pct_placeholder"),
@@ -1075,7 +934,7 @@ export const Cases: CollectionConfig = {
                     },
                     custom: { toneWhen: [{ when: { answer: { exists: false } }, tone: "warning" }] },
                   },
-                  (q) => scalar(q.answer) || "Waiting",
+                  "#collections.cases.casesClarificationsReply",
                 ),
               ],
             },
@@ -1229,7 +1088,7 @@ export const Cases: CollectionConfig = {
               name: "pricing",
               type: "group",
               label: t("collections_cases_cases_0_3_pricing_label"),
-              access: { read: costVisible },
+              access: { read: "#lib.collections.costVisible" },
               admin: {
                 description: t("collections_cases_cases_0_3_pricing_description"),
               },
@@ -1373,7 +1232,7 @@ export const Cases: CollectionConfig = {
               type: "group",
               label: t("collections_cases_cases_0_4_service_label"),
               admin: {
-                condition: (data) => data?.caseType === "service",
+                condition: "#collections.cases.casesServiceCondition",
                 description: t("collections_cases_cases_0_4_service_description"),
               },
               fields: [
@@ -1523,7 +1382,7 @@ export const Cases: CollectionConfig = {
               type: "group",
               label: t("collections_cases_cases_0_4_held_label"),
               admin: {
-                condition: (data) => data?.caseType === "held",
+                condition: "#collections.cases.casesHeldCondition",
                 description: t("collections_cases_cases_0_4_held_description"),
               },
               fields: [
@@ -1713,7 +1572,7 @@ export const Cases: CollectionConfig = {
       label: t("collections_cases_cases_value_label"),
       min: 0,
       custom: formats.money("USD"),
-      access: { read: costVisible },
+      access: { read: "#lib.collections.costVisible" },
       admin: {
         position: "sidebar",
         description: t("collections_cases_cases_value_description"),
@@ -1737,7 +1596,7 @@ export const Cases: CollectionConfig = {
       localized: true,
       admin: {
         position: "sidebar",
-        condition: (data) => data?.stage === "Lost",
+        condition: "#collections.cases.casesLostReasonCondition",
         description: t("collections_cases_cases_lost_reason_description"),
         placeholder: t("collections_cases_cases_lost_reason_placeholder"),
       },
@@ -1774,7 +1633,7 @@ export const Cases: CollectionConfig = {
           description: t("collections_cases_cases_14_description"),
         },
       },
-      (c, req) => relativeDue(c.deadline, req),
+      "#collections.cases.casesDue",
     ),
     computed(
       {
@@ -1782,11 +1641,11 @@ export const Cases: CollectionConfig = {
         type: "text",
         label: t("collections_cases_cases_15_label"),
         admin: {
-          condition: () => false,
+          condition: "#collections.cases.casesCondition",
           description: t("collections_cases_cases_15_description"),
         },
       },
-      (c) => [scalar(c.vessel), scalar(c.port)].filter(Boolean).join(" · "),
+      "#collections.cases.casesVesselPort",
     ),
     computed(
       {
@@ -1794,7 +1653,7 @@ export const Cases: CollectionConfig = {
         type: "group",
         label: t("collections_cases_cases_16_label"),
         admin: {
-          condition: () => false,
+          condition: "#collections.cases.cases16Condition",
           description: t("collections_cases_cases_16_description"),
         },
         fields: [
@@ -1842,19 +1701,7 @@ export const Cases: CollectionConfig = {
           },
         ],
       },
-      (c) => {
-        const l = lineCounts(c);
-        return l.total
-          ? {
-              total: l.total,
-              ready: l.ready,
-              waiting: l.waiting,
-              blocked: l.blocked,
-              noOffer: l.noOffer,
-              readyPct: Math.round((l.ready / l.total) * 100),
-            }
-          : null;
-      },
+      "#collections.cases.casesLineCount",
     ),
     computed(
       {
@@ -1862,16 +1709,11 @@ export const Cases: CollectionConfig = {
         type: "text",
         label: t("collections_cases_cases_17_label"),
         admin: {
-          condition: () => false,
+          condition: "#collections.cases.cases17Condition",
           description: t("collections_cases_cases_17_description"),
         },
       },
-      (c, req) => {
-        const l = lineCounts(c);
-        const of = inLanguage(req, t("collections_cases_cases_of", { total: l.total }));
-        const blocked = l.blocked ? inLanguage(req, t("collections_cases_cases_blocked", { blocked: l.blocked })) : "";
-        return l.total ? [of, blocked].filter(Boolean).join(" · ") : null;
-      },
+      "#collections.cases.casesLineNote",
     ),
     computed(
       {
@@ -1881,11 +1723,11 @@ export const Cases: CollectionConfig = {
         options: [{ value: "Urgent", label: t("collections_cases_cases_18_options_urgent_label") }],
         custom: tones({ Urgent: "error" }),
         admin: {
-          condition: () => false,
+          condition: "#collections.cases.cases18Condition",
           description: t("collections_cases_cases_18_description"),
         },
       },
-      (c) => (c.urgent === true ? "Urgent" : null),
+      "#collections.cases.casesFlag",
     ),
     computed(
       {
@@ -1893,11 +1735,11 @@ export const Cases: CollectionConfig = {
         type: "checkbox",
         label: t("collections_cases_cases_19_label"),
         admin: {
-          condition: () => false,
+          condition: "#collections.cases.cases19Condition",
           description: t("collections_cases_cases_19_description"),
         },
       },
-      (c, req) => mayReassign(c, req.user as Reader),
+      "#collections.cases.casesCanReassign",
     ),
     computed(
       {
@@ -1905,17 +1747,11 @@ export const Cases: CollectionConfig = {
         type: "json",
         label: t("collections_cases_cases_20_label"),
         admin: {
-          condition: () => false,
+          condition: "#collections.cases.cases20Condition",
           description: t("collections_cases_cases_20_description"),
         },
       },
-      async (c, req) =>
-        (await desk(req))
-          .filter((u) => u.id !== idOf(c.owner))
-          .map((u) => ({
-            label: `${scalar(u.name)}${u.id === idOf(c.backup) ? inLanguage(req, t("collections_cases_cases_20_label_2")) : ""}`,
-            value: u.id,
-          })),
+      "#collections.cases.casesHandoverTeam",
     ),
     {
       name: "replyArrivals",

@@ -1,6 +1,6 @@
-import { actions, custom, list, message, table, text, widgets } from "saastemlycrm-design-system/contracts";
-import type { CmpLine } from "../endpoints/commercial.ts";
 import * as fmt from "../../transformers/views/commercial.ts";
+import { actions, custom, list, message, table, text, widgets } from "saastemlycrm-design-system/contracts";
+import type { CmpLine } from "../../custom-ts/endpoints/commercial.ts";
 import { compare } from "../queries/commercial.ts";
 import { m } from "#i18n/messages.js";
 

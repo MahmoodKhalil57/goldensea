@@ -6,7 +6,7 @@ import type {
   Decision,
   PaymentApproval,
   Receivable,
-} from "../payloadcms-config/endpoints/cash.ts";
+} from "../custom-ts/endpoints/cash.ts";
 
 export const receivable = z.object({
   id: z.string(),

@@ -1,4 +1,4 @@
-import { FINAL_APPROVAL, PAYMENT_APPROVALS } from "../collections/commercial.ts";
+import { PAYMENT_APPROVALS, FINAL_APPROVAL } from "../collections/commercial.ts";
 
 export const openApprovals = { status: { not_in: FINAL_APPROVAL } };
 export const decidedApprovals = { status: { in: FINAL_APPROVAL } };

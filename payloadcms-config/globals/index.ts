@@ -1,27 +1,42 @@
-import { t } from "../i18n/index.ts";
-import type { Field, GlobalConfig, PayloadRequest } from "payload";
-import {
-  CURRENCIES,
-  DAY,
-  ROLE_OPTIONS,
-  STORE_OPTIONS,
-  TODAY,
-  anyone,
-  choices,
-  inLanguage,
-  loggedIn,
-  management,
-  type Words,
-  asText,
-  words,
-} from "../collections/shared.ts";
-import { formats, tones, type CollectionAction, type CollectionSettings } from "saastemlycrm-design-system/contracts";
+import { t } from "../../lib/i18n.ts";
+import type { GlobalConfig, Field } from "payload";
+import { CURRENCIES, ROLE_OPTIONS, STORE_OPTIONS } from "../collections/shared.ts";
+import { type Words, asText, words, fromRow, choices } from "../../lib/collections.ts";
+import { type CollectionAction, formats, tones, type CollectionSettings } from "saastemlycrm-design-system/contracts";
+import type { Config } from "../../lib/config.ts";
 import { approvalRulesBefore } from "../pages/approval-rules.ts";
 import { Assistant } from "./dashboard.ts";
-import { shellGlobals } from "../shell.ts";
 
-const managementOnly: GlobalConfig["access"] = { read: anyone, update: management };
-const staffRead: GlobalConfig["access"] = { read: loggedIn, update: management };
+export const reconnect = (kind: string, provider: string): CollectionAction => ({
+  label: words(t("globals_index_reconnect_label")),
+  main: true,
+  when: { kind: { equals: kind }, status: { in: ["Token expired", "To connect"] } },
+  roles: ["management", "operations", "office-admin"],
+  call: { path: "/integrations/reconnect", body: { id: "$row.id" } },
+  confirm: {
+    heading: words(t("globals_index_reconnect_confirm_heading")),
+    text: words(t("globals_index_reconnect_confirm_text", { provider })),
+    label: words(t("globals_index_reconnect_confirm_label")),
+  },
+  reply: true,
+});
+
+export const switchRule = (label: Words, value: boolean, when: Record<string, unknown>): CollectionAction => ({
+  label: asText(label),
+  when,
+  roles: ["management"],
+  call: { path: "/automations/rule", body: { id: "$row.id", value } },
+  done: value ? words(t("globals_index_switch_rule_done")) : words(t("globals_index_switch_rule_done_2")),
+});
+
+const managementOnly: Config<GlobalConfig["access"]> = {
+  read: "#globals.index.managementOnlyRead",
+  update: "#lib.collections.management",
+};
+const staffRead: Config<GlobalConfig["access"]> = {
+  read: "#globals.index.staffRead",
+  update: "#lib.collections.management",
+};
 
 export const LANGUAGES = [
   { label: t("globals_index_languages_en_label"), value: "en" },
@@ -89,19 +104,6 @@ export const PERMISSIONS = [
     ar: { label: "القيود المحاسبية", hint: "يتيح للدور ترحيل الفواتير وفواتير الموردين والمدفوعات." },
   },
 ] as const;
-
-async function namesByRole(req: PayloadRequest): Promise<Map<string, string[]>> {
-  const ctx = (req.context ??= {}) as { namesByRole?: Promise<Map<string, string[]>> };
-  ctx.namesByRole ??= req.payload
-    .find({ collection: "users" as never, depth: 0, pagination: false, sort: "name" } as never)
-    .then(({ docs }) => {
-      const by = new Map<string, string[]>();
-      for (const u of docs as unknown as { role?: string; name?: string }[])
-        if (u.role) by.set(u.role, [...(by.get(u.role) ?? []), String(u.name ?? "")]);
-      return by;
-    });
-  return ctx.namesByRole;
-}
 
 const permissionsMatrix = {
   name: "permissions",
@@ -171,17 +173,7 @@ const permissionsMatrix = {
         description: t("globals_index_permissions_matrix_people_description"),
       },
       hooks: {
-        afterRead: [
-          async ({ siblingData, req }: { siblingData?: { role?: string }; req: PayloadRequest }) => {
-            if (!req.user) return undefined;
-            const role = String(siblingData?.role ?? "");
-            const names = (await namesByRole(req)).get(role) ?? [];
-            if (names.length) return names.join(", ");
-            return role === "system"
-              ? inLanguage(req, t("globals_index_permissions_matrix_people_after_read"))
-              : undefined;
-          },
-        ],
+        afterRead: ["#globals.index.permissionPeople"],
       },
     },
     {
@@ -196,9 +188,9 @@ const permissionsMatrix = {
       })),
     },
   ],
-} as Field;
+} as Config<Field>;
 
-export const Settings: GlobalConfig = {
+export const Settings: Config<GlobalConfig> = {
   slug: "settings",
   label: t("globals_index_settings_label"),
   admin: { group: t("globals_index_settings_group") },
@@ -438,25 +430,13 @@ export const Settings: GlobalConfig = {
   ],
 };
 
-export const FxRates: GlobalConfig = {
+export const FxRates: Config<GlobalConfig> = {
   slug: "fx-rates",
   label: t("globals_index_fx_rates_label"),
   admin: { group: t("globals_index_fx_rates_group") },
   access: staffRead,
   hooks: {
-    beforeChange: [
-      ({ data }) => {
-        const rates = (data.rates as { currency?: string; status?: string; date?: string }[] | undefined) ?? [];
-        for (const cur of CURRENCIES) {
-          const approved = rates.filter(
-            (r) => r.currency === cur && (r.status === "Active" || r.status === "Superseded"),
-          );
-          approved.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-          approved.forEach((r, i) => (r.status = i === 0 ? "Active" : "Superseded"));
-        }
-        return data;
-      },
-    ],
+    beforeChange: ["#globals.index.fxRatesBeforeChange"],
   },
   fields: [
     {
@@ -574,7 +554,7 @@ export const FxRates: GlobalConfig = {
   ],
 };
 
-export const PricingPolicy: GlobalConfig = {
+export const PricingPolicy: Config<GlobalConfig> = {
   slug: "pricing-policy",
   label: t("globals_index_pricing_policy_label"),
   admin: { group: t("globals_index_pricing_policy_group") },
@@ -740,7 +720,7 @@ export const PricingPolicy: GlobalConfig = {
   ],
 };
 
-export const ApprovalRules: GlobalConfig = {
+export const ApprovalRules: Config<GlobalConfig> = {
   slug: "approval-rules",
   label: t("globals_index_approval_rules_label"),
   admin: { group: t("globals_index_approval_rules_group") },
@@ -845,15 +825,7 @@ export const ApprovalRules: GlobalConfig = {
   ],
 };
 
-const switchRule = (label: Words, value: boolean, when: Record<string, unknown>): CollectionAction => ({
-  label: asText(label),
-  when,
-  roles: ["management"],
-  call: { path: "/automations/rule", body: { id: "$row.id", value } },
-  done: value ? words(t("globals_index_switch_rule_done")) : words(t("globals_index_switch_rule_done_2")),
-});
-
-export const AutomationRules: GlobalConfig = {
+export const AutomationRules: Config<GlobalConfig> = {
   slug: "automation-rules",
   label: t("globals_index_automation_rules_label"),
   admin: { group: t("globals_index_automation_rules_group") },
@@ -947,9 +919,7 @@ export const AutomationRules: GlobalConfig = {
           },
           custom: tones({ On: "success", Paused: "neutral" }),
           hooks: {
-            afterRead: [
-              ({ siblingData }) => ((siblingData as { enabled?: unknown }).enabled === false ? "Paused" : "On"),
-            ],
+            afterRead: ["#globals.index.automationRulesStateAfterRead"],
           },
         },
         {
@@ -962,18 +932,7 @@ export const AutomationRules: GlobalConfig = {
             description: t("globals_index_automation_rules_rules_ai_review_description"),
           },
           hooks: {
-            afterRead: [
-              ({ siblingData, req }) => {
-                const r = siblingData as { usesAI?: unknown; confidenceThreshold?: unknown };
-                const pct = typeof r.confidenceThreshold === "number" ? Math.round(r.confidenceThreshold * 100) : null;
-                const below =
-                  pct === null ? "" : inLanguage(req, t("globals_index_automation_rules_after_read_below", { pct }));
-                const ai = r.usesAI
-                  ? inLanguage(req, t("globals_index_automation_rules_rules_ai_review_after_read_ai"))
-                  : "";
-                return [ai, below].filter(Boolean).join(" · ") || undefined;
-              },
-            ],
+            afterRead: ["#globals.index.automationRulesAiReviewAfterRead"],
           },
         },
         {
@@ -1087,7 +1046,7 @@ export const AutomationRules: GlobalConfig = {
   ],
 };
 
-export const MessageTemplates: GlobalConfig = {
+export const MessageTemplates: Config<GlobalConfig> = {
   slug: "message-templates",
   label: t("globals_index_message_templates_label"),
   admin: { group: t("globals_index_message_templates_group") },
@@ -1252,74 +1211,16 @@ export const MessageTemplates: GlobalConfig = {
   ],
 };
 
-const MAILBOXES = ["Outlook mailbox", "Gmail mailbox"];
+export const MAILBOXES = ["Outlook mailbox", "Gmail mailbox"];
 
-const KIND_AR: Record<string, string> = {
-  "Outlook mailbox": "صندوق بريد Outlook",
-  "Gmail mailbox": "صندوق بريد Gmail",
-  "Website form": "نموذج الموقع",
-  WhatsApp: "WhatsApp",
-  "AI extraction": "الاستخراج بالذكاء الاصطناعي",
-  "E-invoicing (tax authority)": "الفاتورة الإلكترونية (مصلحة الضرائب)",
-  "Document storage": "تخزين المستندات",
-  Odoo: "Odoo",
-};
-
-type Pair = { en: string; ar: string };
-const ABOUT: Record<string, { title?: Pair; about: Pair }> = {
-  "Outlook mailbox": {
-    about: t("globals_index_about_outlook_mailbox_about"),
-  },
-  "Gmail mailbox": {
-    about: t("globals_index_about_gmail_mailbox_about"),
-  },
-  "Website form": {
-    title: t("globals_index_about_website_form_title"),
-    about: t("globals_index_about_website_form_about"),
-  },
-  WhatsApp: {
-    about: t("globals_index_about_whats_app_about"),
-  },
-  "E-invoicing (tax authority)": {
-    title: t("globals_index_about_e_invoicing_tax_authority_title"),
-    about: t("globals_index_about_e_invoicing_tax_authority_about"),
-  },
-  "AI extraction": {
-    about: t("globals_index_about_ai_extraction_about"),
-  },
-  "Document storage": {
-    title: t("globals_index_about_document_storage_title"),
-    about: t("globals_index_about_document_storage_about"),
-  },
-  Odoo: {
-    about: t("globals_index_about_odoo_about"),
-  },
-};
-
-type Row = Record<string, unknown>;
-const kindOf = (row: unknown) => {
-  const kind = (row as Row | undefined)?.kind;
-  return typeof kind === "string" ? kind : "";
-};
-
-const fromRow = <F extends Field>(field: F, compute: (row: Row, req: PayloadRequest) => unknown): F =>
-  ({
-    ...field,
-    virtual: true,
-    admin: { ...field.admin, readOnly: true },
-    hooks: {
-      afterRead: [
-        ({ siblingData, req }: { siblingData?: Row; req: PayloadRequest }) => compute(siblingData ?? {}, req),
-      ],
-    },
-  }) as F;
+export type Row = Record<string, unknown>;
 
 const expiryTones = [
   { when: { expiresInDays: { less_than: 0 } }, tone: "error" as const },
   { when: { expiresInDays: { less_than: 30 } }, tone: "warning" as const },
 ];
 
-const connectionFields: Field[] = [
+const connectionFields: Config<Field[]> = [
   {
     type: "row",
     fields: [
@@ -1426,8 +1327,7 @@ const connectionFields: Field[] = [
           },
           custom: { ...formats.days(), toneWhen: expiryTones },
         },
-        ({ tokenExpiresAt: at }) =>
-          typeof at === "string" && at ? Math.round((new Date(at).getTime() - TODAY.getTime()) / DAY) : null,
+        "#globals.index.connectionFieldsExpiresInDays",
       ),
     ],
   },
@@ -1472,10 +1372,7 @@ const connectionFields: Field[] = [
       label: t("globals_index_connection_fields_4_label"),
       admin: { description: t("globals_index_connection_fields_4_description") },
     },
-    (row, req) => {
-      const kind = kindOf(row);
-      return inLanguage(req, ABOUT[kind]?.title ?? { en: kind, ar: KIND_AR[kind] ?? kind });
-    },
+    "#globals.index.connectionFieldsTitle",
   ),
   fromRow(
     {
@@ -1484,10 +1381,7 @@ const connectionFields: Field[] = [
       label: t("globals_index_connection_fields_5_label"),
       admin: { description: t("globals_index_connection_fields_5_description") },
     },
-    (row, req) => {
-      const about = ABOUT[kindOf(row)]?.about;
-      return about && inLanguage(req, about);
-    },
+    "#globals.index.connectionFieldsAbout",
   ),
   fromRow(
     {
@@ -1498,10 +1392,7 @@ const connectionFields: Field[] = [
         description: t("globals_index_connection_fields_6_description"),
       },
     },
-    (row, req) =>
-      typeof row.pollEveryMinutes === "number"
-        ? inLanguage(req, t("globals_index_connection_fields", { pollEveryMinutes: row.pollEveryMinutes }))
-        : undefined,
+    "#globals.index.connectionFieldsPoll",
   ),
   fromRow(
     {
@@ -1512,56 +1403,29 @@ const connectionFields: Field[] = [
         description: t("globals_index_connection_fields_7_description"),
       },
     },
-    async (row, req) => {
-      if (row.emailsImported == null) return null;
-      const or: Row[] = [];
-      if (typeof row.account === "string" && row.account) or.push({ mailbox: { equals: row.account } });
-      if (row.kind === "Website form") or.push({ channel: { equals: "Website form" } });
-      const live = or.length
-        ? (await req.payload.count({ collection: "intake-messages" as never, where: { or } as never })).totalDocs
-        : 0;
-      return (Number(row.emailsImported) || 0) + live;
-    },
+    "#globals.index.connectionFieldsReceived",
   ),
 ];
 
-const reconnect = (kind: string, provider: string): CollectionAction => ({
-  label: words(t("globals_index_reconnect_label")),
-  main: true,
-  when: { kind: { equals: kind }, status: { in: ["Token expired", "To connect"] } },
-  roles: ["management", "operations", "office-admin"],
-  call: { path: "/integrations/reconnect", body: { id: "$row.id" } },
-  confirm: {
-    heading: words(t("globals_index_reconnect_confirm_heading")),
-    text: words(t("globals_index_reconnect_confirm_text", { provider })),
-    label: words(t("globals_index_reconnect_confirm_label")),
-  },
-  reply: true,
-});
-
-const connectionsWhere = (
+const connectionsWhere = <K extends `#${string}`>(
   name: string,
   label: Words,
-  keep: (row: unknown) => boolean,
+  keep: K,
   actions: CollectionAction[],
-): Field =>
-  ({
-    name,
-    type: "array",
-    label,
-    virtual: true,
-    admin: { readOnly: true, hidden: true },
-    custom: { actions },
-    fields: connectionFields,
-    hooks: {
-      afterRead: [
-        ({ siblingData }: { siblingData?: Row }) =>
-          ((siblingData?.connections as unknown[] | undefined) ?? []).filter(keep),
-      ],
-    },
-  }) as Field;
+) => ({
+  name,
+  type: "array" as const,
+  label,
+  virtual: true,
+  admin: { readOnly: true, hidden: true },
+  custom: { actions },
+  fields: connectionFields,
+  hooks: {
+    afterRead: [keep],
+  },
+});
 
-export const Integrations: GlobalConfig = {
+export const Integrations: Config<GlobalConfig> = {
   slug: "integrations",
   label: t("globals_index_integrations_label"),
   admin: { group: t("globals_index_integrations_group") },
@@ -1580,11 +1444,11 @@ export const Integrations: GlobalConfig = {
       },
       fields: connectionFields,
     },
-    connectionsWhere("mailboxes", t("globals_index_integrations_1"), (c) => MAILBOXES.includes(kindOf(c)), [
+    connectionsWhere("mailboxes", t("globals_index_integrations_1"), "#globals.index.mailboxConnections", [
       reconnect("Outlook mailbox", "Microsoft 365"),
       reconnect("Gmail mailbox", "Google"),
     ]),
-    connectionsWhere("channels", t("globals_index_integrations_2"), (c) => !MAILBOXES.includes(kindOf(c)), [
+    connectionsWhere("channels", t("globals_index_integrations_2"), "#globals.index.channelConnections", [
       {
         label: words(t("globals_index_integrations_2_label")),
         when: { kind: { equals: "E-invoicing (tax authority)" } },
@@ -1704,7 +1568,7 @@ export const Integrations: GlobalConfig = {
           type: "relationship",
           label: t("globals_index_integrations_email_import_approved_by_label"),
           relationTo: "users",
-          access: { update: ({ req }) => req.user?.role === "management" },
+          access: { update: "#globals.index.integrationsEmailImportApprovedByAccessUpdate" },
           admin: {
             description: t("globals_index_integrations_email_import_approved_by_description"),
             placeholder: words(t("globals_index_integrations_email_import_approved_by_placeholder")),
@@ -1903,23 +1767,11 @@ export const Integrations: GlobalConfig = {
   ],
 };
 
-const CAIRO = {
-  timeZone: "Africa/Cairo",
-  weekday: "short",
-  day: "numeric",
-  month: "short",
-  hour: "2-digit",
-  minute: "2-digit",
-} as const;
-const cairo = { en: new Intl.DateTimeFormat("en-GB", CAIRO), ar: new Intl.DateTimeFormat("ar-u-nu-latn", CAIRO) };
-const cairoText = (v: unknown, req?: { locale?: unknown }) =>
-  typeof v === "string" && v ? cairo[req?.locale === "ar" ? "ar" : "en"].format(new Date(v)) : "";
-
-export const OnCallRoster: GlobalConfig = {
+export const OnCallRoster: Config<GlobalConfig> = {
   slug: "on-call-roster",
   label: t("globals_index_on_call_roster_label"),
   admin: { group: t("globals_index_on_call_roster_group") },
-  access: { read: loggedIn, update: ({ req }) => ["management", "office-admin"].includes(String(req.user?.role)) },
+  access: { read: "#globals.index.onCallRosterAccessRead", update: "#globals.index.onCallRosterAccessUpdate" },
   fields: [
     {
       name: "shifts",
@@ -2013,7 +1865,7 @@ export const OnCallRoster: GlobalConfig = {
             label: t("globals_index_on_call_roster_shifts_1_label"),
             admin: { description: t("globals_index_on_call_roster_shifts_1_description") },
           },
-          ({ from, to }) => new Date(String(from)) <= TODAY && TODAY < new Date(String(to)),
+          "#globals.index.onCallRosterShiftsNow",
         ),
         fromRow(
           {
@@ -2023,7 +1875,7 @@ export const OnCallRoster: GlobalConfig = {
             admin: { description: t("globals_index_on_call_roster_shifts_2_description") },
             custom: { toneWhen: [{ when: { now: { equals: true } }, tone: "primary" }] },
           },
-          ({ from, to }, req) => `${cairoText(from, req)} → ${cairoText(to, req)}`,
+          "#globals.index.onCallRosterShiftsShift",
         ),
       ],
     },
@@ -2069,7 +1921,7 @@ export const USAGE_SOURCES = [
   "Change requests",
 ] as const;
 
-export const ServiceUsage: GlobalConfig = {
+export const ServiceUsage: Config<GlobalConfig> = {
   slug: "service-usage",
   label: t("globals_index_service_usage_label"),
   admin: { group: t("globals_index_service_usage_group") },
@@ -2331,7 +2183,6 @@ export const ServiceUsage: GlobalConfig = {
 };
 
 export const globals = [
-  ...shellGlobals,
   Assistant,
   Settings,
   FxRates,

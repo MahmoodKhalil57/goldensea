@@ -1,48 +1,18 @@
-import { t } from "../i18n/index.ts";
+import { t } from "../../lib/i18n.ts";
 import type { CollectionConfig } from "payload";
-import {
-  DAY,
-  TODAY,
-  choices,
-  computed,
-  deskAccess,
-  idOf,
-  inLanguage,
-  loggedIn,
-  management,
-  related,
-  ruleError,
-  scalar,
-  type Words,
-  asText,
-  words,
-} from "./shared.ts";
-import { tones, type CollectionAction, type CollectionSettings } from "saastemlycrm-design-system/contracts";
+import { type Words, asText, choices, computed, words } from "../../lib/collections.ts";
+import { type CollectionAction, tones, type CollectionSettings } from "saastemlycrm-design-system/contracts";
+import type { Config } from "../../lib/config.ts";
+import { deskAccess } from "./shared.ts";
 
-const clock = (d: Date) => d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
-export function dueLabel(iso: unknown, req?: { locale?: unknown }): string | null {
-  if (typeof iso !== "string" || !iso) return null;
-  const d = new Date(iso);
-  if (d < TODAY) return inLanguage(req, t("collections_work"));
-  const timed = d.getTime() % DAY !== 0;
-  if (Math.floor(d.getTime() / DAY) === Math.floor(TODAY.getTime() / DAY))
-    return timed ? clock(d) : inLanguage(req, t("collections_work_2"));
-  const day = d.toLocaleDateString(req?.locale === "ar" ? "ar-u-nu-latn" : "en-GB", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  });
-  return timed ? `${day} ${clock(d)}` : day;
-}
+export const retry = (label: Words, when: Record<string, unknown>): CollectionAction => ({
+  label: asText(label),
+  when,
+  call: { path: "/automations/retry/$row.id" },
+  reply: true,
+});
 
-const KIND_LABEL: Record<string, { en: string; ar: string }> = {
-  auto: t("collections_work_kind_label_auto"),
-  human: t("collections_work_kind_label_human"),
-  alert: t("collections_work_kind_label_alert"),
-};
-
-export const Activities: CollectionConfig = {
+export const Activities: Config<CollectionConfig> = {
   slug: "activities",
   labels: {
     singular: t("collections_work_activities_labels_singular"),
@@ -54,7 +24,12 @@ export const Activities: CollectionConfig = {
     group: t("collections_work_activities_group"),
   },
   defaultSort: "-at",
-  access: { read: loggedIn, create: loggedIn, update: () => false, delete: management },
+  access: {
+    read: "#collections.work.activitiesAccessRead",
+    create: "#collections.work.activitiesAccessCreate",
+    update: "#collections.work.activitiesAccessUpdate",
+    delete: "#lib.collections.management",
+  },
   fields: [
     {
       type: "row",
@@ -64,7 +39,7 @@ export const Activities: CollectionConfig = {
           type: "date",
           label: t("collections_work_activities_0_at_label"),
           required: true,
-          defaultValue: () => new Date().toISOString(),
+          defaultValue: "#collections.work.activitiesAtDefaultValue",
           admin: {
             date: { pickerAppearance: "dayAndTime" },
             description: t("collections_work_activities_0_at_description"),
@@ -159,22 +134,16 @@ export const Activities: CollectionConfig = {
         type: "text",
         label: t("collections_work_activities_4_label"),
         admin: {
-          condition: () => false,
+          condition: "#collections.work.activitiesCondition",
           description: t("collections_work_activities_4_description"),
         },
       },
-      async (a, req) => {
-        const kind = inLanguage(req, KIND_LABEL[scalar(a.kind)] ?? KIND_LABEL.auto!);
-        const actor = a.actor ? scalar((await related(req, "users", a.actor))?.name) : "";
-        const system = inLanguage(req, t("collections_work_activities_4_system"));
-        const rule = a.rule ? inLanguage(req, t("collections_work_activities_rule", { rule: scalar(a.rule) })) : "";
-        return [kind, actor || (a.kind === "human" ? "" : system), rule].filter(Boolean).join(" · ");
-      },
+      "#collections.work.activitiesByline",
     ),
   ],
 };
 
-export const Tasks: CollectionConfig = {
+export const Tasks: Config<CollectionConfig> = {
   slug: "tasks",
   labels: { singular: t("collections_work_tasks_labels_singular"), plural: t("collections_work_tasks_labels_plural") },
   custom: { list: { board: "status", cardFields: ["type", "due", "owner"] } } satisfies CollectionSettings,
@@ -186,17 +155,7 @@ export const Tasks: CollectionConfig = {
   defaultSort: "due",
   access: deskAccess,
   hooks: {
-    beforeChange: [
-      async ({ data, req }) => {
-        if (data.type !== "Customer follow-up" || !data.customer || data.internalOnly) return data;
-        const c = (await req.payload
-          .findByID({ collection: "customers", id: String(idOf(data.customer)), depth: 0 })
-          .catch(() => null)) as { contactRule?: string } | null;
-        if (c?.contactRule === "do-not-chase")
-          throw ruleError("This customer must not be chased — create an internal reminder instead.");
-        return data;
-      },
-    ],
+    beforeChange: ["#collections.work.tasksBeforeChange"],
   },
   fields: [
     {
@@ -272,7 +231,7 @@ export const Tasks: CollectionConfig = {
           description: t("collections_work_tasks_2_description"),
         },
       },
-      (t, req) => (t.status === "Open" || !t.status ? dueLabel(t.due, req) : null),
+      "#collections.work.tasksWhen",
     ),
     {
       type: "row",
@@ -366,7 +325,7 @@ export const Tasks: CollectionConfig = {
       label: t("collections_work_tasks_outcome_label"),
       admin: {
         description: t("collections_work_tasks_outcome_description"),
-        condition: (data) => data?.status === "Done" || data?.status === "Skipped",
+        condition: "#collections.work.tasksOutcomeCondition",
       },
       fields: [
         {
@@ -471,14 +430,7 @@ export const Tasks: CollectionConfig = {
   ],
 };
 
-const retry = (label: Words, when: Record<string, unknown>): CollectionAction => ({
-  label: asText(label),
-  when,
-  call: { path: "/automations/retry/$row.id" },
-  reply: true,
-});
-
-export const IntegrationExceptions: CollectionConfig = {
+export const IntegrationExceptions: Config<CollectionConfig> = {
   slug: "integration-exceptions",
   labels: {
     singular: t("collections_work_integration_exceptions_labels_singular"),
@@ -510,7 +462,12 @@ export const IntegrationExceptions: CollectionConfig = {
       },
     ],
   } satisfies CollectionSettings,
-  access: { read: loggedIn, create: loggedIn, update: loggedIn, delete: management },
+  access: {
+    read: "#collections.work.integrationExceptionsAccessRead",
+    create: "#collections.work.integrationExceptionsAccessCreate",
+    update: "#collections.work.integrationExceptionsAccessUpdate",
+    delete: "#lib.collections.management",
+  },
   fields: [
     {
       type: "row",
@@ -675,7 +632,7 @@ export const AI_TASKS = [
   "Draft a reminder",
 ] as const;
 
-export const AiCalls: CollectionConfig = {
+export const AiCalls: Config<CollectionConfig> = {
   slug: "ai-calls",
   labels: {
     singular: t("collections_work_ai_calls_labels_singular"),
@@ -687,7 +644,12 @@ export const AiCalls: CollectionConfig = {
     group: t("collections_work_ai_calls_group"),
   },
   defaultSort: "-at",
-  access: { read: loggedIn, create: loggedIn, update: management, delete: () => false },
+  access: {
+    read: "#collections.work.aiCallsAccessRead",
+    create: "#collections.work.aiCallsAccessCreate",
+    update: "#lib.collections.management",
+    delete: "#collections.work.aiCallsAccessDelete",
+  },
   fields: [
     {
       type: "row",

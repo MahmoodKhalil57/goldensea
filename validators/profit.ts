@@ -7,7 +7,7 @@ import type {
   ProfitClaim,
   ProfitFx,
   ProfitLine,
-} from "../payloadcms-config/endpoints/profit.ts";
+} from "../custom-ts/endpoints/profit.ts";
 
 const source = z.object({ label: z.string(), href: z.string() }) satisfies z.ZodType<Source>;
 

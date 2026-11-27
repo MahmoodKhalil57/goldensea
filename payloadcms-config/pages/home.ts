@@ -1,3 +1,5 @@
+import * as shapes from "../../transformers/views/visuals.ts";
+import * as fmt from "../../transformers/views/home.ts";
 import {
   chart,
   countdown,
@@ -9,10 +11,8 @@ import {
   widgets,
   type WidgetScope,
 } from "saastemlycrm-design-system/contracts";
-import * as shapes from "../../transformers/views/visuals.ts";
 import { visuals } from "../queries/visuals.ts";
-import type { Home, HomeChart } from "../endpoints/home.ts";
-import * as fmt from "../../transformers/views/home.ts";
+import type { Home, HomeChart } from "../../custom-ts/endpoints/home.ts";
 import { myDecisions, toCollect } from "../queries/aside.ts";
 import { LIVE, mine } from "../queries/cases.ts";
 import { home, unread } from "../queries/home.ts";

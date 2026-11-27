@@ -2,12 +2,13 @@ import type { Endpoint, PayloadRequest } from "payload";
 
 export async function forward<T>(
   req: PayloadRequest,
-  endpoints: Endpoint[],
   path: string,
   opts: { method?: "get" | "post"; params?: Record<string, string>; body?: Record<string, unknown> } = {},
 ): Promise<T | Response> {
   const method = opts.method ?? (opts.body ? "post" : "get");
-  const ep = endpoints.find((e) => e.path === path && e.method === method);
+  const ep = ((req.payload.config as { endpoints?: Endpoint[] }).endpoints ?? []).find(
+    (e) => e.path === path && e.method === method,
+  );
   if (!ep) return Response.json({ errors: [{ message: `No endpoint ${path}.` }] }, { status: 500 });
   const sub = {
     ...req,

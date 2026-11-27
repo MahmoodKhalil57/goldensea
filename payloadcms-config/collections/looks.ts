@@ -1,9 +1,6 @@
-import type { CollectionConfig } from "payload";
-import type { CollectionSettings } from "saastemlycrm-design-system/contracts";
+import type { Look } from "../../lib/looks.ts";
 
-type Look = NonNullable<CollectionSettings["list"]>;
-
-const LOOKS: Record<string, Look> = {
+export const LOOKS: Record<string, Look> = {
   cases: { calendar: "deadline", status: "stage", figure: "value", eyebrow: "caseType" },
   customers: { eyebrow: "type", cardFields: ["country", "segment", "paymentTermsDays", "vessels"] },
   suppliers: {
@@ -97,12 +94,3 @@ const LOOKS: Record<string, Look> = {
     cardFields: ["audience", "recipients", "scheduledAt"],
   },
 };
-
-export function withLooks(collections: CollectionConfig[]): CollectionConfig[] {
-  return collections.map((c) => {
-    const look = LOOKS[c.slug];
-    if (!look) return c;
-    const own = (c.custom ?? {}) as CollectionSettings;
-    return { ...c, custom: { ...own, list: { ...look, ...own.list } } };
-  });
-}

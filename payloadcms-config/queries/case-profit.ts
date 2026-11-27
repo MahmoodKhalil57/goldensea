@@ -1,4 +1,4 @@
 import { query } from "saastemlycrm-design-system/contracts";
-import type { CaseProfit } from "../endpoints/profit.ts";
+import type { CaseProfit } from "../../custom-ts/endpoints/profit.ts";
 
 export const caseProfit = query.endpoint<CaseProfit>("/case-profit/$doc.id");

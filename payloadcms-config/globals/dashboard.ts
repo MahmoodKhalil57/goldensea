@@ -1,15 +1,17 @@
-import { t } from "../i18n/index.ts";
+import type { Config } from "../../lib/config.ts";
+import { t } from "../../lib/i18n.ts";
 import type { GlobalConfig } from "payload";
-import { ROLE_OPTIONS, loggedIn, management, words } from "../collections/shared.ts";
+import { ROLE_OPTIONS } from "../collections/shared.ts";
+import { words } from "../../lib/collections.ts";
 
-export const Assistant: GlobalConfig = {
+export const Assistant: Config<GlobalConfig> = {
   slug: "assistant",
   label: t("globals_dashboard_assistant_label"),
   admin: {
     group: t("globals_dashboard_assistant_group"),
     description: t("globals_dashboard_assistant_description"),
   },
-  access: { read: loggedIn, update: management },
+  access: { read: "#globals.dashboard.assistantAccessRead", update: "#lib.collections.management" },
   fields: [
     {
       name: "name",

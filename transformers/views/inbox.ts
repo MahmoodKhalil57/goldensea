@@ -1,19 +1,21 @@
-import type {
-  Action,
-  AssistsData,
-  KindData,
-  Row,
-  Tag,
-  Tone,
-  ViewBlocks,
-  WidgetScope,
+import * as link from "../../payloadcms-config/links.ts";
+import {
+  type Action,
+  type AssistsData,
+  type KindData,
+  type Row,
+  type Tag,
+  type Tone,
+  type ViewBlocks,
+  type WidgetScope,
+  formatNumber,
+  view,
+  viewWith,
 } from "saastemlycrm-design-system/contracts";
-import { formatNumber, view, viewWith } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
 import { createAction, notRelated, path } from "../../payloadcms-config/actions/inbox.ts";
-import type { InboxDetail, InboxMessage } from "../../payloadcms-config/endpoints/sourcing.ts";
+import type { InboxDetail, InboxMessage } from "../../custom-ts/endpoints/sourcing.ts";
 import { m as t } from "#i18n/messages.js";
-import * as link from "../../payloadcms-config/links.ts";
 import { inboxDetail, inboxMessage, inboxPayload, open, openWithPeople } from "../../validators/inbox.ts";
 import { dateFormat } from "../intl.ts";
 import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";

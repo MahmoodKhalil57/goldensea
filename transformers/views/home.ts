@@ -1,5 +1,11 @@
-import { view } from "saastemlycrm-design-system/contracts";
-import type { Figure, KindData, NumberFormat, ViewHeader, WidgetScope } from "saastemlycrm-design-system/contracts";
+import {
+  view,
+  type Figure,
+  type KindData,
+  type NumberFormat,
+  type ViewHeader,
+  type WidgetScope,
+} from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
 import type {
   Home,
@@ -8,7 +14,7 @@ import type {
   HomeItem,
   HomeUnit,
   HomeWidget,
-} from "../../payloadcms-config/endpoints/home.ts";
+} from "../../custom-ts/endpoints/home.ts";
 import { m } from "#i18n/messages.js";
 import { home, homeChart as homeChartData, unread } from "../../validators/home.ts";
 

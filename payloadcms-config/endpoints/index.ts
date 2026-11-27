@@ -1,4 +1,5 @@
 import type { Endpoint } from "payload";
+import type { Config } from "../../lib/config.ts";
 import { cashEndpoints } from "./cash.ts";
 import { commercialEndpoints } from "./commercial.ts";
 import { home } from "./home.ts";
@@ -10,7 +11,7 @@ import { quotationEndpoints } from "./quotations.ts";
 import { serviceEndpoints } from "./service.ts";
 import { sourcingEndpoints } from "./sourcing.ts";
 
-export const endpoints: Endpoint[] = [
+export const endpoints: Config<Endpoint>[] = [
   home,
   ...sourcingEndpoints,
   ...commercialEndpoints,

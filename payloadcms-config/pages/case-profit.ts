@@ -1,6 +1,6 @@
-import { alert, custom, figures, gauges, list, table, widgets } from "saastemlycrm-design-system/contracts";
 import * as fmt from "../../transformers/views/profit.ts";
-import type { CaseProfit } from "../endpoints/profit.ts";
+import { alert, custom, figures, gauges, list, table, widgets } from "saastemlycrm-design-system/contracts";
+import type { CaseProfit } from "../../custom-ts/endpoints/profit.ts";
 import { caseProfit as profit } from "../queries/case-profit.ts";
 import { m } from "#i18n/messages.js";
 

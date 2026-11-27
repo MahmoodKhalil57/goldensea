@@ -1,10 +1,10 @@
+import * as link from "../../payloadcms-config/links.ts";
 import { view, type KindData } from "saastemlycrm-design-system/contracts";
 import { IS_MOCK, IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 import { z } from "zod";
-import type { Routing } from "../../payloadcms-config/endpoints/platform.ts";
+import type { Routing } from "../../custom-ts/endpoints/platform.ts";
 import { m } from "#i18n/messages.js";
 import { getLocale } from "#i18n/runtime.js";
-import * as link from "../../payloadcms-config/links.ts";
 import { rolesView, routing } from "../../validators/roles.ts";
 
 function presets() {

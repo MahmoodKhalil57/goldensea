@@ -1,5 +1,5 @@
 import { query } from "saastemlycrm-design-system/contracts";
-import type { IntegrationsView } from "../endpoints/platform.ts";
+import type { IntegrationsView } from "../../custom-ts/endpoints/platform.ts";
 import type { IntegrationsGlobal } from "../../transformers/views/integrations.ts";
 
 export const integrations = query.endpoint<IntegrationsView>("/integrations/status");

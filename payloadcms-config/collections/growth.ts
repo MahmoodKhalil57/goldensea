@@ -1,60 +1,11 @@
-import { t } from "../i18n/index.ts";
-import { field } from "saastemlycrm-design-system/payload";
-import * as fields from "../../validators/fields.ts";
+import { t } from "../../lib/i18n.ts";
 import type { CollectionConfig } from "payload";
-import { DAY, TODAY, choices, computed, deskAccess, inLanguage, management, related, scalar, words } from "./shared.ts";
-import { tones, type CollectionAction, type CollectionSettings } from "saastemlycrm-design-system/contracts";
+import { DAY, TODAY, words, choices, computed } from "../../lib/collections.ts";
+import { type CollectionAction, tones, type CollectionSettings } from "saastemlycrm-design-system/contracts";
+import type { Config } from "../../lib/config.ts";
+import { deskAccess } from "./shared.ts";
 
-export const GROWTH_STAGES = [
-  "Prospect",
-  "Introduced",
-  "Registration submitted",
-  "Approved vendor",
-  "First RFQ",
-  "Active account",
-  "Closed",
-];
-
-const GROWTH_STAGE_OPTIONS = choices(GROWTH_STAGES, {
-  Prospect: "عميل محتمل",
-  Introduced: "تم التعارف",
-  "Registration submitted": "قُدّم التسجيل",
-  "Approved vendor": "مورّد معتمد",
-  "First RFQ": "أول طلب عرض",
-  "Active account": "حساب نشط",
-  Closed: "مغلق",
-});
-
-export const SALES_CHANNELS = ["Call", "Email", "WhatsApp", "Site visit", "Meeting"];
-const SALES_CHANNEL_OPTIONS = choices(SALES_CHANNELS, {
-  Call: "مكالمة",
-  Email: "البريد الإلكتروني",
-  WhatsApp: "WhatsApp",
-  "Site visit": "زيارة موقع",
-  Meeting: "اجتماع",
-});
-export const SALES_RESULTS = ["Reached — positive", "Reached — call back", "No answer", "Not interested", "Sent"];
-const SALES_RESULT_AR: Record<string, string> = {
-  "Reached — positive": "تم الوصول — إيجابي",
-  "Reached — call back": "تم الوصول — معاودة الاتصال",
-  "No answer": "لا رد",
-  "Not interested": "غير مهتم",
-  Sent: "مُرسل",
-};
-const SALES_RESULT_OPTIONS = choices(SALES_RESULTS, SALES_RESULT_AR);
-
-const day = (v: unknown, req?: { locale?: unknown }) =>
-  typeof v === "string" && v
-    ? new Date(v).toLocaleDateString(req?.locale === "ar" ? "ar-u-nu-latn" : "en-GB", {
-        day: "numeric",
-        month: "short",
-        timeZone: "UTC",
-      })
-    : "";
-const TODAY_START = TODAY.toISOString().slice(0, 10);
-const IN_A_WEEK = new Date(TODAY.getTime() + 7 * DAY).toISOString().slice(0, 10);
-
-const outcome = (label: { en: string; ar: string }, planning: boolean): CollectionAction => ({
+export const outcome = (label: { en: string; ar: string }, planning: boolean): CollectionAction => ({
   label: words(label),
   when: { noNextStep: planning ? { equals: true } : { not_equals: true } },
   call: { path: "/growth/$row.id/outcome", body: { company: "$row.name" } },
@@ -109,7 +60,49 @@ const outcome = (label: { en: string; ar: string }, planning: boolean): Collecti
   reply: true,
 });
 
-export const Opportunities: CollectionConfig = {
+export const IN_A_WEEK = new Date(TODAY.getTime() + 7 * DAY).toISOString().slice(0, 10);
+
+export const GROWTH_STAGES = [
+  "Prospect",
+  "Introduced",
+  "Registration submitted",
+  "Approved vendor",
+  "First RFQ",
+  "Active account",
+  "Closed",
+];
+
+export const GROWTH_STAGE_OPTIONS = choices(GROWTH_STAGES, {
+  Prospect: "عميل محتمل",
+  Introduced: "تم التعارف",
+  "Registration submitted": "قُدّم التسجيل",
+  "Approved vendor": "مورّد معتمد",
+  "First RFQ": "أول طلب عرض",
+  "Active account": "حساب نشط",
+  Closed: "مغلق",
+});
+
+export const SALES_CHANNELS = ["Call", "Email", "WhatsApp", "Site visit", "Meeting"];
+const SALES_CHANNEL_OPTIONS = choices(SALES_CHANNELS, {
+  Call: "مكالمة",
+  Email: "البريد الإلكتروني",
+  WhatsApp: "WhatsApp",
+  "Site visit": "زيارة موقع",
+  Meeting: "اجتماع",
+});
+export const SALES_RESULTS = ["Reached — positive", "Reached — call back", "No answer", "Not interested", "Sent"];
+export const SALES_RESULT_AR: Record<string, string> = {
+  "Reached — positive": "تم الوصول — إيجابي",
+  "Reached — call back": "تم الوصول — معاودة الاتصال",
+  "No answer": "لا رد",
+  "Not interested": "غير مهتم",
+  Sent: "مُرسل",
+};
+export const SALES_RESULT_OPTIONS = choices(SALES_RESULTS, SALES_RESULT_AR);
+
+export const TODAY_START = TODAY.toISOString().slice(0, 10);
+
+export const Opportunities: Config<CollectionConfig> = {
   slug: "opportunities",
   labels: {
     singular: t("collections_growth_opportunities_labels_singular"),
@@ -129,12 +122,7 @@ export const Opportunities: CollectionConfig = {
   },
   access: deskAccess,
   hooks: {
-    beforeChange: [
-      ({ data }) => {
-        data.noNextStep = !data.nextStep && data.stage !== "Closed" && data.stage !== "Active account";
-        return data;
-      },
-    ],
+    beforeChange: ["#collections.growth.opportunitiesBeforeChange"],
   },
   fields: [
     {
@@ -305,7 +293,7 @@ export const Opportunities: CollectionConfig = {
                 description: t("collections_growth_opportunities_fleet_imo_description"),
                 placeholder: t("collections_growth_opportunities_fleet_imo_placeholder"),
               },
-              validate: field(fields.imo),
+              validate: "#collections.growth.opportunitiesFleetImoValidate",
             },
             {
               name: "vesselType",
@@ -446,13 +434,7 @@ export const Opportunities: CollectionConfig = {
           description: t("collections_growth_opportunities_13_description"),
         },
       },
-      (o, req) => {
-        if (o.noNextStep === true) return inLanguage(req, t("collections_growth_opportunities_13"));
-        if (typeof o.nextStepDue !== "string" || !o.nextStepDue)
-          return o.nextStep ? inLanguage(req, t("collections_growth_opportunities_13_2")) : null;
-        const due = day(o.nextStepDue, req);
-        return o.nextStepDue < TODAY_START ? inLanguage(req, t("collections_growth_opportunities", { due })) : due;
-      },
+      "#collections.growth.opportunitiesStep",
     ),
     computed(
       {
@@ -460,11 +442,11 @@ export const Opportunities: CollectionConfig = {
         type: "text",
         label: t("collections_growth_opportunities_14_label"),
         admin: {
-          condition: () => false,
+          condition: "#collections.growth.opportunitiesCondition",
           description: t("collections_growth_opportunities_14_description"),
         },
       },
-      (o, req) => scalar(o.nextStep) || inLanguage(req, t("collections_growth_opportunities_14")),
+      "#collections.growth.opportunitiesBrief",
     ),
     computed(
       {
@@ -472,29 +454,16 @@ export const Opportunities: CollectionConfig = {
         type: "text",
         label: t("collections_growth_opportunities_15_label"),
         admin: {
-          condition: () => false,
+          condition: "#collections.growth.opportunities15Condition",
           description: t("collections_growth_opportunities_15_description"),
         },
       },
-      async (o, req) => {
-        const last = (o.outcomes as { at?: string; result?: string; note?: string; by?: unknown }[] | undefined)?.at(
-          -1,
-        );
-        if (!last) return null;
-        const by = scalar((await related(req, "users", last.by))?.name);
-        const result = scalar(last.result);
-        const note = last.note ? ` — ${last.note}` : "";
-        const when = [by, day(last.at, req)].filter(Boolean);
-        return inLanguage(req, {
-          en: `Last: ${result}${note} (${when.join(", ")})`,
-          ar: `آخر نتيجة: ${SALES_RESULT_AR[result] ?? result}${note} (${when.join("، ")})`,
-        });
-      },
+      "#collections.growth.opportunitiesLastOutcome",
     ),
   ],
 };
 
-export const VendorRegistrations: CollectionConfig = {
+export const VendorRegistrations: Config<CollectionConfig> = {
   slug: "vendor-registrations",
   labels: {
     singular: t("collections_growth_vendor_registrations_labels_singular"),
@@ -701,20 +670,11 @@ export const VendorRegistrations: CollectionConfig = {
         type: "text",
         label: t("collections_growth_vendor_registrations_7_label"),
         admin: {
-          condition: () => false,
+          condition: "#collections.growth.vendorRegistrationsCondition",
           description: t("collections_growth_vendor_registrations_7_description"),
         },
       },
-      (r, req) =>
-        [
-          r.submittedAt &&
-            inLanguage(req, { en: `Submitted ${day(r.submittedAt)}`, ar: `قُدّم ${day(r.submittedAt, req)}` }),
-          r.committeeDate &&
-            inLanguage(req, { en: `Committee ${day(r.committeeDate)}`, ar: `اللجنة ${day(r.committeeDate, req)}` }),
-          r.renewBy && inLanguage(req, { en: `Renew by ${day(r.renewBy)}`, ar: `التجديد قبل ${day(r.renewBy, req)}` }),
-        ]
-          .filter(Boolean)
-          .join(" · ") || null,
+      "#collections.growth.vendorRegistrationsDates",
     ),
     computed(
       {
@@ -722,23 +682,16 @@ export const VendorRegistrations: CollectionConfig = {
         type: "text",
         label: t("collections_growth_vendor_registrations_8_label"),
         admin: {
-          condition: () => false,
+          condition: "#collections.growth.vendorRegistrations8Condition",
           description: t("collections_growth_vendor_registrations_8_description"),
         },
       },
-      (r, req) =>
-        ((r.documents as { name?: string; status?: string }[] | undefined) ?? [])
-          .map((d) => {
-            const status = scalar(d.status) || "Missing";
-            const flag = inLanguage(req, { en: status.toLowerCase(), ar: status === "Missing" ? "ناقص" : "منتهي" });
-            return status === "Missing" || status === "Expired" ? `${scalar(d.name)} — ${flag}` : scalar(d.name);
-          })
-          .join(" · ") || null,
+      "#collections.growth.vendorRegistrationsPaperwork",
     ),
   ],
 };
 
-export const Campaigns: CollectionConfig = {
+export const Campaigns: Config<CollectionConfig> = {
   slug: "campaigns",
   labels: {
     singular: t("collections_growth_campaigns_labels_singular"),
@@ -750,25 +703,13 @@ export const Campaigns: CollectionConfig = {
     group: t("collections_growth_campaigns_group"),
   },
   access: {
-    read: ({ req }) => Boolean(req.user),
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: management,
+    read: "#collections.growth.campaignsAccessRead",
+    create: "#collections.growth.campaignsAccessCreate",
+    update: "#collections.growth.campaignsAccessUpdate",
+    delete: "#lib.collections.management",
   },
   hooks: {
-    beforeChange: [
-      ({ data, originalDoc, req }) => {
-        const sending = ["Scheduled", "Sent"].includes(String(data.status)) && data.status !== originalDoc?.status;
-        if (sending && req.user?.role !== "management" && !req.context?.seed)
-          throw Object.assign(new Error("Only management can schedule or send campaigns."), {
-            status: 403,
-            name: "Forbidden",
-          });
-        if (sending && data.contentStatus !== "Approved")
-          throw Object.assign(new Error("Content must be approved before sending."), { status: 400, name: "APIError" });
-        return data;
-      },
-    ],
+    beforeChange: ["#collections.growth.campaignsBeforeChange"],
   },
   fields: [
     {
@@ -933,20 +874,11 @@ export const Campaigns: CollectionConfig = {
         type: "text",
         label: t("collections_growth_campaigns_7_label"),
         admin: {
-          condition: () => false,
+          condition: "#collections.growth.campaignsCondition",
           description: t("collections_growth_campaigns_7_description"),
         },
       },
-      (c, req) => {
-        const n = Number(c.recipients) || 0;
-        return [
-          scalar(c.audience),
-          inLanguage(req, t("collections_growth_campaigns", { n })),
-          c.consentOnly !== false ? inLanguage(req, t("collections_growth_campaigns_7_2")) : "",
-        ]
-          .filter(Boolean)
-          .join(" · ");
-      },
+      "#collections.growth.campaignsReach",
     ),
     computed(
       {
@@ -954,15 +886,11 @@ export const Campaigns: CollectionConfig = {
         type: "text",
         label: t("collections_growth_campaigns_8_label"),
         admin: {
-          condition: () => false,
+          condition: "#collections.growth.campaigns8Condition",
           description: t("collections_growth_campaigns_8_description"),
         },
       },
-      (c, req) => {
-        const s = (c.stats as { sent?: number; opened?: number; replied?: number } | undefined) ?? {};
-        const [sent, opened, replied] = [Number(s.sent), Number(s.opened) || 0, Number(s.replied) || 0];
-        return sent ? inLanguage(req, t("collections_growth_campaigns_2", { sent, opened, replied })) : null;
-      },
+      "#collections.growth.campaignsResults",
     ),
   ],
 };

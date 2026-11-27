@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { LineBucket } from "../payloadcms-config/collections/cases.ts";
-import type { CaseOverview, Person, TimelineEntry } from "../payloadcms-config/endpoints/platform.ts";
+import type { CaseOverview, Person, TimelineEntry } from "../custom-ts/endpoints/platform.ts";
 
 export const person = z.object({
   id: z.string(),

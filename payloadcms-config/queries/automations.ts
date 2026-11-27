@@ -1,5 +1,5 @@
 import { query } from "saastemlycrm-design-system/contracts";
-import type { AutomationsView } from "../endpoints/platform.ts";
+import type { AutomationsView } from "../../custom-ts/endpoints/platform.ts";
 
 export const automations = query.endpoint<AutomationsView>("/automations");
 

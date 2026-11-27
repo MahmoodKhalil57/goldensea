@@ -1,37 +1,13 @@
-import { t } from "../i18n/index.ts";
-import type { CollectionConfig, PayloadRequest, TextFieldSingleValidation } from "payload";
-import { formats, tones, type CollectionSettings } from "saastemlycrm-design-system/contracts";
-import {
-  CURRENCIES,
-  DAY,
-  TODAY,
-  WAREHOUSES,
-  WAREHOUSE_OPTIONS,
-  autoNumber,
-  caseRef,
-  choices,
-  computed,
-  costVisible,
-  deskAccess,
-  evidence,
-  financeAccess,
-  fxRates,
-  idOf,
-  logActivity,
-  management,
-  related,
-  ruleError,
-  scalar,
-} from "./shared.ts";
-import { words } from "./shared.ts";
 import * as link from "../links.ts";
+import type { CollectionConfig } from "payload";
+import { choices, computed, words } from "../../lib/collections.ts";
+import type { Config } from "../../lib/config.ts";
+import { t } from "../../lib/i18n.ts";
+import { formats, tones, type CollectionSettings } from "saastemlycrm-design-system/contracts";
+import { CURRENCIES, WAREHOUSES, WAREHOUSE_OPTIONS, caseRef, deskAccess, evidence, financeAccess } from "./shared.ts";
+import type { payableOf } from "../../custom-ts/collections/fulfilment.ts";
 
-type Doc = Record<string, unknown>;
-const num = (v: unknown) => (typeof v === "number" ? v : Number(v) || 0);
-const round2 = (n: number) => Math.round(n * 100) / 100;
-export const FINANCE_ROLES = ["management", "finance-director", "operations"];
-
-export const arabic = (req: PayloadRequest | null | undefined) => req?.locale === "ar";
+export type Doc = Record<string, unknown>;
 
 export const labelled = (ar: Record<string, string>) => choices(Object.keys(ar), ar);
 
@@ -41,6 +17,8 @@ export const APPROVAL_STATUS_AR: Record<string, string> = {
   Approved: "معتمد",
   Rejected: "مرفوض",
 };
+
+export const FINANCE_ROLES = ["management", "finance-director", "operations"];
 
 export const PO_STATUS_AR: Record<string, string> = {
   Draft: "مسودة",
@@ -55,7 +33,7 @@ export const PO_STATUS_AR: Record<string, string> = {
   Cancelled: "ملغى",
 };
 
-const QC_AR: Record<string, string> = {
+export const QC_AR: Record<string, string> = {
   OK: "سليم",
   Short: "ناقص",
   Damaged: "تالف",
@@ -66,7 +44,7 @@ const QC_AR: Record<string, string> = {
 
 export const CASE_PLACEHOLDER = t("collections_fulfilment_case_placeholder");
 
-const BILL_STATUS_AR: Record<string, string> = {
+export const BILL_STATUS_AR: Record<string, string> = {
   Received: "مستلمة",
   Matched: "مطابَقة",
   "On hold": "معلّقة",
@@ -76,50 +54,6 @@ const BILL_STATUS_AR: Record<string, string> = {
   Cancelled: "ملغاة",
 };
 
-export const moneyText = (n: number, cur: string) => {
-  const whole = cur === "EGP" || Math.abs(n) >= 100000;
-  return `${cur} ${n.toLocaleString("en-US", { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 })}`;
-};
-const DAY_FMT = {
-  en: new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", timeZone: "UTC" }),
-  ar: new Intl.DateTimeFormat("ar-EG-u-nu-latn", { day: "2-digit", month: "short", timeZone: "UTC" }),
-};
-export const dayText = (iso: unknown, locale?: string | null) =>
-  typeof iso === "string" && iso && !Number.isNaN(new Date(iso).getTime())
-    ? DAY_FMT[locale === "ar" ? "ar" : "en"].format(new Date(iso))
-    : "—";
-
-export function once<T>(req: PayloadRequest, key: string, load: () => Promise<T>): Promise<T> {
-  const ctx = (req.context ??= {}) as Record<string, Promise<unknown> | undefined>;
-  ctx[`once:${key}`] ??= load();
-  return ctx[`once:${key}`] as Promise<T>;
-}
-export const findAll = async (req: PayloadRequest, collection: string, where?: Record<string, unknown>) =>
-  (
-    await req.payload.find({
-      locale: req.locale,
-      collection: collection as never,
-      where: where as never,
-      depth: 0,
-      limit: 0,
-    })
-  ).docs as unknown as Doc[];
-
-const moneyOut = (req: PayloadRequest) =>
-  once(req, "money-out", async () => {
-    const [bills, payments, approvals] = await Promise.all([
-      findAll(req, "supplier-bills"),
-      findAll(req, "payments", { direction: { equals: "out" } }),
-      findAll(req, "approvals"),
-    ]);
-    return { bills, payments, approvals };
-  });
-
-const deliveriesOf = (req: PayloadRequest, caseId: string) =>
-  once(req, `deliveries:${caseId}`, () => findAll(req, "deliveries", { case: { equals: caseId } }));
-
-const costsFor = (req: PayloadRequest) => !req.context?.seed && costVisible({ req });
-
 export const PAYABLE_STAGES = [
   "Deposit to pay",
   "Balance due",
@@ -128,98 +62,10 @@ export const PAYABLE_STAGES = [
   "Awaiting bill",
   "Bill on hold",
 ] as const;
-export const PAYMENT_APPROVAL_TYPES = ["Supplier deposit (payment)", "Supplier payment"];
 
-const names = (a: Doc, number: string) =>
-  Boolean(number) && (scalar(a.detail).includes(number) || scalar(a.title).includes(number));
-
-export function payableOf(
-  po: Doc,
-  { bills, payments, approvals }: { bills: Doc[]; payments: Doc[]; approvals: Doc[] },
-) {
-  if (["Draft", "Awaiting approval", "Cancelled", "Closed"].includes(scalar(po.status))) return null;
-  const id = idOf(po.id);
-  const number = scalar(po.number);
-  const side = (po.supplierSide ?? {}) as Doc;
-  const bill = bills.find((b) => idOf(b.purchaseOrder) === id && b.status !== "Cancelled");
-  const out = payments.filter((p) => p.direction === "out");
-  const paid = round2(
-    out
-      .filter((p) => idOf(p.purchaseOrder) === id || (bill ? idOf(p.bill) === idOf(bill.id) : false))
-      .reduce((s, p) => s + num(p.amount), 0),
-  );
-  const total = num(bill?.amount ?? po.total);
-  const balance = round2(Math.max(0, total - paid));
-  if (!balance) return null;
-  const depositPct = num(side.depositPct);
-  const deposit = round2((num(po.total) * depositPct) / 100);
-  const depositApproval = approvals.find((a) => /deposit/i.test(scalar(a.type)) && names(a, number));
-  const recorded = new Set(out.map((p) => idOf(p.approval)).filter(Boolean));
-  const paymentApproval = approvals.some(
-    (a) =>
-      PAYMENT_APPROVAL_TYPES.includes(scalar(a.type)) &&
-      !(a.status === "Approved" && recorded.has(idOf(a.id))) &&
-      a.status !== "Rejected" &&
-      names(a, number),
-  );
-  const depositDue = deposit > 0 && paid < deposit;
-  const due = depositDue
-    ? TODAY.toISOString()
-    : scalar(bill?.dueDate) || scalar(side.balanceDue) || new Date(TODAY.getTime() + 30 * DAY).toISOString();
-  const stage: (typeof PAYABLE_STAGES)[number] = depositDue
-    ? "Deposit to pay"
-    : bill?.status === "On hold"
-      ? "Bill on hold"
-      : paid && side.balanceDue
-        ? "Balance on delivery"
-        : bill
-          ? paid
-            ? "Balance due"
-            : "Bill matched"
-          : "Awaiting bill";
-  return {
-    stage,
-    currency: scalar(bill?.currency ?? po.currency) || "EGP",
-    total,
-    paid,
-    balance,
-    deposit,
-    depositPct,
-    toPay: depositDue ? deposit - paid : balance,
-    due,
-    bill: bill
-      ? {
-          id: scalar(bill.id),
-          number: scalar(bill.billNumber),
-          status: scalar(bill.status),
-          holdReason: scalar(bill.holdReason) || null,
-        }
-      : null,
-    depositApproval: depositApproval
-      ? { id: scalar(depositApproval.id), status: scalar(depositApproval.status) }
-      : null,
-    paymentApproval,
-  };
-}
 export type Payable = NonNullable<ReturnType<typeof payableOf>>;
 
-export function backorderOf(r: Doc, deliveries: Doc[]) {
-  if (!(num(r.shortfall) > 0)) return null;
-  const sorted = [...deliveries].sort((a, b) => scalar(a.plannedAt).localeCompare(scalar(b.plannedAt)));
-  const later = sorted.find(
-    (d, i) =>
-      i > 0 &&
-      !/confirmed|Cancelled/.test(scalar(d.status)) &&
-      ((d.lines as { lineNo?: number }[] | undefined) ?? []).some((l) => l.lineNo === r.lineNo),
-  );
-  const ready = scalar((later?.plan as Doc | undefined)?.readyAt) || scalar(later?.plannedAt);
-  return {
-    followsIn: later ? scalar(later.number) : null,
-    late: Boolean(ready && r.backorderDate && scalar(r.backorderDate) > ready),
-  };
-}
-
-export const PurchaseOrders: CollectionConfig = {
+export const PurchaseOrders: Config<CollectionConfig> = {
   slug: "purchase-orders",
   labels: {
     singular: t("collections_fulfilment_purchase_orders_labels_singular"),
@@ -247,33 +93,14 @@ export const PurchaseOrders: CollectionConfig = {
     group: t("collections_fulfilment_purchase_orders_group"),
   },
   access: {
-    read: ({ req }) => Boolean(req.user),
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: management,
+    read: "#collections.fulfilment.purchaseOrdersAccessRead",
+    create: "#collections.fulfilment.purchaseOrdersAccessCreate",
+    update: "#collections.fulfilment.purchaseOrdersAccessUpdate",
+    delete: "#lib.collections.management",
   },
   hooks: {
-    beforeValidate: [autoNumber("purchase-orders", "number", "P")],
-    beforeChange: [
-      ({ data, originalDoc, req }) => {
-        const lines = (data.lines as { qty?: number; unitPrice?: number }[] | undefined) ?? [];
-        data.total =
-          Math.round(lines.reduce((s, l) => s + (Number(l.qty) || 0) * (Number(l.unitPrice) || 0), 0) * 100) / 100;
-        if (data.status === "Confirmed" && originalDoc?.status !== "Confirmed") {
-          if (!(originalDoc?.recheckDone || req.context?.seed))
-            throw ruleError(
-              arabic(req)
-                ? "أعد التحقق من التوفر والتكلفة وسعر الصرف ومدة التوريد قبل التأكيد."
-                : "Re-check availability, cost, FX and lead time before confirming.",
-            );
-          if (req.user?.role !== "management" && !req.context?.seed)
-            throw ruleError(
-              arabic(req) ? "أوامر الشراء من الموردين تعتمدها الإدارة." : "Supplier POs are approved by management.",
-            );
-        }
-        return data;
-      },
-    ],
+    beforeValidate: ["#collections.fulfilment.purchaseOrdersBeforeValidate"],
+    beforeChange: ["#collections.fulfilment.purchaseOrdersBeforeChange"],
   },
   fields: [
     {
@@ -371,7 +198,7 @@ export const PurchaseOrders: CollectionConfig = {
               type: "number",
               min: 0,
               required: true,
-              access: { read: costVisible },
+              access: { read: "#lib.collections.costVisible" },
               label: t("collections_fulfilment_purchase_orders_lines_1_unit_price_label"),
               admin: {
                 description: t("collections_fulfilment_purchase_orders_lines_1_unit_price_description"),
@@ -409,7 +236,7 @@ export const PurchaseOrders: CollectionConfig = {
           name: "total",
           type: "number",
           min: 0,
-          access: { read: costVisible },
+          access: { read: "#lib.collections.costVisible" },
           label: t("collections_fulfilment_purchase_orders_2_total_label"),
           admin: {
             readOnly: true,
@@ -451,13 +278,7 @@ export const PurchaseOrders: CollectionConfig = {
           description: t("collections_fulfilment_purchase_orders_3_description"),
         },
       },
-      (po, req) =>
-        ((po.lines as Doc[] | undefined) ?? [])
-          .map(
-            (l) =>
-              `L${num(l.lineNo)} · ${num(l.qty)} × ${scalar(l.description)}${costVisible({ req }) && l.unitPrice != null ? ` · ${moneyText(num(l.unitPrice), scalar(po.currency))}` : ""}`,
-          )
-          .join("; "),
+      "#collections.fulfilment.purchaseOrdersLinesSummary",
     ),
     {
       name: "recheck",
@@ -633,23 +454,7 @@ export const PurchaseOrders: CollectionConfig = {
           toneWhen: [{ when: { recheckDone: { equals: true }, "recheck.ok": { equals: false } }, tone: "warning" }],
         },
       },
-      (po, req) => {
-        const ar = arabic(req);
-        const side = (po.supplierSide ?? {}) as Doc;
-        const flagged = ((po.recheck as { ok?: boolean }[] | undefined) ?? []).some((x) => x.ok === false);
-        return [
-          side.acknowledgedAt
-            ? `${ar ? "أقرّه المورّد" : "Acknowledged"} ${dayText(side.acknowledgedAt, req?.locale)}`
-            : "",
-          po.recheckDone
-            ? ar
-              ? `أُعيد التحقق${flagged ? " · رُصد تغيير" : ""}`
-              : `Re-checked${flagged ? " · change flagged" : ""}`
-            : "",
-        ]
-          .filter(Boolean)
-          .join(" · ");
-      },
+      "#collections.fulfilment.purchaseOrdersStatusNote",
     ),
     computed(
       {
@@ -657,7 +462,7 @@ export const PurchaseOrders: CollectionConfig = {
         type: "group",
         label: t("collections_fulfilment_purchase_orders_9_label"),
         admin: {
-          condition: () => false,
+          condition: "#collections.fulfilment.purchaseOrders9Condition",
           description: t("collections_fulfilment_purchase_orders_9_description"),
         },
         fields: [
@@ -714,57 +519,7 @@ export const PurchaseOrders: CollectionConfig = {
           },
         ],
       },
-      async (po, req) => {
-        if (!costsFor(req)) return null;
-        const ar = arabic(req);
-        const side = (po.supplierSide ?? {}) as Doc;
-        const proforma = scalar(side.proforma);
-        const depositPct = num(side.depositPct);
-        if (!depositPct)
-          return { text: proforma || (ar ? "بلا مقدّم" : "No deposit"), note: "", state: null, href: null };
-        const { payments, approvals } = await moneyOut(req);
-        const id = idOf(po.id);
-        const number = scalar(po.number);
-        const cur = scalar(po.currency);
-        const paid = round2(
-          payments.filter((p) => idOf(p.purchaseOrder) === id).reduce((s, p) => s + num(p.amount), 0),
-        );
-        const ofCase = approvals.filter((a) => idOf(a.case) === idOf(po.case));
-        const approval =
-          ofCase.find((a) => /deposit|payment|PO/i.test(scalar(a.type)) && scalar(a.detail).includes(number)) ??
-          ofCase.find((a) => idOf((a.subject as Doc | undefined)?.value) === id || scalar(a.title).includes(number));
-        const due = side.balanceDue
-          ? ar
-            ? ` · الرصيد عند التسليم · ${dayText(side.balanceDue, "ar")}`
-            : ` · Balance on delivery · ${dayText(side.balanceDue)}`
-          : "";
-        const status = scalar(approval?.status);
-        return {
-          text: `${depositPct}% · ${moneyText(round2((num(po.total) * depositPct) / 100), cur)}${proforma ? ` · ${proforma}` : ""}`,
-          note: ar
-            ? paid > 0
-              ? `دُفع المقدّم ${moneyText(paid, cur)}${due}`
-              : approval
-                ? `اعتماد الدفع: ${APPROVAL_STATUS_AR[status] ?? status}${due}`
-                : `يحتاج إلى اعتماد الدفع${due}`
-            : paid > 0
-              ? `Deposit paid ${moneyText(paid, cur)}${due}`
-              : approval
-                ? `Payment approval: ${status}${due}`
-                : `Needs payment approval${due}`,
-          state:
-            paid > 0
-              ? "Paid"
-              : !approval
-                ? "Needs approval"
-                : status === "Approved"
-                  ? "Approved"
-                  : /rejected|returned/i.test(status)
-                    ? "Rejected"
-                    : "In approval",
-          href: paid <= 0 && approval ? link.view("/cash") : null,
-        };
-      },
+      "#collections.fulfilment.purchaseOrdersDeposit",
     ),
     computed(
       {
@@ -772,7 +527,7 @@ export const PurchaseOrders: CollectionConfig = {
         type: "group",
         label: t("collections_fulfilment_purchase_orders_10_label"),
         admin: {
-          condition: () => false,
+          condition: "#collections.fulfilment.purchaseOrdersCondition",
           description: t("collections_fulfilment_purchase_orders_10_description"),
         },
         fields: [
@@ -916,75 +671,12 @@ export const PurchaseOrders: CollectionConfig = {
           },
         ],
       },
-      async (po, req) => {
-        if (!costsFor(req)) return null;
-        const p = payableOf(po, await moneyOut(req));
-        if (!p) return null;
-        const ar = arabic(req);
-        const fx = await fxRates(req);
-        const [supplier, caseDoc] = await Promise.all([
-          related(req, "suppliers", po.supplier),
-          related(req, "cases", po.case),
-        ]);
-        const number = scalar(po.number);
-        const caseId = scalar(caseDoc?.caseId);
-        const next =
-          p.stage === "Bill on hold"
-            ? ar
-              ? "بانتظار الاستلام / إشعار دائن"
-              : "Waits for receipt / credit note"
-            : p.paymentApproval || p.depositApproval
-              ? ar
-                ? "الاعتماد جارٍ"
-                : "Approval in progress"
-              : "";
-        const billWord = ar ? "فاتورة" : "bill";
-        const depositNote = !p.depositPct
-          ? ""
-          : ar
-            ? `مقدّم ${p.depositPct}% ${moneyText(p.deposit, p.currency)}${p.paid ? " · مدفوع" : p.depositApproval ? ` · الاعتماد ${APPROVAL_STATUS_AR[p.depositApproval.status] ?? p.depositApproval.status}` : ""}`
-            : `Deposit ${p.depositPct}% ${moneyText(p.deposit, p.currency)}${p.paid ? " · paid" : p.depositApproval ? ` · approval ${p.depositApproval.status}` : ""}`;
-        const billStatus = p.bill ? (ar ? (BILL_STATUS_AR[p.bill.status] ?? p.bill.status) : p.bill.status) : "";
-        return {
-          stage: p.stage,
-          currency: p.currency,
-          total: p.total,
-          paid: p.paid,
-          balance: p.balance,
-          balanceEgp: Math.round(p.balance * (fx[p.currency] ?? 1)),
-          due: p.due,
-          supplier: scalar(supplier?.name),
-          ref: `${number}${caseId ? ` · ${caseId}` : ""}${p.bill ? ` · ${billWord} ${p.bill.number}` : ""}`,
-          note: [p.bill?.holdReason ?? "", depositNote].filter(Boolean).join(" · "),
-          next,
-          requestable: !next,
-          summary: ar
-            ? `${scalar(supplier?.name)} · ${number} · الرصيد ${moneyText(p.balance, p.currency)} مستحق ${dayText(p.due, "ar")}${p.bill ? ` · فاتورة ${p.bill.number} ${billStatus}` : ""}`
-            : `${scalar(supplier?.name)} · ${number} · balance ${moneyText(p.balance, p.currency)} due ${dayText(p.due)}${p.bill ? ` · bill ${p.bill.number} ${billStatus}` : ""}`,
-        };
-      },
+      "#collections.fulfilment.purchaseOrdersPayable",
     ),
   ],
 };
 
-const uniqueBillNumber: TextFieldSingleValidation = async (value, { req, siblingData, id }) => {
-  const supplier = idOf((siblingData as { supplier?: unknown } | undefined)?.supplier);
-  if (!value || !supplier) return true;
-  const { docs } = await req.payload.find({
-    locale: req.locale,
-    collection: "supplier-bills" as never,
-    where: { and: [{ billNumber: { equals: value } }, { supplier: { equals: supplier } }] },
-    depth: 0,
-    limit: 2,
-  });
-  return docs.some((d) => String((d as { id: unknown }).id) !== String(id))
-    ? arabic(req)
-      ? "فاتورة مكررة: رقم فاتورة هذا المورّد مسجّل بالفعل."
-      : "Duplicate bill: this supplier's bill number is already booked."
-    : true;
-};
-
-export const SupplierBills: CollectionConfig = {
+export const SupplierBills: Config<CollectionConfig> = {
   slug: "supplier-bills",
   labels: {
     singular: t("collections_fulfilment_supplier_bills_labels_singular"),
@@ -1014,26 +706,8 @@ export const SupplierBills: CollectionConfig = {
   access: financeAccess,
   hooks: {
     beforeChange: [
-      async ({ data, req }) => {
-        if (!data.case && data.purchaseOrder) {
-          const po = await related(req, "purchase-orders", idOf(data.purchaseOrder));
-          if (po?.case) data.case = idOf(po.case);
-        }
-        return data;
-      },
-      ({ data }) => {
-        const lines = (data.match as { ordered?: number; received?: number; billed?: number }[] | undefined) ?? [];
-        const mismatch = lines.find(
-          (l) => Number(l.billed) > Number(l.received) || Number(l.received) > Number(l.ordered),
-        );
-        if (!["Paid", "Cancelled", "Credit note"].includes(String(data.status))) {
-          data.status = mismatch ? "On hold" : lines.length ? "Matched" : (data.status ?? "Received");
-          data.holdReason = mismatch
-            ? `Billed ${mismatch.billed}, received ${mismatch.received}, ordered ${mismatch.ordered}`
-            : null;
-        }
-        return data;
-      },
+      "#collections.fulfilment.supplierBillsBeforeChange",
+      "#collections.fulfilment.supplierBillsBeforeChange2",
     ],
   },
   fields: [
@@ -1044,7 +718,7 @@ export const SupplierBills: CollectionConfig = {
           name: "billNumber",
           type: "text",
           required: true,
-          validate: uniqueBillNumber,
+          validate: "#collections.fulfilment.uniqueBillNumber",
           label: t("collections_fulfilment_supplier_bills_0_bill_number_label"),
           admin: {
             description: t("collections_fulfilment_supplier_bills_0_bill_number_description"),
@@ -1090,7 +764,7 @@ export const SupplierBills: CollectionConfig = {
           type: "number",
           min: 0,
           required: true,
-          access: { read: costVisible },
+          access: { read: "#lib.collections.costVisible" },
           label: t("collections_fulfilment_supplier_bills_1_amount_label"),
           admin: {
             description: t("collections_fulfilment_supplier_bills_1_amount_description"),
@@ -1114,7 +788,7 @@ export const SupplierBills: CollectionConfig = {
           type: "number",
           min: 0,
           label: t("collections_fulfilment_supplier_bills_1_vat_amount_label"),
-          access: { read: costVisible },
+          access: { read: "#lib.collections.costVisible" },
           admin: {
             description: t("collections_fulfilment_supplier_bills_1_vat_amount_description"),
             placeholder: words(t("collections_fulfilment_supplier_bills_1_vat_amount_placeholder")),
@@ -1202,10 +876,7 @@ export const SupplierBills: CollectionConfig = {
         },
         custom: { toneWhen: [{ when: { status: { equals: "On hold" } }, tone: "error" }] },
       },
-      (b) =>
-        ((b.match as Doc[] | undefined) ?? [])
-          .map((m) => `L${num(m.lineNo)}: ${num(m.ordered)} · ${num(m.received)} · ${num(m.billed)}`)
-          .join("; "),
+      "#collections.fulfilment.supplierBillsMatchLines",
     ),
     computed(
       {
@@ -1213,15 +884,11 @@ export const SupplierBills: CollectionConfig = {
         type: "text",
         label: t("collections_fulfilment_supplier_bills_4_label"),
         admin: {
-          condition: () => false,
+          condition: "#collections.fulfilment.supplierBillsCondition",
           description: t("collections_fulfilment_supplier_bills_4_description"),
         },
       },
-      async (b, req) => {
-        const po = await related(req, "purchase-orders", b.purchaseOrder);
-        const amount = b.amount == null ? "" : ` · ${moneyText(num(b.amount), scalar(b.currency) || "EGP")}`;
-        return `${scalar(b.billNumber)}${amount} · ${arabic(req) ? "أمر الشراء" : "PO"} ${scalar(po?.number) || "—"}`;
-      },
+      "#collections.fulfilment.supplierBillsSummary",
     ),
     {
       name: "creditNote",
@@ -1270,7 +937,7 @@ export const SupplierBills: CollectionConfig = {
   ],
 };
 
-export const Receipts: CollectionConfig = {
+export const Receipts: Config<CollectionConfig> = {
   slug: "receipts",
   labels: {
     singular: t("collections_fulfilment_receipts_labels_singular"),
@@ -1283,27 +950,8 @@ export const Receipts: CollectionConfig = {
   },
   access: deskAccess,
   hooks: {
-    beforeChange: [
-      async ({ data }) => {
-        data.label = `L${data.lineNo ?? "?"} · ${data.received ?? 0}/${data.ordered ?? 0}`;
-        data.shortfall = Math.max(0, (Number(data.ordered) || 0) - (Number(data.received) || 0));
-        return data;
-      },
-    ],
-    afterChange: [
-      async ({ doc, req, operation }) => {
-        if (operation === "create" && !req.context?.seed && (doc.shortfall > 0 || doc.qc !== "OK"))
-          await logActivity(req, {
-            case: idOf(doc.case),
-            kind: "alert",
-            text: {
-              en: `Receipt ${doc.label}: ${doc.qc}${doc.shortfall ? ` — ${doc.shortfall} short` : ""}.`,
-              ar: `إيصال الاستلام ${doc.label}: ${QC_AR[doc.qc] ?? doc.qc}${doc.shortfall ? ` — نقص ${doc.shortfall}` : ""}.`,
-            },
-          });
-        return doc;
-      },
-    ],
+    beforeChange: ["#collections.fulfilment.receiptsBeforeChange"],
+    afterChange: ["#collections.fulfilment.receiptsAfterChange"],
   },
   fields: [
     { name: "label", type: "text", label: t("collections_fulfilment_receipts_label_label"), admin: { hidden: true } },
@@ -1484,11 +1132,7 @@ export const Receipts: CollectionConfig = {
             label: t("collections_fulfilment_receipts_6_0_label"),
             admin: { description: t("collections_fulfilment_receipts_6_0_description") },
           },
-          async (r, req) => {
-            const po = await related(req, "purchase-orders", r.purchaseOrder);
-            const line = ((po?.lines as Doc[] | undefined) ?? []).find((l) => l.lineNo === r.lineNo);
-            return `L${num(r.lineNo)} · ${scalar(line?.description)}`;
-          },
+          "#collections.fulfilment.receiptsItem",
         ),
         computed(
           {
@@ -1497,11 +1141,7 @@ export const Receipts: CollectionConfig = {
             label: t("collections_fulfilment_receipts_6_1_label"),
             admin: { description: t("collections_fulfilment_receipts_6_1_description") },
           },
-          async (r, req) => {
-            const po = await related(req, "purchase-orders", r.purchaseOrder);
-            const supplier = await related(req, "suppliers", po?.supplier);
-            return `${scalar(supplier?.name)} · ${scalar(po?.number)}`;
-          },
+          "#collections.fulfilment.receiptsFrom",
         ),
         computed(
           {
@@ -1513,7 +1153,7 @@ export const Receipts: CollectionConfig = {
             },
             custom: { toneWhen: [{ when: { shortfall: { greater_than: 0 } }, tone: "warning" }] },
           },
-          (r, req) => `${num(r.received)} ${arabic(req) ? "من" : "of"} ${num(r.ordered)}`,
+          "#collections.fulfilment.receiptsQuantity",
         ),
       ],
     },
@@ -1523,7 +1163,7 @@ export const Receipts: CollectionConfig = {
         type: "group",
         label: t("collections_fulfilment_receipts_7_label"),
         admin: {
-          condition: () => false,
+          condition: "#collections.fulfilment.receiptsCondition",
           description: t("collections_fulfilment_receipts_7_description"),
         },
         fields: [
@@ -1561,25 +1201,12 @@ export const Receipts: CollectionConfig = {
           },
         ],
       },
-      async (r, req) => {
-        if (req.context?.seed) return null;
-        const caseId = idOf(r.case);
-        if (!caseId) return null;
-        const b = backorderOf(r, await deliveriesOf(req, caseId));
-        if (!b) return null;
-        const caseDoc = await related(req, "cases", r.case);
-        const owner = await related(req, "users", caseDoc?.owner);
-        return {
-          followsIn: b.followsIn ?? (arabic(req) ? "غير مخطط" : "Not planned"),
-          owner: scalar(owner?.name) || idOf(caseDoc?.owner) || "",
-          risk: b.late ? "Arrives after the drop is packed" : "In time for the drop",
-        };
-      },
+      "#collections.fulfilment.receiptsBackorder",
     ),
   ],
 };
 
-export const Deliveries: CollectionConfig = {
+export const Deliveries: Config<CollectionConfig> = {
   slug: "deliveries",
   labels: {
     singular: t("collections_fulfilment_deliveries_labels_singular"),
@@ -1592,18 +1219,8 @@ export const Deliveries: CollectionConfig = {
   },
   access: deskAccess,
   hooks: {
-    beforeValidate: [autoNumber("deliveries", "number", "DN-")],
-    beforeChange: [
-      ({ data, req }) => {
-        if (data.status === "Delivered — confirmed" && !data.proof)
-          throw ruleError(
-            arabic(req)
-              ? "أرفق إذن التسليم الموقّع أو صورة قبل تأكيد التسليم."
-              : "Attach the signed delivery note or photo before confirming delivery.",
-          );
-        return data;
-      },
-    ],
+    beforeValidate: ["#collections.fulfilment.deliveriesBeforeValidate"],
+    beforeChange: ["#collections.fulfilment.deliveriesBeforeChange"],
   },
   fields: [
     {
@@ -1741,7 +1358,7 @@ export const Deliveries: CollectionConfig = {
           type: "array",
           label: t("collections_fulfilment_deliveries_plan_temperature_log_label"),
           admin: {
-            condition: (_, s) => Boolean(s?.coldChain),
+            condition: "#collections.fulfilment.deliveriesPlanTemperatureLogCondition",
             description: t("collections_fulfilment_deliveries_plan_temperature_log_description"),
           },
           fields: [

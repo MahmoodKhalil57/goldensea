@@ -1,6 +1,6 @@
-import { t } from "./i18n/index.ts";
+import { t } from "../lib/i18n.ts";
 import { shell } from "saastemlycrm-design-system/payload";
-import { management } from "./collections/shared.ts";
+import { management } from "../lib/collections.ts";
 
 export const { collections: shellCollections, globals: shellGlobals } = shell({
   manage: management,

@@ -1,17 +1,6 @@
-import type { CollectionConfig, GlobalConfig } from "payload";
-import { collectionPage, documentPage, globalPage, widgets, type PageView } from "saastemlycrm-design-system/contracts";
+import { widgets, type PageView } from "saastemlycrm-design-system/contracts";
 import { m } from "#i18n/messages.js";
-import { LIST_PAGES } from "./pages/records.ts";
 import { WAITING_RFQ_STATUSES } from "./collections/shared.ts";
-
-export function pages(collections: CollectionConfig[], globals: GlobalConfig[]): Record<string, PageView> {
-  const lists = collections.filter((c) => c.admin?.hidden !== true);
-  return Object.fromEntries([
-    ...lists.map((c) => [`list:${c.slug}`, collectionPage(c.slug, LIST_PAGES[c.slug] ?? {})]),
-    ...collections.map((c) => [`doc:${c.slug}`, documentPage(c.slug)]),
-    ...globals.map((g) => [`global:${g.slug}`, globalPage(g.slug)]),
-  ]);
-}
 
 export const sourcingPipeline: PageView = {
   Component: widgets({

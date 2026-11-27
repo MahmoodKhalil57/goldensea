@@ -1,18 +1,10 @@
-import { t } from "../i18n/index.ts";
+import type { Config } from "../../lib/config.ts";
+import { t } from "../../lib/i18n.ts";
 import type { CollectionConfig } from "payload";
-import {
-  CURRENCIES,
-  STORE_OPTIONS,
-  UNIT_OPTIONS,
-  WAREHOUSE_OPTIONS,
-  costVisible,
-  deskAccess,
-  isManagement,
-  management,
-  words,
-} from "./shared.ts";
+import { CURRENCIES, STORE_OPTIONS, UNIT_OPTIONS, WAREHOUSE_OPTIONS, deskAccess } from "./shared.ts";
+import { words } from "../../lib/collections.ts";
 
-export const Products: CollectionConfig = {
+export const Products: Config<CollectionConfig> = {
   slug: "products",
   labels: {
     singular: t("collections_catalog_products_labels_singular"),
@@ -350,7 +342,7 @@ export const Products: CollectionConfig = {
   ],
 };
 
-export const SupplierPrices: CollectionConfig = {
+export const SupplierPrices: Config<CollectionConfig> = {
   slug: "supplier-prices",
   labels: {
     singular: t("collections_catalog_supplier_prices_labels_singular"),
@@ -362,19 +354,9 @@ export const SupplierPrices: CollectionConfig = {
     group: t("collections_catalog_supplier_prices_group"),
   },
   defaultSort: "-quotedAt",
-  access: { ...deskAccess, read: ({ req }) => Boolean(req.user) && req.user?.role !== "sales" },
+  access: { ...deskAccess, read: "#collections.catalog.supplierPricesAccessRead" },
   hooks: {
-    beforeChange: [
-      async ({ data, req }) => {
-        const product = data.product
-          ? await req.payload
-              .findByID({ collection: "products" as never, id: String(data.product), depth: 0 })
-              .catch(() => null)
-          : null;
-        data.label = `${(product as { name?: string } | null)?.name ?? data.description ?? "Item"} · ${data.currency ?? ""} ${data.price ?? ""}`;
-        return data;
-      },
-    ],
+    beforeChange: ["#collections.catalog.supplierPricesBeforeChange"],
   },
   fields: [
     {
@@ -530,7 +512,7 @@ export const SupplierPrices: CollectionConfig = {
   ],
 };
 
-export const Pricelists: CollectionConfig = {
+export const Pricelists: Config<CollectionConfig> = {
   slug: "pricelists",
   labels: {
     singular: t("collections_catalog_pricelists_labels_singular"),
@@ -542,10 +524,10 @@ export const Pricelists: CollectionConfig = {
     group: t("collections_catalog_pricelists_group"),
   },
   access: {
-    read: ({ req }) => Boolean(req.user),
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: management,
+    read: "#collections.catalog.pricelistsAccessRead",
+    create: "#collections.catalog.pricelistsAccessCreate",
+    update: "#collections.catalog.pricelistsAccessUpdate",
+    delete: "#lib.collections.management",
   },
   fields: [
     {
@@ -690,7 +672,7 @@ export const Pricelists: CollectionConfig = {
         { value: "Superseded", label: t("collections_catalog_pricelists_status_options_superseded_label") },
         { value: "Expired", label: t("collections_catalog_pricelists_status_options_expired_label") },
       ],
-      access: { update: isManagement },
+      access: { update: "#lib.collections.isManagement" },
       admin: {
         position: "sidebar",
         description: t("collections_catalog_pricelists_status_description"),
@@ -700,7 +682,7 @@ export const Pricelists: CollectionConfig = {
   ],
 };
 
-export const Stock: CollectionConfig = {
+export const Stock: Config<CollectionConfig> = {
   slug: "stock",
   labels: {
     singular: t("collections_catalog_stock_labels_singular"),
@@ -713,20 +695,7 @@ export const Stock: CollectionConfig = {
   },
   access: deskAccess,
   hooks: {
-    beforeChange: [
-      async ({ data, req }) => {
-        const lots = (data.lots as { qty?: number }[] | undefined) ?? [];
-        if (lots.length) data.onHand = lots.reduce((s, l) => s + (Number(l.qty) || 0), 0);
-        data.available = Math.max(0, (Number(data.onHand) || 0) - (Number(data.reserved) || 0));
-        const p = data.product
-          ? await req.payload
-              .findByID({ collection: "products" as never, id: String(data.product), depth: 0 })
-              .catch(() => null)
-          : null;
-        data.label = `${(p as { name?: string } | null)?.name ?? "Item"} · ${data.warehouse ?? ""}`;
-        return data;
-      },
-    ],
+    beforeChange: ["#collections.catalog.stockBeforeChange"],
   },
   fields: [
     { name: "label", type: "text", label: t("collections_catalog_stock_label_label"), admin: { hidden: true } },
@@ -805,7 +774,7 @@ export const Stock: CollectionConfig = {
       type: "number",
       label: t("collections_catalog_stock_avg_cost_egp_label"),
       min: 0,
-      access: { read: costVisible },
+      access: { read: "#lib.collections.costVisible" },
       admin: {
         description: t("collections_catalog_stock_avg_cost_egp_description"),
         placeholder: t("collections_catalog_stock_avg_cost_egp_placeholder"),

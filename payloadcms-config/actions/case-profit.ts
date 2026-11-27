@@ -1,5 +1,5 @@
 import type { Action } from "saastemlycrm-design-system/contracts";
-import type { CaseProfit, CloseCheck } from "../endpoints/profit.ts";
+import type { CaseProfit, CloseCheck } from "../../custom-ts/endpoints/profit.ts";
 import { numberFormat } from "../../transformers/intl.ts";
 import { IS_MOCK } from "saastemlycrm-design-system/env";
 import { egp, pct } from "../../transformers/views/profit.ts";

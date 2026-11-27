@@ -1,5 +1,5 @@
 import { query } from "saastemlycrm-design-system/contracts";
-import type { Cash, CashPayables } from "../endpoints/cash.ts";
+import type { Cash, CashPayables } from "../../custom-ts/endpoints/cash.ts";
 
 export const cash = query.endpoint<Cash>("/operations/cash");
 export const payables = query.endpoint<CashPayables>("/cash/payables");

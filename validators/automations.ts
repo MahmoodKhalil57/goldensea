@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { AutomationsView } from "../payloadcms-config/endpoints/platform.ts";
+import type { AutomationsView } from "../custom-ts/endpoints/platform.ts";
 
 export const automationsView = z.object({
   review: z.array(

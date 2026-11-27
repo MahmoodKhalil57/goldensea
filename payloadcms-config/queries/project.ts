@@ -1,4 +1,4 @@
 import { query } from "saastemlycrm-design-system/contracts";
-import type { ProjectView } from "../endpoints/platform.ts";
+import type { ProjectView } from "../../custom-ts/endpoints/platform.ts";
 
 export const plan = query.endpoint<ProjectView>("/project");

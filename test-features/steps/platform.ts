@@ -1,8 +1,8 @@
 import { collectionNamed, Given, personNamed, Then, When, type BusinessWorld } from "test-runner/steps";
 import { expect } from "vite-plus/test";
-import type { Answer, Briefing } from "../../payloadcms-config/endpoints/assistant.ts";
-import type { ControlRoom } from "../../payloadcms-config/endpoints/control-room.ts";
-import type { Home } from "../../payloadcms-config/endpoints/home.ts";
+import type { Answer, Briefing } from "../../custom-ts/endpoints/assistant.ts";
+import type { ControlRoom } from "../../custom-ts/endpoints/control-room.ts";
+import type { Home } from "../../custom-ts/endpoints/home.ts";
 import type {
   AutomationsView,
   CaseOverview,
@@ -10,8 +10,8 @@ import type {
   ProjectView,
   RolesView,
   Routing,
-} from "../../payloadcms-config/endpoints/platform.ts";
-import type { Visuals } from "../../payloadcms-config/endpoints/visuals.ts";
+} from "../../custom-ts/endpoints/platform.ts";
+import type { Visuals } from "../../custom-ts/endpoints/visuals.ts";
 import { automationFigures, reviewQueue } from "../../transformers/views/automations.ts";
 import { briefing as roomBriefing, roomFigures, roomHeader } from "../../transformers/views/control-room.ts";
 import { agenda, briefing as homeBriefing, homeFigures, homeHeader } from "../../transformers/views/home.ts";

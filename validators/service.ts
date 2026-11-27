@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { UsageLine, UsageView } from "../payloadcms-config/endpoints/service.ts";
+import type { UsageLine, UsageView } from "../custom-ts/endpoints/service.ts";
 
 export const usageLine = z.object({
   line: z.string(),

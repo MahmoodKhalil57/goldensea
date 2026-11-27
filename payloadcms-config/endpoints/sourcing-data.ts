@@ -1,3 +1,6 @@
+export const at = (hours: number) => new Date(NOW + hours * 3_600_000).toISOString();
+
+export const NOW = Date.parse("2026-11-17T09:30:00.000Z");
 export interface ExtractedField {
   field: string;
   value: string;
@@ -50,9 +53,6 @@ export interface Scenario {
   manualAck?: boolean;
   notes?: string[];
 }
-
-const NOW = Date.parse("2026-11-17T09:30:00.000Z");
-const at = (hours: number) => new Date(NOW + hours * 3_600_000).toISOString();
 
 export const SCENARIO_BY_ID: Record<string, string> = {
   "msg-helios-star": "helios-star",

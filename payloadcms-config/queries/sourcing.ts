@@ -1,6 +1,6 @@
 import { query } from "saastemlycrm-design-system/contracts";
 import { OPEN_RFQ_STATUSES } from "../collections/sourcing.ts";
-import type { CaseRfqsPayload } from "../endpoints/sourcing.ts";
+import type { CaseRfqsPayload } from "../../custom-ts/endpoints/sourcing.ts";
 
 export const rfqs = query.endpoint<CaseRfqsPayload>("/sourcing/cases/$doc.id");
 

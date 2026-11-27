@@ -1,9 +1,9 @@
+import * as fmt from "../../transformers/views/cash.ts";
+import * as link from "../links.ts";
 import { chart, details, figures, steps, text, waterfall, widgets } from "saastemlycrm-design-system/contracts";
 import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
-import type { BankChange } from "../endpoints/cash.ts";
-import * as fmt from "../../transformers/views/cash.ts";
+import type { BankChange } from "../../custom-ts/endpoints/cash.ts";
 import { dateFormat } from "../../transformers/intl.ts";
-import * as link from "../links.ts";
 import { paymentApprovals } from "../queries/approvals.ts";
 import {
   cash,

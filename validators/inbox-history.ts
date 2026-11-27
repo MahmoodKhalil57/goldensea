@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { HistoryPayload, HistoryReviewItem } from "../payloadcms-config/endpoints/sourcing.ts";
+import type { HistoryPayload, HistoryReviewItem } from "../custom-ts/endpoints/sourcing.ts";
 import type { HistoryMailbox } from "../payloadcms-config/endpoints/sourcing-data.ts";
 
 export const historyMailbox = z.object({

@@ -1,5 +1,5 @@
 import { query } from "saastemlycrm-design-system/contracts";
-import type { InboxDetail, InboxPayload } from "../endpoints/sourcing.ts";
+import type { InboxDetail, InboxPayload } from "../../custom-ts/endpoints/sourcing.ts";
 
 export const inbox = query.endpoint<InboxPayload>("/inbox");
 export const message = query.all({

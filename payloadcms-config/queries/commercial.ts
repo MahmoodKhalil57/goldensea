@@ -1,5 +1,5 @@
 import { query, type Doc } from "saastemlycrm-design-system/contracts";
-import type { CompareWithDrafts, Pricing, QuoteView } from "../endpoints/commercial.ts";
+import type { CompareWithDrafts, Pricing, QuoteView } from "../../custom-ts/endpoints/commercial.ts";
 
 export const compare = query.endpoint<CompareWithDrafts>("/commercial/cases/$doc.id/compare");
 export const pricing = query.endpoint<Pricing>("/commercial/cases/$doc.id/pricing");

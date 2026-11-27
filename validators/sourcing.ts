@@ -7,7 +7,7 @@ import type {
   RfqDraft,
   RfqPlan,
   RfqScheduleStep,
-} from "../payloadcms-config/endpoints/sourcing.ts";
+} from "../custom-ts/endpoints/sourcing.ts";
 
 export const rfqScheduleStep = z.object({
   label: z.string(),

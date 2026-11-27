@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { RolesView, Routing } from "../payloadcms-config/endpoints/platform.ts";
+import type { RolesView, Routing } from "../custom-ts/endpoints/platform.ts";
 import { person } from "./case-overview.ts";
 
 export const routing = z.object({

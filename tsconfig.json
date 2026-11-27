@@ -5,5 +5,14 @@
       "#i18n/*": ["./node_modules/.cache/saastemly/paraglide/*"]
     }
   },
-  "include": ["payloadcms-config", "validators", "transformers", "test-features", "tour-features", "vite.config.ts"]
+  "include": [
+    "payloadcms-config",
+    "lib",
+    "custom-ts",
+    "validators",
+    "transformers",
+    "test-features",
+    "tour-features",
+    "vite.config.ts"
+  ]
 }

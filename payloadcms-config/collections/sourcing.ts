@@ -1,66 +1,30 @@
-import { t } from "../i18n/index.ts";
-import { field } from "saastemlycrm-design-system/payload";
-import * as fields from "../../validators/fields.ts";
-import type { CollectionConfig, Field, PayloadRequest } from "payload";
-import {
-  CURRENCIES,
-  SUPPLIER_RFQ_STATUS_OPTIONS,
-  caseRef,
-  computed,
-  inLanguage,
-  costVisible,
-  deskAccess,
-  evidence,
-  idOf,
-  logActivity,
-  scalar,
-  type Words,
-  words,
-} from "./shared.ts";
-import { formats, tones, type CollectionSettings } from "saastemlycrm-design-system/contracts";
 import * as link from "../links.ts";
-import { OPEN_RFQ_STATUSES } from "./shared.ts";
+import { t } from "../../lib/i18n.ts";
+import type { CollectionConfig, Field } from "payload";
+import { SUPPLIER_RFQ_STATUS_OPTIONS, OPEN_RFQ_STATUSES, CURRENCIES, caseRef, deskAccess, evidence } from "./shared.ts";
+import { words, computed, type Words } from "../../lib/collections.ts";
+import type { Config } from "../../lib/config.ts";
+import { formats, tones, type CollectionSettings } from "saastemlycrm-design-system/contracts";
+
+export const HISTORY = (decision: "confirm" | "reject") => ({
+  call: { path: "/inbox-history/review/$row.id", body: { decision } },
+  done:
+    decision === "confirm"
+      ? words(t("collections_sourcing_history_done"))
+      : words(t("collections_sourcing_history_done_2")),
+});
+
+export const review = (decision: "link" | "not-related", caseId?: string) => ({
+  path: "/inbox/$row.id/review",
+  body: caseId ? { decision, case: caseId } : { decision },
+});
 
 export { OPEN_RFQ_STATUSES } from "./shared.ts";
-const REMINDERS = 2;
-
-const AT = { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" } as const;
-const AT_EN = new Intl.DateTimeFormat("en-GB", AT);
-const AT_AR = new Intl.DateTimeFormat("ar-u-nu-latn", AT);
-
-export function reminderState(r: Record<string, unknown>, req?: { locale?: unknown }): string {
-  const n = Number(r.reminders) || 0;
-  const say = (en: string, ar: string) => inLanguage(req, { en, ar });
-  const sent = say(`${n} of ${REMINDERS}`, `${n} من ${REMINDERS}`);
-  if (r.escalated) return `${sent} · ${say("escalated", "صُعّد")}`;
-  if (!OPEN_RFQ_STATUSES.includes(String(r.status))) return `${sent} · ${say("stopped", "متوقف")}`;
-  if (typeof r.nextReminderAt !== "string" || !r.nextReminderAt) return sent;
-  const at = new Date(r.nextReminderAt);
-  return `${sent} · ${say(`next ${AT_EN.format(at)}`, `التالي ${AT_AR.format(at)}`)}`;
-}
-
-export function urgencyOf(m: Record<string, unknown>): number {
-  const text = `${scalar(m.subject)}\n${scalar(m.body)}`;
-  const status = scalar(m.status);
-  let n = status === "Needs review" ? 3 : status === "New" ? 2 : 1;
-  if (/\burgent|\basap\b|immediately|within 24\s*h|\btoday\b|tonight/i.test(text)) n += 2;
-  if (/complain|cancel|\bstop\b|damaged|wrong (item|delivery)/i.test(text)) n += 2;
-  return Math.min(5, n);
-}
-
-const CHANNEL_WORDS: Record<string, { en: string; ar: string }> = {
-  WhatsApp: t("collections_sourcing_channel_words_whats_app"),
-  Phone: t("collections_sourcing_channel_words_phone"),
-  "Customer portal": t("collections_sourcing_channel_words_customer_portal"),
-};
-
-const RFQ_STATUS_AR: Record<string, string> = Object.fromEntries(
-  SUPPLIER_RFQ_STATUS_OPTIONS.map((o) => [o.value, o.label.ar]),
-);
+export const REMINDERS = 2;
 
 const SURE = 85;
 
-const percentOf = (tonePath?: string, label: Words = t("collections_sourcing_percent_of")): Field => ({
+const percentOf = (tonePath?: string, label: Words = t("collections_sourcing_percent_of")): Config<Field> => ({
   name: "confidencePct",
   type: "number",
   label,
@@ -82,14 +46,11 @@ const percentOf = (tonePath?: string, label: Words = t("collections_sourcing_per
       : {}),
   },
   hooks: {
-    afterRead: [
-      ({ siblingData }: { siblingData?: Record<string, unknown> }) =>
-        typeof siblingData?.confidence === "number" ? Math.round(siblingData.confidence * 100) : undefined,
-    ],
+    afterRead: ["#collections.sourcing.confidencePercent"],
   },
 });
 
-const confidenceField = (hint: Words): Field => ({
+const confidenceField = (hint: Words): Config<Field> => ({
   name: "confidence",
   type: "number",
   label: t("collections_sourcing_confidence_field_label"),
@@ -98,36 +59,14 @@ const confidenceField = (hint: Words): Field => ({
   admin: { description: hint, placeholder: t("collections_sourcing_confidence_field_placeholder") },
 });
 
-async function historyApproved(req: PayloadRequest): Promise<boolean> {
-  const ctx = (req.context ??= {}) as { historyApproved?: Promise<boolean> };
-  ctx.historyApproved ??= req.payload
-    .findGlobal({ slug: "integrations" as never, depth: 0 } as never)
-    .then((g) => {
-      const imp = ((g as Record<string, unknown>).emailImport ?? {}) as Record<string, unknown>;
-      return ["Approved", "Running", "Done"].includes(scalar(imp.status)) && Boolean(idOf(imp.approvedBy));
-    })
-    .catch(() => false);
-  return ctx.historyApproved;
-}
-
 export const SOURCING_ROLES = ["supply-chain", "management"];
 const LIVE = { source: { not_equals: "History import" } };
 const NEEDS_REVIEW = { ...LIVE, status: { equals: "Needs review" } };
 const LINKED = { ...LIVE, status: { equals: "Linked" }, "match.case": { exists: true } };
-const review = (decision: "link" | "not-related", caseId?: string) => ({
-  path: "/inbox/$row.id/review",
-  body: caseId ? { decision, case: caseId } : { decision },
-});
-const HISTORY = (decision: "confirm" | "reject") => ({
-  call: { path: "/inbox-history/review/$row.id", body: { decision } },
-  done:
-    decision === "confirm"
-      ? words(t("collections_sourcing_history_done"))
-      : words(t("collections_sourcing_history_done_2")),
-});
+
 const CHANGEABLE = { source: { equals: "History import" }, "history.locked": { not_equals: true } };
 
-export const IntakeMessages: CollectionConfig = {
+export const IntakeMessages: Config<CollectionConfig> = {
   slug: "intake-messages",
   labels: {
     singular: t("collections_sourcing_intake_messages_labels_singular"),
@@ -197,14 +136,9 @@ export const IntakeMessages: CollectionConfig = {
     group: t("collections_sourcing_intake_messages_group"),
   },
   defaultSort: "-receivedAt",
-  access: { ...deskAccess, read: ({ req }) => Boolean(req.user) },
+  access: { ...deskAccess, read: "#collections.sourcing.intakeMessagesAccessRead" },
   hooks: {
-    beforeChange: [
-      ({ data, originalDoc }) => {
-        data.urgency = urgencyOf({ ...originalDoc, ...data });
-        return data;
-      },
-    ],
+    beforeChange: ["#collections.sourcing.intakeMessagesBeforeChange"],
   },
   fields: [
     {
@@ -1021,7 +955,7 @@ export const IntakeMessages: CollectionConfig = {
         admin: {
           position: "sidebar",
           description: t("collections_sourcing_intake_messages_4_description"),
-          condition: (data) => Boolean(data?.match?.candidates?.length),
+          condition: "#collections.sourcing.intakeMessagesCondition",
         },
         fields: [
           {
@@ -1065,13 +999,7 @@ export const IntakeMessages: CollectionConfig = {
           },
         ],
       },
-      (m) =>
-        (
-          ((m.match as Record<string, unknown> | undefined)?.candidates as Record<string, unknown>[] | undefined) ?? []
-        ).map((c) => ({
-          ...c,
-          confidencePct: typeof c.confidence === "number" ? Math.round(c.confidence * 100) : undefined,
-        })),
+      "#collections.sourcing.intakeMessagesCandidates",
     ),
     computed(
       {
@@ -1084,11 +1012,7 @@ export const IntakeMessages: CollectionConfig = {
         },
         custom: { toneWhen: [{ when: {}, tone: "warning" }] },
       },
-      (m) =>
-        ((m.offerDraft as { uncertain?: unknown }[] | undefined) ?? [])
-          .map((d) => scalar(d.uncertain))
-          .filter(Boolean)
-          .join("\n"),
+      "#collections.sourcing.intakeMessagesUncertain",
     ),
     {
       name: "offerDraft",
@@ -1122,7 +1046,7 @@ export const IntakeMessages: CollectionConfig = {
               type: "number",
               label: t("collections_sourcing_intake_messages_offer_draft_0_price_label"),
               min: 0,
-              access: { read: costVisible },
+              access: { read: "#lib.collections.costVisible" },
               admin: {
                 description: t("collections_sourcing_intake_messages_offer_draft_0_price_description"),
                 placeholder: t("collections_sourcing_intake_messages_offer_draft_0_price_placeholder"),
@@ -1241,7 +1165,7 @@ export const IntakeMessages: CollectionConfig = {
       admin: {
         position: "sidebar",
         description: t("collections_sourcing_intake_messages_history_description"),
-        condition: (data) => data?.source === "History import",
+        condition: "#collections.sourcing.intakeMessagesHistoryCondition",
       },
       fields: [
         {
@@ -1321,7 +1245,7 @@ export const IntakeMessages: CollectionConfig = {
             readOnly: true,
             description: t("collections_sourcing_intake_messages_history_locked_description"),
           },
-          hooks: { afterRead: [({ req }: { req: PayloadRequest }) => historyApproved(req)] },
+          hooks: { afterRead: ["#collections.sourcing.intakeMessagesHistoryLockedAfterRead"] },
         },
       ],
     },
@@ -1332,12 +1256,7 @@ export const IntakeMessages: CollectionConfig = {
         label: t("collections_sourcing_intake_messages_9_label"),
         admin: { position: "sidebar", description: t("collections_sourcing_intake_messages_9_description") },
       },
-      (m, req) => {
-        const mailbox = scalar(m.mailbox);
-        if (m.channel === "Email") return mailbox.startsWith("Gmail") ? mailbox : `Outlook · ${mailbox || "sales@"}`;
-        if (m.channel === "Website form") return inLanguage(req, t("collections_sourcing_intake_messages_9"));
-        return inLanguage(req, CHANNEL_WORDS[scalar(m.channel)] ?? { en: scalar(m.channel), ar: scalar(m.channel) });
-      },
+      "#collections.sourcing.intakeMessagesVia",
     ),
     computed(
       {
@@ -1349,11 +1268,7 @@ export const IntakeMessages: CollectionConfig = {
           description: t("collections_sourcing_intake_messages_10_description"),
         },
       },
-      (m, req) => {
-        const n = ((m.files as unknown[] | undefined) ?? []).length;
-        const ar = n === 1 ? "ملف واحد" : n === 2 ? "ملفان" : n <= 10 ? `${n} ملفات` : `${n} ملفًا`;
-        return n ? inLanguage(req, { en: `${n} file${n === 1 ? "" : "s"}`, ar }) : "";
-      },
+      "#collections.sourcing.intakeMessagesFileCount",
     ),
     {
       name: "urgency",
@@ -1375,10 +1290,7 @@ export const IntakeMessages: CollectionConfig = {
         admin: { hidden: true },
         custom: { toneWhen: [{ when: { urgency: { greater_than_equal: 4 } }, tone: "warning" }] },
       },
-      (m, req) =>
-        Number(m.urgency) >= 3
-          ? inLanguage(req, t("collections_sourcing_intake_messages", { urgency: Number(m.urgency) }))
-          : "",
+      "#collections.sourcing.intakeMessagesUrgencyTag",
     ),
     {
       name: "createdCase",
@@ -1404,7 +1316,7 @@ export const IntakeMessages: CollectionConfig = {
   ],
 };
 
-export const SupplierRfqs: CollectionConfig = {
+export const SupplierRfqs: Config<CollectionConfig> = {
   slug: "supplier-rfqs",
   labels: {
     singular: t("collections_sourcing_supplier_rfqs_labels_singular"),
@@ -1448,45 +1360,9 @@ export const SupplierRfqs: CollectionConfig = {
   defaultSort: "dueAt",
   access: deskAccess,
   hooks: {
-    beforeValidate: [
-      async ({ data, operation, req }) => {
-        if (operation !== "create" || !data || data.reference || !data.case) return data;
-        const c = (await req.payload.findByID({
-          locale: req.locale,
-          collection: "cases",
-          id: String(idOf(data.case)),
-          depth: 0,
-        })) as {
-          caseId?: string;
-        };
-        const { totalDocs } = await req.payload.count({
-          locale: req.locale,
-          collection: "supplier-rfqs" as never,
-          where: { case: { equals: idOf(data.case) } },
-        });
-        const n = String(c.caseId ?? "").replace(/\D/g, "");
-        return { ...data, reference: `GS-SRFQ-${n}-${String.fromCharCode(65 + totalDocs)}` };
-      },
-    ],
-    beforeChange: [
-      ({ data }) => {
-        if (["Replied", "Revised offer received", "Declined"].includes(String(data.status))) data.nextReminderAt = null;
-        return data;
-      },
-    ],
-    afterChange: [
-      async ({ doc, previousDoc, req }) => {
-        if (!req.context?.seed && previousDoc?.status !== doc.status)
-          await logActivity(req, {
-            case: idOf(doc.case),
-            text: {
-              en: `${doc.reference}: ${previousDoc?.status ?? "—"} → ${doc.status}.`,
-              ar: `${doc.reference}: ${RFQ_STATUS_AR[previousDoc?.status] ?? previousDoc?.status ?? "—"} ← ${RFQ_STATUS_AR[doc.status] ?? doc.status}.`,
-            },
-          });
-        return doc;
-      },
-    ],
+    beforeValidate: ["#collections.sourcing.supplierRfqsBeforeValidate"],
+    beforeChange: ["#collections.sourcing.supplierRfqsBeforeChange"],
+    afterChange: ["#collections.sourcing.supplierRfqsAfterChange"],
   },
   fields: [
     {
@@ -1592,7 +1468,7 @@ export const SupplierRfqs: CollectionConfig = {
             label: t("collections_sourcing_supplier_rfqs_3_3_label"),
             admin: { description: t("collections_sourcing_supplier_rfqs_3_3_description") },
           },
-          reminderState,
+          "#collections.sourcing.supplierRfqsReminderState",
         ),
       ],
     },
@@ -1645,7 +1521,7 @@ export const SupplierRfqs: CollectionConfig = {
       admin: {
         description: t("collections_sourcing_supplier_rfqs_supplier_question_description"),
         placeholder: t("collections_sourcing_supplier_rfqs_supplier_question_placeholder"),
-        condition: (_, s) => s?.status === "Clarification needed",
+        condition: "#collections.sourcing.supplierRfqsSupplierQuestionCondition",
       },
     },
     {
@@ -1656,7 +1532,7 @@ export const SupplierRfqs: CollectionConfig = {
       admin: {
         description: t("collections_sourcing_supplier_rfqs_anonymised_description"),
       },
-      validate: field(fields.clientHidden),
+      validate: "#collections.sourcing.supplierRfqsAnonymisedValidate",
     },
     {
       name: "status",
@@ -1697,7 +1573,7 @@ export const SupplierRfqs: CollectionConfig = {
   ],
 };
 
-export const Offers: CollectionConfig = {
+export const Offers: Config<CollectionConfig> = {
   slug: "offers",
   labels: {
     singular: t("collections_sourcing_offers_labels_singular"),
@@ -1708,56 +1584,10 @@ export const Offers: CollectionConfig = {
     defaultColumns: ["label", "case", "lineNo", "supplier", "price", "currency", "leadDays", "compliance"],
     group: t("collections_sourcing_offers_group"),
   },
-  access: { ...deskAccess, read: ({ req }) => Boolean(req.user) },
+  access: { ...deskAccess, read: "#collections.sourcing.offersAccessRead" },
   hooks: {
-    beforeChange: [
-      async ({ data, req, operation }) => {
-        const sup = data.supplier
-          ? ((await req.payload
-              .findByID({ collection: "suppliers", id: String(idOf(data.supplier)), depth: 0 })
-              .catch(() => null)) as { name?: string } | null)
-          : null;
-        data.label = `L${data.lineNo ?? "?"} · ${sup?.name ?? "Supplier"} v${data.version ?? 1}`;
-        if (operation === "create" && data.supersedes) {
-          await req.payload.update({
-            collection: "offers" as never,
-            id: String(idOf(data.supersedes)),
-            data: { superseded: true } as never,
-            req,
-          });
-        }
-        return data;
-      },
-    ],
-    afterChange: [
-      async ({ doc, operation, req }) => {
-        if (operation !== "create" || req.context?.seed || doc.source === "Own stock") return doc;
-        await req.payload
-          .create({
-            collection: "supplier-prices" as never,
-            data: {
-              supplier: idOf(doc.supplier),
-              product: idOf(doc.product),
-              description: doc.offeredDescription,
-              price: doc.price,
-              currency: doc.currency,
-              per: doc.packLabel ?? "EA",
-              quotedAt: new Date().toISOString(),
-              validUntil: doc.validUntil,
-              source:
-                doc.source === "Agency pricelist"
-                  ? "Agency pricelist"
-                  : doc.source === "WhatsApp / phone"
-                    ? "WhatsApp / phone"
-                    : "Case offer",
-              case: idOf(doc.case),
-            } as never,
-            req,
-          })
-          .catch(() => undefined);
-        return doc;
-      },
-    ],
+    beforeChange: ["#collections.sourcing.offersBeforeChange"],
+    afterChange: ["#collections.sourcing.offersAfterChange"],
   },
   fields: [
     { name: "label", type: "text", label: t("collections_sourcing_offers_label_label"), admin: { hidden: true } },
@@ -1856,7 +1686,7 @@ export const Offers: CollectionConfig = {
           required: true,
           min: 0,
           label: t("collections_sourcing_offers_4_price_label"),
-          access: { read: costVisible },
+          access: { read: "#lib.collections.costVisible" },
           admin: {
             description: t("collections_sourcing_offers_4_price_description"),
             placeholder: t("collections_sourcing_offers_4_price_placeholder"),
@@ -2167,7 +1997,7 @@ export const Offers: CollectionConfig = {
         description: t("collections_sourcing_offers_entered_by_description"),
         placeholder: words(t("collections_sourcing_offers_entered_by_placeholder")),
       },
-      defaultValue: ({ user }: { user?: { id?: string } }) => user?.id,
+      defaultValue: "#collections.sourcing.offersEnteredByDefaultValue",
     },
   ],
 };

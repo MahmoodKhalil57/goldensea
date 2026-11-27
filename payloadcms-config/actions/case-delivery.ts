@@ -1,7 +1,7 @@
 import type { Action } from "saastemlycrm-design-system/contracts";
 import { m } from "#i18n/messages.js";
 import { day, dayTime, person } from "../../transformers/intl.ts";
-import type { CaseOps } from "../endpoints/order-to-cash.ts";
+import type { CaseOps } from "../../custom-ts/endpoints/order-to-cash.ts";
 import { IS_MOCK } from "saastemlycrm-design-system/env";
 
 export const caseDeliveryPath = "/case-delivery/$doc.id";

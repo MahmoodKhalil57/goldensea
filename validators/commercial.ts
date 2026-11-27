@@ -12,7 +12,7 @@ import type {
   QuoteDoc,
   QuoteView,
   Tone,
-} from "../payloadcms-config/endpoints/commercial.ts";
+} from "../custom-ts/endpoints/commercial.ts";
 
 export const tone = z.enum(["error", "warning", "info", "success", "neutral"]) satisfies z.ZodType<Tone>;
 

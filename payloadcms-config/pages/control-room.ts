@@ -1,3 +1,5 @@
+import * as shapes from "../../transformers/views/visuals.ts";
+import * as fmt from "../../transformers/views/control-room.ts";
 import {
   ask,
   chart,
@@ -13,10 +15,8 @@ import {
   widgets,
   type CollectionViewSpec,
 } from "saastemlycrm-design-system/contracts";
-import * as shapes from "../../transformers/views/visuals.ts";
 import { visuals } from "../queries/visuals.ts";
-import type { CrChart, CrRanked } from "../endpoints/control-room.ts";
-import * as fmt from "../../transformers/views/control-room.ts";
+import type { CrChart, CrRanked } from "../../custom-ts/endpoints/control-room.ts";
 import { LIVE } from "../queries/cases.ts";
 import { briefing, room } from "../queries/control-room.ts";
 import { m } from "#i18n/messages.js";

@@ -1,5 +1,5 @@
 import type { Action, PromptField } from "saastemlycrm-design-system/contracts";
-import type { ExtractionResult, InboxMessage } from "../endpoints/sourcing.ts";
+import type { ExtractionResult, InboxMessage } from "../../custom-ts/endpoints/sourcing.ts";
 import { SIMULATED_FORWARD, SIMULATED_REPLY, SIMULATED_RFQ } from "../endpoints/sourcing-data.ts";
 import { m } from "#i18n/messages.js";
 import { IS_MOCK } from "saastemlycrm-design-system/env";

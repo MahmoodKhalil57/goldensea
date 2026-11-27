@@ -1,39 +1,9 @@
-import { t } from "../i18n/index.ts";
-import { field } from "saastemlycrm-design-system/payload";
-import * as fields from "../../validators/fields.ts";
-import type { CollectionConfig, PayloadRequest } from "payload";
+import type { Config } from "../../lib/config.ts";
+import { t } from "../../lib/i18n.ts";
+import type { CollectionConfig } from "payload";
 import { formats, tones } from "saastemlycrm-design-system/contracts";
-import {
-  CONTACT_RULE_OPTIONS,
-  CURRENCIES,
-  PORT_OPTIONS,
-  STORES,
-  STORE_OPTIONS,
-  choices,
-  computed,
-  inLanguage,
-  deskAccess,
-  idOf,
-  isManagement,
-  logActivity,
-  OUTSTANDING_RFQ_STATUSES,
-  words,
-} from "./shared.ts";
-
-async function openRfqs(req: PayloadRequest): Promise<Record<string, unknown>[]> {
-  const ctx = (req.context ??= {}) as { openRfqs?: Promise<Record<string, unknown>[]> };
-  ctx.openRfqs ??= req.payload
-    .find({
-      collection: "supplier-rfqs",
-      where: { status: { in: OUTSTANDING_RFQ_STATUSES } },
-      limit: 0,
-      depth: 0,
-      pagination: false,
-    } as never)
-    .then((r) => r.docs as unknown as Record<string, unknown>[])
-    .catch(() => []);
-  return ctx.openRfqs;
-}
+import { CONTACT_RULE_OPTIONS, CURRENCIES, PORT_OPTIONS, STORES, STORE_OPTIONS, deskAccess } from "./shared.ts";
+import { choices, computed, words } from "../../lib/collections.ts";
 
 export const CATEGORIES = [
   "Chemicals",
@@ -148,13 +118,7 @@ const contactsField = {
   ],
 };
 
-const CONTACT_NOTE: Record<string, { en: string; ar: string }> = {
-  allowed: t("collections_directory_contact_note_allowed"),
-  "one-follow-up": t("collections_directory_contact_note_one_follow_up"),
-  "do-not-chase": t("collections_directory_contact_note_do_not_chase"),
-};
-
-export const Customers: CollectionConfig = {
+export const Customers: Config<CollectionConfig> = {
   slug: "customers",
   labels: {
     singular: t("collections_directory_customers_labels_singular"),
@@ -167,13 +131,7 @@ export const Customers: CollectionConfig = {
   },
   access: deskAccess,
   hooks: {
-    beforeChange: [
-      ({ data }) => {
-        if (data.contactRule) data.doNotChase = data.contactRule === "do-not-chase";
-        else if (data.doNotChase) data.contactRule = "do-not-chase";
-        return data;
-      },
-    ],
+    beforeChange: ["#collections.directory.customersBeforeChange"],
   },
   fields: [
     {
@@ -480,11 +438,7 @@ export const Customers: CollectionConfig = {
           description: t("collections_directory_customers_2_description"),
         },
       },
-      (c, req) =>
-        inLanguage(
-          req,
-          CONTACT_NOTE[typeof c.contactRule === "string" ? c.contactRule : "allowed"] ?? CONTACT_NOTE.allowed!,
-        ),
+      "#collections.directory.customersContactNote",
     ),
     {
       name: "doNotChase",
@@ -534,7 +488,7 @@ export const Customers: CollectionConfig = {
   ],
 };
 
-export const Vessels: CollectionConfig = {
+export const Vessels: Config<CollectionConfig> = {
   slug: "vessels",
   labels: {
     singular: t("collections_directory_vessels_labels_singular"),
@@ -569,7 +523,7 @@ export const Vessels: CollectionConfig = {
             description: t("collections_directory_vessels_0_imo_description"),
             placeholder: t("collections_directory_vessels_0_imo_placeholder"),
           },
-          validate: field(fields.imo),
+          validate: "#collections.directory.vesselsImoValidate",
         },
       ],
     },
@@ -651,7 +605,7 @@ export const Vessels: CollectionConfig = {
   ],
 };
 
-export const Suppliers: CollectionConfig = {
+export const Suppliers: Config<CollectionConfig> = {
   slug: "suppliers",
   labels: {
     singular: t("collections_directory_suppliers_labels_singular"),
@@ -664,27 +618,8 @@ export const Suppliers: CollectionConfig = {
   },
   access: deskAccess,
   hooks: {
-    afterChange: [
-      async ({ doc, previousDoc, req, operation }) => {
-        const before = previousDoc?.bank?.iban;
-        if (operation === "update" && doc.bank?.iban && before && doc.bank.iban !== before) {
-          await logActivity(req, {
-            kind: "alert",
-            entity: `suppliers/${doc.id}`,
-            text: t("collections_directory_suppliers_after_change_text", { name: doc.name }),
-          });
-        }
-        return doc;
-      },
-    ],
-    beforeChange: [
-      ({ data, originalDoc }) => {
-        if (originalDoc?.bank?.iban && data.bank?.iban && data.bank.iban !== originalDoc.bank.iban) {
-          data.bank = { ...data.bank, verified: false, verifiedBy: null, verifiedAt: null };
-        }
-        return data;
-      },
-    ],
+    afterChange: ["#collections.directory.suppliersAfterChange"],
+    beforeChange: ["#collections.directory.suppliersBeforeChange"],
   },
   fields: [
     {
@@ -869,7 +804,7 @@ export const Suppliers: CollectionConfig = {
                       description: t("collections_directory_suppliers_0_1_1_2_description"),
                     },
                   },
-                  async (s, req) => (await openRfqs(req)).filter((r) => idOf(r.supplier) === s.id).length,
+                  "#collections.directory.suppliersOpenRfqs",
                 ),
               ],
             },
@@ -885,7 +820,7 @@ export const Suppliers: CollectionConfig = {
               admin: {
                 description: t("collections_directory_suppliers_0_2_bank_description"),
               },
-              access: { read: ({ req }) => Boolean(req.user) },
+              access: { read: "#collections.directory.suppliersBankAccessRead" },
               fields: [
                 {
                   type: "row",
@@ -988,7 +923,7 @@ export const Suppliers: CollectionConfig = {
         { value: "On watch", label: t("collections_directory_suppliers_status_options_on_watch_label") },
         { value: "Blocked", label: t("collections_directory_suppliers_status_options_blocked_label") },
       ],
-      access: { update: isManagement },
+      access: { update: "#lib.collections.isManagement" },
       admin: {
         position: "sidebar",
         description: t("collections_directory_suppliers_status_description"),
@@ -1008,7 +943,7 @@ export const Suppliers: CollectionConfig = {
   ],
 };
 
-export const Media: CollectionConfig = {
+export const Media: Config<CollectionConfig> = {
   slug: "media",
   labels: {
     singular: t("collections_directory_media_labels_singular"),
