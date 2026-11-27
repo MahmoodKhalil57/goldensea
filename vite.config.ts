@@ -11,5 +11,6 @@ export default defineProject({
   properNouns: ["Golden Sea"],
   apps: { "cf.local": "dist", "cf.remote": "dist" },
   backend: ({ mode, banner }) => (mode.startsWith("cf.") ? [cfBackend()] : mockBackend({ banner })),
+  clients: ({ mode }) => [mode.startsWith("cf.") ? "cf-runner/client" : "mock-runner/client"],
   test: { projects: testRunner({ playwright }), coverage: impactCoverage() },
 });
