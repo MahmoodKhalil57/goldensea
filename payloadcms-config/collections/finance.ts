@@ -1,3 +1,4 @@
+import { statusStrip } from "../widgets/breakdowns.ts";
 import { t } from "../i18n/index.ts";
 import type { CollectionConfig, PayloadRequest } from "payload";
 import {
@@ -137,7 +138,6 @@ Golden Sea — Accounts`,
         : "Account rule: follow-ups allowed.",
   };
 }
-import { widgets } from "saastemlycrm-design-system/contracts";
 
 function incomingBankReference(inv: Record<string, unknown>): string {
   if (IS_MOCK) {
@@ -271,7 +271,7 @@ export const Invoices: CollectionConfig = {
   } satisfies CollectionSettings,
   admin: {
     components: {
-      beforeList: [widgets({ widgets: [{ size: "s", counts: { collection: "invoices", field: "status" } }] })],
+      beforeList: [statusStrip("invoices", "status")],
     },
     useAsTitle: "number",
     defaultColumns: ["number", "case", "amount", "currency", "paid", "dueDate", "status"],

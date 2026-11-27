@@ -2,6 +2,7 @@ import { actions, document, steps, table, widgets } from "saastemlycrm-design-sy
 import * as fmt from "../../transformers/views/commercial.ts";
 import { quotation } from "../queries/commercial.ts";
 import { m } from "#i18n/messages.js";
+import { exceptRoles } from "../widgets/visibility.ts";
 
 export const quotePreview = widgets({
   params: { currency: "quote", lang: "en" },
@@ -37,7 +38,7 @@ export const quotePreview = widgets({
     {
       title: m.page_quote_internal(),
       size: "s",
-      visible: ({ user }) => user.role !== "sales",
+      visible: exceptRoles("sales"),
       fields: {
         fields: [
           "internal.landedCostEGP",

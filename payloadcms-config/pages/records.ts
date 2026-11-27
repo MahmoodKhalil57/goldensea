@@ -1,44 +1,11 @@
 import type { CollectionViewSpec, Widget } from "saastemlycrm-design-system/contracts";
 import { m } from "#i18n/messages.js";
+import { byStatus, overTime, ring, share, treemap } from "../widgets/breakdowns.ts";
 
 export interface ListPage {
   layout?: CollectionViewSpec["layout"];
   before: Widget[];
 }
-
-const share = (collection: string, by: string, title: string, sum?: string): Widget => ({
-  title,
-  size: "m",
-  rows: 4,
-  maxRows: 5,
-  breakdown: { collection, by, as: "share", ...(sum ? { sum } : {}) },
-});
-const ring = (collection: string, by: string, title: string, sum?: string): Widget => ({
-  title,
-  size: "s",
-  rows: 4,
-  maxRows: 6,
-  breakdown: { collection, by, as: "ring", ...(sum ? { sum } : {}) },
-});
-const treemap = (collection: string, by: string, title: string, sum: string): Widget => ({
-  title,
-  size: "m",
-  rows: 5,
-  maxRows: 6,
-  breakdown: { collection, by, as: "treemap", sum, sort: "value" },
-});
-const byStatus = (collection: string, field: string, skip?: string[]): Widget => ({
-  size: "m",
-  rows: 2,
-  counts: { collection, field, ...(skip ? { skip } : {}) },
-});
-const overTime = (collection: string, by: string, title: string, bucket: "day" | "week" | "month"): Widget => ({
-  title,
-  size: "m",
-  rows: 5,
-  maxRows: 6,
-  breakdown: { collection, by, bucket, chart: "bars" },
-});
 
 export const LIST_PAGES: Record<string, ListPage> = {
   cases: {

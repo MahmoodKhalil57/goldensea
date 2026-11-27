@@ -1,24 +1,13 @@
-import type { Widget, WidgetScope } from "saastemlycrm-design-system/contracts";
+import type { Widget } from "saastemlycrm-design-system/contracts";
 import { overdueInvoices } from "../queries/cash.ts";
-import {
-  bills,
-  exceptions,
-  liveCases,
-  myDecisions,
-  myLiveCases,
-  ROLES,
-  toCollect,
-  type Counter,
-} from "../queries/aside.ts";
+import { bills, exceptions, liveCases, myDecisions, myLiveCases, toCollect, type Counter } from "../queries/aside.ts";
 import { mine } from "../queries/cases.ts";
 import { openTasks, toTriage } from "../queries/work.ts";
 import { m } from "#i18n/messages.js";
+import { forRoles } from "../widgets/visibility.ts";
 import { AWAITING_REPLY_STATUSES } from "../collections/shared.ts";
 
-const forRole =
-  (r?: string) =>
-  ({ user }: WidgetScope) =>
-    r ? user.role === r : !ROLES.includes(user.role ?? "");
+const forRole = (r?: string) => forRoles(r ?? "desk");
 
 const ROWS = 6;
 

@@ -15,6 +15,7 @@ import * as fmt from "../../transformers/views/commercial.ts";
 import type { Pricing } from "../endpoints/commercial.ts";
 import { latestQuotation, pricing } from "../queries/commercial.ts";
 import { m } from "#i18n/messages.js";
+import { forRoles } from "../widgets/visibility.ts";
 
 const NOT_PRICED = {
   when: (P: Pricing) => !P.totals.landedEGP,
@@ -28,7 +29,7 @@ export const casePricing = widgets({
       title: m.page_pricing_hidden(),
       size: "s",
       skeleton: "text",
-      visible: ({ user }) => user.role === "sales",
+      visible: forRoles("sales"),
       data: latestQuotation,
       format: fmt.pricingForSales,
     }),

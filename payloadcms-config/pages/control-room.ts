@@ -1,6 +1,5 @@
 import {
   ask,
-  bullet,
   chart,
   dial,
   figures,
@@ -10,7 +9,6 @@ import {
   heatmap,
   ring,
   text,
-  treemap,
   waterfall,
   widgets,
   type CollectionViewSpec,
@@ -22,6 +20,7 @@ import * as fmt from "../../transformers/views/control-room.ts";
 import { LIVE } from "../queries/cases.ts";
 import { briefing, room } from "../queries/control-room.ts";
 import { m } from "#i18n/messages.js";
+import { receivables, targets, turnaround } from "../widgets/visuals.ts";
 
 const SUPPLIERS = { kind: { not_equals: "own-stock" } };
 const COMPACT: NonNullable<CollectionViewSpec["hide"]> = [
@@ -47,24 +46,8 @@ export const controlRoom = widgets({
       format: fmt.briefing,
     }),
     ask({ title: m.page_room_ask(), size: "m", rows: 6, maxRows: 8, format: fmt.askGoldenSea }),
-    bullet({
-      title: m.page_room_targets(),
-      size: "s",
-      rows: 8,
-      maxRows: 8,
-      skeleton: "list",
-      data: visuals,
-      format: shapes.targets,
-    }),
-    dial({
-      title: m.page_room_turnaround(),
-      size: "s",
-      rows: 4,
-      maxRows: 5,
-      skeleton: "stats",
-      data: visuals,
-      format: shapes.turnaroundDial,
-    }),
+    targets(),
+    turnaround(),
     dial({
       title: m.page_room_ack(),
       size: "s",
@@ -159,17 +142,7 @@ export const controlRoom = widgets({
       visible: (scope) => !shapes.seesMoney(scope),
       format: fmt.moneyWithheld,
     }),
-    treemap({
-      title: m.page_room_receivables_customer(),
-      size: "m",
-      rows: 6,
-      maxRows: 7,
-      skeleton: "chart",
-      data: visuals,
-      visible: shapes.seesMoney,
-      empty: { when: (v) => !v.receivables.length, heading: m.page_room_no_receivables() },
-      format: shapes.receivablesMap,
-    }),
+    receivables(m.page_room_receivables_customer()),
     waterfall({
       title: m.page_room_gp_bridge(),
       size: "m",

@@ -1,8 +1,9 @@
-import { actions, assists, details, message, table, text, tiles, widgets } from "saastemlycrm-design-system/contracts";
+import { actions, details, message, table, text, tiles, widgets } from "saastemlycrm-design-system/contracts";
 import { simulations } from "../actions/inbox.ts";
 import * as fmt from "../../transformers/views/inbox.ts";
 import { RFQ_KINDS, inbox, liveMessages, messagesToReview, message as open, openMessage } from "../queries/inbox.ts";
 import { m } from "#i18n/messages.js";
+import { messageAssists } from "../widgets/messages.ts";
 
 export const inboxPage = widgets({
   params: { show: fmt.SHOWS.all, order: fmt.ORDERS.time, message: "" },
@@ -46,36 +47,15 @@ export const inboxPage = widgets({
       data: open,
       format: fmt.originalMessage,
     }),
-    assists({
-      title: m.page_inbox_what_is(),
-      rows: 3,
-      size: "s",
-      skeleton: "text",
-      data: open,
-      empty: { when: ({ d }) => !d.message?.body, heading: m.page_inbox_no_text() },
-      format: fmt.messageAssists(fmt.kindAssists),
+    messageAssists(m.page_inbox_what_is(), fmt.kindAssists, { needs: "body", heading: m.page_inbox_no_text() }),
+    messageAssists(m.page_inbox_warnings(), fmt.flagAssists, {
+      needs: "body",
+      heading: m.page_inbox_no_warnings_text(),
     }),
-    assists({
-      title: m.page_inbox_warnings(),
-      rows: 3,
-      size: "s",
-      skeleton: "text",
-      data: open,
-      empty: { when: ({ d }) => !d.message?.body, heading: m.page_inbox_no_warnings_text() },
-      format: fmt.messageAssists(fmt.flagAssists),
-    }),
-    assists({
-      title: m.page_inbox_offer_details(),
-      rows: 3,
-      size: "s",
-      skeleton: "text",
-      data: open,
-      empty: {
-        when: ({ d }) => !d.message,
-        heading: m.page_inbox_no_message(),
-        description: m.page_inbox_pick_message(),
-      },
-      format: fmt.messageAssists(fmt.offerAssists),
+    messageAssists(m.page_inbox_offer_details(), fmt.offerAssists, {
+      needs: "message",
+      heading: m.page_inbox_no_message(),
+      description: m.page_inbox_pick_message(),
     }),
     {
       title: m.page_inbox_review_title(),

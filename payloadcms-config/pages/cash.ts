@@ -1,18 +1,5 @@
-import {
-  chart,
-  details,
-  figures,
-  month,
-  steps,
-  text,
-  treemap,
-  waterfall,
-  widgets,
-  type WidgetScope,
-} from "saastemlycrm-design-system/contracts";
+import { chart, details, figures, steps, text, waterfall, widgets } from "saastemlycrm-design-system/contracts";
 import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
-import * as shapes from "../../transformers/views/visuals.ts";
-import { visuals } from "../queries/visuals.ts";
 import type { BankChange } from "../endpoints/cash.ts";
 import * as fmt from "../../transformers/views/cash.ts";
 import { dateFormat } from "../../transformers/intl.ts";
@@ -28,6 +15,8 @@ import {
   paymentsToApprove,
 } from "../queries/cash.ts";
 import { m } from "#i18n/messages.js";
+import { exceptRoles } from "../widgets/visibility.ts";
+import { calendar, receivables } from "../widgets/visuals.ts";
 
 function demoDay(): string {
   if (IS_TEMP_MOCK) {
@@ -39,7 +28,7 @@ function demoDay(): string {
   }
 }
 
-const notSales = (s: WidgetScope) => s.user.role !== "sales";
+const notSales = exceptRoles("sales");
 
 export const cashPage = widgets({
   header: {
@@ -52,17 +41,7 @@ export const cashPage = widgets({
     ],
   },
   widgets: [
-    treemap({
-      title: m.page_cash_who_owes(),
-      size: "m",
-      rows: 6,
-      maxRows: 7,
-      skeleton: "chart",
-      data: visuals,
-      visible: shapes.seesMoney,
-      empty: { when: (v) => !v.receivables.length, heading: m.page_cash_no_receivables() },
-      format: shapes.receivablesMap,
-    }),
+    receivables(m.page_cash_who_owes()),
     waterfall({
       title: m.page_cash_next_weeks(),
       size: "m",
@@ -73,15 +52,7 @@ export const cashPage = widgets({
       visible: notSales,
       format: fmt.bridge,
     }),
-    month({
-      title: m.page_cash_due_month(),
-      size: "s",
-      rows: 7,
-      maxRows: 8,
-      skeleton: "list",
-      data: visuals,
-      format: shapes.calendar,
-    }),
+    calendar(m.page_cash_due_month()),
     {
       size: "s",
       metrics: {

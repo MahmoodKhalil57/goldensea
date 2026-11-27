@@ -1,8 +1,9 @@
-import { bullet, figures, widgets } from "saastemlycrm-design-system/contracts";
+import { bullet, widgets } from "saastemlycrm-design-system/contracts";
 import * as fmt from "../../transformers/views/service.ts";
 import * as link from "../links.ts";
 import { usage } from "../queries/service.ts";
 import { m } from "#i18n/messages.js";
+import { measured } from "../widgets/usage.ts";
 
 export const usagePage = widgets({
   header: {
@@ -29,7 +30,7 @@ export const usagePage = widgets({
       rows: 8,
       breakdown: { collection: "ai-calls", by: "task", as: "ring" },
     },
-    figures({ data: usage, labels: fmt.MEASURED, format: fmt.measured }),
+    measured(),
     {
       title: m.page_usage_support_title(),
       subhead: m.page_usage_support_subhead(),

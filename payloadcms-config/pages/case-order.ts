@@ -3,6 +3,7 @@ import type { OpsPO } from "../endpoints/order-to-cash.ts";
 import * as fmt from "../../transformers/views/order-to-cash.ts";
 import { caseOps, ofCase } from "../queries/case-ops.ts";
 import { m } from "#i18n/messages.js";
+import { exceptRoles } from "../widgets/visibility.ts";
 
 export const caseOrder = widgets({
   widgets: [
@@ -63,7 +64,7 @@ export const caseOrder = widgets({
       data: caseOps,
       size: "m",
       skeleton: "table",
-      visible: (s) => s.user.role !== "sales",
+      visible: exceptRoles("sales"),
       tiles: 3,
       empty: { heading: m.page_order_no_confirm() },
       items: fmt.purchaseOrdersToConfirm,
@@ -75,7 +76,7 @@ export const caseOrder = widgets({
       title: m.page_order_bills_title(),
       subhead: m.page_order_bills_subhead(),
       size: "l",
-      visible: (s) => s.user.role !== "sales",
+      visible: exceptRoles("sales"),
       records: {
         collection: "supplier-bills",
         where: ofCase,

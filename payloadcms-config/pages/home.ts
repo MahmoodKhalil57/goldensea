@@ -1,32 +1,26 @@
 import {
-  bullet,
   chart,
   countdown,
-  dial,
   figures,
   header,
   list,
-  month,
   query,
   waffle,
   widgets,
-  type Widget,
   type WidgetScope,
 } from "saastemlycrm-design-system/contracts";
 import * as shapes from "../../transformers/views/visuals.ts";
 import { visuals } from "../queries/visuals.ts";
 import type { Home, HomeChart } from "../endpoints/home.ts";
 import * as fmt from "../../transformers/views/home.ts";
-import { myDecisions, ROLES, toCollect } from "../queries/aside.ts";
-import { BY_RISK, LIVE, mine, type Where } from "../queries/cases.ts";
+import { myDecisions, toCollect } from "../queries/aside.ts";
+import { LIVE, mine } from "../queries/cases.ts";
 import { home, unread } from "../queries/home.ts";
 import { dueToday, toTriage } from "../queries/work.ts";
 import { m } from "#i18n/messages.js";
-
-const to =
-  (...roles: string[]) =>
-  ({ user }: WidgetScope) =>
-    roles.includes(user.role ?? "") || (roles.includes("desk") && !ROLES.includes(user.role ?? ""));
+import { counts, followUps, queue } from "../widgets/queues.ts";
+import { forRoles as to } from "../widgets/visibility.ts";
+import { calendar, targets, turnaround } from "../widgets/visuals.ts";
 
 const charts = (from: number, end?: number) => {
   const tiles = (s: WidgetScope) => Math.min(end ?? Infinity, fmt.homeChartCount(s)) - from;
@@ -44,80 +38,6 @@ const charts = (from: number, end?: number) => {
     format: fmt.homeChart,
   };
 };
-
-const counts = (
-  visible: Widget["visible"],
-  collection: string,
-  items: NonNullable<Widget["metrics"]>["items"],
-): Widget => ({
-  size: "s",
-  width: 5,
-  visible,
-  metrics: { collection, items },
-});
-
-const followUps = (visible: Widget["visible"], where: Where): Widget => ({
-  title: m.page_home_follow_ups_title(),
-  subhead: m.page_home_follow_ups_subhead(),
-  size: "s",
-  visible,
-  records: {
-    collection: "tasks",
-    where,
-    sort: "due",
-    limit: 20,
-    columns: ["title", "channel", "type", "stopCondition"],
-    tags: ["when"],
-    dot: "when",
-    layout: "list",
-    empty: m.page_home_no_follow_ups(),
-    more: true,
-  },
-});
-
-const queue = (
-  visible: Widget["visible"],
-  title: string,
-  subhead: string,
-  where: Where,
-  show: { owner?: boolean; value?: boolean },
-): Widget => ({
-  title,
-  subhead,
-  size: "l",
-  visible,
-  records: {
-    collection: "cases",
-    where,
-    sort: BY_RISK,
-    limit: 50,
-    columns: [
-      "caseId",
-      "customer",
-      "stage",
-      "lineCount.ready",
-      "deadline",
-      "nextAction",
-      ...(show.owner ? ["owner"] : []),
-      ...(show.value ? ["value"] : []),
-    ],
-    supporting: {
-      caseId: "flag",
-      customer: "vesselPort",
-      stage: "wait",
-      "lineCount.ready": "lineNote",
-      deadline: "due",
-      nextAction: "blocker",
-    },
-    labels: {
-      customer: m.page_home_customer_vessel(),
-      "lineCount.ready": m.page_home_lines(),
-      nextAction: m.page_home_next_blocker(),
-    },
-    empty: m.page_home_no_live_cases(),
-    more: true,
-  },
-});
 
 export const homePage = widgets({
   header: header({ rows: 3, data: query.all({ home, unread }), format: fmt.homeHeader }),
@@ -248,25 +168,8 @@ export const homePage = widgets({
       data: visuals,
       format: shapes.deadlines,
     }),
-    month({
-      title: m.page_home_this_month(),
-      size: "s",
-      rows: 7,
-      maxRows: 8,
-      skeleton: "list",
-      data: visuals,
-      format: shapes.calendar,
-    }),
-    bullet({
-      title: m.page_home_targets(),
-      size: "s",
-      rows: 8,
-      maxRows: 8,
-      skeleton: "list",
-      visible: to("management", "finance-director"),
-      data: visuals,
-      format: shapes.targets,
-    }),
+    calendar(m.page_home_this_month()),
+    targets(to("management", "finance-director")),
     waffle({
       title: m.page_home_win_rate(),
       size: "s",
@@ -277,16 +180,7 @@ export const homePage = widgets({
       data: visuals,
       format: shapes.winWaffle,
     }),
-    dial({
-      title: m.page_home_turnaround(),
-      size: "s",
-      rows: 4,
-      maxRows: 5,
-      skeleton: "stats",
-      visible: to("desk", "sales", "operations"),
-      data: visuals,
-      format: shapes.turnaroundDial,
-    }),
+    turnaround(to("desk", "sales", "operations")),
     chart.each(charts(1)),
     {
       title: m.page_home_my_deadlines(),

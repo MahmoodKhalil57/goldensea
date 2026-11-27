@@ -1,7 +1,7 @@
+import { statusStrip } from "../widgets/breakdowns.ts";
 import { t } from "../i18n/index.ts";
 import type { CollectionConfig, Field, PayloadRequest } from "payload";
 import { formats, tones, type CollectionSettings, type OptionTone } from "saastemlycrm-design-system/contracts";
-import { widgets } from "saastemlycrm-design-system/contracts";
 import {
   CASE_TYPES,
   CURRENCIES,
@@ -243,7 +243,7 @@ export const Cases: CollectionConfig = {
     group: t("collections_cases_cases_group"),
     description: t("collections_cases_cases_description"),
     components: {
-      beforeList: [widgets({ widgets: [{ size: "s", counts: { collection: "cases", field: "wait" } }] })],
+      beforeList: [statusStrip("cases", "wait")],
       views: {
         edit: {
           overview: {

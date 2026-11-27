@@ -1,8 +1,9 @@
-import { figures, whatif, widgets } from "saastemlycrm-design-system/contracts";
+import { whatif, widgets } from "saastemlycrm-design-system/contracts";
 import * as fmt from "../../transformers/views/service.ts";
 import * as link from "../links.ts";
 import { usage } from "../queries/service.ts";
 import { m } from "#i18n/messages.js";
+import { measured } from "../widgets/usage.ts";
 
 export const valuePage = widgets({
   header: {
@@ -16,6 +17,6 @@ export const valuePage = widgets({
   },
   widgets: [
     whatif({ title: m.page_value_payback(), size: "l", rows: 9, data: usage, format: fmt.payback }),
-    figures({ data: usage, labels: fmt.MEASURED, format: fmt.measured }),
+    measured(),
   ],
 });
