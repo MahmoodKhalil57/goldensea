@@ -1,0 +1,312 @@
+{
+  "id": "01-morning",
+  "initial": "start",
+  "description": "One morning, four people",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "One morning, four people",
+      "description": "The buyer, sales, the CEO and finance start their day — each sees only what needs them.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour says \"Every role has its own day\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour says \"Every role has its own day\"",
+            "docString": {
+              "content": "This is Karim Youssef, supply chain. Golden Sea's dashboard is built for the person signed in:\nhis waiting states, his queue, his follow-ups."
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"My queue\" and says \"A queue sorted by risk\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"My queue\" and says \"A queue sorted by risk\"",
+            "docString": {
+              "content": "Every live case has an owner, a deadline and a next action. Blocked and at-risk cases come\nfirst, then the nearest deadline."
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Daily briefing\" and says \"Briefed at 07:00\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Daily briefing\" and says \"Briefed at 07:00\"",
+            "docString": {
+              "content": "What changed overnight and what needs him today: deadlines, a PO mismatch, a supplier that\nhasn't replied, failed integrations."
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Soaad Amer\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Soaad Amer\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"My queue\" and says \"Sales sees the same cases — without costs\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"My queue\" and says \"Sales sees the same cases — without costs\"",
+            "docString": {
+              "content": "Soaad Amer signs in. Her queue has no values, costs or margins: sales never sees what Golden Sea\npays its suppliers."
+            }
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Karim Balbaa\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Karim Balbaa\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "10",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Waiting for your decision\" and says \"The CEO starts with decisions\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Waiting for your decision\" and says \"The CEO starts with decisions\"",
+            "docString": {
+              "content": "Karim Balbaa sees what waits for him first — a margin exception from Soaad, a supplier deposit,\nan FX rate, and a bank change that already has one of its two approvals."
+            }
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Mohamed Helmy\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Mohamed Helmy\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "13",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Waiting for your decision\" and says \"Finance approves payments\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Waiting for your decision\" and says \"Finance approves payments\"",
+            "docString": {
+              "content": "Mohamed Helmy only sees payments and deposits. He already approved the bank change after a\ncall-back; it now waits for the CEO — two people, always."
+            }
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Karim Youssef\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Karim Youssef\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open my home page": {
+          "target": "16",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the side panel": {
+          "target": "17",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the side panel"
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Notifications\" in the side panel and says \"Everyone's own notifications\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Notifications\" in the side panel and says \"Everyone's own notifications\"",
+            "docString": {
+              "content": "Notifications, bookmarks and the counters in this panel belong to the person signed in. Back as\nKarim Youssef — his are about his cases."
+            }
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The tour": {
+          "target": "The tour",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        }
+      }
+    },
+    "The tour": {
+      "type": "final",
+      "meta": {
+        "label": "The tour",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The tour"
+        }
+      }
+    }
+  }
+}

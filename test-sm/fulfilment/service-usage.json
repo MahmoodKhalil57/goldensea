@@ -1,0 +1,139 @@
+{
+  "id": "fulfilment/service-usage",
+  "initial": "start",
+  "description": "Service usage against the plan",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Service usage against the plan",
+      "description": "Golden Sea's managers check how much of the dashboard service they use this month against the plan, and the\ntyping time the AI reading saves them."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the service usage": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the service usage"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then each document read counts as 12 minutes of typing saved": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "each document read counts as 12 minutes of typing saved"
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Hours saved count twelve minutes for every document read": {
+          "target": "Hours saved count twelve minutes for every document read",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the service usage": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the service usage"
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Service usage needs a signed-in person": {
+          "target": "Service usage needs a signed-in person",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "Given I am not signed in": {
+          "target": "4",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am not signed in"
+          }
+        }
+      }
+    },
+    "Hours saved count twelve minutes for every document read": {
+      "type": "final",
+      "meta": {
+        "label": "Hours saved count twelve minutes for every document read",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Hours saved count twelve minutes for every document read"
+        }
+      }
+    },
+    "Service usage needs a signed-in person": {
+      "type": "final",
+      "meta": {
+        "label": "Service usage needs a signed-in person",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Service usage needs a signed-in person"
+        }
+      }
+    }
+  }
+}

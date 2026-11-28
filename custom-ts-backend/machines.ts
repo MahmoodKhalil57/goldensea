@@ -1,9 +1,9 @@
 import { idOf, machineOf, moveHook, type MoveContext } from "saastemlycrm-design-system/payload";
-import { approval } from "../state-machines/approvals.ts";
-import { caseStage } from "../state-machines/cases.ts";
-import { purchaseOrder } from "../state-machines/purchase-orders.ts";
-import { supplierBill } from "../state-machines/supplier-bills.ts";
-import { supplierRfq } from "../state-machines/supplier-rfqs.ts";
+import { approval } from "../business-sm/approvals.ts";
+import { caseStage } from "../business-sm/cases.ts";
+import { purchaseOrder } from "../business-sm/purchase-orders.ts";
+import { supplierBill } from "../business-sm/supplier-bills.ts";
+import { supplierRfq } from "../business-sm/supplier-rfqs.ts";
 
 const approvers = ({ doc }: MoveContext) =>
   new Set(

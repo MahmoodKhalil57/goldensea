@@ -1,0 +1,219 @@
+{
+  "id": "fulfilment/supplier-bills",
+  "initial": "start",
+  "description": "Supplier bills",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Supplier bills",
+      "description": "Finance books each supplier's bill once and matches it against the PO and what was received. A bill that\ncharges for more than arrived goes on hold, so Golden Sea pays only for goods it has."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the supplier bill \"SI-0771\" has status \"Matched\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier bill \"SI-0771\" has status \"Matched\""
+          }
+        },
+        "Then the supplier bill \"DM-5512\" has status \"On hold\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier bill \"DM-5512\" has status \"On hold\""
+          }
+        },
+        "When I book the incoming supplier bill \"DM-5512\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I book the incoming supplier bill \"DM-5512\""
+          }
+        },
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A bill that matches the PO and the receipt is matched": {
+          "target": "A bill that matches the PO and the receipt is matched",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the supplier bill \"DM-5512\" has hold reason \"Billed 200, received 180, ordered 200\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the supplier bill \"DM-5512\" has hold reason \"Billed 200, received 180, ordered 200\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A bill for more than was received goes on hold with the reason": {
+          "target": "A bill for more than was received goes on hold with the reason",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Bill not booked. Duplicate bill: this supplier's bill number is already booked.\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Bill not booked. Duplicate bill: this supplier's bill number is already booked.\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A supplier's bill number is booked only once": {
+          "target": "A supplier's bill number is booked only once",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I book the incoming supplier bill \"DM-5512\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "When ",
+            "text": "I book the incoming supplier bill \"DM-5512\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only management and finance book supplier bills": {
+          "target": "Only management and finance book supplier bills",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Mohamed Helmy\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Mohamed Helmy\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "A bill that matches the PO and the receipt is matched": {
+      "type": "final",
+      "meta": {
+        "label": "A bill that matches the PO and the receipt is matched",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A bill that matches the PO and the receipt is matched"
+        }
+      }
+    },
+    "A bill for more than was received goes on hold with the reason": {
+      "type": "final",
+      "meta": {
+        "label": "A bill for more than was received goes on hold with the reason",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A bill for more than was received goes on hold with the reason"
+        }
+      }
+    },
+    "A supplier's bill number is booked only once": {
+      "type": "final",
+      "meta": {
+        "label": "A supplier's bill number is booked only once",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A supplier's bill number is booked only once"
+        }
+      }
+    },
+    "Only management and finance book supplier bills": {
+      "type": "final",
+      "meta": {
+        "label": "Only management and finance book supplier bills",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only management and finance book supplier bills"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1352 @@
+{
+  "id": "platform/ask-golden-sea",
+  "initial": "start",
+  "description": "Ask Golden Sea",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Ask Golden Sea",
+      "description": "Anyone can ask the assistant about cases, approvals, money, suppliers, deadlines and the growth pipeline.\nIt answers from the records it cites and never shares costs or margins with Sales."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I ask Golden Sea \"Who owes us money?\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"Who owes us money?\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Asking needs a signed-in person": {
+          "target": "Asking needs a signed-in person",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I ask Golden Sea nothing": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea nothing"
+          }
+        },
+        "When I ask Golden Sea \"What's waiting for approval?\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"What's waiting for approval?\""
+          }
+        },
+        "When I ask Golden Sea \"Which suppliers are late?\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"Which suppliers are late?\""
+          }
+        },
+        "When I ask Golden Sea \"How fast does Red Sea Safety reply?\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"How fast does Red Sea Safety reply?\""
+          }
+        },
+        "When I ask Golden Sea \"What's the status of Aurora Crest?\"": {
+          "target": "44",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"What's the status of Aurora Crest?\""
+          }
+        },
+        "When I ask Golden Sea \"Tell me about 0139\"": {
+          "target": "49",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"Tell me about 0139\""
+          }
+        },
+        "When I ask Golden Sea \"Tell me about 0137\"": {
+          "target": "53",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"Tell me about 0137\""
+          }
+        },
+        "When I ask Golden Sea \"Has Aurora Crest had a decision?\"": {
+          "target": "58",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"Has Aurora Crest had a decision?\""
+          }
+        },
+        "When I ask Golden Sea \"Which supplier is late to reply on the urgent case?\"": {
+          "target": "62",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"Which supplier is late to reply on the urgent case?\""
+          }
+        },
+        "When I ask Golden Sea \"Hello there\"": {
+          "target": "64",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"Hello there\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Ask a question.\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Ask a question.\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An empty question is refused": {
+          "target": "An empty question is refused",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I ask Golden Sea \"What's our margin this month?\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"What's our margin this month?\""
+          }
+        },
+        "When I ask Golden Sea \"Who owes us money?\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"Who owes us money?\""
+          }
+        },
+        "When I ask Golden Sea \"How is the growth pipeline?\"": {
+          "target": "38",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"How is the growth pipeline?\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea refuses to answer": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea refuses to answer"
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And Golden Sea answers \"I can't share costs, margins or profit with the Sales role.\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "And ",
+            "text": "Golden Sea answers \"I can't share costs, margins or profit with the Sales role.\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the AI work \"What's our margin this month?\" is logged as \"Rejected\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "the AI work \"What's our margin this month?\" is logged as \"Rejected\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales is never told costs or margins": {
+          "target": "Sales is never told costs or margins",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I ask Golden Sea \"What's our margin this month?\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"What's our margin this month?\""
+          }
+        },
+        "When I ask Golden Sea \"What was the margin on Helios Dawn?\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"What was the margin on Helios Dawn?\""
+          }
+        },
+        "When I ask Golden Sea \"What is urgent today?\"": {
+          "target": "41",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"What is urgent today?\""
+          }
+        },
+        "When I ask Golden Sea \"Which decisions are waiting for me?\"": {
+          "target": "60",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"Which decisions are waiting for me?\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea answers \"Nov: gross profit EGP 412k expected at quotation, EGP 268k actual so far. The gap closes as November's costs are billed.\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea answers \"Nov: gross profit EGP 412k expected at quotation, EGP 268k actual so far. The gap closes as November's costs are billed.\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And Golden Sea's answer lists \"Lowest: Electrical stores 19.8%.\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "And ",
+            "text": "Golden Sea's answer lists \"Lowest: Electrical stores 19.8%.\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the AI work \"What's our margin this month?\" is logged as \"Applied automatically\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "And ",
+            "text": "the AI work \"What's our margin this month?\" is logged as \"Applied automatically\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Management gets this month's gross profit and the weakest stores": {
+          "target": "Management gets this month's gross profit and the weakest stores",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea answers \"GS-RFQ-0131 (MV Helios Dawn): actual gross profit EGP 165,370, 23.9% margin, against EGP 167,470 (24.3%) expected at quotation.\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea answers \"GS-RFQ-0131 (MV Helios Dawn): actual gross profit EGP 165,370, 23.9% margin, against EGP 167,470 (24.3%) expected at quotation.\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And Golden Sea's answer lists \"FX on receipts: +EGP 2,000\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "And ",
+            "text": "Golden Sea's answer lists \"FX on receipts: +EGP 2,000\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Asking about a case's margin gives its actual against expected profit": {
+          "target": "Asking about a case's margin gives its actual against expected profit",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea answers \"6 approvals are waiting.\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea answers \"6 approvals are waiting.\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And Golden Sea's answer lists \"(two-person rule)\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "And ",
+            "text": "Golden Sea's answer lists \"(two-person rule)\""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Approvals waiting are listed with their approvers": {
+          "target": "Approvals waiting are listed with their approvers",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I ask Golden Sea \"Who owes us money?\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"Who owes us money?\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea answers \"Customers owe USD 35,600 + EGP 663,500 + EUR 7,040 on 11 open invoices; 4 overdue.\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea answers \"Customers owe USD 35,600 + EGP 663,500 + EUR 7,040 on 11 open invoices; 4 overdue.\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And Golden Sea's answer lists \"Atlas Tankers: USD 1,400 on INV/2026/0371, overdue since 26 Aug\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "And ",
+            "text": "Golden Sea's answer lists \"Atlas Tankers: USD 1,400 on INV/2026/0371, overdue since 26 Aug\""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And Golden Sea's answer lists \"We owe\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "And ",
+            "text": "Golden Sea's answer lists \"We owe\""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Who owes us money lists the open invoices and what we owe suppliers": {
+          "target": "Who owes us money lists the open invoices and what we owe suppliers",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea's answer does not list \"We owe\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea's answer does not list \"We owe\""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales hears what customers owe but not what we owe suppliers": {
+          "target": "Sales hears what customers owe but not what we owe suppliers",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea answers \"2 deliveries are late or short, and 5 supplier RFQs are waiting for a reply.\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea answers \"2 deliveries are late or short, and 5 supplier RFQs are waiting for a reply.\""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And Golden Sea's answer lists \"Least reliable: Port Said Welding Co. 81% on time, 30 h replies\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "And ",
+            "text": "Golden Sea's answer lists \"Least reliable: Port Said Welding Co. 81% on time, 30 h replies\""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Late suppliers are summarised with the least reliable ones": {
+          "target": "Late suppliers are summarised with the least reliable ones",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea answers \"Red Sea Safety: replies in 5 h on average, 96% on time.\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea answers \"Red Sea Safety: replies in 5 h on average, 96% on time.\""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And Golden Sea's answer lists \"Red Sea Safety: GS-SRFQ-0141-A awaiting reply, due 3 days overdue (2 reminders)\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "And ",
+            "text": "Golden Sea's answer lists \"Red Sea Safety: GS-SRFQ-0141-A awaiting reply, due 3 days overdue (2 reminders)\""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And Golden Sea's answer does not list \"Port Said Welding Co.\"": {
+          "target": "36",
+          "meta": {
+            "keyword": "And ",
+            "text": "Golden Sea's answer does not list \"Port Said Welding Co.\""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And Golden Sea cites \"Red Sea Safety\"": {
+          "target": "37",
+          "meta": {
+            "keyword": "And ",
+            "text": "Golden Sea cites \"Red Sea Safety\""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Asking about one supplier answers for that supplier only": {
+          "target": "Asking about one supplier answers for that supplier only",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea answers \"6 growth opportunities open; 150 inquiries and 42 wins in the last 12 weeks (28% by count, 36% by value this month).\"": {
+          "target": "39",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea answers \"6 growth opportunities open; 150 inquiries and 42 wins in the last 12 weeks (28% by count, 36% by value this month).\""
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And Golden Sea's answer lists \"Plan a next step or close: Medline Tankers.\"": {
+          "target": "40",
+          "meta": {
+            "keyword": "And ",
+            "text": "Golden Sea's answer lists \"Plan a next step or close: Medline Tankers.\""
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The growth pipeline names opportunities without a next step": {
+          "target": "The growth pipeline names opportunities without a next step",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea answers \"6 live cases need attention.\"": {
+          "target": "42",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea answers \"6 live cases need attention.\""
+          }
+        }
+      }
+    },
+    "42": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And Golden Sea's answer lists \"GS-RFQ-0141 MV Helios Star: Awaiting supplier, deadline tomorrow 16:00\"": {
+          "target": "43",
+          "meta": {
+            "keyword": "And ",
+            "text": "Golden Sea's answer lists \"GS-RFQ-0141 MV Helios Star: Awaiting supplier, deadline tomorrow 16:00\""
+          }
+        }
+      }
+    },
+    "43": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Deadlines and risks list the cases that need attention": {
+          "target": "Deadlines and risks list the cases that need attention",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "44": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea answers \"GS-RFQ-0142 · MV Aurora Crest (Nordvik Ship Management): Comparing offers.\"": {
+          "target": "45",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea answers \"GS-RFQ-0142 · MV Aurora Crest (Nordvik Ship Management): Comparing offers.\""
+          }
+        }
+      }
+    },
+    "45": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And Golden Sea's answer lists \"Quote deadline 18 Nov 14:00 (tomorrow 14:00) · ETA Port Said 21 Nov\"": {
+          "target": "46",
+          "meta": {
+            "keyword": "And ",
+            "text": "Golden Sea's answer lists \"Quote deadline 18 Nov 14:00 (tomorrow 14:00) · ETA Port Said 21 Nov\""
+          }
+        }
+      }
+    },
+    "46": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And Golden Sea's answer lists \"Lines: 3 of 6 ready, 1 blocked\"": {
+          "target": "47",
+          "meta": {
+            "keyword": "And ",
+            "text": "Golden Sea's answer lists \"Lines: 3 of 6 ready, 1 blocked\""
+          }
+        }
+      }
+    },
+    "47": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And Golden Sea's answer lists \"Waiting on Port Said Welding Co. (awaiting reply)\"": {
+          "target": "48",
+          "meta": {
+            "keyword": "And ",
+            "text": "Golden Sea's answer lists \"Waiting on Port Said Welding Co. (awaiting reply)\""
+          }
+        }
+      }
+    },
+    "48": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Asking about a vessel gives its case status, deadline and suppliers": {
+          "target": "Asking about a vessel gives its case status, deadline and suppliers",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "49": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea answers \"GS-RFQ-0139 · MT Atlas Pearl (Atlas Tankers): Awaiting customer decision.\"": {
+          "target": "50",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea answers \"GS-RFQ-0139 · MT Atlas Pearl (Atlas Tankers): Awaiting customer decision.\""
+          }
+        }
+      }
+    },
+    "50": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And Golden Sea's answer lists \"ETA Alexandria 28 Nov\"": {
+          "target": "51",
+          "meta": {
+            "keyword": "And ",
+            "text": "Golden Sea's answer lists \"ETA Alexandria 28 Nov\""
+          }
+        }
+      }
+    },
+    "51": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And Golden Sea's answer does not list \"Quote deadline\"": {
+          "target": "52",
+          "meta": {
+            "keyword": "And ",
+            "text": "Golden Sea's answer does not list \"Quote deadline\""
+          }
+        }
+      }
+    },
+    "52": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A case already with the customer shows no quote deadline": {
+          "target": "A case already with the customer shows no quote deadline",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "53": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea's answer lists \"Approval pending:\"": {
+          "target": "54",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea's answer lists \"Approval pending:\""
+          }
+        }
+      }
+    },
+    "54": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A case waiting for approval says what is pending": {
+          "target": "A case waiting for approval says what is pending",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "55": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I ask Golden Sea \"Tell me about Helios Dawn\"": {
+          "target": "56",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"Tell me about Helios Dawn\""
+          }
+        },
+        "When I open the suggested questions": {
+          "target": "66",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the suggested questions"
+          }
+        }
+      }
+    },
+    "56": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea's answer <sees> \"Gross profit EGP 165,370 (23.9%)\"": {
+          "target": "57",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea's answer <sees> \"Gross profit EGP 165,370 (23.9%)\""
+          }
+        }
+      }
+    },
+    "57": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only money roles see a delivered case's gross profit in its status": {
+          "target": "Only money roles see a delivered case's gross profit in its status",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "58": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea answers \"GS-RFQ-0142 · MV Aurora Crest (Nordvik Ship Management): Comparing offers.\"": {
+          "target": "59",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea answers \"GS-RFQ-0142 · MV Aurora Crest (Nordvik Ship Management): Comparing offers.\""
+          }
+        }
+      }
+    },
+    "59": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A word about a decision alone does not make it an approvals question": {
+          "target": "A word about a decision alone does not make it an approvals question",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "60": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea answers \"6 approvals are waiting.\"": {
+          "target": "61",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea answers \"6 approvals are waiting.\""
+          }
+        }
+      }
+    },
+    "61": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Asking what decisions wait for me lists the approvals": {
+          "target": "Asking what decisions wait for me lists the approvals",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "62": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea answers \"2 deliveries are late or short, and 5 supplier RFQs are waiting for a reply.\"": {
+          "target": "63",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea answers \"2 deliveries are late or short, and 5 supplier RFQs are waiting for a reply.\""
+          }
+        }
+      }
+    },
+    "63": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The question goes to the topic most of its words are about": {
+          "target": "The question goes to the topic most of its words are about",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "64": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea answers \"I answer from every case, quote, approval, invoice and supplier record in the platform. Ask about a vessel or case number, approvals, who owes us money, suppliers, deadlines or the growth pipeline.\"": {
+          "target": "65",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea answers \"I answer from every case, quote, approval, invoice and supplier record in the platform. Ask about a vessel or case number, approvals, who owes us money, suppliers, deadlines or the growth pipeline.\""
+          }
+        }
+      }
+    },
+    "65": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A question it cannot place gets help on what to ask": {
+          "target": "A question it cannot place gets help on what to ask",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "66": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am <offered> the question \"What's our margin this month?\"": {
+          "target": "67",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am <offered> the question \"What's our margin this month?\""
+          }
+        }
+      }
+    },
+    "67": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I am offered the question \"Who owes us money?\"": {
+          "target": "68",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am offered the question \"Who owes us money?\""
+          }
+        }
+      }
+    },
+    "68": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales is not offered the margin question": {
+          "target": "Sales is not offered the margin question",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am not signed in": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am not signed in"
+          }
+        },
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        },
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        },
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "Given I am signed in as \"Mohamed Helmy\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Mohamed Helmy\""
+          }
+        },
+        "Given I am signed in as \"<person>\"": {
+          "target": "55",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"<person>\""
+          }
+        }
+      }
+    },
+    "Asking needs a signed-in person": {
+      "type": "final",
+      "meta": {
+        "label": "Asking needs a signed-in person",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Asking needs a signed-in person"
+        }
+      }
+    },
+    "An empty question is refused": {
+      "type": "final",
+      "meta": {
+        "label": "An empty question is refused",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An empty question is refused"
+        }
+      }
+    },
+    "Sales is never told costs or margins": {
+      "type": "final",
+      "meta": {
+        "label": "Sales is never told costs or margins",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales is never told costs or margins"
+        }
+      }
+    },
+    "Management gets this month's gross profit and the weakest stores": {
+      "type": "final",
+      "meta": {
+        "label": "Management gets this month's gross profit and the weakest stores",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Management gets this month's gross profit and the weakest stores"
+        }
+      }
+    },
+    "Asking about a case's margin gives its actual against expected profit": {
+      "type": "final",
+      "meta": {
+        "label": "Asking about a case's margin gives its actual against expected profit",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Asking about a case's margin gives its actual against expected profit"
+        }
+      }
+    },
+    "Approvals waiting are listed with their approvers": {
+      "type": "final",
+      "meta": {
+        "label": "Approvals waiting are listed with their approvers",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Approvals waiting are listed with their approvers"
+        }
+      }
+    },
+    "Who owes us money lists the open invoices and what we owe suppliers": {
+      "type": "final",
+      "meta": {
+        "label": "Who owes us money lists the open invoices and what we owe suppliers",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Who owes us money lists the open invoices and what we owe suppliers"
+        }
+      }
+    },
+    "Sales hears what customers owe but not what we owe suppliers": {
+      "type": "final",
+      "meta": {
+        "label": "Sales hears what customers owe but not what we owe suppliers",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales hears what customers owe but not what we owe suppliers"
+        }
+      }
+    },
+    "Late suppliers are summarised with the least reliable ones": {
+      "type": "final",
+      "meta": {
+        "label": "Late suppliers are summarised with the least reliable ones",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Late suppliers are summarised with the least reliable ones"
+        }
+      }
+    },
+    "Asking about one supplier answers for that supplier only": {
+      "type": "final",
+      "meta": {
+        "label": "Asking about one supplier answers for that supplier only",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Asking about one supplier answers for that supplier only"
+        }
+      }
+    },
+    "The growth pipeline names opportunities without a next step": {
+      "type": "final",
+      "meta": {
+        "label": "The growth pipeline names opportunities without a next step",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The growth pipeline names opportunities without a next step"
+        }
+      }
+    },
+    "Deadlines and risks list the cases that need attention": {
+      "type": "final",
+      "meta": {
+        "label": "Deadlines and risks list the cases that need attention",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Deadlines and risks list the cases that need attention"
+        }
+      }
+    },
+    "Asking about a vessel gives its case status, deadline and suppliers": {
+      "type": "final",
+      "meta": {
+        "label": "Asking about a vessel gives its case status, deadline and suppliers",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Asking about a vessel gives its case status, deadline and suppliers"
+        }
+      }
+    },
+    "A case already with the customer shows no quote deadline": {
+      "type": "final",
+      "meta": {
+        "label": "A case already with the customer shows no quote deadline",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A case already with the customer shows no quote deadline"
+        }
+      }
+    },
+    "A case waiting for approval says what is pending": {
+      "type": "final",
+      "meta": {
+        "label": "A case waiting for approval says what is pending",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A case waiting for approval says what is pending"
+        }
+      }
+    },
+    "Only money roles see a delivered case's gross profit in its status": {
+      "type": "final",
+      "meta": {
+        "label": "Only money roles see a delivered case's gross profit in its status",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Only money roles see a delivered case's gross profit in its status",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person", "sees"],
+              "rows": [
+                ["Karim Balbaa", "lists"],
+                ["Karim Youssef", "does not list"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "A word about a decision alone does not make it an approvals question": {
+      "type": "final",
+      "meta": {
+        "label": "A word about a decision alone does not make it an approvals question",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A word about a decision alone does not make it an approvals question"
+        }
+      }
+    },
+    "Asking what decisions wait for me lists the approvals": {
+      "type": "final",
+      "meta": {
+        "label": "Asking what decisions wait for me lists the approvals",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Asking what decisions wait for me lists the approvals"
+        }
+      }
+    },
+    "The question goes to the topic most of its words are about": {
+      "type": "final",
+      "meta": {
+        "label": "The question goes to the topic most of its words are about",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The question goes to the topic most of its words are about"
+        }
+      }
+    },
+    "A question it cannot place gets help on what to ask": {
+      "type": "final",
+      "meta": {
+        "label": "A question it cannot place gets help on what to ask",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A question it cannot place gets help on what to ask"
+        }
+      }
+    },
+    "Sales is not offered the margin question": {
+      "type": "final",
+      "meta": {
+        "label": "Sales is not offered the margin question",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Sales is not offered the margin question",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person", "offered"],
+              "rows": [
+                ["Karim Balbaa", "offered"],
+                ["Soaad Amer", "not offered"]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,685 @@
+{
+  "id": "fulfilment/unordered-lines",
+  "initial": "start",
+  "description": "Quoted lines the customer did not order",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Quoted lines the customer did not order",
+      "description": "A customer PO can leave out lines Golden Sea quoted. Sales decides for each one whether it stays open for a\nrevised quotation or is closed with a reason, so no quoted line is forgotten."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I keep line 4 of customer PO \"NSM-PO-77104\" open for a revision": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I keep line 4 of customer PO \"NSM-PO-77104\" open for a revision"
+          }
+        },
+        "When I close line 4 of customer PO \"NSM-PO-77104\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "When ",
+            "text": "I close line 4 of customer PO \"NSM-PO-77104\""
+          }
+        },
+        "When I close line 4 of customer PO \"NSM-PO-77104\" because \"The customer bought it locally\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "When ",
+            "text": "I close line 4 of customer PO \"NSM-PO-77104\" because \"The customer bought it locally\""
+          }
+        },
+        "Given I keep line 4 of customer PO \"NSM-PO-77104\" open for a revision": {
+          "target": "9",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I keep line 4 of customer PO \"NSM-PO-77104\" open for a revision"
+          }
+        },
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        },
+        "When I keep line 3 of customer PO \"NSM-PO-77104\" open for a revision": {
+          "target": "27",
+          "meta": {
+            "keyword": "When ",
+            "text": "I keep line 3 of customer PO \"NSM-PO-77104\" open for a revision"
+          }
+        },
+        "When I close line 3 of customer PO \"NSM-PO-77104\" because \"The customer bought it locally\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "When ",
+            "text": "I close line 3 of customer PO \"NSM-PO-77104\" because \"The customer bought it locally\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then line 4 of customer PO \"NSM-PO-77104\" is \"Open — revision to follow\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "line 4 of customer PO \"NSM-PO-77104\" is \"Open — revision to follow\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A line left off the PO can be kept open for a revision": {
+          "target": "A line left off the PO can be kept open for a revision",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Closing an unawarded line needs a reason.\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Closing an unawarded line needs a reason.\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And line 4 of customer PO \"NSM-PO-77104\" is undecided": {
+          "target": "6",
+          "meta": {
+            "keyword": "And ",
+            "text": "line 4 of customer PO \"NSM-PO-77104\" is undecided"
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Closing a line left off the PO needs a reason": {
+          "target": "Closing a line left off the PO needs a reason",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then line 4 of customer PO \"NSM-PO-77104\" is \"Closed\" because \"The customer bought it locally\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "line 4 of customer PO \"NSM-PO-77104\" is \"Closed\" because \"The customer bought it locally\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A line left off the PO can be closed with a reason": {
+          "target": "A line left off the PO can be closed with a reason",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I take back that line decision": {
+          "target": "10",
+          "meta": {
+            "keyword": "When ",
+            "text": "I take back that line decision"
+          }
+        },
+        "And I close line 4 of customer PO \"NSM-PO-77104\" because \"The customer bought it locally\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "And ",
+            "text": "I close line 4 of customer PO \"NSM-PO-77104\" because \"The customer bought it locally\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Line 4 is undecided again\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Line 4 is undecided again\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And line 4 of customer PO \"NSM-PO-77104\" is undecided": {
+          "target": "12",
+          "meta": {
+            "keyword": "And ",
+            "text": "line 4 of customer PO \"NSM-PO-77104\" is undecided"
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Taking back a first decision makes the line undecided again": {
+          "target": "Taking back a first decision makes the line undecided again",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I take back that line decision": {
+          "target": "14",
+          "meta": {
+            "keyword": "When ",
+            "text": "I take back that line decision"
+          }
+        },
+        "When I take back the first line decision": {
+          "target": "17",
+          "meta": {
+            "keyword": "When ",
+            "text": "I take back the first line decision"
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Line 4 is kept open again\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Line 4 is kept open again\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And line 4 of customer PO \"NSM-PO-77104\" is \"Open — revision to follow\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "And ",
+            "text": "line 4 of customer PO \"NSM-PO-77104\" is \"Open — revision to follow\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Taking back a closure returns a line that was kept open to open": {
+          "target": "Taking back a closure returns a line that was kept open to open",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Line 4 has been decided again since, so there is nothing to take back.\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Line 4 has been decided again since, so there is nothing to take back.\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And line 4 of customer PO \"NSM-PO-77104\" is \"Closed\" because \"The customer bought it locally\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "And ",
+            "text": "line 4 of customer PO \"NSM-PO-77104\" is \"Closed\" because \"The customer bought it locally\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An older decision cannot be taken back once the line was decided again": {
+          "target": "An older decision cannot be taken back once the line was decided again",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I read the customer PO for case \"GS-RFQ-0142\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "And ",
+            "text": "I read the customer PO for case \"GS-RFQ-0142\""
+          }
+        },
+        "When I read the customer PO for case \"GS-RFQ-0142\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the customer PO for case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And every mismatch on customer PO \"NSM-PO-77231\" is agreed in writing": {
+          "target": "22",
+          "meta": {
+            "keyword": "And ",
+            "text": "every mismatch on customer PO \"NSM-PO-77231\" is agreed in writing"
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I confirm the sales order for case \"GS-RFQ-0142\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "And ",
+            "text": "I confirm the sales order for case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I keep line 6 of customer PO \"NSM-PO-77231\" open for a revision": {
+          "target": "24",
+          "meta": {
+            "keyword": "And ",
+            "text": "I keep line 6 of customer PO \"NSM-PO-77231\" open for a revision"
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I take back that line decision": {
+          "target": "25",
+          "meta": {
+            "keyword": "When ",
+            "text": "I take back that line decision"
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"The sales order is confirmed and its supplier POs are prepared, so the line's decision stands.\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"The sales order is confirmed and its supplier POs are prepared, so the line's decision stands.\""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A line decision stands once supplier POs are prepared": {
+          "target": "A line decision stands once supplier POs are prepared",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Line 3 is on the customer PO, so it can't be kept open or closed.\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Line 3 is on the customer PO, so it can't be kept open or closed.\""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And line 3 of customer PO \"NSM-PO-77104\" is undecided": {
+          "target": "29",
+          "meta": {
+            "keyword": "And ",
+            "text": "line 3 of customer PO \"NSM-PO-77104\" is undecided"
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A line on the customer PO cannot be kept open": {
+          "target": "A line on the customer PO cannot be kept open",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Line 3 is on the customer PO, so it can't be kept open or closed.\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Line 3 is on the customer PO, so it can't be kept open or closed.\""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And line 3 of customer PO \"NSM-PO-77104\" is undecided": {
+          "target": "32",
+          "meta": {
+            "keyword": "And ",
+            "text": "line 3 of customer PO \"NSM-PO-77104\" is undecided"
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A line on the customer PO cannot be closed": {
+          "target": "A line on the customer PO cannot be closed",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then line 4 of customer PO \"NSM-PO-77231\" is \"Open — revision to follow\" because \"v2 to follow once welding offers are complete\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "Then ",
+            "text": "line 4 of customer PO \"NSM-PO-77231\" is \"Open — revision to follow\" because \"v2 to follow once welding offers are complete\""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And line 6 of customer PO \"NSM-PO-77231\" is undecided": {
+          "target": "35",
+          "meta": {
+            "keyword": "And ",
+            "text": "line 6 of customer PO \"NSM-PO-77231\" is undecided"
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Reading the customer PO keeps open the lines it says a revision will follow": {
+          "target": "Reading the customer PO keeps open the lines it says a revision will follow",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "A line left off the PO can be kept open for a revision": {
+      "type": "final",
+      "meta": {
+        "label": "A line left off the PO can be kept open for a revision",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A line left off the PO can be kept open for a revision"
+        }
+      }
+    },
+    "Closing a line left off the PO needs a reason": {
+      "type": "final",
+      "meta": {
+        "label": "Closing a line left off the PO needs a reason",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Closing a line left off the PO needs a reason"
+        }
+      }
+    },
+    "A line left off the PO can be closed with a reason": {
+      "type": "final",
+      "meta": {
+        "label": "A line left off the PO can be closed with a reason",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A line left off the PO can be closed with a reason"
+        }
+      }
+    },
+    "Taking back a first decision makes the line undecided again": {
+      "type": "final",
+      "meta": {
+        "label": "Taking back a first decision makes the line undecided again",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Taking back a first decision makes the line undecided again"
+        }
+      }
+    },
+    "Taking back a closure returns a line that was kept open to open": {
+      "type": "final",
+      "meta": {
+        "label": "Taking back a closure returns a line that was kept open to open",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Taking back a closure returns a line that was kept open to open"
+        }
+      }
+    },
+    "An older decision cannot be taken back once the line was decided again": {
+      "type": "final",
+      "meta": {
+        "label": "An older decision cannot be taken back once the line was decided again",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An older decision cannot be taken back once the line was decided again"
+        }
+      }
+    },
+    "A line decision stands once supplier POs are prepared": {
+      "type": "final",
+      "meta": {
+        "label": "A line decision stands once supplier POs are prepared",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A line decision stands once supplier POs are prepared"
+        }
+      }
+    },
+    "A line on the customer PO cannot be kept open": {
+      "type": "final",
+      "meta": {
+        "label": "A line on the customer PO cannot be kept open",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A line on the customer PO cannot be kept open"
+        }
+      }
+    },
+    "A line on the customer PO cannot be closed": {
+      "type": "final",
+      "meta": {
+        "label": "A line on the customer PO cannot be closed",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A line on the customer PO cannot be closed"
+        }
+      }
+    },
+    "Reading the customer PO keeps open the lines it says a revision will follow": {
+      "type": "final",
+      "meta": {
+        "label": "Reading the customer PO keeps open the lines it says a revision will follow",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Reading the customer PO keeps open the lines it says a revision will follow"
+        }
+      }
+    }
+  }
+}

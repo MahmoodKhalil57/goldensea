@@ -1,0 +1,191 @@
+{
+  "id": "10-control-room",
+  "initial": "start",
+  "description": "The business, live — briefed at 07:00",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "The business, live — briefed at 07:00",
+      "description": "The CEO's control room and Ask Golden Sea — and what Sales is never told.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Control room\" page": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Control room\" page"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"daily AI briefing\" and says \"Briefed before coffee\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"daily AI briefing\" and says \"Briefed before coffee\"",
+            "docString": {
+              "content": "Written at 07:00 from live records, with links to its sources."
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I click \"Who owes us money?\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "When ",
+            "text": "I click \"Who owes us money?\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I give it 1.6 seconds": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "I give it 1.6 seconds"
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Ask Golden Sea\" and says \"Ask anything\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Ask Golden Sea\" and says \"Ask anything\"",
+            "docString": {
+              "content": "Questions are answered from the live data, and every answer cites the records it used."
+            }
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Margin by store\" and says \"Policy in the numbers\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Margin by store\" and says \"Policy in the numbers\"",
+            "docString": {
+              "content": "Margin by store against the 15% minimum, plus pipeline, speed, cash and supplier performance."
+            }
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Soaad Amer\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Soaad Amer\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Control room\" page": {
+          "target": "9",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Control room\" page"
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Ask Golden Sea\" and says \"Sales never sees margins\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Ask Golden Sea\" and says \"Sales never sees margins\"",
+            "docString": {
+              "content": "Signed in as Soaad Amer, the same assistant declines questions about costs and margins."
+            }
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The tour": {
+          "target": "The tour",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        }
+      }
+    },
+    "The tour": {
+      "type": "final",
+      "meta": {
+        "label": "The tour",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The tour"
+        }
+      }
+    }
+  }
+}

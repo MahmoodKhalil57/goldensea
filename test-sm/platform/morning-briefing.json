@@ -1,0 +1,950 @@
+{
+  "id": "platform/morning-briefing",
+  "initial": "start",
+  "description": "Morning briefing",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Morning briefing",
+      "description": "Every morning at 07:00 Golden Sea writes a briefing from the live records: quotes due, silent suppliers, approvals, money and integration problems.\nEach person reads only what their role may see, and anyone can ask for it to be summarised again."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I read the morning briefing": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the morning briefing"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The briefing needs a signed-in person": {
+          "target": "The briefing needs a signed-in person",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I read the morning briefing": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the morning briefing"
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the morning briefing opens with \"Good morning Karim.\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the morning briefing opens with \"Good morning Karim.\""
+          }
+        },
+        "Then the morning briefing mentions \"6 approvals wait for you\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the morning briefing mentions \"6 approvals wait for you\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the morning briefing note reads \"Written at 07:00 from 75 live records. A draft to read: nothing is sent, priced or paid.\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "the morning briefing note reads \"Written at 07:00 from 75 live records. A draft to read: nothing is sent, priced or paid.\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The briefing greets me and says what it read": {
+          "target": "The briefing greets me and says what it read",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I read the morning briefing": {
+          "target": "9",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the morning briefing"
+          }
+        },
+        "And the case \"GS-RFQ-0137\" has its stage set to \"Quotation submitted\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0137\" has its stage set to \"Quotation submitted\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the morning briefing mentions \"4 quotes must go out by tomorrow\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the morning briefing mentions \"4 quotes must go out by tomorrow\""
+          }
+        },
+        "Then the morning briefing mentions \"Red Sea Safety on GS-SRFQ-0141-A (2 reminders sent)\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the morning briefing mentions \"Red Sea Safety on GS-SRFQ-0141-A (2 reminders sent)\""
+          }
+        },
+        "Then the morning briefing does not mention \"MT Atlas Pearl (GS-RFQ-0139)\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the morning briefing does not mention \"MT Atlas Pearl (GS-RFQ-0139)\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the morning briefing mentions \"MV Corallo (GS-RFQ-0137) tomorrow 10:00, waiting for management approval of the price\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "the morning briefing mentions \"MV Corallo (GS-RFQ-0137) tomorrow 10:00, waiting for management approval of the price\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the morning briefing links to \"GS-RFQ-0137\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "And ",
+            "text": "the morning briefing links to \"GS-RFQ-0137\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Quotes due by tomorrow come with their blocker": {
+          "target": "Quotes due by tomorrow come with their blocker",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I read the morning briefing": {
+          "target": "14",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the morning briefing"
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the morning briefing mentions \"3 quotes must go out by tomorrow\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the morning briefing mentions \"3 quotes must go out by tomorrow\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A quote sent to the customer is no longer due": {
+          "target": "A quote sent to the customer is no longer due",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Suppliers who missed their reply date are listed with their reminders": {
+          "target": "Suppliers who missed their reply date are listed with their reminders",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I read the morning briefing": {
+          "target": "18",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the morning briefing"
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the morning briefing mentions \"The customer PO on GS-RFQ-0136 (MV Nordic Tern) differs from the approved quote: Commitment blocked.\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the morning briefing mentions \"The customer PO on GS-RFQ-0136 (MV Nordic Tern) differs from the approved quote: Commitment blocked.\""
+          }
+        },
+        "Then the morning briefing mentions \"6 items are awaiting approval\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the morning briefing mentions \"6 items are awaiting approval\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A PO mismatch is in everyone's briefing": {
+          "target": "A PO mismatch is in everyone's briefing",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Approvers hear what waits for them": {
+          "target": "Approvers hear what waits for them",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Others hear what kinds of approvals are waiting": {
+          "target": "Others hear what kinds of approvals are waiting",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I read the morning briefing": {
+          "target": "23",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the morning briefing"
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the morning briefing <sees> \"2 supplier deliveries came in short\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the morning briefing <sees> \"2 supplier deliveries came in short\""
+          }
+        },
+        "Then the morning briefing <sees> \"Overdue: Atlas Tankers USD 1,400 (INV/2026/0371)\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the morning briefing <sees> \"Overdue: Atlas Tankers USD 1,400 (INV/2026/0371)\""
+          }
+        },
+        "Then the morning briefing <sees> \"USD moved from 48.60 to 48.95 EGP\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the morning briefing <sees> \"USD moved from 48.60 to 48.95 EGP\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Short supplier deliveries are not shown to Sales": {
+          "target": "Short supplier deliveries are not shown to Sales",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Collections are not shown to Sales": {
+          "target": "Collections are not shown to Sales",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the morning briefing <sees> \"2 supplier bills are on hold after the three-way match\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "And ",
+            "text": "the morning briefing <sees> \"2 supplier bills are on hold after the three-way match\""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the morning briefing <sees> \"November gross profit: EGP 412k expected at quotation, EGP 268k actual so far\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "And ",
+            "text": "the morning briefing <sees> \"November gross profit: EGP 412k expected at quotation, EGP 268k actual so far\""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Exchange rates, bills on hold and gross profit are for money roles only": {
+          "target": "Exchange rates, bills on hold and gross profit are for money roles only",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I read the morning briefing": {
+          "target": "30",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the morning briefing"
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the morning briefing mentions \"2 integration exceptions need a look\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the morning briefing mentions \"2 integration exceptions need a look\""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Open integration exceptions are in the briefing": {
+          "target": "Open integration exceptions are in the briefing",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A quote already with the customer is not due": {
+          "target": "A quote already with the customer is not due",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I ask for the morning briefing to be summarised again": {
+          "target": "34",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask for the morning briefing to be summarised again"
+          }
+        },
+        "And I ask for the morning briefing to be summarised again": {
+          "target": "36",
+          "meta": {
+            "keyword": "And ",
+            "text": "I ask for the morning briefing to be summarised again"
+          }
+        },
+        "When I read the morning briefing": {
+          "target": "42",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the morning briefing"
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the AI work \"Briefing from 75 live records\" is logged as \"Applied automatically\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the AI work \"Briefing from 75 live records\" is logged as \"Applied automatically\""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Summarising again is logged as an AI call": {
+          "target": "Summarising again is logged as an AI call",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I read the morning briefing": {
+          "target": "37",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the morning briefing"
+          }
+        },
+        "And I am signed in as \"Karim Balbaa\"": {
+          "target": "39",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the morning briefing says it was summarised again at the time I asked": {
+          "target": "38",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the morning briefing says it was summarised again at the time I asked"
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The briefing keeps the time it was summarised again": {
+          "target": "The briefing keeps the time it was summarised again",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I read the morning briefing": {
+          "target": "40",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the morning briefing"
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the morning briefing note reads \"Written at 07:00 from 75 live records. A draft to read: nothing is sent, priced or paid.\"": {
+          "target": "41",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the morning briefing note reads \"Written at 07:00 from 75 live records. A draft to read: nothing is sent, priced or paid.\""
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Summarising again is kept with each person's records": {
+          "target": "Summarising again is kept with each person's records",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "42": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the morning briefing note reads \"Written at 07:00 from 75 live records. A draft to read: nothing is sent, priced or paid.\"": {
+          "target": "43",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the morning briefing note reads \"Written at 07:00 from 75 live records. A draft to read: nothing is sent, priced or paid.\""
+          }
+        }
+      }
+    },
+    "43": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A fresh start brings back the 07:00 briefing": {
+          "target": "A fresh start brings back the 07:00 briefing",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am not signed in": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am not signed in"
+          }
+        },
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        },
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        },
+        "Given I am signed in as \"<person>\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"<person>\""
+          }
+        },
+        "Given I am signed in as \"Esraa Mohamed\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Esraa Mohamed\""
+          }
+        },
+        "Given I am signed in as \"Mohamed Helmy\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Mohamed Helmy\""
+          }
+        }
+      }
+    },
+    "The briefing needs a signed-in person": {
+      "type": "final",
+      "meta": {
+        "label": "The briefing needs a signed-in person",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The briefing needs a signed-in person"
+        }
+      }
+    },
+    "The briefing greets me and says what it read": {
+      "type": "final",
+      "meta": {
+        "label": "The briefing greets me and says what it read",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The briefing greets me and says what it read"
+        }
+      }
+    },
+    "Quotes due by tomorrow come with their blocker": {
+      "type": "final",
+      "meta": {
+        "label": "Quotes due by tomorrow come with their blocker",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Quotes due by tomorrow come with their blocker"
+        }
+      }
+    },
+    "A quote sent to the customer is no longer due": {
+      "type": "final",
+      "meta": {
+        "label": "A quote sent to the customer is no longer due",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A quote sent to the customer is no longer due"
+        }
+      }
+    },
+    "Suppliers who missed their reply date are listed with their reminders": {
+      "type": "final",
+      "meta": {
+        "label": "Suppliers who missed their reply date are listed with their reminders",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Suppliers who missed their reply date are listed with their reminders"
+        }
+      }
+    },
+    "A PO mismatch is in everyone's briefing": {
+      "type": "final",
+      "meta": {
+        "label": "A PO mismatch is in everyone's briefing",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A PO mismatch is in everyone's briefing"
+        }
+      }
+    },
+    "Approvers hear what waits for them": {
+      "type": "final",
+      "meta": {
+        "label": "Approvers hear what waits for them",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Approvers hear what waits for them"
+        }
+      }
+    },
+    "Others hear what kinds of approvals are waiting": {
+      "type": "final",
+      "meta": {
+        "label": "Others hear what kinds of approvals are waiting",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Others hear what kinds of approvals are waiting"
+        }
+      }
+    },
+    "Short supplier deliveries are not shown to Sales": {
+      "type": "final",
+      "meta": {
+        "label": "Short supplier deliveries are not shown to Sales",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Short supplier deliveries are not shown to Sales",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person", "sees"],
+              "rows": [
+                ["Ahmedy", "mentions"],
+                ["Karim Youssef", "mentions"],
+                ["Soaad Amer", "does not mention"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Collections are not shown to Sales": {
+      "type": "final",
+      "meta": {
+        "label": "Collections are not shown to Sales",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Collections are not shown to Sales",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person", "sees"],
+              "rows": [
+                ["Mohamed Helmy", "mentions"],
+                ["Karim Youssef", "mentions"],
+                ["Soaad Amer", "does not mention"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Exchange rates, bills on hold and gross profit are for money roles only": {
+      "type": "final",
+      "meta": {
+        "label": "Exchange rates, bills on hold and gross profit are for money roles only",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Exchange rates, bills on hold and gross profit are for money roles only",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person", "sees"],
+              "rows": [
+                ["Karim Balbaa", "mentions"],
+                ["Mohamed Helmy", "mentions"],
+                ["Ahmedy", "mentions"],
+                ["Karim Youssef", "does not mention"],
+                ["Soaad Amer", "does not mention"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Open integration exceptions are in the briefing": {
+      "type": "final",
+      "meta": {
+        "label": "Open integration exceptions are in the briefing",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Open integration exceptions are in the briefing"
+        }
+      }
+    },
+    "A quote already with the customer is not due": {
+      "type": "final",
+      "meta": {
+        "label": "A quote already with the customer is not due",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A quote already with the customer is not due"
+        }
+      }
+    },
+    "Summarising again is logged as an AI call": {
+      "type": "final",
+      "meta": {
+        "label": "Summarising again is logged as an AI call",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Summarising again is logged as an AI call"
+        }
+      }
+    },
+    "The briefing keeps the time it was summarised again": {
+      "type": "final",
+      "meta": {
+        "label": "The briefing keeps the time it was summarised again",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The briefing keeps the time it was summarised again"
+        }
+      }
+    },
+    "Summarising again is kept with each person's records": {
+      "type": "final",
+      "meta": {
+        "label": "Summarising again is kept with each person's records",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Summarising again is kept with each person's records"
+        }
+      }
+    },
+    "A fresh start brings back the 07:00 briefing": {
+      "type": "final",
+      "meta": {
+        "label": "A fresh start brings back the 07:00 briefing",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A fresh start brings back the 07:00 briefing"
+        }
+      }
+    }
+  }
+}

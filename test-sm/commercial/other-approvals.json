@@ -1,0 +1,504 @@
+{
+  "id": "commercial/other-approvals",
+  "initial": "start",
+  "description": "Exchange rate and bank detail approvals",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Exchange rate and bank detail approvals",
+      "description": "Management approves new exchange rates before pricing uses them, and two people approve a supplier's new bank account.\nThese decisions follow the same approval rules as quotations."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I approve the request \"New USD rate 48.95 (from 48.60)\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I approve the request \"New USD rate 48.95 (from 48.60)\""
+          }
+        },
+        "And I approve the request \"New USD rate 48.95 (from 48.60)\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "And ",
+            "text": "I approve the request \"New USD rate 48.95 (from 48.60)\""
+          }
+        },
+        "When I approve the request \"Port Said Welding requests new beneficiary bank account\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "When ",
+            "text": "I approve the request \"Port Said Welding requests new beneficiary bank account\""
+          }
+        },
+        "And I approve the request \"Port Said Welding requests new beneficiary bank account\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "And ",
+            "text": "I approve the request \"Port Said Welding requests new beneficiary bank account\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Approved: New USD rate 48.95 (from 48.60)\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Approved: New USD rate 48.95 (from 48.60)\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the exchange rate for \"USD 48.95\" is \"Active\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the exchange rate for \"USD 48.95\" is \"Active\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the exchange rate for \"USD 48.6\" is \"Superseded\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the exchange rate for \"USD 48.6\" is \"Superseded\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An approved exchange rate becomes the active rate": {
+          "target": "An approved exchange rate becomes the active rate",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I am signed in as \"Karim Youssef\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        },
+        "When I withdraw my decision on the request \"New USD rate 48.95 (from 48.60)\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "When ",
+            "text": "I withdraw my decision on the request \"New USD rate 48.95 (from 48.60)\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I look at the pricing of case \"GS-RFQ-0142\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "When ",
+            "text": "I look at the pricing of case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the pricing converts USD at 48.95": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the pricing converts USD at 48.95"
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Pricing converts at the approved rate once management approves it": {
+          "target": "Pricing converts at the approved rate once management approves it",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I look at the pricing of case \"GS-RFQ-0142\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "When ",
+            "text": "I look at the pricing of case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the pricing converts USD at 48.6": {
+          "target": "12",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the pricing converts USD at 48.6"
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Pricing keeps the current rate while a new one waits for approval": {
+          "target": "Pricing keeps the current rate while a new one waits for approval",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"An exchange-rate decision takes effect at once. Propose a new rate instead.\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"An exchange-rate decision takes effect at once. Propose a new rate instead.\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An exchange rate decision cannot be withdrawn": {
+          "target": "An exchange rate decision cannot be withdrawn",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I withdraw my decision on the request \"Port Said Welding requests new beneficiary bank account\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "And ",
+            "text": "I withdraw my decision on the request \"Port Said Welding requests new beneficiary bank account\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I approve the request \"Port Said Welding requests new beneficiary bank account\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "When ",
+            "text": "I approve the request \"Port Said Welding requests new beneficiary bank account\""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Your approval is recorded: Mohamed Helmy approved · waiting for Karim Balbaa.\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Your approval is recorded: Mohamed Helmy approved · waiting for Karim Balbaa.\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the approval \"Port Said Welding requests new beneficiary bank account\" has status \"Approved 1 of 2\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "And ",
+            "text": "the approval \"Port Said Welding requests new beneficiary bank account\" has status \"Approved 1 of 2\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A new bank account needs a second person after the first approval": {
+          "target": "A new bank account needs a second person after the first approval",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Approved: Port Said Welding requests new beneficiary bank account\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Approved: Port Said Welding requests new beneficiary bank account\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the approval \"Port Said Welding requests new beneficiary bank account\" has status \"Approved\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "And ",
+            "text": "the approval \"Port Said Welding requests new beneficiary bank account\" has status \"Approved\""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The second approval approves the new bank account": {
+          "target": "The second approval approves the new bank account",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I am signed in as \"Mohamed Helmy\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"Mohamed Helmy\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I withdraw my decision on the request \"Port Said Welding requests new beneficiary bank account\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "When ",
+            "text": "I withdraw my decision on the request \"Port Said Welding requests new beneficiary bank account\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Someone decided after you. The request has moved on.\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Someone decided after you. The request has moved on.\""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A decision cannot be withdrawn after someone else decided": {
+          "target": "A decision cannot be withdrawn after someone else decided",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        },
+        "Given I am signed in as \"Mohamed Helmy\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Mohamed Helmy\""
+          }
+        }
+      }
+    },
+    "An approved exchange rate becomes the active rate": {
+      "type": "final",
+      "meta": {
+        "label": "An approved exchange rate becomes the active rate",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An approved exchange rate becomes the active rate"
+        }
+      }
+    },
+    "Pricing converts at the approved rate once management approves it": {
+      "type": "final",
+      "meta": {
+        "label": "Pricing converts at the approved rate once management approves it",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Pricing converts at the approved rate once management approves it"
+        }
+      }
+    },
+    "Pricing keeps the current rate while a new one waits for approval": {
+      "type": "final",
+      "meta": {
+        "label": "Pricing keeps the current rate while a new one waits for approval",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Pricing keeps the current rate while a new one waits for approval"
+        }
+      }
+    },
+    "An exchange rate decision cannot be withdrawn": {
+      "type": "final",
+      "meta": {
+        "label": "An exchange rate decision cannot be withdrawn",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An exchange rate decision cannot be withdrawn"
+        }
+      }
+    },
+    "A new bank account needs a second person after the first approval": {
+      "type": "final",
+      "meta": {
+        "label": "A new bank account needs a second person after the first approval",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A new bank account needs a second person after the first approval"
+        }
+      }
+    },
+    "The second approval approves the new bank account": {
+      "type": "final",
+      "meta": {
+        "label": "The second approval approves the new bank account",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The second approval approves the new bank account"
+        }
+      }
+    },
+    "A decision cannot be withdrawn after someone else decided": {
+      "type": "final",
+      "meta": {
+        "label": "A decision cannot be withdrawn after someone else decided",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A decision cannot be withdrawn after someone else decided"
+        }
+      }
+    }
+  }
+}

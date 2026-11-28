@@ -10,12 +10,11 @@
     "custom-ts-backend",
     "payloadcms-config-frontend",
     "payloadcms-config-backend",
-    "state-machines",
+    "business-sm",
     "lib",
     "validators",
     "transformers",
-    "test-features",
-    "tour-features",
+    "test-sm",
     "vite.config.ts",
     "mock-seed"
   ]

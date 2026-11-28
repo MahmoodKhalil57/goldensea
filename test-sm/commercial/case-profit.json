@@ -1,0 +1,836 @@
+{
+  "id": "commercial/case-profit",
+  "initial": "start",
+  "description": "Case profit and closing a case",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Case profit and closing a case",
+      "description": "Finance compares each case's actual profit with what the quotation expected, and closes the case once every cost and payment is settled.\nA case only closes when its bills, deliveries, invoices, payments, claims and actual costs are all in order."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I close case \"GS-RFQ-0131\" as settled": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I close case \"GS-RFQ-0131\" as settled"
+          }
+        },
+        "When I confirm the actual costs of case \"GS-RFQ-0131\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I confirm the actual costs of case \"GS-RFQ-0131\""
+          }
+        },
+        "When I record the customer's payment on case \"GS-RFQ-0131\" with bank reference \"TRX-77984\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the customer's payment on case \"GS-RFQ-0131\" with bank reference \"TRX-77984\""
+          }
+        },
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "When I record the credit note for claim \"CLM-0131-1\" on case \"GS-RFQ-0131\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the credit note for claim \"CLM-0131-1\" on case \"GS-RFQ-0131\""
+          }
+        },
+        "When I record the credit note for claim \"CLM-9999\" on case \"GS-RFQ-0131\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the credit note for claim \"CLM-9999\" on case \"GS-RFQ-0131\""
+          }
+        },
+        "Given I confirm the actual costs of case \"GS-RFQ-0131\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I confirm the actual costs of case \"GS-RFQ-0131\""
+          }
+        },
+        "When I record the customer's payment on case \"GS-RFQ-0133\" with bank reference \"TRX-1\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the customer's payment on case \"GS-RFQ-0133\" with bank reference \"TRX-1\""
+          }
+        },
+        "When I open the profit of case \"GS-RFQ-0133\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the profit of case \"GS-RFQ-0133\""
+          }
+        },
+        "Given I am signed in as \"<person>\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"<person>\""
+          }
+        },
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "39",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"The case can't close yet: customer invoices paid in full, claims settled, estimated costs replaced by actuals.\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"The case can't close yet: customer invoices paid in full, claims settled, estimated costs replaced by actuals.\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0131\" has stage \"Invoiced — partially paid\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0131\" has stage \"Invoiced — partially paid\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A case cannot close while checks are open": {
+          "target": "A case cannot close while checks are open",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the close check \"Estimated costs replaced by actuals\" is done": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the close check \"Estimated costs replaced by actuals\" is done"
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Confirming actual costs replaces the estimates with the billed amounts": {
+          "target": "Confirming actual costs replaces the estimates with the billed amounts",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the close check \"Customer invoices paid in full\" is done": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the close check \"Customer invoices paid in full\" is done"
+          }
+        },
+        "Then the payment \"TRX-77984\" has actual fx \"48.6\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the payment \"TRX-77984\" has actual fx \"48.6\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the payment \"TRX-77984\" has amount \"4200\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "And ",
+            "text": "the payment \"TRX-77984\" has amount \"4200\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Recording the customer's payment settles the open invoice": {
+          "target": "Recording the customer's payment settles the open invoice",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A customer payment is converted at the approved exchange rate": {
+          "target": "A customer payment is converted at the approved exchange rate",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I approve the request \"New USD rate 48.95 (from 48.60)\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "And ",
+            "text": "I approve the request \"New USD rate 48.95 (from 48.60)\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I record the customer's payment on case \"GS-RFQ-0131\" with bank reference \"TRX-77984\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the customer's payment on case \"GS-RFQ-0131\" with bank reference \"TRX-77984\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the payment \"TRX-77984\" has actual fx \"48.95\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the payment \"TRX-77984\" has actual fx \"48.95\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A new exchange rate is used for payments once management approves it": {
+          "target": "A new exchange rate is used for payments once management approves it",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the close check \"Claims settled\" is done": {
+          "target": "16",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the close check \"Claims settled\" is done"
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Recording the supplier's credit note settles the claim": {
+          "target": "Recording the supplier's credit note settles the claim",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Claim not found.\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Claim not found.\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A claim must be one recorded on the case": {
+          "target": "A claim must be one recorded on the case",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I record the customer's payment on case \"GS-RFQ-0131\" with bank reference \"TRX-77984\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "And ",
+            "text": "I record the customer's payment on case \"GS-RFQ-0131\" with bank reference \"TRX-77984\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I record the credit note for claim \"CLM-0131-1\" on case \"GS-RFQ-0131\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "And ",
+            "text": "I record the credit note for claim \"CLM-0131-1\" on case \"GS-RFQ-0131\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case can be closed": {
+          "target": "22",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case can be closed"
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I close case \"GS-RFQ-0131\" as settled": {
+          "target": "23",
+          "meta": {
+            "keyword": "When ",
+            "text": "I close case \"GS-RFQ-0131\" as settled"
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the case \"GS-RFQ-0131\" has stage \"Closed — settled\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case \"GS-RFQ-0131\" has stage \"Closed — settled\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0131\" has next action \"None: case closed\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0131\" has next action \"None: case closed\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A case with every check done closes as settled": {
+          "target": "A case with every check done closes as settled",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"There is no single open invoice balance to record.\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"There is no single open invoice balance to record.\""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A payment can only be recorded against a single open invoice": {
+          "target": "A payment can only be recorded against a single open invoice",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the close check \"Deliveries signed on board\" is open": {
+          "target": "29",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the close check \"Deliveries signed on board\" is open"
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the close check \"Supplier bills matched to POs and receipts\" is open": {
+          "target": "30",
+          "meta": {
+            "keyword": "And ",
+            "text": "the close check \"Supplier bills matched to POs and receipts\" is open"
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the close check \"Claims settled\" is done": {
+          "target": "31",
+          "meta": {
+            "keyword": "And ",
+            "text": "the close check \"Claims settled\" is done"
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case cannot be closed": {
+          "target": "32",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case cannot be closed"
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Deliveries not yet signed on board keep the case open": {
+          "target": "Deliveries not yet signed on board keep the case open",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I close case \"GS-RFQ-0131\" as settled": {
+          "target": "34",
+          "meta": {
+            "keyword": "When ",
+            "text": "I close case \"GS-RFQ-0131\" as settled"
+          }
+        },
+        "When I open the profit of case \"GS-RFQ-0131\"": {
+          "target": "36",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the profit of case \"GS-RFQ-0131\""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Only management and finance record receipts, credit notes and closures.\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Only management and finance record receipts, credit notes and closures.\""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only management and finance record payments, credit notes and closures": {
+          "target": "Only management and finance record payments, credit notes and closures",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the case cannot be closed": {
+          "target": "37",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case cannot be closed"
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the close check \"Deliveries signed on board\" is done": {
+          "target": "38",
+          "meta": {
+            "keyword": "And ",
+            "text": "the close check \"Deliveries signed on board\" is done"
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Everyone but sales sees the case profit": {
+          "target": "Everyone but sales sees the case profit",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the profit of case \"GS-RFQ-0131\"": {
+          "target": "40",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the profit of case \"GS-RFQ-0131\""
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Profit, costs and margins are not visible to Sales.\"": {
+          "target": "41",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Profit, costs and margins are not visible to Sales.\""
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Profit is hidden from sales": {
+          "target": "Profit is hidden from sales",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Mohamed Helmy\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Mohamed Helmy\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "A case cannot close while checks are open": {
+      "type": "final",
+      "meta": {
+        "label": "A case cannot close while checks are open",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A case cannot close while checks are open"
+        }
+      }
+    },
+    "Confirming actual costs replaces the estimates with the billed amounts": {
+      "type": "final",
+      "meta": {
+        "label": "Confirming actual costs replaces the estimates with the billed amounts",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Confirming actual costs replaces the estimates with the billed amounts"
+        }
+      }
+    },
+    "Recording the customer's payment settles the open invoice": {
+      "type": "final",
+      "meta": {
+        "label": "Recording the customer's payment settles the open invoice",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Recording the customer's payment settles the open invoice"
+        }
+      }
+    },
+    "A customer payment is converted at the approved exchange rate": {
+      "type": "final",
+      "meta": {
+        "label": "A customer payment is converted at the approved exchange rate",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A customer payment is converted at the approved exchange rate"
+        }
+      }
+    },
+    "A new exchange rate is used for payments once management approves it": {
+      "type": "final",
+      "meta": {
+        "label": "A new exchange rate is used for payments once management approves it",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A new exchange rate is used for payments once management approves it"
+        }
+      }
+    },
+    "Recording the supplier's credit note settles the claim": {
+      "type": "final",
+      "meta": {
+        "label": "Recording the supplier's credit note settles the claim",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Recording the supplier's credit note settles the claim"
+        }
+      }
+    },
+    "A claim must be one recorded on the case": {
+      "type": "final",
+      "meta": {
+        "label": "A claim must be one recorded on the case",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A claim must be one recorded on the case"
+        }
+      }
+    },
+    "A case with every check done closes as settled": {
+      "type": "final",
+      "meta": {
+        "label": "A case with every check done closes as settled",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A case with every check done closes as settled"
+        }
+      }
+    },
+    "A payment can only be recorded against a single open invoice": {
+      "type": "final",
+      "meta": {
+        "label": "A payment can only be recorded against a single open invoice",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A payment can only be recorded against a single open invoice"
+        }
+      }
+    },
+    "Deliveries not yet signed on board keep the case open": {
+      "type": "final",
+      "meta": {
+        "label": "Deliveries not yet signed on board keep the case open",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Deliveries not yet signed on board keep the case open"
+        }
+      }
+    },
+    "Only management and finance record payments, credit notes and closures": {
+      "type": "final",
+      "meta": {
+        "label": "Only management and finance record payments, credit notes and closures",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Only management and finance record payments, credit notes and closures",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person"],
+              "rows": [["Karim Youssef"], ["Esraa Mohamed"]]
+            }
+          ]
+        }
+      }
+    },
+    "Everyone but sales sees the case profit": {
+      "type": "final",
+      "meta": {
+        "label": "Everyone but sales sees the case profit",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Everyone but sales sees the case profit",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person"],
+              "rows": [["Karim Balbaa"], ["Ahmedy"], ["Karim Youssef"]]
+            }
+          ]
+        }
+      }
+    },
+    "Profit is hidden from sales": {
+      "type": "final",
+      "meta": {
+        "label": "Profit is hidden from sales",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Profit is hidden from sales"
+        }
+      }
+    }
+  }
+}

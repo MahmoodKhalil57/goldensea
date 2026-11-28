@@ -1,0 +1,1398 @@
+{
+  "id": "sourcing/supplier-rfqs",
+  "initial": "start",
+  "description": "Asking suppliers for prices",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Asking suppliers for prices",
+      "description": "Supply chain drafts supplier RFQs for the lines of a case, checks them, and sends them.\nThe desk picks the suppliers for each line and never asks a supplier twice for the same line, so suppliers get clean requests and the case gets offers to compare.\nDrafts are saved with the case until they are sent or discarded. Only supply chain and management draft and send supplier RFQs."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I draft supplier RFQs for case \"GS-RFQ-0141\" for \"L2\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I draft supplier RFQs for case \"GS-RFQ-0141\" for \"L2\""
+          }
+        },
+        "Given the supplier \"Nile Safety Equipment\" has its status set to \"Blocked\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the supplier \"Nile Safety Equipment\" has its status set to \"Blocked\""
+          }
+        },
+        "Given the supplier \"Canal Marine Ropes\" has its status set to \"Blocked\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the supplier \"Canal Marine Ropes\" has its status set to \"Blocked\""
+          }
+        },
+        "When I draft one full-list RFQ for case \"GS-RFQ-0141\" for \"L1, L2\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "When ",
+            "text": "I draft one full-list RFQ for case \"GS-RFQ-0141\" for \"L1, L2\""
+          }
+        },
+        "When I draft supplier RFQs for case \"GS-RFQ-0142\" for \"L6\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "When ",
+            "text": "I draft supplier RFQs for case \"GS-RFQ-0142\" for \"L6\""
+          }
+        },
+        "When I draft supplier RFQs for case \"GS-RFQ-0142\" for \"L4\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "When ",
+            "text": "I draft supplier RFQs for case \"GS-RFQ-0142\" for \"L4\""
+          }
+        },
+        "When I draft supplier RFQs for case \"GS-RFQ-0141\" without picking a line": {
+          "target": "19",
+          "meta": {
+            "keyword": "When ",
+            "text": "I draft supplier RFQs for case \"GS-RFQ-0141\" without picking a line"
+          }
+        },
+        "Given I draft supplier RFQs for case \"GS-RFQ-0141\" for \"L2\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I draft supplier RFQs for case \"GS-RFQ-0141\" for \"L2\""
+          }
+        },
+        "Given I draft one full-list RFQ for case \"GS-RFQ-0141\" for \"L1, L2\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I draft one full-list RFQ for case \"GS-RFQ-0141\" for \"L1, L2\""
+          }
+        },
+        "Given I create a case from the message \"Quick quote — Lalizas life jackets & lifebuoys, Abu Qir rig\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I create a case from the message \"Quick quote — Lalizas life jackets & lifebuoys, Abu Qir rig\""
+          }
+        },
+        "When I send the supplier RFQs for case \"GS-RFQ-0139\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "When ",
+            "text": "I send the supplier RFQs for case \"GS-RFQ-0139\""
+          }
+        },
+        "Given I draft supplier RFQs for case \"GS-RFQ-0140\" for \"L1\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I draft supplier RFQs for case \"GS-RFQ-0140\" for \"L1\""
+          }
+        },
+        "Then the case \"GS-RFQ-0141\" keeps 0 supplier RFQ drafts": {
+          "target": "54",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case \"GS-RFQ-0141\" keeps 0 supplier RFQ drafts"
+          }
+        },
+        "Given I am signed in as \"<person>\"": {
+          "target": "55",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"<person>\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"2 RFQ drafts ready. Check them before sending\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"2 RFQ drafts ready. Check them before sending\""
+          }
+        },
+        "Then the drafts leave out \"L2 already asked of Red Sea Safety\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the drafts leave out \"L2 already asked of Red Sea Safety\""
+          }
+        },
+        "Then the case \"GS-RFQ-0141\" keeps 2 supplier RFQ drafts": {
+          "target": "47",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case \"GS-RFQ-0141\" keeps 2 supplier RFQ drafts"
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the RFQ drafts go to \"Nile Safety Equipment, Delta Marine Stores\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the RFQ drafts go to \"Nile Safety Equipment, Delta Marine Stores\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Each line goes to the three most punctual specialists for its category": {
+          "target": "Each line goes to the three most punctual specialists for its category",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A supplier already asked for a line is not asked again": {
+          "target": "A supplier already asked for a line is not asked again",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I draft supplier RFQs for case \"GS-RFQ-0141\" for \"L2\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "When ",
+            "text": "I draft supplier RFQs for case \"GS-RFQ-0141\" for \"L2\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the RFQ drafts go to \"Delta Marine Stores\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the RFQ drafts go to \"Delta Marine Stores\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A blocked supplier is never asked": {
+          "target": "A blocked supplier is never asked",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I draft supplier RFQs for case \"GS-RFQ-0140\" for \"L1\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "When ",
+            "text": "I draft supplier RFQs for case \"GS-RFQ-0140\" for \"L1\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"1 RFQ draft ready. Check them before sending\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"1 RFQ draft ready. Check them before sending\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the RFQ drafts go to \"Delta Marine Stores\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "And ",
+            "text": "the RFQ drafts go to \"Delta Marine Stores\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A line with no specialist who can quote goes to the general chandler": {
+          "target": "A line with no specialist who can quote goes to the general chandler",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the RFQ drafts go to \"Delta Marine Stores\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the RFQ drafts go to \"Delta Marine Stores\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The full list goes to the general chandler only": {
+          "target": "The full list goes to the general chandler only",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Held back until clarified: L6 (Size breakdown not specified)\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Held back until clarified: L6 (Size breakdown not specified)\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A line that needs clarification is held back": {
+          "target": "A line that needs clarification is held back",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Nothing new to send: every picked line was already asked of these suppliers\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Nothing new to send: every picked line was already asked of these suppliers\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Nothing is drafted when every supplier was already asked": {
+          "target": "Nothing is drafted when every supplier was already asked",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Pick at least one line.\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Pick at least one line.\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Drafting needs at least one line": {
+          "target": "Drafting needs at least one line",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I send the supplier RFQs for case \"GS-RFQ-0141\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "When ",
+            "text": "I send the supplier RFQs for case \"GS-RFQ-0141\""
+          }
+        },
+        "And I remove the draft \"GS-SRFQ-0141-D\" from case \"GS-RFQ-0141\"": {
+          "target": "39",
+          "meta": {
+            "keyword": "And ",
+            "text": "I remove the draft \"GS-SRFQ-0141-D\" from case \"GS-RFQ-0141\""
+          }
+        },
+        "And I am signed in as \"Karim Balbaa\"": {
+          "target": "48",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "And I am signed in as \"<person>\"": {
+          "target": "60",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"<person>\""
+          }
+        },
+        "And I am signed in as \"Soaad Amer\"": {
+          "target": "66",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the supplier rfq \"GS-SRFQ-0141-D\" has status \"Sent\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier rfq \"GS-SRFQ-0141-D\" has status \"Sent\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the supplier rfq \"GS-SRFQ-0141-D\" has mode \"Split by category\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "And ",
+            "text": "the supplier rfq \"GS-SRFQ-0141-D\" has mode \"Split by category\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the supplier rfq \"GS-SRFQ-0141-E\" has latest \"Sent (client identity removed) · reminder 1 scheduled\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "And ",
+            "text": "the supplier rfq \"GS-SRFQ-0141-E\" has latest \"Sent (client identity removed) · reminder 1 scheduled\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sending the drafts creates one supplier RFQ per supplier": {
+          "target": "Sending the drafts creates one supplier RFQ per supplier",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I send the supplier RFQs for case \"GS-RFQ-0141\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "When ",
+            "text": "I send the supplier RFQs for case \"GS-RFQ-0141\""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the supplier rfq \"GS-SRFQ-0141-D\" has mode \"Full list\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier rfq \"GS-SRFQ-0141-D\" has mode \"Full list\""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A full-list RFQ is sent as a full list": {
+          "target": "A full-list RFQ is sent as a full list",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I draft supplier RFQs for case \"GS-RFQ-0143\" for \"L1, L2\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "And ",
+            "text": "I draft supplier RFQs for case \"GS-RFQ-0143\" for \"L1, L2\""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I send the supplier RFQs for case \"GS-RFQ-0143\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "When ",
+            "text": "I send the supplier RFQs for case \"GS-RFQ-0143\""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the case \"GS-RFQ-0143\" has stage \"Awaiting supplier\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case \"GS-RFQ-0143\" has stage \"Awaiting supplier\""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sending the first RFQs moves a new case to awaiting supplier": {
+          "target": "Sending the first RFQs moves a new case to awaiting supplier",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Nothing to send. Draft the RFQs first.\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Nothing to send. Draft the RFQs first.\""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Nothing is sent before the RFQs are drafted": {
+          "target": "Nothing is sent before the RFQs are drafted",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I discard the drafts of case \"GS-RFQ-0140\"": {
+          "target": "36",
+          "meta": {
+            "keyword": "And ",
+            "text": "I discard the drafts of case \"GS-RFQ-0140\""
+          }
+        },
+        "When I discard the drafts of case \"GS-RFQ-0140\"": {
+          "target": "52",
+          "meta": {
+            "keyword": "When ",
+            "text": "I discard the drafts of case \"GS-RFQ-0140\""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I send the supplier RFQs for case \"GS-RFQ-0140\"": {
+          "target": "37",
+          "meta": {
+            "keyword": "When ",
+            "text": "I send the supplier RFQs for case \"GS-RFQ-0140\""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Nothing to send. Draft the RFQs first.\"": {
+          "target": "38",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Nothing to send. Draft the RFQs first.\""
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Discarded drafts are not sent": {
+          "target": "Discarded drafts are not sent",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I put back the drafts of case \"GS-RFQ-0141\"": {
+          "target": "40",
+          "meta": {
+            "keyword": "When ",
+            "text": "I put back the drafts of case \"GS-RFQ-0141\""
+          }
+        },
+        "When I remove the draft \"GS-SRFQ-0141-D\" from case \"GS-RFQ-0141\"": {
+          "target": "42",
+          "meta": {
+            "keyword": "When ",
+            "text": "I remove the draft \"GS-SRFQ-0141-D\" from case \"GS-RFQ-0141\""
+          }
+        },
+        "And I draft supplier RFQs for case \"GS-RFQ-0141\" for \"L2\"": {
+          "target": "44",
+          "meta": {
+            "keyword": "And ",
+            "text": "I draft supplier RFQs for case \"GS-RFQ-0141\" for \"L2\""
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"2 RFQ drafts back. Nothing was sent\"": {
+          "target": "41",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"2 RFQ drafts back. Nothing was sent\""
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A removed draft can be put back before sending": {
+          "target": "A removed draft can be put back before sending",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "42": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"That draft is no longer there.\"": {
+          "target": "43",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"That draft is no longer there.\""
+          }
+        }
+      }
+    },
+    "43": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A draft can be removed only once": {
+          "target": "A draft can be removed only once",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "44": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I put back the drafts of case \"GS-RFQ-0141\"": {
+          "target": "45",
+          "meta": {
+            "keyword": "When ",
+            "text": "I put back the drafts of case \"GS-RFQ-0141\""
+          }
+        }
+      }
+    },
+    "45": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"The drafts have changed since (drafted again or sent), so there is nothing to put back.\"": {
+          "target": "46",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"The drafts have changed since (drafted again or sent), so there is nothing to put back.\""
+          }
+        }
+      }
+    },
+    "46": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Drafts cannot be put back after they were drafted again": {
+          "target": "Drafts cannot be put back after they were drafted again",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "47": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Drafts are saved with the case": {
+          "target": "Drafts are saved with the case",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "48": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I send the supplier RFQs for case \"GS-RFQ-0141\"": {
+          "target": "49",
+          "meta": {
+            "keyword": "When ",
+            "text": "I send the supplier RFQs for case \"GS-RFQ-0141\""
+          }
+        }
+      }
+    },
+    "49": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the supplier rfq \"GS-SRFQ-0141-D\" has status \"Sent\"": {
+          "target": "50",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier rfq \"GS-SRFQ-0141-D\" has status \"Sent\""
+          }
+        }
+      }
+    },
+    "50": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0141\" keeps 0 supplier RFQ drafts": {
+          "target": "51",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0141\" keeps 0 supplier RFQ drafts"
+          }
+        }
+      }
+    },
+    "51": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Drafts saved by one person can be sent by another": {
+          "target": "Drafts saved by one person can be sent by another",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "52": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the case \"GS-RFQ-0140\" keeps 0 supplier RFQ drafts": {
+          "target": "53",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case \"GS-RFQ-0140\" keeps 0 supplier RFQ drafts"
+          }
+        }
+      }
+    },
+    "53": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A discarded draft is no longer kept with the case": {
+          "target": "A discarded draft is no longer kept with the case",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "54": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A case starts with no drafts": {
+          "target": "A case starts with no drafts",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "55": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I draft supplier RFQs for case \"GS-RFQ-0141\" for \"L2\"": {
+          "target": "56",
+          "meta": {
+            "keyword": "When ",
+            "text": "I draft supplier RFQs for case \"GS-RFQ-0141\" for \"L2\""
+          }
+        }
+      }
+    },
+    "56": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "57",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "57": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I am stopped with \"Only supply chain and management can do this.\"": {
+          "target": "58",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am stopped with \"Only supply chain and management can do this.\""
+          }
+        }
+      }
+    },
+    "58": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0141\" keeps 0 supplier RFQ drafts": {
+          "target": "59",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0141\" keeps 0 supplier RFQ drafts"
+          }
+        }
+      }
+    },
+    "59": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only supply chain and management draft supplier RFQs": {
+          "target": "Only supply chain and management draft supplier RFQs",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "60": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I send the supplier RFQs for case \"GS-RFQ-0141\"": {
+          "target": "61",
+          "meta": {
+            "keyword": "When ",
+            "text": "I send the supplier RFQs for case \"GS-RFQ-0141\""
+          }
+        }
+      }
+    },
+    "61": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "62",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "62": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I am stopped with \"Only supply chain and management can do this.\"": {
+          "target": "63",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am stopped with \"Only supply chain and management can do this.\""
+          }
+        }
+      }
+    },
+    "63": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And there is no supplier rfq \"GS-SRFQ-0141-D\"": {
+          "target": "64",
+          "meta": {
+            "keyword": "And ",
+            "text": "there is no supplier rfq \"GS-SRFQ-0141-D\""
+          }
+        }
+      }
+    },
+    "64": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0141\" keeps 2 supplier RFQ drafts": {
+          "target": "65",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0141\" keeps 2 supplier RFQ drafts"
+          }
+        }
+      }
+    },
+    "65": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only supply chain and management send supplier RFQs": {
+          "target": "Only supply chain and management send supplier RFQs",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "66": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I discard the drafts of case \"GS-RFQ-0141\"": {
+          "target": "67",
+          "meta": {
+            "keyword": "When ",
+            "text": "I discard the drafts of case \"GS-RFQ-0141\""
+          }
+        }
+      }
+    },
+    "67": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "68",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "68": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0141\" keeps 2 supplier RFQ drafts": {
+          "target": "69",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0141\" keeps 2 supplier RFQ drafts"
+          }
+        }
+      }
+    },
+    "69": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only supply chain and management change the drafts": {
+          "target": "Only supply chain and management change the drafts",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "Each line goes to the three most punctual specialists for its category": {
+      "type": "final",
+      "meta": {
+        "label": "Each line goes to the three most punctual specialists for its category",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Each line goes to the three most punctual specialists for its category"
+        }
+      }
+    },
+    "A supplier already asked for a line is not asked again": {
+      "type": "final",
+      "meta": {
+        "label": "A supplier already asked for a line is not asked again",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A supplier already asked for a line is not asked again"
+        }
+      }
+    },
+    "A blocked supplier is never asked": {
+      "type": "final",
+      "meta": {
+        "label": "A blocked supplier is never asked",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A blocked supplier is never asked"
+        }
+      }
+    },
+    "A line with no specialist who can quote goes to the general chandler": {
+      "type": "final",
+      "meta": {
+        "label": "A line with no specialist who can quote goes to the general chandler",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A line with no specialist who can quote goes to the general chandler"
+        }
+      }
+    },
+    "The full list goes to the general chandler only": {
+      "type": "final",
+      "meta": {
+        "label": "The full list goes to the general chandler only",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The full list goes to the general chandler only"
+        }
+      }
+    },
+    "A line that needs clarification is held back": {
+      "type": "final",
+      "meta": {
+        "label": "A line that needs clarification is held back",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A line that needs clarification is held back"
+        }
+      }
+    },
+    "Nothing is drafted when every supplier was already asked": {
+      "type": "final",
+      "meta": {
+        "label": "Nothing is drafted when every supplier was already asked",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Nothing is drafted when every supplier was already asked"
+        }
+      }
+    },
+    "Drafting needs at least one line": {
+      "type": "final",
+      "meta": {
+        "label": "Drafting needs at least one line",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Drafting needs at least one line"
+        }
+      }
+    },
+    "Sending the drafts creates one supplier RFQ per supplier": {
+      "type": "final",
+      "meta": {
+        "label": "Sending the drafts creates one supplier RFQ per supplier",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sending the drafts creates one supplier RFQ per supplier"
+        }
+      }
+    },
+    "A full-list RFQ is sent as a full list": {
+      "type": "final",
+      "meta": {
+        "label": "A full-list RFQ is sent as a full list",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A full-list RFQ is sent as a full list"
+        }
+      }
+    },
+    "Sending the first RFQs moves a new case to awaiting supplier": {
+      "type": "final",
+      "meta": {
+        "label": "Sending the first RFQs moves a new case to awaiting supplier",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sending the first RFQs moves a new case to awaiting supplier"
+        }
+      }
+    },
+    "Nothing is sent before the RFQs are drafted": {
+      "type": "final",
+      "meta": {
+        "label": "Nothing is sent before the RFQs are drafted",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Nothing is sent before the RFQs are drafted"
+        }
+      }
+    },
+    "Discarded drafts are not sent": {
+      "type": "final",
+      "meta": {
+        "label": "Discarded drafts are not sent",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Discarded drafts are not sent"
+        }
+      }
+    },
+    "A removed draft can be put back before sending": {
+      "type": "final",
+      "meta": {
+        "label": "A removed draft can be put back before sending",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A removed draft can be put back before sending"
+        }
+      }
+    },
+    "A draft can be removed only once": {
+      "type": "final",
+      "meta": {
+        "label": "A draft can be removed only once",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A draft can be removed only once"
+        }
+      }
+    },
+    "Drafts cannot be put back after they were drafted again": {
+      "type": "final",
+      "meta": {
+        "label": "Drafts cannot be put back after they were drafted again",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Drafts cannot be put back after they were drafted again"
+        }
+      }
+    },
+    "Drafts are saved with the case": {
+      "type": "final",
+      "meta": {
+        "label": "Drafts are saved with the case",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Drafts are saved with the case"
+        }
+      }
+    },
+    "Drafts saved by one person can be sent by another": {
+      "type": "final",
+      "meta": {
+        "label": "Drafts saved by one person can be sent by another",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Drafts saved by one person can be sent by another"
+        }
+      }
+    },
+    "A discarded draft is no longer kept with the case": {
+      "type": "final",
+      "meta": {
+        "label": "A discarded draft is no longer kept with the case",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A discarded draft is no longer kept with the case"
+        }
+      }
+    },
+    "A case starts with no drafts": {
+      "type": "final",
+      "meta": {
+        "label": "A case starts with no drafts",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A case starts with no drafts"
+        }
+      }
+    },
+    "Only supply chain and management draft supplier RFQs": {
+      "type": "final",
+      "meta": {
+        "label": "Only supply chain and management draft supplier RFQs",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Only supply chain and management draft supplier RFQs",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person"],
+              "rows": [["Soaad Amer"], ["Ahmedy"], ["Mohamed Helmy"], ["Esraa Mohamed"]]
+            }
+          ]
+        }
+      }
+    },
+    "Only supply chain and management send supplier RFQs": {
+      "type": "final",
+      "meta": {
+        "label": "Only supply chain and management send supplier RFQs",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Only supply chain and management send supplier RFQs",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person"],
+              "rows": [["Soaad Amer"], ["Mohamed Helmy"]]
+            }
+          ]
+        }
+      }
+    },
+    "Only supply chain and management change the drafts": {
+      "type": "final",
+      "meta": {
+        "label": "Only supply chain and management change the drafts",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only supply chain and management change the drafts"
+        }
+      }
+    }
+  }
+}

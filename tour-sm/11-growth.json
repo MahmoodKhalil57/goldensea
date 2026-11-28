@@ -1,0 +1,118 @@
+{
+  "id": "11-growth",
+  "initial": "start",
+  "description": "Growing the customer base",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Growing the customer base",
+      "description": "Prospects, fleets and vendor registrations — with what to say on the next call.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Growth board\" page": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Growth board\" page"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Growth funnel\" and says \"A pipeline beyond RFQs\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Growth funnel\" and says \"A pipeline beyond RFQs\"",
+            "docString": {
+              "content": "Ship managers from first introduction to active account; stalled prospects are flagged."
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Sales next steps\" and says \"Know what to say\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Sales next steps\" and says \"Know what to say\"",
+            "docString": {
+              "content": "Each next step has a short script. Recording the outcome plans the next one."
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Vendor registrations\" and says \"Registrations tracked\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Vendor registrations\" and says \"Registrations tracked\"",
+            "docString": {
+              "content": "Documents and committee dates for getting onto each ship manager's approved-vendor list."
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The tour": {
+          "target": "The tour",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        }
+      }
+    },
+    "The tour": {
+      "type": "final",
+      "meta": {
+        "label": "The tour",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The tour"
+        }
+      }
+    }
+  }
+}

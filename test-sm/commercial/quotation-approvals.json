@@ -1,0 +1,1074 @@
+{
+  "id": "commercial/quotation-approvals",
+  "initial": "start",
+  "description": "Management approval of quotations",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Management approval of quotations",
+      "description": "Every quotation needs management approval before it goes to the customer.\nKarim Balbaa approves or returns it, and a returned quotation goes back to pricing with the reason."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I request approval for quotation \"GS-Q-0142 v1\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I request approval for quotation \"GS-Q-0142 v1\""
+          }
+        },
+        "When I request approval for quotation \"GS-Q-0139 v1\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "When ",
+            "text": "I request approval for quotation \"GS-Q-0139 v1\""
+          }
+        },
+        "When I request a margin exception for quotation \"GS-Q-0142 v1\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "When ",
+            "text": "I request a margin exception for quotation \"GS-Q-0142 v1\""
+          }
+        },
+        "Then the case \"GS-RFQ-0137\" has blocker \"Waiting for management approval of the price\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case \"GS-RFQ-0137\" has blocker \"Waiting for management approval of the price\""
+          }
+        },
+        "When I search the approvals for the type \"Quotation margin exception\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "When ",
+            "text": "I search the approvals for the type \"Quotation margin exception\""
+          }
+        },
+        "When I open the approval request for quotation \"GS-Q-0137 v2\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the approval request for quotation \"GS-Q-0137 v2\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then quotation \"GS-Q-0142 v1\" is \"Awaiting approval\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "quotation \"GS-Q-0142 v1\" is \"Awaiting approval\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the quotation \"GS-Q-0142 v1\" has decision \"Awaiting management approval\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the quotation \"GS-Q-0142 v1\" has decision \"Awaiting management approval\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0142\" has stage \"Awaiting management approval\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0142\" has stage \"Awaiting management approval\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0142\" has next action \"Karim Balbaa: approve GS-Q-0142 v1\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0142\" has next action \"Karim Balbaa: approve GS-Q-0142 v1\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And quotation \"GS-Q-0142 v1\" waits for a \"Customer quotation\" approval by \"Karim Balbaa\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "quotation \"GS-Q-0142 v1\" waits for a \"Customer quotation\" approval by \"Karim Balbaa\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Asking for approval puts the quotation in front of management": {
+          "target": "Asking for approval puts the quotation in front of management",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"GS-Q-0139 v1 is submitted. Nothing to request.\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"GS-Q-0139 v1 is submitted. Nothing to request.\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only a draft or returned quotation can be sent for approval": {
+          "target": "Only a draft or returned quotation can be sent for approval",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Costs and margins are hidden for your role.\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Costs and margins are hidden for your role.\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales cannot ask for a margin exception": {
+          "target": "Sales cannot ask for a margin exception",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A case waiting on a margin decision tells sales only that management decides": {
+          "target": "A case waiting on a margin decision tells sales only that management decides",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the search is refused": {
+          "target": "14",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the search is refused"
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales cannot search approvals by their type": {
+          "target": "Sales cannot search approvals by their type",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I search the approvals for the type \"Quotation margin exception\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "When ",
+            "text": "I search the approvals for the type \"Quotation margin exception\""
+          }
+        },
+        "And I return quotation \"GS-Q-0137 v2\" because \"Check the customer target price\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "And ",
+            "text": "I return quotation \"GS-Q-0137 v2\" because \"Check the customer target price\""
+          }
+        },
+        "When I open the approval request for quotation \"GS-Q-0137 v2\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the approval request for quotation \"GS-Q-0137 v2\""
+          }
+        },
+        "When I approve quotation \"GS-Q-0135 v2\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "When ",
+            "text": "I approve quotation \"GS-Q-0135 v2\""
+          }
+        },
+        "When I return quotation \"GS-Q-0137 v2\" without a reason": {
+          "target": "32",
+          "meta": {
+            "keyword": "When ",
+            "text": "I return quotation \"GS-Q-0137 v2\" without a reason"
+          }
+        },
+        "When I return quotation \"GS-Q-0137 v2\" because \"Hold 15% on lines 1 and 2\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "When ",
+            "text": "I return quotation \"GS-Q-0137 v2\" because \"Hold 15% on lines 1 and 2\""
+          }
+        },
+        "When I approve quotation \"GS-Q-0139 v1\"": {
+          "target": "42",
+          "meta": {
+            "keyword": "When ",
+            "text": "I approve quotation \"GS-Q-0139 v1\""
+          }
+        },
+        "And I approve quotation \"GS-Q-0135 v2\"": {
+          "target": "44",
+          "meta": {
+            "keyword": "And ",
+            "text": "I approve quotation \"GS-Q-0135 v2\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the search finds at least one approval": {
+          "target": "17",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the search finds at least one approval"
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Management can search approvals by their type": {
+          "target": "Management can search approvals by their type",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I am signed in as \"Soaad Amer\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I request approval for quotation \"GS-Q-0137 v2\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "And ",
+            "text": "I request approval for quotation \"GS-Q-0137 v2\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the approval request for quotation \"GS-Q-0137 v2\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the approval request for quotation \"GS-Q-0137 v2\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the request shows neither its type nor its detail": {
+          "target": "22",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the request shows neither its type nor its detail"
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And nothing on the request reveals the margin or the policy minimum": {
+          "target": "23",
+          "meta": {
+            "keyword": "And ",
+            "text": "nothing on the request reveals the margin or the policy minimum"
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales asking for approval of a thin margin sees nothing about the margin": {
+          "target": "Sales asking for approval of a thin margin sees nothing about the margin",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the request shows neither its type nor its detail": {
+          "target": "25",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the request shows neither its type nor its detail"
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And nothing on the request reveals the margin or the policy minimum": {
+          "target": "26",
+          "meta": {
+            "keyword": "And ",
+            "text": "nothing on the request reveals the margin or the policy minimum"
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales sees a margin exception like any other quotation approval": {
+          "target": "Sales sees a margin exception like any other quotation approval",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the request shows the type \"Quotation margin exception\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the request shows the type \"Quotation margin exception\""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The approver still sees why a quotation needs a margin exception": {
+          "target": "The approver still sees why a quotation needs a margin exception",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then quotation \"GS-Q-0135 v2\" is \"Approved\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "Then ",
+            "text": "quotation \"GS-Q-0135 v2\" is \"Approved\""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0135\" has next action \"Send GS-Q-0135 v2 to the customer\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0135\" has next action \"Send GS-Q-0135 v2 to the customer\""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An approved quotation is ready to send": {
+          "target": "An approved quotation is ready to send",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Give a reason when returning a request.\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Give a reason when returning a request.\""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And quotation \"GS-Q-0137 v2\" is \"Awaiting approval\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "And ",
+            "text": "quotation \"GS-Q-0137 v2\" is \"Awaiting approval\""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A returned quotation needs a reason": {
+          "target": "A returned quotation needs a reason",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then quotation \"GS-Q-0137 v2\" is \"Returned\"": {
+          "target": "36",
+          "meta": {
+            "keyword": "Then ",
+            "text": "quotation \"GS-Q-0137 v2\" is \"Returned\""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0137\" has next action \"Revise pricing. Returned by Karim Balbaa: Hold 15% on lines 1 and 2\"": {
+          "target": "37",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0137\" has next action \"Revise pricing. Returned by Karim Balbaa: Hold 15% on lines 1 and 2\""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A returned quotation goes back to pricing with the reason": {
+          "target": "A returned quotation goes back to pricing with the reason",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I approve quotation \"GS-Q-0137 v2\"": {
+          "target": "39",
+          "meta": {
+            "keyword": "When ",
+            "text": "I approve quotation \"GS-Q-0137 v2\""
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"You are not an approver for this request.\"": {
+          "target": "40",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"You are not an approver for this request.\""
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And quotation \"GS-Q-0137 v2\" is \"Awaiting approval\"": {
+          "target": "41",
+          "meta": {
+            "keyword": "And ",
+            "text": "quotation \"GS-Q-0137 v2\" is \"Awaiting approval\""
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only the named approver decides a quotation": {
+          "target": "Only the named approver decides a quotation",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "42": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Each approver decides once.\"": {
+          "target": "43",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Each approver decides once.\""
+          }
+        }
+      }
+    },
+    "43": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Each approver decides once": {
+          "target": "Each approver decides once",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "44": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I withdraw my decision on quotation \"GS-Q-0135 v2\"": {
+          "target": "45",
+          "meta": {
+            "keyword": "When ",
+            "text": "I withdraw my decision on quotation \"GS-Q-0135 v2\""
+          }
+        },
+        "And I email quotation \"GS-Q-0135 v2\" to \"purchasing@delta-offshore.example\"": {
+          "target": "49",
+          "meta": {
+            "keyword": "And ",
+            "text": "I email quotation \"GS-Q-0135 v2\" to \"purchasing@delta-offshore.example\""
+          }
+        }
+      }
+    },
+    "45": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Decision withdrawn. Quote GS-Q-0135 v2 to Delta Offshore Services, USD 4,082.00 is waiting again.\"": {
+          "target": "46",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Decision withdrawn. Quote GS-Q-0135 v2 to Delta Offshore Services, USD 4,082.00 is waiting again.\""
+          }
+        }
+      }
+    },
+    "46": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And quotation \"GS-Q-0135 v2\" is \"Awaiting approval\"": {
+          "target": "47",
+          "meta": {
+            "keyword": "And ",
+            "text": "quotation \"GS-Q-0135 v2\" is \"Awaiting approval\""
+          }
+        }
+      }
+    },
+    "47": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0135\" has next action \"Karim Balbaa: approve GS-Q-0135 v2\"": {
+          "target": "48",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0135\" has next action \"Karim Balbaa: approve GS-Q-0135 v2\""
+          }
+        }
+      }
+    },
+    "48": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An approver can withdraw an approval before the quotation is sent": {
+          "target": "An approver can withdraw an approval before the quotation is sent",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "49": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I withdraw my decision on quotation \"GS-Q-0135 v2\"": {
+          "target": "50",
+          "meta": {
+            "keyword": "When ",
+            "text": "I withdraw my decision on quotation \"GS-Q-0135 v2\""
+          }
+        }
+      }
+    },
+    "50": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"GS-Q-0135 v2 is already submitted, so the decision can't be withdrawn.\"": {
+          "target": "51",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"GS-Q-0135 v2 is already submitted, so the decision can't be withdrawn.\""
+          }
+        }
+      }
+    },
+    "51": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An approval cannot be withdrawn once the quotation is sent": {
+          "target": "An approval cannot be withdrawn once the quotation is sent",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "52": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I withdraw my decision on quotation \"GS-Q-0139 v1\"": {
+          "target": "53",
+          "meta": {
+            "keyword": "When ",
+            "text": "I withdraw my decision on quotation \"GS-Q-0139 v1\""
+          }
+        }
+      }
+    },
+    "53": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"You have no decision on this request to withdraw.\"": {
+          "target": "54",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"You have no decision on this request to withdraw.\""
+          }
+        }
+      }
+    },
+    "54": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only the person who decided can withdraw the decision": {
+          "target": "Only the person who decided can withdraw the decision",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        },
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "Given I am signed in as \"<person>\"": {
+          "target": "38",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"<person>\""
+          }
+        },
+        "Given I am signed in as \"Mohamed Helmy\"": {
+          "target": "52",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Mohamed Helmy\""
+          }
+        }
+      }
+    },
+    "Asking for approval puts the quotation in front of management": {
+      "type": "final",
+      "meta": {
+        "label": "Asking for approval puts the quotation in front of management",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Asking for approval puts the quotation in front of management"
+        }
+      }
+    },
+    "Only a draft or returned quotation can be sent for approval": {
+      "type": "final",
+      "meta": {
+        "label": "Only a draft or returned quotation can be sent for approval",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only a draft or returned quotation can be sent for approval"
+        }
+      }
+    },
+    "Sales cannot ask for a margin exception": {
+      "type": "final",
+      "meta": {
+        "label": "Sales cannot ask for a margin exception",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales cannot ask for a margin exception"
+        }
+      }
+    },
+    "A case waiting on a margin decision tells sales only that management decides": {
+      "type": "final",
+      "meta": {
+        "label": "A case waiting on a margin decision tells sales only that management decides",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A case waiting on a margin decision tells sales only that management decides"
+        }
+      }
+    },
+    "Sales cannot search approvals by their type": {
+      "type": "final",
+      "meta": {
+        "label": "Sales cannot search approvals by their type",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales cannot search approvals by their type"
+        }
+      }
+    },
+    "Management can search approvals by their type": {
+      "type": "final",
+      "meta": {
+        "label": "Management can search approvals by their type",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Management can search approvals by their type"
+        }
+      }
+    },
+    "Sales asking for approval of a thin margin sees nothing about the margin": {
+      "type": "final",
+      "meta": {
+        "label": "Sales asking for approval of a thin margin sees nothing about the margin",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales asking for approval of a thin margin sees nothing about the margin"
+        }
+      }
+    },
+    "Sales sees a margin exception like any other quotation approval": {
+      "type": "final",
+      "meta": {
+        "label": "Sales sees a margin exception like any other quotation approval",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales sees a margin exception like any other quotation approval"
+        }
+      }
+    },
+    "The approver still sees why a quotation needs a margin exception": {
+      "type": "final",
+      "meta": {
+        "label": "The approver still sees why a quotation needs a margin exception",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The approver still sees why a quotation needs a margin exception"
+        }
+      }
+    },
+    "An approved quotation is ready to send": {
+      "type": "final",
+      "meta": {
+        "label": "An approved quotation is ready to send",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An approved quotation is ready to send"
+        }
+      }
+    },
+    "A returned quotation needs a reason": {
+      "type": "final",
+      "meta": {
+        "label": "A returned quotation needs a reason",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A returned quotation needs a reason"
+        }
+      }
+    },
+    "A returned quotation goes back to pricing with the reason": {
+      "type": "final",
+      "meta": {
+        "label": "A returned quotation goes back to pricing with the reason",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A returned quotation goes back to pricing with the reason"
+        }
+      }
+    },
+    "Only the named approver decides a quotation": {
+      "type": "final",
+      "meta": {
+        "label": "Only the named approver decides a quotation",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Only the named approver decides a quotation",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person"],
+              "rows": [["Soaad Amer"], ["Mohamed Helmy"], ["Karim Youssef"]]
+            }
+          ]
+        }
+      }
+    },
+    "Each approver decides once": {
+      "type": "final",
+      "meta": {
+        "label": "Each approver decides once",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Each approver decides once"
+        }
+      }
+    },
+    "An approver can withdraw an approval before the quotation is sent": {
+      "type": "final",
+      "meta": {
+        "label": "An approver can withdraw an approval before the quotation is sent",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An approver can withdraw an approval before the quotation is sent"
+        }
+      }
+    },
+    "An approval cannot be withdrawn once the quotation is sent": {
+      "type": "final",
+      "meta": {
+        "label": "An approval cannot be withdrawn once the quotation is sent",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An approval cannot be withdrawn once the quotation is sent"
+        }
+      }
+    },
+    "Only the person who decided can withdraw the decision": {
+      "type": "final",
+      "meta": {
+        "label": "Only the person who decided can withdraw the decision",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only the person who decided can withdraw the decision"
+        }
+      }
+    }
+  }
+}

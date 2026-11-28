@@ -1,0 +1,302 @@
+{
+  "id": "platform/notifications",
+  "initial": "start",
+  "description": "Notifications while I was away",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Notifications while I was away",
+      "description": "The home page tells each person what happened for them while they were away.\nIt lists only their own unread notifications, so nobody reads someone else's alerts."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        },
+        "And the notification \"Mare Nostrum: corrected offer received (RAL 7038)\" has its read set to \"yes\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "And ",
+            "text": "the notification \"Mare Nostrum: corrected offer received (RAL 7038)\" has its read set to \"yes\""
+          }
+        },
+        "And I hand case \"GS-RFQ-0142\" over to \"Soaad Amer\" with the note \"On leave from tomorrow\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "I hand case \"GS-RFQ-0142\" over to \"Soaad Amer\" with the note \"On leave from tomorrow\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then while I was away I got \"Mare Nostrum: corrected offer received (RAL 7038)\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "while I was away I got \"Mare Nostrum: corrected offer received (RAL 7038)\""
+          }
+        },
+        "Then while I was away I got nothing about \"Soaad Amer is your backup on GS-RFQ-0142\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Then ",
+            "text": "while I was away I got nothing about \"Soaad Amer is your backup on GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ My unread notifications are listed": {
+          "target": "My unread notifications are listed",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A notification I already read is not listed again": {
+          "target": "A notification I already read is not listed again",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "6",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then while I was away I got nothing about \"Mare Nostrum: corrected offer received (RAL 7038)\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "Then ",
+            "text": "while I was away I got nothing about \"Mare Nostrum: corrected offer received (RAL 7038)\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Someone else's notifications are not listed": {
+          "target": "Someone else's notifications are not listed",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "9",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then while I was away I got nothing about \"Mare Nostrum: corrected offer received (RAL 7038)\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Then ",
+            "text": "while I was away I got nothing about \"Mare Nostrum: corrected offer received (RAL 7038)\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Marking a notification read takes it off the list": {
+          "target": "Marking a notification read takes it off the list",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I am signed in as \"Soaad Amer\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "13",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then while I was away I got \"You now own GS-RFQ-0142\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "Then ",
+            "text": "while I was away I got \"You now own GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The new owner of a handed-over case is told": {
+          "target": "The new owner of a handed-over case is told",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        },
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        }
+      }
+    },
+    "My unread notifications are listed": {
+      "type": "final",
+      "meta": {
+        "label": "My unread notifications are listed",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "My unread notifications are listed"
+        }
+      }
+    },
+    "A notification I already read is not listed again": {
+      "type": "final",
+      "meta": {
+        "label": "A notification I already read is not listed again",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A notification I already read is not listed again"
+        }
+      }
+    },
+    "Someone else's notifications are not listed": {
+      "type": "final",
+      "meta": {
+        "label": "Someone else's notifications are not listed",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Someone else's notifications are not listed"
+        }
+      }
+    },
+    "Marking a notification read takes it off the list": {
+      "type": "final",
+      "meta": {
+        "label": "Marking a notification read takes it off the list",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Marking a notification read takes it off the list"
+        }
+      }
+    },
+    "The new owner of a handed-over case is told": {
+      "type": "final",
+      "meta": {
+        "label": "The new owner of a handed-over case is told",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The new owner of a handed-over case is told"
+        }
+      }
+    }
+  }
+}

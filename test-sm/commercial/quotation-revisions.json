@@ -1,0 +1,455 @@
+{
+  "id": "commercial/quotation-revisions",
+  "initial": "start",
+  "description": "Quotation versions and revisions",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Quotation versions and revisions",
+      "description": "Sales makes a new version of a quotation when prices or lines must change after approval or after the customer saw it.\nThe old version stays on file for audit, and every version keeps a traceable number."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I revise quotation \"GS-Q-0139 v1\" because \"Customer asked for 60 days payment\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I revise quotation \"GS-Q-0139 v1\" because \"Customer asked for 60 days payment\""
+          }
+        },
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "When I revise quotation \"<quotation>\" because \"Change the prices\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "When ",
+            "text": "I revise quotation \"<quotation>\" because \"Change the prices\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"New version created. The previous one is kept for audit.\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"New version created. The previous one is kept for audit.\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And quotation \"GS-Q-0139 v2\" is \"Draft\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "quotation \"GS-Q-0139 v2\" is \"Draft\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And quotation \"GS-Q-0139 v2\" replaces \"GS-Q-0139 v1\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "quotation \"GS-Q-0139 v2\" replaces \"GS-Q-0139 v1\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And quotation \"GS-Q-0139 v1\" is \"Superseded\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "And ",
+            "text": "quotation \"GS-Q-0139 v1\" is \"Superseded\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the quotation \"GS-Q-0139 v1\" has decision \"Revision requested\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "the quotation \"GS-Q-0139 v1\" has decision \"Revision requested\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0139\" has stage \"Revision requested\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0139\" has stage \"Revision requested\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0139\" has next action \"Send GS-Q-0139 v2 for approval\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0139\" has next action \"Send GS-Q-0139 v2 for approval\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Revising a quotation the customer received makes the next version": {
+          "target": "Revising a quotation the customer received makes the next version",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I approve quotation \"GS-Q-0135 v2\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "I approve quotation \"GS-Q-0135 v2\""
+          }
+        },
+        "And I return quotation \"GS-Q-0137 v2\" because \"Margin too thin\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "And ",
+            "text": "I return quotation \"GS-Q-0137 v2\" because \"Margin too thin\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I revise quotation \"GS-Q-0135 v2\" because \"Line 8 has a price now\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "When ",
+            "text": "I revise quotation \"GS-Q-0135 v2\" because \"Line 8 has a price now\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"New version created. The previous one is kept for audit.\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"New version created. The previous one is kept for audit.\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And quotation \"GS-Q-0135 v3\" is \"Draft\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "And ",
+            "text": "quotation \"GS-Q-0135 v3\" is \"Draft\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And quotation \"GS-Q-0135 v2\" is \"Superseded\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "And ",
+            "text": "quotation \"GS-Q-0135 v2\" is \"Superseded\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the quotation \"GS-Q-0135 v2\" has decision \"Quotation prepared\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "And ",
+            "text": "the quotation \"GS-Q-0135 v2\" has decision \"Quotation prepared\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0135\" has stage \"Revision requested\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0135\" has stage \"Revision requested\""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0135\" has next action \"Send GS-Q-0135 v3 for approval\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0135\" has next action \"Send GS-Q-0135 v3 for approval\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Revising an approved quotation before it is sent moves the next action to the new version": {
+          "target": "Revising an approved quotation before it is sent moves the next action to the new version",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I revise quotation \"GS-Q-0137 v2\" because \"Raise the margin on lines 1 and 2\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "When ",
+            "text": "I revise quotation \"GS-Q-0137 v2\" because \"Raise the margin on lines 1 and 2\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"New version created. The previous one is kept for audit.\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"New version created. The previous one is kept for audit.\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And quotation \"GS-Q-0137 v3\" is \"Draft\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "And ",
+            "text": "quotation \"GS-Q-0137 v3\" is \"Draft\""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And quotation \"GS-Q-0137 v2\" is \"Superseded\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "And ",
+            "text": "quotation \"GS-Q-0137 v2\" is \"Superseded\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A quotation management returned can be revised": {
+          "target": "A quotation management returned can be revised",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"<message>\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"<message>\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only the latest approved, sent or returned version can be revised": {
+          "target": "Only the latest approved, sent or returned version can be revised",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "Revising a quotation the customer received makes the next version": {
+      "type": "final",
+      "meta": {
+        "label": "Revising a quotation the customer received makes the next version",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Revising a quotation the customer received makes the next version"
+        }
+      }
+    },
+    "Revising an approved quotation before it is sent moves the next action to the new version": {
+      "type": "final",
+      "meta": {
+        "label": "Revising an approved quotation before it is sent moves the next action to the new version",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Revising an approved quotation before it is sent moves the next action to the new version"
+        }
+      }
+    },
+    "A quotation management returned can be revised": {
+      "type": "final",
+      "meta": {
+        "label": "A quotation management returned can be revised",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A quotation management returned can be revised"
+        }
+      }
+    },
+    "Only the latest approved, sent or returned version can be revised": {
+      "type": "final",
+      "meta": {
+        "label": "Only the latest approved, sent or returned version can be revised",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Only the latest approved, sent or returned version can be revised",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["quotation", "message"],
+              "rows": [
+                ["GS-Q-0142 v1", "GS-Q-0142 v1 is draft. Revise the latest version instead."],
+                ["GS-Q-0137 v2", "GS-Q-0137 v2 is awaiting approval. Revise the latest version instead."],
+                ["GS-Q-0137 v1", "GS-Q-0137 v1 is superseded. Revise the latest version instead."]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

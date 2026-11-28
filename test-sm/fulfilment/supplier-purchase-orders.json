@@ -1,0 +1,657 @@
+{
+  "id": "fulfilment/supplier-purchase-orders",
+  "initial": "start",
+  "description": "Purchase orders to suppliers",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Purchase orders to suppliers",
+      "description": "After the sales order is confirmed, supply chain re-checks each supplier PO's price, stock, exchange rate and\nlead time with the supplier, and management confirms it. This keeps Golden Sea from ordering on a stale price."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I read the customer PO for case \"GS-RFQ-0142\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I read the customer PO for case \"GS-RFQ-0142\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And every mismatch on customer PO \"NSM-PO-77231\" is agreed in writing": {
+          "target": "3",
+          "meta": {
+            "keyword": "And ",
+            "text": "every mismatch on customer PO \"NSM-PO-77231\" is agreed in writing",
+            "background": true
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I confirm the sales order for case \"GS-RFQ-0142\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "I confirm the sales order for case \"GS-RFQ-0142\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I re-check purchase order \"P0422\" with the supplier": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I re-check purchase order \"P0422\" with the supplier"
+          }
+        },
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        },
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "Given I re-check purchase order \"P0422\" with the supplier": {
+          "target": "22",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I re-check purchase order \"P0422\" with the supplier"
+          }
+        },
+        "Given I re-check purchase order \"P0419\" with the supplier": {
+          "target": "32",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I re-check purchase order \"P0419\" with the supplier"
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the purchase order \"P0422\" has re-check completed \"true\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the purchase order \"P0422\" has re-check completed \"true\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Re-checking a supplier PO records the supplier's answers": {
+          "target": "Re-checking a supplier PO records the supplier's answers",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I re-check purchase order \"P0422\" with the supplier": {
+          "target": "8",
+          "meta": {
+            "keyword": "When ",
+            "text": "I re-check purchase order \"P0422\" with the supplier"
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Supplier costs are not visible to Sales.\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Supplier costs are not visible to Sales.\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the purchase order \"P0422\" has re-check completed \"false\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "And ",
+            "text": "the purchase order \"P0422\" has re-check completed \"false\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales cannot re-check supplier costs": {
+          "target": "Sales cannot re-check supplier costs",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I confirm purchase order \"P0422\" to the supplier": {
+          "target": "12",
+          "meta": {
+            "keyword": "When ",
+            "text": "I confirm purchase order \"P0422\" to the supplier"
+          }
+        },
+        "When I confirm purchase order \"P0422\" to the supplier, saying the re-check is done": {
+          "target": "15",
+          "meta": {
+            "keyword": "When ",
+            "text": "I confirm purchase order \"P0422\" to the supplier, saying the re-check is done"
+          }
+        },
+        "When I edit purchase order \"P0422\" to confirmed and tick re-check completed": {
+          "target": "19",
+          "meta": {
+            "keyword": "When ",
+            "text": "I edit purchase order \"P0422\" to confirmed and tick re-check completed"
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Re-check availability, cost, FX and lead time with the supplier before confirming.\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Re-check availability, cost, FX and lead time with the supplier before confirming.\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the purchase order \"P0422\" has status \"Awaiting approval\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "And ",
+            "text": "the purchase order \"P0422\" has status \"Awaiting approval\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A supplier PO cannot be confirmed before its re-check": {
+          "target": "A supplier PO cannot be confirmed before its re-check",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Re-check availability, cost, FX and lead time with the supplier before confirming.\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Re-check availability, cost, FX and lead time with the supplier before confirming.\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the purchase order \"P0422\" has re-check completed \"false\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "And ",
+            "text": "the purchase order \"P0422\" has re-check completed \"false\""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the purchase order \"P0422\" has status \"Awaiting approval\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "And ",
+            "text": "the purchase order \"P0422\" has status \"Awaiting approval\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Saying the re-check is done does not replace doing it": {
+          "target": "Saying the re-check is done does not replace doing it",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Re-check availability, cost, FX and lead time before confirming.\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Re-check availability, cost, FX and lead time before confirming.\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the purchase order \"P0422\" has status \"Awaiting approval\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "And ",
+            "text": "the purchase order \"P0422\" has status \"Awaiting approval\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Editing a supplier PO cannot skip the re-check": {
+          "target": "Editing a supplier PO cannot skip the re-check",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I confirm purchase order \"P0422\" to the supplier": {
+          "target": "23",
+          "meta": {
+            "keyword": "When ",
+            "text": "I confirm purchase order \"P0422\" to the supplier"
+          }
+        },
+        "And I am signed in as \"Karim Balbaa\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "When I ask management to approve purchase order \"P0422\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask management to approve purchase order \"P0422\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Supplier POs are approved by management.\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Supplier POs are approved by management.\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the purchase order \"P0422\" has status \"Awaiting approval\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "And ",
+            "text": "the purchase order \"P0422\" has status \"Awaiting approval\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only management confirms a supplier PO": {
+          "target": "Only management confirms a supplier PO",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I confirm purchase order \"P0422\" to the supplier": {
+          "target": "27",
+          "meta": {
+            "keyword": "When ",
+            "text": "I confirm purchase order \"P0422\" to the supplier"
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the purchase order \"P0422\" has status \"Confirmed\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the purchase order \"P0422\" has status \"Confirmed\""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Management confirms a re-checked supplier PO": {
+          "target": "Management confirms a re-checked supplier PO",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the approval \"Supplier PO P0422 to Nile Safety Equipment\" has status \"Pending\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the approval \"Supplier PO P0422 to Nile Safety Equipment\" has status \"Pending\""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the approval \"Supplier PO P0422 to Nile Safety Equipment\" has detail \"PO P0422 · re-check done, changes flagged.\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "And ",
+            "text": "the approval \"Supplier PO P0422 to Nile Safety Equipment\" has detail \"PO P0422 · re-check done, changes flagged.\""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A re-check that found changes is flagged to management": {
+          "target": "A re-check that found changes is flagged to management",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I ask management to approve purchase order \"P0419\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask management to approve purchase order \"P0419\""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the approval \"Supplier PO P0419 to Horizon Trading\" has detail \"PO P0419 · re-check done, no changes.\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the approval \"Supplier PO P0419 to Horizon Trading\" has detail \"PO P0419 · re-check done, no changes.\""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A clean re-check says so in the approval request": {
+          "target": "A clean re-check says so in the approval request",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "Re-checking a supplier PO records the supplier's answers": {
+      "type": "final",
+      "meta": {
+        "label": "Re-checking a supplier PO records the supplier's answers",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Re-checking a supplier PO records the supplier's answers"
+        }
+      }
+    },
+    "Sales cannot re-check supplier costs": {
+      "type": "final",
+      "meta": {
+        "label": "Sales cannot re-check supplier costs",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales cannot re-check supplier costs"
+        }
+      }
+    },
+    "A supplier PO cannot be confirmed before its re-check": {
+      "type": "final",
+      "meta": {
+        "label": "A supplier PO cannot be confirmed before its re-check",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A supplier PO cannot be confirmed before its re-check"
+        }
+      }
+    },
+    "Saying the re-check is done does not replace doing it": {
+      "type": "final",
+      "meta": {
+        "label": "Saying the re-check is done does not replace doing it",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Saying the re-check is done does not replace doing it"
+        }
+      }
+    },
+    "Editing a supplier PO cannot skip the re-check": {
+      "type": "final",
+      "meta": {
+        "label": "Editing a supplier PO cannot skip the re-check",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Editing a supplier PO cannot skip the re-check"
+        }
+      }
+    },
+    "Only management confirms a supplier PO": {
+      "type": "final",
+      "meta": {
+        "label": "Only management confirms a supplier PO",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only management confirms a supplier PO"
+        }
+      }
+    },
+    "Management confirms a re-checked supplier PO": {
+      "type": "final",
+      "meta": {
+        "label": "Management confirms a re-checked supplier PO",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Management confirms a re-checked supplier PO"
+        }
+      }
+    },
+    "A re-check that found changes is flagged to management": {
+      "type": "final",
+      "meta": {
+        "label": "A re-check that found changes is flagged to management",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A re-check that found changes is flagged to management"
+        }
+      }
+    },
+    "A clean re-check says so in the approval request": {
+      "type": "final",
+      "meta": {
+        "label": "A clean re-check says so in the approval request",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A clean re-check says so in the approval request"
+        }
+      }
+    }
+  }
+}

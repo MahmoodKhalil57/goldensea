@@ -10,3 +10,5 @@ mock
 .env.*
 .vitest/attachments/
 .test-impact.json
+
+.storybook/machines/

@@ -1,0 +1,768 @@
+{
+  "id": "platform/on-call",
+  "initial": "start",
+  "description": "Urgent RFQs after hours",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Urgent RFQs after hours",
+      "description": "Golden Sea works Sunday to Thursday, 08:00 to 17:00 Cairo time. An urgent RFQ outside those hours goes to the person on duty,\nthen to their backup, then to the senior contacts. Management and the office manager keep the on-call roster."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I check who gets an urgent RFQ that arrives at \"<arrives>\" Cairo time": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I check who gets an urgent RFQ that arrives at \"<arrives>\" Cairo time"
+          }
+        },
+        "When I check who gets an urgent RFQ that arrives at \"2026-11-17 21:40\" Cairo time": {
+          "target": "6",
+          "meta": {
+            "keyword": "When ",
+            "text": "I check who gets an urgent RFQ that arrives at \"2026-11-17 21:40\" Cairo time"
+          }
+        },
+        "When I check who gets an urgent RFQ that arrives at \"2026-11-14 14:00\" Cairo time": {
+          "target": "8",
+          "meta": {
+            "keyword": "When ",
+            "text": "I check who gets an urgent RFQ that arrives at \"2026-11-14 14:00\" Cairo time"
+          }
+        },
+        "When I check who gets an urgent RFQ that arrives at \"next Tuesday-ish\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "When ",
+            "text": "I check who gets an urgent RFQ that arrives at \"next Tuesday-ish\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then it goes to \"<person>\" with \"<backup>\" as backup": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "it goes to \"<person>\" with \"<backup>\" as backup"
+          }
+        },
+        "Then it is picked up in office hours by the case owner": {
+          "target": "4",
+          "meta": {
+            "keyword": "Then ",
+            "text": "it is picked up in office hours by the case owner"
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Who picks up an urgent RFQ depends on the time it arrives": {
+          "target": "Who picks up an urgent RFQ depends on the time it arrives",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the routing explains \"Office hours (Sun–Thu 08:00–17:00 Cairo): the case owner picks it up by the assignment rule.\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the routing explains \"Office hours (Sun–Thu 08:00–17:00 Cairo): the case owner picks it up by the assignment rule.\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ In office hours the case owner picks it up": {
+          "target": "In office hours the case owner picks it up",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the routing explains \"Outside office hours: WhatsApp / SMS to the on-duty person; the backup after 15 min, then senior contacts.\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the routing explains \"Outside office hours: WhatsApp / SMS to the on-duty person; the backup after 15 min, then senior contacts.\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ After hours the on-duty person is alerted first, then the backup": {
+          "target": "After hours the on-duty person is alerted first, then the backup",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then it goes to \"Karim Balbaa\" with \"Mohamed Helmy\" as backup": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "it goes to \"Karim Balbaa\" with \"Mohamed Helmy\" as backup"
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the routing explains \"Outside office hours and no shift on the roster: straight to the senior call list.\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "And ",
+            "text": "the routing explains \"Outside office hours and no shift on the roster: straight to the senior call list.\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ With nobody on the roster it goes straight to the senior contacts": {
+          "target": "With nobody on the roster it goes straight to the senior contacts",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Give a valid time.\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Give a valid time.\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A time that is not a time is refused": {
+          "target": "A time that is not a time is refused",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I send a test alert for an urgent RFQ at \"2026-11-17 21:40\" Cairo time": {
+          "target": "14",
+          "meta": {
+            "keyword": "When ",
+            "text": "I send a test alert for an urgent RFQ at \"2026-11-17 21:40\" Cairo time"
+          }
+        },
+        "When I send a test alert for an urgent RFQ at \"2026-11-17 11:30\" Cairo time": {
+          "target": "18",
+          "meta": {
+            "keyword": "When ",
+            "text": "I send a test alert for an urgent RFQ at \"2026-11-17 11:30\" Cairo time"
+          }
+        },
+        "And I put \"Soaad Amer\" on duty for the shift from \"2026-11-17 17:00\" with \"Ahmedy\" as backup": {
+          "target": "30",
+          "meta": {
+            "keyword": "And ",
+            "text": "I put \"Soaad Amer\" on duty for the shift from \"2026-11-17 17:00\" with \"Ahmedy\" as backup"
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then \"Karim Youssef\" is notified \"Urgent RFQ after hours: you're on call (Tue 17 Nov 21:40)\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"Karim Youssef\" is notified \"Urgent RFQ after hours: you're on call (Tue 17 Nov 21:40)\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the alert to \"Karim Youssef\" says \"Simulated from Roles & permissions · acknowledge within 15 min, then Ahmedy is alerted\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "And ",
+            "text": "the alert to \"Karim Youssef\" says \"Simulated from Roles & permissions · acknowledge within 15 min, then Ahmedy is alerted\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the activity log records \"Simulated urgent RFQ at Tue 17 Nov 21:40: alert sent to on-duty Karim Youssef, backup Ahmedy.\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "And ",
+            "text": "the activity log records \"Simulated urgent RFQ at Tue 17 Nov 21:40: alert sent to on-duty Karim Youssef, backup Ahmedy.\""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A test alert reaches the person on duty and is logged": {
+          "target": "A test alert reaches the person on duty and is logged",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then nobody is notified \"Urgent RFQ after hours: you're on call (Tue 17 Nov 11:30)\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "Then ",
+            "text": "nobody is notified \"Urgent RFQ after hours: you're on call (Tue 17 Nov 11:30)\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ No alert goes out in office hours": {
+          "target": "No alert goes out in office hours",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I check who gets an urgent RFQ that arrives at \"2026-11-17 21:40\" Cairo time": {
+          "target": "21",
+          "meta": {
+            "keyword": "When ",
+            "text": "I check who gets an urgent RFQ that arrives at \"2026-11-17 21:40\" Cairo time"
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "22",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Routing needs a signed-in person": {
+          "target": "Routing needs a signed-in person",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I put \"Soaad Amer\" on duty for the shift from \"2026-11-17 17:00\" with \"Ahmedy\" as backup": {
+          "target": "24",
+          "meta": {
+            "keyword": "When ",
+            "text": "I put \"Soaad Amer\" on duty for the shift from \"2026-11-17 17:00\" with \"Ahmedy\" as backup"
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Management and the office manager edit the roster.\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Management and the office manager edit the roster.\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only management and the office manager edit the roster": {
+          "target": "Only management and the office manager edit the roster",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I put \"Soaad Amer\" on duty for the shift from \"2026-11-17 17:00\" with \"Ahmedy\" as backup": {
+          "target": "27",
+          "meta": {
+            "keyword": "When ",
+            "text": "I put \"Soaad Amer\" on duty for the shift from \"2026-11-17 17:00\" with \"Ahmedy\" as backup"
+          }
+        },
+        "When I leave nobody on duty for the shift from \"2026-11-17 17:00\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "When ",
+            "text": "I leave nobody on duty for the shift from \"2026-11-17 17:00\""
+          }
+        },
+        "When I put \"Soaad Amer\" on duty for the shift from \"2026-11-14 17:00\" with \"Ahmedy\" as backup": {
+          "target": "35",
+          "meta": {
+            "keyword": "When ",
+            "text": "I put \"Soaad Amer\" on duty for the shift from \"2026-11-14 17:00\" with \"Ahmedy\" as backup"
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then \"Soaad Amer\" is on duty for the shift from \"2026-11-17 17:00\" with \"Ahmedy\" as backup": {
+          "target": "28",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"Soaad Amer\" is on duty for the shift from \"2026-11-17 17:00\" with \"Ahmedy\" as backup"
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the activity log records \"Updated the on-call roster.\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "And ",
+            "text": "the activity log records \"Updated the on-call roster.\""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The office manager changes who is on duty": {
+          "target": "The office manager changes who is on duty",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I check who gets an urgent RFQ that arrives at \"2026-11-17 21:40\" Cairo time": {
+          "target": "31",
+          "meta": {
+            "keyword": "When ",
+            "text": "I check who gets an urgent RFQ that arrives at \"2026-11-17 21:40\" Cairo time"
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then it goes to \"Soaad Amer\" with \"Ahmedy\" as backup": {
+          "target": "32",
+          "meta": {
+            "keyword": "Then ",
+            "text": "it goes to \"Soaad Amer\" with \"Ahmedy\" as backup"
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A changed roster changes who gets the urgent RFQ": {
+          "target": "A changed roster changes who gets the urgent RFQ",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Pick who is on duty.\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Pick who is on duty.\""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A shift needs someone on duty": {
+          "target": "A shift needs someone on duty",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Shift not found.\"": {
+          "target": "36",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Shift not found.\""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A shift that is not on the roster cannot be changed": {
+          "target": "A shift that is not on the roster cannot be changed",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Esraa Mohamed\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Esraa Mohamed\""
+          }
+        },
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "Given I am not signed in": {
+          "target": "20",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am not signed in"
+          }
+        },
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        },
+        "Given I am signed in as \"Nancy Elsobhy\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Nancy Elsobhy\""
+          }
+        }
+      }
+    },
+    "Who picks up an urgent RFQ depends on the time it arrives": {
+      "type": "final",
+      "meta": {
+        "label": "Who picks up an urgent RFQ depends on the time it arrives",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Who picks up an urgent RFQ depends on the time it arrives",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["arrives", "person", "backup"],
+              "rows": [
+                ["2026-11-17 21:40", "Karim Youssef", "Ahmedy"],
+                ["2026-11-19 17:00", "Karim Youssef", "Ahmedy"],
+                ["2026-11-20 10:00", "Karim Youssef", "Ahmedy"],
+                ["2026-11-21 14:00", "Ahmedy", "Karim Youssef"],
+                ["2026-11-22 18:30", "Soaad Amer", "Karim Youssef"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "In office hours the case owner picks it up": {
+      "type": "final",
+      "meta": {
+        "label": "In office hours the case owner picks it up",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "In office hours the case owner picks it up",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["arrives"],
+              "rows": [["2026-11-17 11:30"], ["2026-11-19 08:00"], ["2026-11-22 16:59"]]
+            }
+          ]
+        }
+      }
+    },
+    "After hours the on-duty person is alerted first, then the backup": {
+      "type": "final",
+      "meta": {
+        "label": "After hours the on-duty person is alerted first, then the backup",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "After hours the on-duty person is alerted first, then the backup"
+        }
+      }
+    },
+    "With nobody on the roster it goes straight to the senior contacts": {
+      "type": "final",
+      "meta": {
+        "label": "With nobody on the roster it goes straight to the senior contacts",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "With nobody on the roster it goes straight to the senior contacts"
+        }
+      }
+    },
+    "A time that is not a time is refused": {
+      "type": "final",
+      "meta": {
+        "label": "A time that is not a time is refused",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A time that is not a time is refused"
+        }
+      }
+    },
+    "A test alert reaches the person on duty and is logged": {
+      "type": "final",
+      "meta": {
+        "label": "A test alert reaches the person on duty and is logged",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A test alert reaches the person on duty and is logged"
+        }
+      }
+    },
+    "No alert goes out in office hours": {
+      "type": "final",
+      "meta": {
+        "label": "No alert goes out in office hours",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "No alert goes out in office hours"
+        }
+      }
+    },
+    "Routing needs a signed-in person": {
+      "type": "final",
+      "meta": {
+        "label": "Routing needs a signed-in person",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Routing needs a signed-in person"
+        }
+      }
+    },
+    "Only management and the office manager edit the roster": {
+      "type": "final",
+      "meta": {
+        "label": "Only management and the office manager edit the roster",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only management and the office manager edit the roster"
+        }
+      }
+    },
+    "The office manager changes who is on duty": {
+      "type": "final",
+      "meta": {
+        "label": "The office manager changes who is on duty",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The office manager changes who is on duty"
+        }
+      }
+    },
+    "A changed roster changes who gets the urgent RFQ": {
+      "type": "final",
+      "meta": {
+        "label": "A changed roster changes who gets the urgent RFQ",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A changed roster changes who gets the urgent RFQ"
+        }
+      }
+    },
+    "A shift needs someone on duty": {
+      "type": "final",
+      "meta": {
+        "label": "A shift needs someone on duty",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A shift needs someone on duty"
+        }
+      }
+    },
+    "A shift that is not on the roster cannot be changed": {
+      "type": "final",
+      "meta": {
+        "label": "A shift that is not on the roster cannot be changed",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A shift that is not on the roster cannot be changed"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,770 @@
+{
+  "id": "commercial/offer-selection",
+  "initial": "start",
+  "description": "Choosing the supplier offer for each line",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Choosing the supplier offer for each line",
+      "description": "Supply chain picks which supplier offer prices each line of the customer's request.\nThe best-fit offer has the lowest landed cost. Any other choice needs a reason the approver can read."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I select 24 from \"Horizon Trading\" for line 1 of case \"GS-RFQ-0142\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I select 24 from \"Horizon Trading\" for line 1 of case \"GS-RFQ-0142\""
+          }
+        },
+        "When I select 24 from \"Delta Marine Stores\" for line 1 of case \"GS-RFQ-0142\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "When ",
+            "text": "I select 24 from \"Delta Marine Stores\" for line 1 of case \"GS-RFQ-0142\""
+          }
+        },
+        "When I select 24 from \"Delta Marine Stores\" for line 1 of case \"GS-RFQ-0142\" because \"Customer prefers an approved supplier\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "When ",
+            "text": "I select 24 from \"Delta Marine Stores\" for line 1 of case \"GS-RFQ-0142\" because \"Customer prefers an approved supplier\""
+          }
+        },
+        "When I select 24 from \"Suez Industrial Supply\" for line 1 of case \"GS-RFQ-0142\" because \"Cheapest\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "When ",
+            "text": "I select 24 from \"Suez Industrial Supply\" for line 1 of case \"GS-RFQ-0142\" because \"Cheapest\""
+          }
+        },
+        "When I select 200 from \"Vecom Marine\" for line 3 of case \"GS-RFQ-0142\" because \"Exact pack\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "When ",
+            "text": "I select 200 from \"Vecom Marine\" for line 3 of case \"GS-RFQ-0142\" because \"Exact pack\""
+          }
+        },
+        "When I select 15 from \"Nile Safety Equipment\" for line 5 of case \"GS-RFQ-0142\" because \"Cheapest\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "When ",
+            "text": "I select 15 from \"Nile Safety Equipment\" for line 5 of case \"GS-RFQ-0142\" because \"Cheapest\""
+          }
+        },
+        "When I select 10 from \"Nile Safety Equipment\" for line 5 of case \"GS-RFQ-0142\" because \"Cheapest\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "When ",
+            "text": "I select 10 from \"Nile Safety Equipment\" for line 5 of case \"GS-RFQ-0142\" because \"Cheapest\""
+          }
+        },
+        "When I split line 5 of case \"GS-RFQ-0142\" as 10 from \"Nile Safety Equipment\" and 5 from \"Delta Marine Stores\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "When ",
+            "text": "I split line 5 of case \"GS-RFQ-0142\" as 10 from \"Nile Safety Equipment\" and 5 from \"Delta Marine Stores\""
+          }
+        },
+        "When I split line 5 of case \"GS-RFQ-0142\" as 5 from \"Nile Safety Equipment\" and 10 from \"Delta Marine Stores\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "When ",
+            "text": "I split line 5 of case \"GS-RFQ-0142\" as 5 from \"Nile Safety Equipment\" and 10 from \"Delta Marine Stores\""
+          }
+        },
+        "When I select 200 from \"Suez Industrial Supply\" for line 3 of case \"GS-RFQ-0142\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "When ",
+            "text": "I select 200 from \"Suez Industrial Supply\" for line 3 of case \"GS-RFQ-0142\""
+          }
+        },
+        "When I record that the customer accepts the alternative on line 3 of case \"GS-RFQ-0142\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record that the customer accepts the alternative on line 3 of case \"GS-RFQ-0142\""
+          }
+        },
+        "When I record that the customer accepts the alternative on line 4 of case \"GS-RFQ-0142\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record that the customer accepts the alternative on line 4 of case \"GS-RFQ-0142\""
+          }
+        },
+        "Given I select 200 from \"Delta Marine Stores\" for line 3 of case \"GS-RFQ-0142\" because \"Shelf life is fine for this voyage\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I select 200 from \"Delta Marine Stores\" for line 3 of case \"GS-RFQ-0142\" because \"Shelf life is fine for this voyage\""
+          }
+        },
+        "Given I select 4 from \"Delta Marine Stores\" for line 3 of case \"GS-RFQ-0137\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I select 4 from \"Delta Marine Stores\" for line 3 of case \"GS-RFQ-0137\""
+          }
+        },
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then line 1 of case \"GS-RFQ-0142\" is \"Offer selected\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "line 1 of case \"GS-RFQ-0142\" is \"Offer selected\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The best-fit offer needs no reason": {
+          "target": "The best-fit offer needs no reason",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Give a reason: this isn't the best-fit offer (kept for the approver).\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Give a reason: this isn't the best-fit offer (kept for the approver).\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Another offer needs a reason": {
+          "target": "Another offer needs a reason",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then line 1 of case \"GS-RFQ-0142\" is \"Offer selected\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "Then ",
+            "text": "line 1 of case \"GS-RFQ-0142\" is \"Offer selected\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Another offer with a reason is accepted": {
+          "target": "Another offer with a reason is accepted",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Suez Industrial Supply v1 is blocked from pricing: Expired validity: offer ended 15 Nov, reconfirm.\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Suez Industrial Supply v1 is blocked from pricing: Expired validity: offer ended 15 Nov, reconfirm.\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An offer with an expired price cannot be used": {
+          "target": "An offer with an expired price cannot be used",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Vecom Marine v1 is blocked from pricing: Lead time vs ETA: 9-day import misses vessel ETA 21 Nov.\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Vecom Marine v1 is blocked from pricing: Lead time vs ETA: 9-day import misses vessel ETA 21 Nov.\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An import that misses the vessel's arrival cannot be used": {
+          "target": "An import that misses the vessel's arrival cannot be used",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Nile Safety Equipment offers only 10 EA.\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Nile Safety Equipment offers only 10 EA.\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An offer cannot cover more than the supplier has": {
+          "target": "An offer cannot cover more than the supplier has",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Selected 10 of 15 EA. Split the rest to another offer.\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Selected 10 of 15 EA. Split the rest to another offer.\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The whole quantity must be covered": {
+          "target": "The whole quantity must be covered",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then line 5 of case \"GS-RFQ-0142\" is \"Split offer selected\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "Then ",
+            "text": "line 5 of case \"GS-RFQ-0142\" is \"Split offer selected\""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The cheapest split is the best fit": {
+          "target": "The cheapest split is the best fit",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Give a reason: this isn't the best-fit offer (kept for the approver).\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Give a reason: this isn't the best-fit offer (kept for the approver).\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A different split needs a reason": {
+          "target": "A different split needs a reason",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then line 3 of case \"GS-RFQ-0142\" is \"Awaiting customer acceptance\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "Then ",
+            "text": "line 3 of case \"GS-RFQ-0142\" is \"Awaiting customer acceptance\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An alternative pack waits for the customer": {
+          "target": "An alternative pack waits for the customer",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then line 3 of case \"GS-RFQ-0142\" is \"Offer selected\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "Then ",
+            "text": "line 3 of case \"GS-RFQ-0142\" is \"Offer selected\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The customer's acceptance of the alternative completes the line": {
+          "target": "The customer's acceptance of the alternative completes the line",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Select the alternative offer first.\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Select the alternative offer first.\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An alternative can only be accepted once one is selected": {
+          "target": "An alternative can only be accepted once one is selected",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I take back that selection": {
+          "target": "27",
+          "meta": {
+            "keyword": "When ",
+            "text": "I take back that selection"
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Line 3: selection taken back\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Line 3: selection taken back\""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And line 3 of case \"GS-RFQ-0142\" is \"Awaiting customer acceptance\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "And ",
+            "text": "line 3 of case \"GS-RFQ-0142\" is \"Awaiting customer acceptance\""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A selection can be taken back": {
+          "target": "A selection can be taken back",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I take back that selection": {
+          "target": "31",
+          "meta": {
+            "keyword": "When ",
+            "text": "I take back that selection"
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"GS-Q-0137 v2 is awaiting approval with this selection. Revise the quotation instead.\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"GS-Q-0137 v2 is awaiting approval with this selection. Revise the quotation instead.\""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A selection on a quotation waiting for approval cannot be taken back": {
+          "target": "A selection on a quotation waiting for approval cannot be taken back",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I look at the offers for case \"GS-RFQ-0142\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "When ",
+            "text": "I look at the offers for case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Costs and margins are hidden for your role.\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Costs and margins are hidden for your role.\""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Offers are hidden from sales": {
+          "target": "Offers are hidden from sales",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "The best-fit offer needs no reason": {
+      "type": "final",
+      "meta": {
+        "label": "The best-fit offer needs no reason",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The best-fit offer needs no reason"
+        }
+      }
+    },
+    "Another offer needs a reason": {
+      "type": "final",
+      "meta": {
+        "label": "Another offer needs a reason",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Another offer needs a reason"
+        }
+      }
+    },
+    "Another offer with a reason is accepted": {
+      "type": "final",
+      "meta": {
+        "label": "Another offer with a reason is accepted",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Another offer with a reason is accepted"
+        }
+      }
+    },
+    "An offer with an expired price cannot be used": {
+      "type": "final",
+      "meta": {
+        "label": "An offer with an expired price cannot be used",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An offer with an expired price cannot be used"
+        }
+      }
+    },
+    "An import that misses the vessel's arrival cannot be used": {
+      "type": "final",
+      "meta": {
+        "label": "An import that misses the vessel's arrival cannot be used",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An import that misses the vessel's arrival cannot be used"
+        }
+      }
+    },
+    "An offer cannot cover more than the supplier has": {
+      "type": "final",
+      "meta": {
+        "label": "An offer cannot cover more than the supplier has",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An offer cannot cover more than the supplier has"
+        }
+      }
+    },
+    "The whole quantity must be covered": {
+      "type": "final",
+      "meta": {
+        "label": "The whole quantity must be covered",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The whole quantity must be covered"
+        }
+      }
+    },
+    "The cheapest split is the best fit": {
+      "type": "final",
+      "meta": {
+        "label": "The cheapest split is the best fit",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The cheapest split is the best fit"
+        }
+      }
+    },
+    "A different split needs a reason": {
+      "type": "final",
+      "meta": {
+        "label": "A different split needs a reason",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A different split needs a reason"
+        }
+      }
+    },
+    "An alternative pack waits for the customer": {
+      "type": "final",
+      "meta": {
+        "label": "An alternative pack waits for the customer",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An alternative pack waits for the customer"
+        }
+      }
+    },
+    "The customer's acceptance of the alternative completes the line": {
+      "type": "final",
+      "meta": {
+        "label": "The customer's acceptance of the alternative completes the line",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The customer's acceptance of the alternative completes the line"
+        }
+      }
+    },
+    "An alternative can only be accepted once one is selected": {
+      "type": "final",
+      "meta": {
+        "label": "An alternative can only be accepted once one is selected",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An alternative can only be accepted once one is selected"
+        }
+      }
+    },
+    "A selection can be taken back": {
+      "type": "final",
+      "meta": {
+        "label": "A selection can be taken back",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A selection can be taken back"
+        }
+      }
+    },
+    "A selection on a quotation waiting for approval cannot be taken back": {
+      "type": "final",
+      "meta": {
+        "label": "A selection on a quotation waiting for approval cannot be taken back",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A selection on a quotation waiting for approval cannot be taken back"
+        }
+      }
+    },
+    "Offers are hidden from sales": {
+      "type": "final",
+      "meta": {
+        "label": "Offers are hidden from sales",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Offers are hidden from sales"
+        }
+      }
+    }
+  }
+}

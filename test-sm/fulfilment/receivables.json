@@ -1,0 +1,949 @@
+{
+  "id": "fulfilment/receivables",
+  "initial": "start",
+  "description": "Customer payments and receivables",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Customer payments and receivables",
+      "description": "Finance records what customers pay, matches remittance advice to open invoices and chases late payers\nwithin each customer's contact rule. The receivables list shows what is still owed."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I record a customer payment of 1000 against invoice \"INV/2026/0412\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record a customer payment of 1000 against invoice \"INV/2026/0412\""
+          }
+        },
+        "When I record a customer payment of 4200 against invoice \"INV/2026/0412\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record a customer payment of 4200 against invoice \"INV/2026/0412\""
+          }
+        },
+        "When I record a customer payment of 5000 against invoice \"INV/2026/0412\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record a customer payment of 5000 against invoice \"INV/2026/0412\""
+          }
+        },
+        "Given I record a customer payment of 4200 against invoice \"INV/2026/0412\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I record a customer payment of 4200 against invoice \"INV/2026/0412\""
+          }
+        },
+        "Given the invoice \"INV/2026/0409\" has its status set to \"Cancelled\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the invoice \"INV/2026/0409\" has its status set to \"Cancelled\""
+          }
+        },
+        "When I record a customer payment of 0 against invoice \"INV/2026/0412\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record a customer payment of 0 against invoice \"INV/2026/0412\""
+          }
+        },
+        "Given I am signed in as \"<person>\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"<person>\""
+          }
+        },
+        "When I match a remittance naming invoices \"0405\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "When ",
+            "text": "I match a remittance naming invoices \"0405\""
+          }
+        },
+        "When I match a remittance for the amount 4200": {
+          "target": "28",
+          "meta": {
+            "keyword": "When ",
+            "text": "I match a remittance for the amount 4200"
+          }
+        },
+        "When I match a remittance naming invoices \"INV/2026/0388, INV/2026/0371\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "When ",
+            "text": "I match a remittance naming invoices \"INV/2026/0388, INV/2026/0371\""
+          }
+        },
+        "When I match a remittance naming invoices \"9999\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "When ",
+            "text": "I match a remittance naming invoices \"9999\""
+          }
+        },
+        "When I send the collection reminder for invoice \"INV/2026/0409\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "When ",
+            "text": "I send the collection reminder for invoice \"INV/2026/0409\""
+          }
+        },
+        "When I send the collection reminder for invoice \"INV/2026/0388\"": {
+          "target": "37",
+          "meta": {
+            "keyword": "When ",
+            "text": "I send the collection reminder for invoice \"INV/2026/0388\""
+          }
+        },
+        "When I open the cash page": {
+          "target": "42",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the cash page"
+          }
+        },
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "44",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"USD 1,000.00 allocated to INV/2026/0412. Balance USD 3,200.00.\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"USD 1,000.00 allocated to INV/2026/0412. Balance USD 3,200.00.\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the invoice \"INV/2026/0412\" has status \"Partially paid\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0412\" has status \"Partially paid\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the invoice \"INV/2026/0412\" has balance \"3200\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0412\" has balance \"3200\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A part payment leaves the rest of the invoice open": {
+          "target": "A part payment leaves the rest of the invoice open",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"USD 4,200.00 allocated to INV/2026/0412. Paid in full.\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"USD 4,200.00 allocated to INV/2026/0412. Paid in full.\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the invoice \"INV/2026/0412\" has status \"Paid\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0412\" has status \"Paid\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Paying the balance settles the invoice": {
+          "target": "Paying the balance settles the invoice",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"This payment is more than the open balance of USD 4,200.00 on INV/2026/0412. Record no more than the open balance.\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"This payment is more than the open balance of USD 4,200.00 on INV/2026/0412. Record no more than the open balance.\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the invoice \"INV/2026/0412\" has balance \"4200\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0412\" has balance \"4200\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the invoice \"INV/2026/0412\" has status \"Partially paid\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0412\" has status \"Partially paid\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A payment larger than the open balance is refused": {
+          "target": "A payment larger than the open balance is refused",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the cash page": {
+          "target": "14",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the cash page"
+          }
+        },
+        "When I send the collection reminder for invoice \"INV/2026/0412\"": {
+          "target": "40",
+          "meta": {
+            "keyword": "When ",
+            "text": "I send the collection reminder for invoice \"INV/2026/0412\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then invoice \"INV/2026/0412\" is not on the receivables list": {
+          "target": "15",
+          "meta": {
+            "keyword": "Then ",
+            "text": "invoice \"INV/2026/0412\" is not on the receivables list"
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And invoice \"INV/2026/0409\" is on the receivables list": {
+          "target": "16",
+          "meta": {
+            "keyword": "And ",
+            "text": "invoice \"INV/2026/0409\" is on the receivables list"
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A settled invoice leaves the receivables list": {
+          "target": "A settled invoice leaves the receivables list",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the cash page": {
+          "target": "18",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the cash page"
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then invoice \"INV/2026/0409\" is not on the receivables list": {
+          "target": "19",
+          "meta": {
+            "keyword": "Then ",
+            "text": "invoice \"INV/2026/0409\" is not on the receivables list"
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A cancelled invoice is not a receivable": {
+          "target": "A cancelled invoice is not a receivable",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Enter the amount received.\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Enter the amount received.\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A payment needs an amount": {
+          "target": "A payment needs an amount",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I record a customer payment of 1000 against invoice \"INV/2026/0412\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record a customer payment of 1000 against invoice \"INV/2026/0412\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "24",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the invoice \"INV/2026/0412\" has balance \"4200\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0412\" has balance \"4200\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only management and finance record customer payments": {
+          "target": "Only management and finance record customer payments",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Looks like it pays this invoice: INV/2026/0405 (Delta Offshore Services, EGP 465,000 open). A person records the payment.\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Looks like it pays this invoice: INV/2026/0405 (Delta Offshore Services, EGP 465,000 open). A person records the payment.\""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A remittance is matched by invoice number": {
+          "target": "A remittance is matched by invoice number",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Looks like it pays this invoice: INV/2026/0412 (Helios Bulk Carriers, USD 4,200.00 open). A person records the payment.\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Looks like it pays this invoice: INV/2026/0412 (Helios Bulk Carriers, USD 4,200.00 open). A person records the payment.\""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A remittance is matched by amount": {
+          "target": "A remittance is matched by amount",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Looks like it pays these 2 invoices: INV/2026/0371 (Atlas Tankers, USD 1,400.00 open); INV/2026/0388 (Atlas Tankers, USD 6,500.00 open). A person records the payment.\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Looks like it pays these 2 invoices: INV/2026/0371 (Atlas Tankers, USD 1,400.00 open); INV/2026/0388 (Atlas Tankers, USD 6,500.00 open). A person records the payment.\""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A remittance can pay several invoices": {
+          "target": "A remittance can pay several invoices",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"No open invoice matches these numbers or this amount. Check the remittance by hand.\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"No open invoice matches these numbers or this amount. Check the remittance by hand.\""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A remittance that matches nothing is checked by hand": {
+          "target": "A remittance that matches nothing is checked by hand",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the task \"Reminder: INV/2026/0409 due 27 Nov 2026 — Helios Bulk Carriers\" has type \"Customer follow-up\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the task \"Reminder: INV/2026/0409 due 27 Nov 2026 — Helios Bulk Carriers\" has type \"Customer follow-up\""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the task \"Reminder: INV/2026/0409 due 27 Nov 2026 — Helios Bulk Carriers\" has status \"Done\"": {
+          "target": "36",
+          "meta": {
+            "keyword": "And ",
+            "text": "the task \"Reminder: INV/2026/0409 due 27 Nov 2026 — Helios Bulk Carriers\" has status \"Done\""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A customer that may be chased gets a reminder email": {
+          "target": "A customer that may be chased gets a reminder email",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the task \"Internal: INV/2026/0388 USD 6,500.00 46 days overdue — Atlas Tankers\" has type \"Internal reminder\"": {
+          "target": "38",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the task \"Internal: INV/2026/0388 USD 6,500.00 46 days overdue — Atlas Tankers\" has type \"Internal reminder\""
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the task \"Internal: INV/2026/0388 USD 6,500.00 46 days overdue — Atlas Tankers\" has status \"Open\"": {
+          "target": "39",
+          "meta": {
+            "keyword": "And ",
+            "text": "the task \"Internal: INV/2026/0388 USD 6,500.00 46 days overdue — Atlas Tankers\" has status \"Open\""
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A customer that must not be chased gets an internal reminder only": {
+          "target": "A customer that must not be chased gets an internal reminder only",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Invoice not found.\"": {
+          "target": "41",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Invoice not found.\""
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A paid invoice gets no reminder": {
+          "target": "A paid invoice gets no reminder",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "42": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I see the money going out to suppliers": {
+          "target": "43",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I see the money going out to suppliers"
+          }
+        }
+      }
+    },
+    "43": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Finance sees money in and money out": {
+          "target": "Finance sees money in and money out",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "44": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the cash page": {
+          "target": "45",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the cash page"
+          }
+        }
+      }
+    },
+    "45": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I see only the money coming in": {
+          "target": "46",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I see only the money coming in"
+          }
+        }
+      }
+    },
+    "46": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales sees the money coming in but not what goes to suppliers": {
+          "target": "Sales sees the money coming in but not what goes to suppliers",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Mohamed Helmy\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Mohamed Helmy\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "A part payment leaves the rest of the invoice open": {
+      "type": "final",
+      "meta": {
+        "label": "A part payment leaves the rest of the invoice open",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A part payment leaves the rest of the invoice open"
+        }
+      }
+    },
+    "Paying the balance settles the invoice": {
+      "type": "final",
+      "meta": {
+        "label": "Paying the balance settles the invoice",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Paying the balance settles the invoice"
+        }
+      }
+    },
+    "A payment larger than the open balance is refused": {
+      "type": "final",
+      "meta": {
+        "label": "A payment larger than the open balance is refused",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A payment larger than the open balance is refused"
+        }
+      }
+    },
+    "A settled invoice leaves the receivables list": {
+      "type": "final",
+      "meta": {
+        "label": "A settled invoice leaves the receivables list",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A settled invoice leaves the receivables list"
+        }
+      }
+    },
+    "A cancelled invoice is not a receivable": {
+      "type": "final",
+      "meta": {
+        "label": "A cancelled invoice is not a receivable",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A cancelled invoice is not a receivable"
+        }
+      }
+    },
+    "A payment needs an amount": {
+      "type": "final",
+      "meta": {
+        "label": "A payment needs an amount",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A payment needs an amount"
+        }
+      }
+    },
+    "Only management and finance record customer payments": {
+      "type": "final",
+      "meta": {
+        "label": "Only management and finance record customer payments",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Only management and finance record customer payments",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person"],
+              "rows": [["Soaad Amer"], ["Karim Youssef"], ["Esraa Mohamed"]]
+            }
+          ]
+        }
+      }
+    },
+    "A remittance is matched by invoice number": {
+      "type": "final",
+      "meta": {
+        "label": "A remittance is matched by invoice number",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A remittance is matched by invoice number"
+        }
+      }
+    },
+    "A remittance is matched by amount": {
+      "type": "final",
+      "meta": {
+        "label": "A remittance is matched by amount",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A remittance is matched by amount"
+        }
+      }
+    },
+    "A remittance can pay several invoices": {
+      "type": "final",
+      "meta": {
+        "label": "A remittance can pay several invoices",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A remittance can pay several invoices"
+        }
+      }
+    },
+    "A remittance that matches nothing is checked by hand": {
+      "type": "final",
+      "meta": {
+        "label": "A remittance that matches nothing is checked by hand",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A remittance that matches nothing is checked by hand"
+        }
+      }
+    },
+    "A customer that may be chased gets a reminder email": {
+      "type": "final",
+      "meta": {
+        "label": "A customer that may be chased gets a reminder email",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A customer that may be chased gets a reminder email"
+        }
+      }
+    },
+    "A customer that must not be chased gets an internal reminder only": {
+      "type": "final",
+      "meta": {
+        "label": "A customer that must not be chased gets an internal reminder only",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A customer that must not be chased gets an internal reminder only"
+        }
+      }
+    },
+    "A paid invoice gets no reminder": {
+      "type": "final",
+      "meta": {
+        "label": "A paid invoice gets no reminder",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A paid invoice gets no reminder"
+        }
+      }
+    },
+    "Finance sees money in and money out": {
+      "type": "final",
+      "meta": {
+        "label": "Finance sees money in and money out",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Finance sees money in and money out"
+        }
+      }
+    },
+    "Sales sees the money coming in but not what goes to suppliers": {
+      "type": "final",
+      "meta": {
+        "label": "Sales sees the money coming in but not what goes to suppliers",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales sees the money coming in but not what goes to suppliers"
+        }
+      }
+    }
+  }
+}

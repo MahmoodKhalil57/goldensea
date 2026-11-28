@@ -1,0 +1,382 @@
+{
+  "id": "commercial/sending-quotations",
+  "initial": "start",
+  "description": "Sending quotations to the customer",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Sending quotations to the customer",
+      "description": "Sales sends a quotation to the customer once management has approved it, by email or through the customer's procurement portal.\nSending starts the wait for the customer's decision."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I approve quotation \"GS-Q-0135 v2\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I approve quotation \"GS-Q-0135 v2\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I am signed in as \"Soaad Amer\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I email quotation \"GS-Q-0135 v2\" to \"purchasing@delta-offshore.example\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "When ",
+            "text": "I email quotation \"GS-Q-0135 v2\" to \"purchasing@delta-offshore.example\""
+          }
+        },
+        "When I mark quotation \"GS-Q-0135 v2\" as entered in the customer portal": {
+          "target": "11",
+          "meta": {
+            "keyword": "When ",
+            "text": "I mark quotation \"GS-Q-0135 v2\" as entered in the customer portal"
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"GS-Q-0135 v2 sent to purchasing@delta-offshore.example.\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"GS-Q-0135 v2 sent to purchasing@delta-offshore.example.\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And quotation \"GS-Q-0135 v2\" is \"Submitted\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "And ",
+            "text": "quotation \"GS-Q-0135 v2\" is \"Submitted\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the quotation \"GS-Q-0135 v2\" has decision \"Awaiting customer decision\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "the quotation \"GS-Q-0135 v2\" has decision \"Awaiting customer decision\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the quotation \"GS-Q-0135 v2\" has method \"Email from Odoo\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "And ",
+            "text": "the quotation \"GS-Q-0135 v2\" has method \"Email from Odoo\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0135\" has stage \"Awaiting customer decision\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0135\" has stage \"Awaiting customer decision\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0135\" has next action \"Follow up GS-Q-0135 v2 in 2 days (internal reminder)\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0135\" has next action \"Follow up GS-Q-0135 v2 in 2 days (internal reminder)\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An approved quotation is emailed to the customer": {
+          "target": "An approved quotation is emailed to the customer",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"GS-Q-0135 v2 marked as entered in the portal.\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"GS-Q-0135 v2 marked as entered in the portal.\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the quotation \"GS-Q-0135 v2\" has method \"Customer procurement portal\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "And ",
+            "text": "the quotation \"GS-Q-0135 v2\" has method \"Customer procurement portal\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And quotation \"GS-Q-0135 v2\" is \"Submitted\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "And ",
+            "text": "quotation \"GS-Q-0135 v2\" is \"Submitted\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An approved quotation can be entered in the customer's portal instead": {
+          "target": "An approved quotation can be entered in the customer's portal instead",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I email quotation \"<quotation>\" to \"purchasing@customer.example\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "When ",
+            "text": "I email quotation \"<quotation>\" to \"purchasing@customer.example\""
+          }
+        },
+        "When I check quotation \"GS-Q-0139 v1\" against the customer portal": {
+          "target": "18",
+          "meta": {
+            "keyword": "When ",
+            "text": "I check quotation \"GS-Q-0139 v1\" against the customer portal"
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Only an approved version can be sent to the customer.\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Only an approved version can be sent to the customer.\""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only an approved quotation can be sent": {
+          "target": "Only an approved quotation can be sent",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the portal check flags only \"Payment terms\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the portal check flags only \"Payment terms\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the quotation \"GS-Q-0139 v1\" has method \"Customer procurement portal\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "And ",
+            "text": "the quotation \"GS-Q-0139 v1\" has method \"Customer procurement portal\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The portal check shows where the portal differs from the quotation": {
+          "target": "The portal check shows where the portal differs from the quotation",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        }
+      }
+    },
+    "An approved quotation is emailed to the customer": {
+      "type": "final",
+      "meta": {
+        "label": "An approved quotation is emailed to the customer",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An approved quotation is emailed to the customer"
+        }
+      }
+    },
+    "An approved quotation can be entered in the customer's portal instead": {
+      "type": "final",
+      "meta": {
+        "label": "An approved quotation can be entered in the customer's portal instead",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An approved quotation can be entered in the customer's portal instead"
+        }
+      }
+    },
+    "Only an approved quotation can be sent": {
+      "type": "final",
+      "meta": {
+        "label": "Only an approved quotation can be sent",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Only an approved quotation can be sent",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["quotation", "status"],
+              "rows": [
+                ["GS-Q-0142 v1", "Draft"],
+                ["GS-Q-0137 v2", "Awaiting approval"],
+                ["GS-Q-0139 v1", "Submitted"],
+                ["GS-Q-0137 v1", "Superseded"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "The portal check shows where the portal differs from the quotation": {
+      "type": "final",
+      "meta": {
+        "label": "The portal check shows where the portal differs from the quotation",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The portal check shows where the portal differs from the quotation"
+        }
+      }
+    }
+  }
+}

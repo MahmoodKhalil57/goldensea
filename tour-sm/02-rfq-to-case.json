@@ -1,0 +1,211 @@
+{
+  "id": "02-rfq-to-case",
+  "initial": "start",
+  "description": "Any format in, one case out",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Any format in, one case out",
+      "description": "An RFQ email with Excel, PDF and a photo becomes one clean case — AI reads, a person decides.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Inbox\" page": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Inbox\" page"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Connected channels\" and says \"One inbox for every channel\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Connected channels\" and says \"One inbox for every channel\"",
+            "docString": {
+              "content": "Outlook, Gmail, the website quick-quote form and WhatsApp all land in one list — nothing lives\nin someone's personal mailbox."
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I click \"Simulate new email\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "When ",
+            "text": "I click \"Simulate new email\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Original message\" and says \"The original is kept\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Original message\" and says \"The original is kept\"",
+            "docString": {
+              "content": "A new RFQ for MV Aurora Crest arrives with an Excel list, a PDF and a WhatsApp photo. The email\nand every file stay with the case."
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I click \"Extract with AI\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "When ",
+            "text": "I click \"Extract with AI\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I give it 1.8 seconds": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "I give it 1.8 seconds"
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Draft lines\" and says \"AI reads, people decide\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Draft lines\" and says \"AI reads, people decide\"",
+            "docString": {
+              "content": "Every line gets its IMPA code, quantity, unit and the file it came from, with a confidence. The\n62% photo line is flagged for a person."
+            }
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Missing or unclear\" and says \"Nothing is guessed\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Missing or unclear\" and says \"Nothing is guessed\"",
+            "docString": {
+              "content": "Missing details become a drafted clarification to the customer — drafted, not sent."
+            }
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Owner, backup and deadline\" and says \"Owner, backup, deadline\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Owner, backup and deadline\" and says \"Owner, backup, deadline\"",
+            "docString": {
+              "content": "Assignment rules suggest who owns it and who backs them up; the deadline comes from the\ncustomer's request."
+            }
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Next step\" and says \"One click to a case\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Next step\" and says \"One click to a case\"",
+            "docString": {
+              "content": "Confirming creates the case with its lines, links the email and sends one branded\nacknowledgement."
+            }
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The tour": {
+          "target": "The tour",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        }
+      }
+    },
+    "The tour": {
+      "type": "final",
+      "meta": {
+        "label": "The tour",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The tour"
+        }
+      }
+    }
+  }
+}

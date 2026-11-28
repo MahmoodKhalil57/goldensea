@@ -1,0 +1,2005 @@
+{
+  "id": "platform/home-page",
+  "initial": "start",
+  "description": "Home page for each role",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Home page for each role",
+      "description": "Everyone at Golden Sea starts the day on a home page made for their role.\nIt shows the figures they answer for, what needs their attention first, and what is due this week."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The home page needs a signed-in person": {
+          "target": "The home page needs a signed-in person",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        },
+        "And the case \"GS-RFQ-0136\" has its stage set to \"Lost\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0136\" has its stage set to \"Lost\""
+          }
+        },
+        "And the case \"GS-RFQ-0139\" has its stage set to \"Revision requested\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0139\" has its stage set to \"Revision requested\""
+          }
+        },
+        "And the supplier has replied to \"GS-SRFQ-0141-A\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "And ",
+            "text": "the supplier has replied to \"GS-SRFQ-0141-A\""
+          }
+        },
+        "And the intake message \"Photo of requisition list (WhatsApp)\" has its status set to \"Linked\"": {
+          "target": "73",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"Photo of requisition list (WhatsApp)\" has its status set to \"Linked\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then my home page greets me with \"Good morning, Karim\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my home page greets me with \"Good morning, Karim\""
+          }
+        },
+        "Then the main button on my home page is \"Continue GS-RFQ-0136\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the main button on my home page is \"Continue GS-RFQ-0136\""
+          }
+        },
+        "Then my daily briefing does not mention \"MT Atlas Pearl quote\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing does not mention \"MT Atlas Pearl quote\""
+          }
+        },
+        "Then my daily briefing mentions \"Red Sea Safety hasn't replied\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing mentions \"Red Sea Safety hasn't replied\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The home page greets me by my first name": {
+          "target": "The home page greets me by my first name",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "8",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then my home page summary reads \"<summary>\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my home page summary reads \"<summary>\""
+          }
+        },
+        "Then my home page shows the figures \"<figures>\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my home page shows the figures \"<figures>\""
+          }
+        },
+        "Then my daily briefing <sees> \"Rig support · DOS Falcon quote 6 days overdue\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing <sees> \"Rig support · DOS Falcon quote 6 days overdue\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Each role gets its own summary line": {
+          "target": "Each role gets its own summary line",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Each role sees the figures it answers for": {
+          "target": "Each role sees the figures it answers for",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "12",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then my home page shows \"Awaiting customer decision\" as \"1\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my home page shows \"Awaiting customer decision\" as \"1\""
+          }
+        },
+        "Then my daily briefing does not mention \"Red Sea Safety hasn't replied\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing does not mention \"Red Sea Safety hasn't replied\""
+          }
+        },
+        "Then my daily briefing mentions \"6 items awaiting approval\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing mentions \"6 items awaiting approval\""
+          }
+        },
+        "Then my daily briefing does not mention \"INV/2026/0405\"": {
+          "target": "72",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing does not mention \"INV/2026/0405\""
+          }
+        },
+        "Then my next up list does not include \"Collect signed delivery note for drop 1 (DOS Falcon)\"": {
+          "target": "83",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my next up list does not include \"Collect signed delivery note for drop 1 (DOS Falcon)\""
+          }
+        },
+        "Then my next up list includes \"MV Corallo: quote due\"": {
+          "target": "84",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my next up list includes \"MV Corallo: quote due\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my home page shows \"Awaiting internal approval\" as \"2\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "And ",
+            "text": "my home page shows \"Awaiting internal approval\" as \"2\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales counts only the cases they own": {
+          "target": "Sales counts only the cases they own",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The sourcing desk continues with its most urgent case": {
+          "target": "The sourcing desk continues with its most urgent case",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "17",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the main button on my home page is \"Continue GS-RFQ-0140\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the main button on my home page is \"Continue GS-RFQ-0140\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A closed case no longer counts as the most urgent": {
+          "target": "A closed case no longer counts as the most urgent",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Overdue quotes reach the desk, sales and management but not finance or operations": {
+          "target": "Overdue quotes reach the desk, sales and management but not finance or operations",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "21",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        },
+        "And the exception \"purchasing@ mailbox token expired\" has its status set to \"Resolved\"": {
+          "target": "57",
+          "meta": {
+            "keyword": "And ",
+            "text": "the exception \"purchasing@ mailbox token expired\" has its status set to \"Resolved\""
+          }
+        },
+        "And the task \"Collect signed delivery note for drop 1 (DOS Falcon)\" has its due set to \"2026-11-17T08:00:00.000Z\"": {
+          "target": "87",
+          "meta": {
+            "keyword": "And ",
+            "text": "the task \"Collect signed delivery note for drop 1 (DOS Falcon)\" has its due set to \"2026-11-17T08:00:00.000Z\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then my daily briefing starts with \"Customer PO mismatch on GS-RFQ-0136\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing starts with \"Customer PO mismatch on GS-RFQ-0136\""
+          }
+        },
+        "Then my daily briefing mentions \"MV Nordic Tern arrives tomorrow\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing mentions \"MV Nordic Tern arrives tomorrow\""
+          }
+        },
+        "Then my daily briefing mentions \"MV Nordic Tern arrives tomorrow · GS-RFQ-0136\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing mentions \"MV Nordic Tern arrives tomorrow · GS-RFQ-0136\""
+          }
+        },
+        "Then my daily briefing mentions \"Outlook: purchasing@ mailbox token expired · 12 emails not yet imported · safe retry available\"": {
+          "target": "56",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing mentions \"Outlook: purchasing@ mailbox token expired · 12 emails not yet imported · safe retry available\""
+          }
+        },
+        "Then my next up list includes \"Collect signed delivery note for drop 1 (DOS Falcon)\"": {
+          "target": "81",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my next up list includes \"Collect signed delivery note for drop 1 (DOS Falcon)\""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A customer PO mismatch comes first in the operations briefing": {
+          "target": "A customer PO mismatch comes first in the operations briefing",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A vessel arriving within two days is in the operations briefing": {
+          "target": "A vessel arriving within two days is in the operations briefing",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my daily briefing does not mention \"arrives tomorrow 00:00\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "And ",
+            "text": "my daily briefing does not mention \"arrives tomorrow 00:00\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An arrival without a time is given as a day only": {
+          "target": "An arrival without a time is given as a day only",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A quote already with the customer is not late": {
+          "target": "A quote already with the customer is not late",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "28",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then my daily briefing mentions \"MT Atlas Pearl quote 5 days overdue\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing mentions \"MT Atlas Pearl quote 5 days overdue\""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A quote the customer asked to revise is still due": {
+          "target": "A quote the customer asked to revise is still due",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A supplier who has not replied in time is flagged to the desk": {
+          "target": "A supplier who has not replied in time is flagged to the desk",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales is not told about silent suppliers": {
+          "target": "Sales is not told about silent suppliers",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "33",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then my daily briefing does not mention \"Red Sea Safety hasn't replied\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing does not mention \"Red Sea Safety hasn't replied\""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A supplier who replied drops out of the briefing": {
+          "target": "A supplier who replied drops out of the briefing",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales hears how many items wait for approval": {
+          "target": "Sales hears how many items wait for approval",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "37",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        },
+        "And I approve the request \"ESAB OK 46.00 instead of Lincoln Omnia 46 (GS-RFQ-0135 line 1)\"": {
+          "target": "50",
+          "meta": {
+            "keyword": "And ",
+            "text": "I approve the request \"ESAB OK 46.00 instead of Lincoln Omnia 46 (GS-RFQ-0135 line 1)\""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then my daily briefing does not mention \"items awaiting approval\"": {
+          "target": "38",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing does not mention \"items awaiting approval\""
+          }
+        },
+        "Then my home page summary reads \"6 decisions waiting · 3 quotes due by tomorrow · 20 live cases\"": {
+          "target": "40",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my home page summary reads \"6 decisions waiting · 3 quotes due by tomorrow · 20 live cases\""
+          }
+        },
+        "Then my next up list includes \"MV Aurora Crest: quote due\"": {
+          "target": "86",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my next up list includes \"MV Aurora Crest: quote due\""
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my home page summary reads \"6 decisions waiting · 3 quotes due by tomorrow · 20 live cases\"": {
+          "target": "39",
+          "meta": {
+            "keyword": "And ",
+            "text": "my home page summary reads \"6 decisions waiting · 3 quotes due by tomorrow · 20 live cases\""
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Approvers count their own decisions instead of the whole queue": {
+          "target": "Approvers count their own decisions instead of the whole queue",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my sidebar counts 6 decisions waiting for me": {
+          "target": "41",
+          "meta": {
+            "keyword": "And ",
+            "text": "my sidebar counts 6 decisions waiting for me"
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I ask Golden Sea \"What's waiting for approval?\"": {
+          "target": "42",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"What's waiting for approval?\""
+          }
+        }
+      }
+    },
+    "42": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea answers \"6 approvals are waiting.\"": {
+          "target": "43",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea answers \"6 approvals are waiting.\""
+          }
+        }
+      }
+    },
+    "43": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Pending approvals are counted the same on the home page, in the sidebar and by Golden Sea": {
+          "target": "Pending approvals are counted the same on the home page, in the sidebar and by Golden Sea",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "44": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "45",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        },
+        "And the invoice \"INV/2026/0405\" has its due date set to \"2026-11-10T00:00:00.000Z\"": {
+          "target": "67",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0405\" has its due date set to \"2026-11-10T00:00:00.000Z\""
+          }
+        },
+        "And the invoice \"INV/2026/0405\" has its paid set to \"465000\"": {
+          "target": "69",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0405\" has its paid set to \"465000\""
+          }
+        }
+      }
+    },
+    "45": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then my home page summary reads \"1 decision waiting · USD 17.1k past due · 3 supplier bills open\"": {
+          "target": "46",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my home page summary reads \"1 decision waiting · USD 17.1k past due · 3 supplier bills open\""
+          }
+        },
+        "Then my daily briefing mentions \"Helios Bulk Carriers: USD 4,200 due 30 Nov · INV/2026/0412 · Partially paid · 10,000 received\"": {
+          "target": "61",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing mentions \"Helios Bulk Carriers: USD 4,200 due 30 Nov · INV/2026/0412 · Partially paid · 10,000 received\""
+          }
+        },
+        "Then my daily briefing warns \"Atlas Tankers: USD 1,400 overdue since 26 Aug · INV/2026/0371 · Overdue\"": {
+          "target": "62",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing warns \"Atlas Tankers: USD 1,400 overdue since 26 Aug · INV/2026/0371 · Overdue\""
+          }
+        },
+        "Then my daily briefing warns \"Delta Offshore Services: EGP 100,000 overdue since 28 Oct · INV/2026/0398 · Overdue · 70,000 received\"": {
+          "target": "64",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing warns \"Delta Offshore Services: EGP 100,000 overdue since 28 Oct · INV/2026/0398 · Overdue · 70,000 received\""
+          }
+        },
+        "Then the invoice \"INV/2026/0405\" has status \"Open\"": {
+          "target": "65",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the invoice \"INV/2026/0405\" has status \"Open\""
+          }
+        },
+        "Then my next up list says \"Nothing due today · 2 later this week\"": {
+          "target": "90",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my next up list says \"Nothing due today · 2 later this week\""
+          }
+        }
+      }
+    },
+    "46": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my sidebar counts 1 decision waiting for me": {
+          "target": "47",
+          "meta": {
+            "keyword": "And ",
+            "text": "my sidebar counts 1 decision waiting for me"
+          }
+        }
+      }
+    },
+    "47": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I ask Golden Sea \"What's waiting for approval?\"": {
+          "target": "48",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"What's waiting for approval?\""
+          }
+        }
+      }
+    },
+    "48": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea's answer lists \"Port Said Welding requests new beneficiary bank account\"": {
+          "target": "49",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea's answer lists \"Port Said Welding requests new beneficiary bank account\""
+          }
+        }
+      }
+    },
+    "49": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An approval signed by one of two approvers still waits for the second": {
+          "target": "An approval signed by one of two approvers still waits for the second",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "50": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "51",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "51": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then my home page summary reads \"5 decisions waiting · 3 quotes due by tomorrow · 20 live cases\"": {
+          "target": "52",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my home page summary reads \"5 decisions waiting · 3 quotes due by tomorrow · 20 live cases\""
+          }
+        }
+      }
+    },
+    "52": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my sidebar counts 5 decisions waiting for me": {
+          "target": "53",
+          "meta": {
+            "keyword": "And ",
+            "text": "my sidebar counts 5 decisions waiting for me"
+          }
+        }
+      }
+    },
+    "53": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I ask Golden Sea \"What's waiting for approval?\"": {
+          "target": "54",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask Golden Sea \"What's waiting for approval?\""
+          }
+        }
+      }
+    },
+    "54": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then Golden Sea answers \"5 approvals are waiting.\"": {
+          "target": "55",
+          "meta": {
+            "keyword": "Then ",
+            "text": "Golden Sea answers \"5 approvals are waiting.\""
+          }
+        }
+      }
+    },
+    "55": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A decided approval leaves every count": {
+          "target": "A decided approval leaves every count",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "56": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An open integration exception is in the operations briefing": {
+          "target": "An open integration exception is in the operations briefing",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "57": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "58",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "58": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then my daily briefing does not mention \"purchasing@ mailbox token expired\"": {
+          "target": "59",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing does not mention \"purchasing@ mailbox token expired\""
+          }
+        }
+      }
+    },
+    "59": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my home page summary reads \"2 deliveries in progress · 3 bills to match · 1 integration exception\"": {
+          "target": "60",
+          "meta": {
+            "keyword": "And ",
+            "text": "my home page summary reads \"2 deliveries in progress · 3 bills to match · 1 integration exception\""
+          }
+        }
+      }
+    },
+    "60": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A resolved integration exception leaves the briefing": {
+          "target": "A resolved integration exception leaves the briefing",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "61": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Finance sees each open invoice with what is still owed": {
+          "target": "Finance sees each open invoice with what is still owed",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "62": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the invoice \"INV/2026/0371\" has status \"Overdue\"": {
+          "target": "63",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0371\" has status \"Overdue\""
+          }
+        }
+      }
+    },
+    "63": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An unpaid invoice past its due date is flagged as overdue": {
+          "target": "An unpaid invoice past its due date is flagged as overdue",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "64": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A part-paid invoice past its due date is overdue too": {
+          "target": "A part-paid invoice past its due date is overdue too",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "65": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my daily briefing does not mention \"INV/2026/0405 · Overdue\"": {
+          "target": "66",
+          "meta": {
+            "keyword": "And ",
+            "text": "my daily briefing does not mention \"INV/2026/0405 · Overdue\""
+          }
+        }
+      }
+    },
+    "66": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An invoice whose due date has not come yet is not overdue": {
+          "target": "An invoice whose due date has not come yet is not overdue",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "67": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the invoice \"INV/2026/0405\" has status \"Overdue\"": {
+          "target": "68",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the invoice \"INV/2026/0405\" has status \"Overdue\""
+          }
+        }
+      }
+    },
+    "68": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An invoice that falls past its due date becomes overdue": {
+          "target": "An invoice that falls past its due date becomes overdue",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "69": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "70",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "70": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then my daily briefing does not mention \"INV/2026/0405\"": {
+          "target": "71",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing does not mention \"INV/2026/0405\""
+          }
+        }
+      }
+    },
+    "71": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A paid invoice leaves the finance briefing": {
+          "target": "A paid invoice leaves the finance briefing",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "72": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales does not see invoices in the briefing": {
+          "target": "Sales does not see invoices in the briefing",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "73": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "74",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "74": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then my daily briefing mentions \"5 new messages in the inbox\"": {
+          "target": "75",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing mentions \"5 new messages in the inbox\""
+          }
+        }
+      }
+    },
+    "75": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The desk hears about new messages until they are triaged": {
+          "target": "The desk hears about new messages until they are triaged",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "76": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "77",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "77": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then my daily briefing mentions \"6 new messages in the inbox\"": {
+          "target": "78",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my daily briefing mentions \"6 new messages in the inbox\""
+          }
+        },
+        "Then my next up list includes \"Collect signed delivery note for drop 1 (DOS Falcon)\"": {
+          "target": "82",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my next up list includes \"Collect signed delivery note for drop 1 (DOS Falcon)\""
+          }
+        }
+      }
+    },
+    "78": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my daily briefing mentions \"Outlook: purchasing@ mailbox token expired\"": {
+          "target": "79",
+          "meta": {
+            "keyword": "And ",
+            "text": "my daily briefing mentions \"Outlook: purchasing@ mailbox token expired\""
+          }
+        }
+      }
+    },
+    "79": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my daily briefing does not mention \"INV/2026/0405\"": {
+          "target": "80",
+          "meta": {
+            "keyword": "And ",
+            "text": "my daily briefing does not mention \"INV/2026/0405\""
+          }
+        }
+      }
+    },
+    "80": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The office admin's daily briefing covers the inbox and integration problems": {
+          "target": "The office admin's daily briefing covers the inbox and integration problems",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "81": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Next up lists my own tasks": {
+          "target": "Next up lists my own tasks",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "82": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The office admin sees everyone's tasks": {
+          "target": "The office admin sees everyone's tasks",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "83": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Other people's tasks stay off my list": {
+          "target": "Other people's tasks stay off my list",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "84": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my next up list does not include \"MV Aurora Crest: quote due\"": {
+          "target": "85",
+          "meta": {
+            "keyword": "And ",
+            "text": "my next up list does not include \"MV Aurora Crest: quote due\""
+          }
+        }
+      }
+    },
+    "85": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales sees only the quote deadlines of their own cases": {
+          "target": "Sales sees only the quote deadlines of their own cases",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "86": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Management sees every quote deadline this week": {
+          "target": "Management sees every quote deadline this week",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "87": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my home page": {
+          "target": "88",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my home page"
+          }
+        }
+      }
+    },
+    "88": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then \"Collect signed delivery note for drop 1 (DOS Falcon)\" is marked late in my next up list": {
+          "target": "89",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"Collect signed delivery note for drop 1 (DOS Falcon)\" is marked late in my next up list"
+          }
+        }
+      }
+    },
+    "89": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A task whose time has passed is marked late": {
+          "target": "A task whose time has passed is marked late",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "90": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my next up list includes \"Suez Industrial Supply: bill due\"": {
+          "target": "91",
+          "meta": {
+            "keyword": "And ",
+            "text": "my next up list includes \"Suez Industrial Supply: bill due\""
+          }
+        }
+      }
+    },
+    "91": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Next up says how much is due today and later this week": {
+          "target": "Next up says how much is due today and later this week",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am not signed in": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am not signed in"
+          }
+        },
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        },
+        "Given I am signed in as \"<person>\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"<person>\""
+          }
+        },
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        },
+        "Given I am signed in as \"Ahmedy\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Ahmedy\""
+          }
+        },
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "36",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "Given I am signed in as \"Mohamed Helmy\"": {
+          "target": "44",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Mohamed Helmy\""
+          }
+        },
+        "Given I am signed in as \"Esraa Mohamed\"": {
+          "target": "76",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Esraa Mohamed\""
+          }
+        }
+      }
+    },
+    "The home page needs a signed-in person": {
+      "type": "final",
+      "meta": {
+        "label": "The home page needs a signed-in person",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The home page needs a signed-in person"
+        }
+      }
+    },
+    "The home page greets me by my first name": {
+      "type": "final",
+      "meta": {
+        "label": "The home page greets me by my first name",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The home page greets me by my first name"
+        }
+      }
+    },
+    "Each role gets its own summary line": {
+      "type": "final",
+      "meta": {
+        "label": "Each role gets its own summary line",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Each role gets its own summary line",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person", "summary"],
+              "rows": [
+                ["Karim Youssef", "4 cases in your queue · 4 supplier replies outstanding · 3 follow-ups today"],
+                ["Karim Balbaa", "6 decisions waiting · 3 quotes due by tomorrow · 20 live cases"],
+                ["Soaad Amer", "4 live cases · 1 awaiting the customer · 1 pipeline step this week"],
+                ["Ahmedy", "2 deliveries in progress · 3 bills to match · 2 integration exceptions"],
+                ["Mohamed Helmy", "1 decision waiting · USD 17.1k past due · 3 supplier bills open"],
+                ["Esraa Mohamed", "6 messages to triage · 4 follow-ups due today · 20 live cases"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Each role sees the figures it answers for": {
+      "type": "final",
+      "meta": {
+        "label": "Each role sees the figures it answers for",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Each role sees the figures it answers for",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person", "figures"],
+              "rows": [
+                ["Karim Youssef", "Awaiting supplier; Awaiting internal approval; My quote turnaround"],
+                [
+                  "Karim Balbaa",
+                  "Inquiries, last 4 weeks; Won, last 4 weeks; Quote turnaround; Expected gross profit, Nov"
+                ],
+                ["Soaad Amer", "Awaiting customer decision; Awaiting internal approval; Won, last 4 weeks"],
+                ["Ahmedy", "Deliveries in progress"],
+                ["Mohamed Helmy", "Receivables; Net cash, next 8 weeks; Expected gross profit, Nov"],
+                ["Esraa Mohamed", "Out-of-hours RFQs; Time to acknowledge"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Sales counts only the cases they own": {
+      "type": "final",
+      "meta": {
+        "label": "Sales counts only the cases they own",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales counts only the cases they own"
+        }
+      }
+    },
+    "The sourcing desk continues with its most urgent case": {
+      "type": "final",
+      "meta": {
+        "label": "The sourcing desk continues with its most urgent case",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The sourcing desk continues with its most urgent case"
+        }
+      }
+    },
+    "A closed case no longer counts as the most urgent": {
+      "type": "final",
+      "meta": {
+        "label": "A closed case no longer counts as the most urgent",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A closed case no longer counts as the most urgent"
+        }
+      }
+    },
+    "Overdue quotes reach the desk, sales and management but not finance or operations": {
+      "type": "final",
+      "meta": {
+        "label": "Overdue quotes reach the desk, sales and management but not finance or operations",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Overdue quotes reach the desk, sales and management but not finance or operations",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person", "sees"],
+              "rows": [
+                ["Karim Youssef", "mentions"],
+                ["Soaad Amer", "mentions"],
+                ["Karim Balbaa", "mentions"],
+                ["Ahmedy", "does not mention"],
+                ["Mohamed Helmy", "does not mention"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "A customer PO mismatch comes first in the operations briefing": {
+      "type": "final",
+      "meta": {
+        "label": "A customer PO mismatch comes first in the operations briefing",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A customer PO mismatch comes first in the operations briefing"
+        }
+      }
+    },
+    "A vessel arriving within two days is in the operations briefing": {
+      "type": "final",
+      "meta": {
+        "label": "A vessel arriving within two days is in the operations briefing",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A vessel arriving within two days is in the operations briefing"
+        }
+      }
+    },
+    "An arrival without a time is given as a day only": {
+      "type": "final",
+      "meta": {
+        "label": "An arrival without a time is given as a day only",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An arrival without a time is given as a day only"
+        }
+      }
+    },
+    "A quote already with the customer is not late": {
+      "type": "final",
+      "meta": {
+        "label": "A quote already with the customer is not late",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A quote already with the customer is not late"
+        }
+      }
+    },
+    "A quote the customer asked to revise is still due": {
+      "type": "final",
+      "meta": {
+        "label": "A quote the customer asked to revise is still due",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A quote the customer asked to revise is still due"
+        }
+      }
+    },
+    "A supplier who has not replied in time is flagged to the desk": {
+      "type": "final",
+      "meta": {
+        "label": "A supplier who has not replied in time is flagged to the desk",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A supplier who has not replied in time is flagged to the desk"
+        }
+      }
+    },
+    "Sales is not told about silent suppliers": {
+      "type": "final",
+      "meta": {
+        "label": "Sales is not told about silent suppliers",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales is not told about silent suppliers"
+        }
+      }
+    },
+    "A supplier who replied drops out of the briefing": {
+      "type": "final",
+      "meta": {
+        "label": "A supplier who replied drops out of the briefing",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A supplier who replied drops out of the briefing"
+        }
+      }
+    },
+    "Sales hears how many items wait for approval": {
+      "type": "final",
+      "meta": {
+        "label": "Sales hears how many items wait for approval",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales hears how many items wait for approval"
+        }
+      }
+    },
+    "Approvers count their own decisions instead of the whole queue": {
+      "type": "final",
+      "meta": {
+        "label": "Approvers count their own decisions instead of the whole queue",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Approvers count their own decisions instead of the whole queue"
+        }
+      }
+    },
+    "Pending approvals are counted the same on the home page, in the sidebar and by Golden Sea": {
+      "type": "final",
+      "meta": {
+        "label": "Pending approvals are counted the same on the home page, in the sidebar and by Golden Sea",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Pending approvals are counted the same on the home page, in the sidebar and by Golden Sea"
+        }
+      }
+    },
+    "An approval signed by one of two approvers still waits for the second": {
+      "type": "final",
+      "meta": {
+        "label": "An approval signed by one of two approvers still waits for the second",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An approval signed by one of two approvers still waits for the second"
+        }
+      }
+    },
+    "A decided approval leaves every count": {
+      "type": "final",
+      "meta": {
+        "label": "A decided approval leaves every count",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A decided approval leaves every count"
+        }
+      }
+    },
+    "An open integration exception is in the operations briefing": {
+      "type": "final",
+      "meta": {
+        "label": "An open integration exception is in the operations briefing",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An open integration exception is in the operations briefing"
+        }
+      }
+    },
+    "A resolved integration exception leaves the briefing": {
+      "type": "final",
+      "meta": {
+        "label": "A resolved integration exception leaves the briefing",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A resolved integration exception leaves the briefing"
+        }
+      }
+    },
+    "Finance sees each open invoice with what is still owed": {
+      "type": "final",
+      "meta": {
+        "label": "Finance sees each open invoice with what is still owed",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Finance sees each open invoice with what is still owed"
+        }
+      }
+    },
+    "An unpaid invoice past its due date is flagged as overdue": {
+      "type": "final",
+      "meta": {
+        "label": "An unpaid invoice past its due date is flagged as overdue",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An unpaid invoice past its due date is flagged as overdue"
+        }
+      }
+    },
+    "A part-paid invoice past its due date is overdue too": {
+      "type": "final",
+      "meta": {
+        "label": "A part-paid invoice past its due date is overdue too",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A part-paid invoice past its due date is overdue too"
+        }
+      }
+    },
+    "An invoice whose due date has not come yet is not overdue": {
+      "type": "final",
+      "meta": {
+        "label": "An invoice whose due date has not come yet is not overdue",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An invoice whose due date has not come yet is not overdue"
+        }
+      }
+    },
+    "An invoice that falls past its due date becomes overdue": {
+      "type": "final",
+      "meta": {
+        "label": "An invoice that falls past its due date becomes overdue",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An invoice that falls past its due date becomes overdue"
+        }
+      }
+    },
+    "A paid invoice leaves the finance briefing": {
+      "type": "final",
+      "meta": {
+        "label": "A paid invoice leaves the finance briefing",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A paid invoice leaves the finance briefing"
+        }
+      }
+    },
+    "Sales does not see invoices in the briefing": {
+      "type": "final",
+      "meta": {
+        "label": "Sales does not see invoices in the briefing",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales does not see invoices in the briefing"
+        }
+      }
+    },
+    "The desk hears about new messages until they are triaged": {
+      "type": "final",
+      "meta": {
+        "label": "The desk hears about new messages until they are triaged",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The desk hears about new messages until they are triaged"
+        }
+      }
+    },
+    "The office admin's daily briefing covers the inbox and integration problems": {
+      "type": "final",
+      "meta": {
+        "label": "The office admin's daily briefing covers the inbox and integration problems",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The office admin's daily briefing covers the inbox and integration problems"
+        }
+      }
+    },
+    "Next up lists my own tasks": {
+      "type": "final",
+      "meta": {
+        "label": "Next up lists my own tasks",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Next up lists my own tasks"
+        }
+      }
+    },
+    "The office admin sees everyone's tasks": {
+      "type": "final",
+      "meta": {
+        "label": "The office admin sees everyone's tasks",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The office admin sees everyone's tasks"
+        }
+      }
+    },
+    "Other people's tasks stay off my list": {
+      "type": "final",
+      "meta": {
+        "label": "Other people's tasks stay off my list",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Other people's tasks stay off my list"
+        }
+      }
+    },
+    "Sales sees only the quote deadlines of their own cases": {
+      "type": "final",
+      "meta": {
+        "label": "Sales sees only the quote deadlines of their own cases",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales sees only the quote deadlines of their own cases"
+        }
+      }
+    },
+    "Management sees every quote deadline this week": {
+      "type": "final",
+      "meta": {
+        "label": "Management sees every quote deadline this week",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Management sees every quote deadline this week"
+        }
+      }
+    },
+    "A task whose time has passed is marked late": {
+      "type": "final",
+      "meta": {
+        "label": "A task whose time has passed is marked late",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A task whose time has passed is marked late"
+        }
+      }
+    },
+    "Next up says how much is due today and later this week": {
+      "type": "final",
+      "meta": {
+        "label": "Next up says how much is due today and later this week",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Next up says how much is due today and later this week"
+        }
+      }
+    }
+  }
+}

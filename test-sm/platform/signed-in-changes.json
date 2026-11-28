@@ -1,0 +1,101 @@
+{
+  "id": "platform/signed-in-changes",
+  "initial": "start",
+  "description": "Changes need a signed-in person",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Changes need a signed-in person",
+      "description": "Every change on the platform pages carries the name of the person who made it, so nobody can change anything without signing in."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I <change>": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I <change>"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A change without signing in is refused": {
+          "target": "A change without signing in is refused",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am not signed in": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am not signed in"
+          }
+        }
+      }
+    },
+    "A change without signing in is refused": {
+      "type": "final",
+      "meta": {
+        "label": "A change without signing in is refused",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "A change without signing in is refused",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["change"],
+              "rows": [
+                ["pause the automation rule \"Supplier reminder\""],
+                ["retry the exception \"purchasing@ mailbox token expired\""],
+                ["mark the exception \"Low confidence on 3 fields (PolarBay .docx)\" as reviewed"],
+                ["give \"Sales\" the permission \"Supplier costs\""],
+                ["put \"Soaad Amer\" on duty for the shift from \"2026-11-17 17:00\" with \"Ahmedy\" as backup"],
+                ["reconnect the mailbox \"purchasing@\""],
+                ["refresh the staging copy"],
+                ["set my dashboard language to \"Arabic\""],
+                ["ask for a handover draft of case \"GS-RFQ-0142\" for \"Soaad Amer\""],
+                ["hand case \"GS-RFQ-0142\" over to \"Ahmedy\" with the note \"On leave\""],
+                ["ask for the morning briefing to be summarised again"],
+                ["send a test alert for an urgent RFQ at \"2026-11-17 21:40\" Cairo time"]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

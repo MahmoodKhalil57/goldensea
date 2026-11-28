@@ -1,0 +1,107 @@
+{
+  "id": "sourcing/comparing-prices",
+  "initial": "start",
+  "description": "Seeing supplier prices on a case",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Seeing supplier prices on a case",
+      "description": "Everyone on the desk sees which lines of a case are asked, held or offered.\nSupplier costs stay with supply chain, management and finance: sales quote the customer without seeing what Golden Sea pays."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And supplier replies arrive for case \"GS-RFQ-0142\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "supplier replies arrive for case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the supplier RFQs of case \"GS-RFQ-0142\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the supplier RFQs of case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then <what they see>": {
+          "target": "4",
+          "meta": {
+            "keyword": "Then ",
+            "text": "<what they see>"
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Who sees what new suppliers charge": {
+          "target": "Who sees what new suppliers charge",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"<person>\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"<person>\""
+          }
+        }
+      }
+    },
+    "Who sees what new suppliers charge": {
+      "type": "final",
+      "meta": {
+        "label": "Who sees what new suppliers charge",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Who sees what new suppliers charge",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person", "what they see"],
+              "rows": [
+                ["Karim Youssef", "I see what new suppliers charge"],
+                ["Karim Balbaa", "I see what new suppliers charge"],
+                ["Mohamed Helmy", "I see what new suppliers charge"],
+                ["Soaad Amer", "what new suppliers charge is hidden from me"]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

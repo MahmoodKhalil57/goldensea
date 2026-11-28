@@ -1,0 +1,1080 @@
+{
+  "id": "sourcing/inbox-history",
+  "initial": "start",
+  "description": "Importing the inbox history",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Importing the inbox history",
+      "description": "Golden Sea reads years of old email to learn its customers, vessels, suppliers and past prices.\nThe desk decides every item the import is unsure about, and only management approves the import, because it writes new records for the whole company.\nThe approvers are the people who have the management role, and they are told when the history is ready."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I organise the inbox history": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I organise the inbox history"
+          }
+        },
+        "Given the user \"Karim Balbaa\" has its role set to \"Supply chain & customer service\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the user \"Karim Balbaa\" has its role set to \"Supply chain & customer service\""
+          }
+        },
+        "Given the user \"Mohamed Helmy\" has its role set to \"Management approver\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the user \"Mohamed Helmy\" has its role set to \"Management approver\""
+          }
+        },
+        "Given I organise the inbox history": {
+          "target": "17",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I organise the inbox history"
+          }
+        },
+        "When I confirm the history item \"prices as requested\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "When ",
+            "text": "I confirm the history item \"prices as requested\""
+          }
+        },
+        "When I approve the history import": {
+          "target": "33",
+          "meta": {
+            "keyword": "When ",
+            "text": "I approve the history import"
+          }
+        },
+        "Given I am signed in as \"<person>\"": {
+          "target": "49",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"<person>\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the intake message \"RE: loctite\" has status \"Needs review\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the intake message \"RE: loctite\" has status \"Needs review\""
+          }
+        },
+        "Then the notification \"Inbox history ready for your approval\" has user \"Karim Balbaa\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the notification \"Inbox history ready for your approval\" has user \"Karim Balbaa\""
+          }
+        },
+        "Then the inbox shows 1 message to review": {
+          "target": "16",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the inbox shows 1 message to review"
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"RE: loctite\" has classification \"Supplier reply\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"RE: loctite\" has classification \"Supplier reply\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Organising the history puts the unsure items up for a decision": {
+          "target": "Organising the history puts the unsure items up for a decision",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Management is told when the history is ready for approval": {
+          "target": "Management is told when the history is ready for approval",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the user \"Mohamed Helmy\" has its role set to \"Management approver\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "the user \"Mohamed Helmy\" has its role set to \"Management approver\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I organise the inbox history": {
+          "target": "8",
+          "meta": {
+            "keyword": "When ",
+            "text": "I organise the inbox history"
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the notification \"Inbox history ready for your approval\" has user \"Mohamed Helmy\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the notification \"Inbox history ready for your approval\" has user \"Mohamed Helmy\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Whoever has the management role approves the import": {
+          "target": "Whoever has the management role approves the import",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I organise the inbox history": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "I organise the inbox history"
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I confirm every history item": {
+          "target": "12",
+          "meta": {
+            "keyword": "And ",
+            "text": "I confirm every history item"
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I am signed in as \"Mohamed Helmy\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"Mohamed Helmy\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I approve the history import": {
+          "target": "14",
+          "meta": {
+            "keyword": "When ",
+            "text": "I approve the history import"
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the supplier \"Damietta Paints & Coatings\" has status \"New\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier \"Damietta Paints & Coatings\" has status \"New\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A new management approver can approve the import": {
+          "target": "A new management approver can approve the import",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ History items stay out of the live inbox": {
+          "target": "History items stay out of the live inbox",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I confirm the history item \"Enquiry — safety equipment for PD-3\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "When ",
+            "text": "I confirm the history item \"Enquiry — safety equipment for PD-3\""
+          }
+        },
+        "When I reject the history item \"Salary advance — personal\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "When ",
+            "text": "I reject the history item \"Salary advance — personal\""
+          }
+        },
+        "And I reject the history item \"Salary advance — personal\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "And ",
+            "text": "I reject the history item \"Salary advance — personal\""
+          }
+        },
+        "When I take back my decision on the history item \"Salary advance — personal\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "When ",
+            "text": "I take back my decision on the history item \"Salary advance — personal\""
+          }
+        },
+        "And I confirm the history item \"Enquiry — safety equipment for PD-3\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "And ",
+            "text": "I confirm the history item \"Enquiry — safety equipment for PD-3\""
+          }
+        },
+        "And I confirm every history item": {
+          "target": "38",
+          "meta": {
+            "keyword": "And ",
+            "text": "I confirm every history item"
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the intake message \"Enquiry — safety equipment for PD-3\" has status \"Linked\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the intake message \"Enquiry — safety equipment for PD-3\" has status \"Linked\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A confirmed proposal is kept for the import": {
+          "target": "A confirmed proposal is kept for the import",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the intake message \"Salary advance — personal\" has status \"Ignored\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the intake message \"Salary advance — personal\" has status \"Ignored\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A rejected proposal is left out of the import": {
+          "target": "A rejected proposal is left out of the import",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I take back my decision on the history item \"Salary advance — personal\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "When ",
+            "text": "I take back my decision on the history item \"Salary advance — personal\""
+          }
+        },
+        "And I am signed in as \"Karim Youssef\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Back to needing a decision\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Back to needing a decision\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"Salary advance — personal\" has status \"Needs review\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"Salary advance — personal\" has status \"Needs review\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The person who decided an item can take the decision back": {
+          "target": "The person who decided an item can take the decision back",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I take back my decision on the history item \"Salary advance — personal\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "When ",
+            "text": "I take back my decision on the history item \"Salary advance — personal\""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Karim Balbaa decided this item, so only they can take it back.\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Karim Balbaa decided this item, so only they can take it back.\""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only the person who decided an item can take it back": {
+          "target": "Only the person who decided an item can take it back",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"This item is already waiting for a decision.\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"This item is already waiting for a decision.\""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An item still waiting has no decision to take back": {
+          "target": "An item still waiting has no decision to take back",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Not a history item.\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Not a history item.\""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only history items take history decisions": {
+          "target": "Only history items take history decisions",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Organise the history first.\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Organise the history first.\""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The history must be organised before it is approved": {
+          "target": "The history must be organised before it is approved",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I approve the history import": {
+          "target": "36",
+          "meta": {
+            "keyword": "When ",
+            "text": "I approve the history import"
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"5 uncertain items still need a decision.\"": {
+          "target": "37",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"5 uncertain items still need a decision.\""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Every unsure item needs a decision before approval": {
+          "target": "Every unsure item needs a decision before approval",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I am signed in as \"<person>\"": {
+          "target": "39",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"<person>\""
+          }
+        },
+        "When I approve the history import": {
+          "target": "42",
+          "meta": {
+            "keyword": "When ",
+            "text": "I approve the history import"
+          }
+        },
+        "And I approve the history import": {
+          "target": "46",
+          "meta": {
+            "keyword": "And ",
+            "text": "I approve the history import"
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I approve the history import": {
+          "target": "40",
+          "meta": {
+            "keyword": "When ",
+            "text": "I approve the history import"
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Only management can approve the history import.\"": {
+          "target": "41",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Only management can approve the history import.\""
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only management approves the history import": {
+          "target": "Only management approves the history import",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "42": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the supplier \"Damietta Paints & Coatings\" has status \"New\"": {
+          "target": "43",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier \"Damietta Paints & Coatings\" has status \"New\""
+          }
+        },
+        "Then the customer \"Petro Delta\" has country \"Egypt\"": {
+          "target": "45",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the customer \"Petro Delta\" has country \"Egypt\""
+          }
+        }
+      }
+    },
+    "43": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the customer \"Baltic Reefer Management\" has country \"Latvia\"": {
+          "target": "44",
+          "meta": {
+            "keyword": "And ",
+            "text": "the customer \"Baltic Reefer Management\" has country \"Latvia\""
+          }
+        }
+      }
+    },
+    "44": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Approving the import adds the new suppliers it found": {
+          "target": "Approving the import adds the new suppliers it found",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "45": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A confirmed new customer is added when the import is approved": {
+          "target": "A confirmed new customer is added when the import is approved",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "46": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I take back my decision on the history item \"Salary advance — personal\"": {
+          "target": "47",
+          "meta": {
+            "keyword": "When ",
+            "text": "I take back my decision on the history item \"Salary advance — personal\""
+          }
+        }
+      }
+    },
+    "47": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"The import is approved and saved, so its decisions can't be taken back.\"": {
+          "target": "48",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"The import is approved and saved, so its decisions can't be taken back.\""
+          }
+        }
+      }
+    },
+    "48": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Decisions cannot be taken back after the import is approved": {
+          "target": "Decisions cannot be taken back after the import is approved",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "49": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the inbox history": {
+          "target": "50",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the inbox history"
+          }
+        }
+      }
+    },
+    "50": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I <approve> approve the history import": {
+          "target": "51",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I <approve> approve the history import"
+          }
+        }
+      }
+    },
+    "51": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I <prices> see the prices found in the history": {
+          "target": "52",
+          "meta": {
+            "keyword": "And ",
+            "text": "I <prices> see the prices found in the history"
+          }
+        }
+      }
+    },
+    "52": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Who may approve the import and see past prices": {
+          "target": "Who may approve the import and see past prices",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "Organising the history puts the unsure items up for a decision": {
+      "type": "final",
+      "meta": {
+        "label": "Organising the history puts the unsure items up for a decision",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Organising the history puts the unsure items up for a decision"
+        }
+      }
+    },
+    "Management is told when the history is ready for approval": {
+      "type": "final",
+      "meta": {
+        "label": "Management is told when the history is ready for approval",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Management is told when the history is ready for approval"
+        }
+      }
+    },
+    "Whoever has the management role approves the import": {
+      "type": "final",
+      "meta": {
+        "label": "Whoever has the management role approves the import",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Whoever has the management role approves the import"
+        }
+      }
+    },
+    "A new management approver can approve the import": {
+      "type": "final",
+      "meta": {
+        "label": "A new management approver can approve the import",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A new management approver can approve the import"
+        }
+      }
+    },
+    "History items stay out of the live inbox": {
+      "type": "final",
+      "meta": {
+        "label": "History items stay out of the live inbox",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "History items stay out of the live inbox"
+        }
+      }
+    },
+    "A confirmed proposal is kept for the import": {
+      "type": "final",
+      "meta": {
+        "label": "A confirmed proposal is kept for the import",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A confirmed proposal is kept for the import"
+        }
+      }
+    },
+    "A rejected proposal is left out of the import": {
+      "type": "final",
+      "meta": {
+        "label": "A rejected proposal is left out of the import",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A rejected proposal is left out of the import"
+        }
+      }
+    },
+    "The person who decided an item can take the decision back": {
+      "type": "final",
+      "meta": {
+        "label": "The person who decided an item can take the decision back",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The person who decided an item can take the decision back"
+        }
+      }
+    },
+    "Only the person who decided an item can take it back": {
+      "type": "final",
+      "meta": {
+        "label": "Only the person who decided an item can take it back",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only the person who decided an item can take it back"
+        }
+      }
+    },
+    "An item still waiting has no decision to take back": {
+      "type": "final",
+      "meta": {
+        "label": "An item still waiting has no decision to take back",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An item still waiting has no decision to take back"
+        }
+      }
+    },
+    "Only history items take history decisions": {
+      "type": "final",
+      "meta": {
+        "label": "Only history items take history decisions",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only history items take history decisions"
+        }
+      }
+    },
+    "The history must be organised before it is approved": {
+      "type": "final",
+      "meta": {
+        "label": "The history must be organised before it is approved",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The history must be organised before it is approved"
+        }
+      }
+    },
+    "Every unsure item needs a decision before approval": {
+      "type": "final",
+      "meta": {
+        "label": "Every unsure item needs a decision before approval",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Every unsure item needs a decision before approval"
+        }
+      }
+    },
+    "Only management approves the history import": {
+      "type": "final",
+      "meta": {
+        "label": "Only management approves the history import",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Only management approves the history import",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person"],
+              "rows": [["Karim Youssef"], ["Soaad Amer"], ["Ahmedy"], ["Mohamed Helmy"], ["Esraa Mohamed"]]
+            }
+          ]
+        }
+      }
+    },
+    "Approving the import adds the new suppliers it found": {
+      "type": "final",
+      "meta": {
+        "label": "Approving the import adds the new suppliers it found",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Approving the import adds the new suppliers it found"
+        }
+      }
+    },
+    "A confirmed new customer is added when the import is approved": {
+      "type": "final",
+      "meta": {
+        "label": "A confirmed new customer is added when the import is approved",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A confirmed new customer is added when the import is approved"
+        }
+      }
+    },
+    "Decisions cannot be taken back after the import is approved": {
+      "type": "final",
+      "meta": {
+        "label": "Decisions cannot be taken back after the import is approved",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Decisions cannot be taken back after the import is approved"
+        }
+      }
+    },
+    "Who may approve the import and see past prices": {
+      "type": "final",
+      "meta": {
+        "label": "Who may approve the import and see past prices",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Who may approve the import and see past prices",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person", "approve", "prices"],
+              "rows": [
+                ["Karim Balbaa", "can", "can"],
+                ["Karim Youssef", "cannot", "can"],
+                ["Mohamed Helmy", "cannot", "can"],
+                ["Soaad Amer", "cannot", "cannot"]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

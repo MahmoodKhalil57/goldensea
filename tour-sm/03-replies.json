@@ -1,0 +1,208 @@
+{
+  "id": "03-replies",
+  "initial": "start",
+  "description": "Every reply matched, every price remembered",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Every reply matched, every price remembered",
+      "description": "Supplier RFQs go out without the client's name; replies are matched even with new subjects.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Supplier RFQs\" tab of case \"GS-RFQ-0142\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Supplier RFQs\" tab of case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Each supplier sees only the lines they can quote\" and says \"The client stays hidden\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Each supplier sees only the lines they can quote\" and says \"The client stays hidden\"",
+            "docString": {
+              "content": "Lines are split by category and each supplier sees only its lines — never the customer or the\nvessel."
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I click \"Simulate replies\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "When ",
+            "text": "I click \"Simulate replies\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I give it 2.5 seconds": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "I give it 2.5 seconds"
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Replies arriving\" and says \"Matched by reference\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Replies arriving\" and says \"Matched by reference\"",
+            "docString": {
+              "content": "Replies arrive with changed subjects; each is matched to its RFQ by its reference, and reminders\nstop for that supplier."
+            }
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"quoted, never ordered\" and says \"Remembered without an order\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"quoted, never ordered\" and says \"Remembered without an order\"",
+            "docString": {
+              "content": "A supplier Golden Sea never bought from replied. It's created automatically, with its price,\ndate and validity."
+            }
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Needs a person\" and says \"A person confirms the uncertain\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Needs a person\" and says \"A person confirms the uncertain\"",
+            "docString": {
+              "content": "An unclear price unit isn't used until someone confirms it."
+            }
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Karim Balbaa\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Karim Balbaa\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Inbox history\" page": {
+          "target": "10",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Inbox history\" page"
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Organise and approve\" and says \"Years of email, organised\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Organise and approve\" and says \"Years of email, organised\"",
+            "docString": {
+              "content": "The same engine reads the old inboxes into customers, vessels, suppliers and dated prices.\nNothing is saved until Karim Balbaa approves."
+            }
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The tour": {
+          "target": "The tour",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        }
+      }
+    },
+    "The tour": {
+      "type": "final",
+      "meta": {
+        "label": "The tour",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The tour"
+        }
+      }
+    }
+  }
+}

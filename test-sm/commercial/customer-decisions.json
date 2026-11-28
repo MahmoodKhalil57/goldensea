@@ -1,0 +1,637 @@
+{
+  "id": "commercial/customer-decisions",
+  "initial": "start",
+  "description": "Customer decisions on quotations",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Customer decisions on quotations",
+      "description": "Sales records what the customer decided about each quotation they received.\nThe decision moves the case on to the order, back to pricing, or closes it as lost."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I record the customer's decision on quotation \"GS-Q-0139 v1\" as \"Lost\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the customer's decision on quotation \"GS-Q-0139 v1\" as \"Lost\""
+          }
+        },
+        "When I record the customer's decision on quotation \"GS-Q-0139 v1\" as \"Lost\" because \"The customer found a cheaper supplier\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the customer's decision on quotation \"GS-Q-0139 v1\" as \"Lost\" because \"The customer found a cheaper supplier\""
+          }
+        },
+        "When I record the customer's decision on quotation \"GS-Q-0139 v1\" as \"Won\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the customer's decision on quotation \"GS-Q-0139 v1\" as \"Won\""
+          }
+        },
+        "When I record the customer's decision on quotation \"GS-Q-0139 v1\" as \"Partially won\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the customer's decision on quotation \"GS-Q-0139 v1\" as \"Partially won\""
+          }
+        },
+        "When I record the customer's decision on quotation \"GS-Q-0139 v1\" as \"Revision requested\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the customer's decision on quotation \"GS-Q-0139 v1\" as \"Revision requested\""
+          }
+        },
+        "When I record the customer's decision on quotation \"GS-Q-0139 v1\" as \"Expired\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the customer's decision on quotation \"GS-Q-0139 v1\" as \"Expired\""
+          }
+        },
+        "When I record the customer's decision on quotation \"GS-Q-0139 v1\" as \"Maybe later\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the customer's decision on quotation \"GS-Q-0139 v1\" as \"Maybe later\""
+          }
+        },
+        "When I record the customer's decision on quotation \"GS-Q-0142 v1\" as \"Won\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the customer's decision on quotation \"GS-Q-0142 v1\" as \"Won\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Give the lost reason.\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Give the lost reason.\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the quotation \"GS-Q-0139 v1\" has decision \"Awaiting customer decision\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the quotation \"GS-Q-0139 v1\" has decision \"Awaiting customer decision\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A lost quotation needs a reason": {
+          "target": "A lost quotation needs a reason",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Decision recorded: Lost.\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Decision recorded: Lost.\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the quotation \"GS-Q-0139 v1\" has decision \"Lost\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "the quotation \"GS-Q-0139 v1\" has decision \"Lost\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0139\" has stage \"Lost\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0139\" has stage \"Lost\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0139\" has lost reason \"The customer found a cheaper supplier\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0139\" has lost reason \"The customer found a cheaper supplier\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0139\" has next action \"Closed: lost\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0139\" has next action \"Closed: lost\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A lost quotation closes its case with the reason": {
+          "target": "A lost quotation closes its case with the reason",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Decision recorded: Won.\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Decision recorded: Won.\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0139\" has stage \"Won — sales order confirmed\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0139\" has stage \"Won — sales order confirmed\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0139\" has next action \"Check customer PO against the quote\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0139\" has next action \"Check customer PO against the quote\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A won quotation moves its case to the sales order": {
+          "target": "A won quotation moves its case to the sales order",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Decision recorded: Partially won.\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Decision recorded: Partially won.\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0139\" has stage \"Won — sales order confirmed\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0139\" has stage \"Won — sales order confirmed\""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0139\" has next action \"Check customer PO against the quote (partial award)\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0139\" has next action \"Check customer PO against the quote (partial award)\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A partial award asks for the customer PO to be checked line by line": {
+          "target": "A partial award asks for the customer PO to be checked line by line",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Decision recorded: Revision requested.\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Decision recorded: Revision requested.\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the quotation \"GS-Q-0139 v1\" has decision \"Revision requested\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "And ",
+            "text": "the quotation \"GS-Q-0139 v1\" has decision \"Revision requested\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the progress of quotation \"GS-Q-0139 v1\" shows \"Revision requested\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "And ",
+            "text": "the progress of quotation \"GS-Q-0139 v1\" shows \"Revision requested\""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0139\" has stage \"Revision requested\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0139\" has stage \"Revision requested\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0139\" has next action \"Revise GS-Q-0139 v1 as the customer asked\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0139\" has next action \"Revise GS-Q-0139 v1 as the customer asked\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A customer who asks for changes sends the case back to revision": {
+          "target": "A customer who asks for changes sends the case back to revision",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Decision recorded: Expired.\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Decision recorded: Expired.\""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the quotation \"GS-Q-0139 v1\" has decision \"Expired\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "And ",
+            "text": "the quotation \"GS-Q-0139 v1\" has decision \"Expired\""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the progress of quotation \"GS-Q-0139 v1\" shows \"Expired\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "And ",
+            "text": "the progress of quotation \"GS-Q-0139 v1\" shows \"Expired\""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0139\" has stage \"Expired\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0139\" has stage \"Expired\""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0139\" has next action \"Closed: expired\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0139\" has next action \"Closed: expired\""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An expired quotation closes its case without a reason": {
+          "target": "An expired quotation closes its case without a reason",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Unknown decision.\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Unknown decision.\""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only the listed decisions can be recorded": {
+          "target": "Only the listed decisions can be recorded",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Record the customer's decision on the version they received.\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Record the customer's decision on the version they received.\""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only a quotation the customer received can get a decision": {
+          "target": "Only a quotation the customer received can get a decision",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "A lost quotation needs a reason": {
+      "type": "final",
+      "meta": {
+        "label": "A lost quotation needs a reason",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A lost quotation needs a reason"
+        }
+      }
+    },
+    "A lost quotation closes its case with the reason": {
+      "type": "final",
+      "meta": {
+        "label": "A lost quotation closes its case with the reason",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A lost quotation closes its case with the reason"
+        }
+      }
+    },
+    "A won quotation moves its case to the sales order": {
+      "type": "final",
+      "meta": {
+        "label": "A won quotation moves its case to the sales order",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A won quotation moves its case to the sales order"
+        }
+      }
+    },
+    "A partial award asks for the customer PO to be checked line by line": {
+      "type": "final",
+      "meta": {
+        "label": "A partial award asks for the customer PO to be checked line by line",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A partial award asks for the customer PO to be checked line by line"
+        }
+      }
+    },
+    "A customer who asks for changes sends the case back to revision": {
+      "type": "final",
+      "meta": {
+        "label": "A customer who asks for changes sends the case back to revision",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A customer who asks for changes sends the case back to revision"
+        }
+      }
+    },
+    "An expired quotation closes its case without a reason": {
+      "type": "final",
+      "meta": {
+        "label": "An expired quotation closes its case without a reason",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An expired quotation closes its case without a reason"
+        }
+      }
+    },
+    "Only the listed decisions can be recorded": {
+      "type": "final",
+      "meta": {
+        "label": "Only the listed decisions can be recorded",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only the listed decisions can be recorded"
+        }
+      }
+    },
+    "Only a quotation the customer received can get a decision": {
+      "type": "final",
+      "meta": {
+        "label": "Only a quotation the customer received can get a decision",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only a quotation the customer received can get a decision"
+        }
+      }
+    }
+  }
+}

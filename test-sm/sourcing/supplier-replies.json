@@ -1,0 +1,1395 @@
+{
+  "id": "sourcing/supplier-replies",
+  "initial": "start",
+  "description": "Matching supplier replies to cases",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Matching supplier replies to cases",
+      "description": "Supply chain files each supplier reply in the inbox against the case and the supplier RFQ it answers.\nA sure match counts the offer at once. An unsure one waits for a person, so no offer lands on the wrong case.\nOnly supply chain and management match, link or set aside supplier replies."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I match the message \"RE: Price enquiry – belt grip spray\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I match the message \"RE: Price enquiry – belt grip spray\""
+          }
+        },
+        "Given the intake message \"RE: Price enquiry – belt grip spray\" has its from set to \"sales@psweld.example\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the intake message \"RE: Price enquiry – belt grip spray\" has its from set to \"sales@psweld.example\""
+          }
+        },
+        "When I match the message \"prices as requested\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "When ",
+            "text": "I match the message \"prices as requested\""
+          }
+        },
+        "When I match the message \"Inquiry MV Polar Bay – provisions & cabin stores\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "When ",
+            "text": "I match the message \"Inquiry MV Polar Bay – provisions & cabin stores\""
+          }
+        },
+        "When I match the message \"FW: RFQ NSM-REQ-55821 MV Aurora Crest\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "When ",
+            "text": "I match the message \"FW: RFQ NSM-REQ-55821 MV Aurora Crest\""
+          }
+        },
+        "Given the intake message \"Inquiry MV Polar Bay – provisions & cabin stores\" has its attachment hash set to \"sha256:polar-bay\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the intake message \"Inquiry MV Polar Bay – provisions & cabin stores\" has its attachment hash set to \"sha256:polar-bay\""
+          }
+        },
+        "Given the intake message \"Inquiry MV Polar Bay – provisions & cabin stores\" has its attachment hash set to \"sha256:9f1c…\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the intake message \"Inquiry MV Polar Bay – provisions & cabin stores\" has its attachment hash set to \"sha256:9f1c…\""
+          }
+        },
+        "When I link the message \"prices as requested\" to case \"GS-RFQ-0141\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "When ",
+            "text": "I link the message \"prices as requested\" to case \"GS-RFQ-0141\""
+          }
+        },
+        "When I link the message \"prices as requested\" to its suggested case": {
+          "target": "37",
+          "meta": {
+            "keyword": "When ",
+            "text": "I link the message \"prices as requested\" to its suggested case"
+          }
+        },
+        "When I mark the message \"prices as requested\" as not related": {
+          "target": "39",
+          "meta": {
+            "keyword": "When ",
+            "text": "I mark the message \"prices as requested\" as not related"
+          }
+        },
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "41",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "Given I am signed in as \"<person>\"": {
+          "target": "44",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"<person>\""
+          }
+        },
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "50",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        },
+        "Given I mark the message \"prices as requested\" as not related": {
+          "target": "59",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I mark the message \"prices as requested\" as not related"
+          }
+        },
+        "Given I link the message \"prices as requested\" to case \"GS-RFQ-0141\"": {
+          "target": "66",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I link the message \"prices as requested\" to case \"GS-RFQ-0141\""
+          }
+        },
+        "Given I link the message \"Inquiry MV Polar Bay – provisions & cabin stores\" to case \"GS-RFQ-0141\"": {
+          "target": "69",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I link the message \"Inquiry MV Polar Bay – provisions & cabin stores\" to case \"GS-RFQ-0141\""
+          }
+        },
+        "When I take back my review of the message \"RE: Price enquiry – belt grip spray\"": {
+          "target": "72",
+          "meta": {
+            "keyword": "When ",
+            "text": "I take back my review of the message \"RE: Price enquiry – belt grip spray\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Matched to GS-RFQ-0142 by GS-SRFQ-0142-C (99%)\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Matched to GS-RFQ-0142 by GS-SRFQ-0142-C (99%)\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"RE: Price enquiry – belt grip spray\" has status \"Linked\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"RE: Price enquiry – belt grip spray\" has status \"Linked\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A reply that quotes our supplier RFQ reference is matched to its case": {
+          "target": "A reply that quotes our supplier RFQ reference is matched to its case",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"RE: Price enquiry – belt grip spray\" has its body set to \"Our offer for your GS-SRFQ-0142-E\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"RE: Price enquiry – belt grip spray\" has its body set to \"Our offer for your GS-SRFQ-0142-E\""
+          }
+        },
+        "When I match the message \"RE: Price enquiry – belt grip spray\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "When ",
+            "text": "I match the message \"RE: Price enquiry – belt grip spray\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I match the message \"RE: Price enquiry – belt grip spray\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "When ",
+            "text": "I match the message \"RE: Price enquiry – belt grip spray\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the supplier rfq \"GS-SRFQ-0142-E\" has status \"Replied\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier rfq \"GS-SRFQ-0142-E\" has status \"Replied\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A matched reply from the invited supplier counts as their answer": {
+          "target": "A matched reply from the invited supplier counts as their answer",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Uncertain, sent to the review queue\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Uncertain, sent to the review queue\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"RE: Price enquiry – belt grip spray\" has status \"Needs review\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"RE: Price enquiry – belt grip spray\" has status \"Needs review\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the review reason for the message \"RE: Price enquiry – belt grip spray\" says \"Sent by Port Said Welding Co., but GS-SRFQ-0142-C was sent to Horizon Trading. A person checks it before it counts\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "And ",
+            "text": "the review reason for the message \"RE: Price enquiry – belt grip spray\" says \"Sent by Port Said Welding Co., but GS-SRFQ-0142-C was sent to Horizon Trading. A person checks it before it counts\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the supplier rfq \"GS-SRFQ-0142-E\" has status \"Awaiting reply\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "And ",
+            "text": "the supplier rfq \"GS-SRFQ-0142-E\" has status \"Awaiting reply\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A reply that quotes another supplier's reference waits for review": {
+          "target": "A reply that quotes another supplier's reference waits for review",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Uncertain, sent to the review queue\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Uncertain, sent to the review queue\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"prices as requested\" has status \"Needs review\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"prices as requested\" has status \"Needs review\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A reply without our reference waits for a person to review it": {
+          "target": "A reply without our reference waits for a person to review it",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Uncertain, sent to the review queue\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Uncertain, sent to the review queue\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A message from an unknown sender without a reference waits for review": {
+          "target": "A message from an unknown sender without a reference waits for review",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Duplicate, already linked to GS-RFQ-0142\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Duplicate, already linked to GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"FW: RFQ NSM-REQ-55821 MV Aurora Crest\" has classification \"Duplicate\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"FW: RFQ NSM-REQ-55821 MV Aurora Crest\" has classification \"Duplicate\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A forward of a request we already have is a duplicate of its case": {
+          "target": "A forward of a request we already have is a duplicate of its case",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"Quick quote — Lalizas life jackets & lifebuoys, Abu Qir rig\" has its attachment hash set to \"sha256:polar-bay\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"Quick quote — Lalizas life jackets & lifebuoys, Abu Qir rig\" has its attachment hash set to \"sha256:polar-bay\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I match the message \"Inquiry MV Polar Bay – provisions & cabin stores\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "When ",
+            "text": "I match the message \"Inquiry MV Polar Bay – provisions & cabin stores\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Duplicate, kept with the original\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Duplicate, kept with the original\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"Inquiry MV Polar Bay – provisions & cabin stores\" has classification \"Duplicate\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"Inquiry MV Polar Bay – provisions & cabin stores\" has classification \"Duplicate\""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"Inquiry MV Polar Bay – provisions & cabin stores\" has status \"Linked\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"Inquiry MV Polar Bay – provisions & cabin stores\" has status \"Linked\""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the inbox shows 1 message to review": {
+          "target": "28",
+          "meta": {
+            "keyword": "And ",
+            "text": "the inbox shows 1 message to review"
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The same attachments sent again are kept with the first message, not sent to review": {
+          "target": "The same attachments sent again are kept with the first message, not sent to review",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I read the message \"Inquiry MV Polar Bay – provisions & cabin stores\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the message \"Inquiry MV Polar Bay – provisions & cabin stores\""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the intake message \"Inquiry MV Polar Bay – provisions & cabin stores\" has classification \"Duplicate\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the intake message \"Inquiry MV Polar Bay – provisions & cabin stores\" has classification \"Duplicate\""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"Inquiry MV Polar Bay – provisions & cabin stores\" has status \"Linked\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"Inquiry MV Polar Bay – provisions & cabin stores\" has status \"Linked\""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Reading a duplicate files it with the original case": {
+          "target": "Reading a duplicate files it with the original case",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the intake message \"prices as requested\" has status \"Linked\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the intake message \"prices as requested\" has status \"Linked\""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the supplier rfq \"GS-SRFQ-0141-B\" has status \"Replied\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "And ",
+            "text": "the supplier rfq \"GS-SRFQ-0141-B\" has status \"Replied\""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the supplier rfq \"GS-SRFQ-0141-B\" has latest \"Reply linked after review\"": {
+          "target": "36",
+          "meta": {
+            "keyword": "And ",
+            "text": "the supplier rfq \"GS-SRFQ-0141-B\" has latest \"Reply linked after review\""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Linking a reviewed reply counts it on the supplier's RFQ": {
+          "target": "Linking a reviewed reply counts it on the supplier's RFQ",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Pick the case this message belongs to.\"": {
+          "target": "38",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Pick the case this message belongs to.\""
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A reply cannot be linked without a case": {
+          "target": "A reply cannot be linked without a case",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the intake message \"prices as requested\" has status \"Ignored\"": {
+          "target": "40",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the intake message \"prices as requested\" has status \"Ignored\""
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A message that is not related is set aside": {
+          "target": "A message that is not related is set aside",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I link the message \"prices as requested\" to case \"GS-RFQ-0141\"": {
+          "target": "42",
+          "meta": {
+            "keyword": "When ",
+            "text": "I link the message \"prices as requested\" to case \"GS-RFQ-0141\""
+          }
+        }
+      }
+    },
+    "42": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the intake message \"prices as requested\" has status \"Linked\"": {
+          "target": "43",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the intake message \"prices as requested\" has status \"Linked\""
+          }
+        }
+      }
+    },
+    "43": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Management can link a reply": {
+          "target": "Management can link a reply",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "44": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I link the message \"prices as requested\" to case \"GS-RFQ-0141\"": {
+          "target": "45",
+          "meta": {
+            "keyword": "When ",
+            "text": "I link the message \"prices as requested\" to case \"GS-RFQ-0141\""
+          }
+        }
+      }
+    },
+    "45": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "46",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "46": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I am stopped with \"Only supply chain and management can do this.\"": {
+          "target": "47",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am stopped with \"Only supply chain and management can do this.\""
+          }
+        }
+      }
+    },
+    "47": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"prices as requested\" has status \"Needs review\"": {
+          "target": "48",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"prices as requested\" has status \"Needs review\""
+          }
+        }
+      }
+    },
+    "48": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the supplier rfq \"GS-SRFQ-0141-B\" has status \"Partial reply\"": {
+          "target": "49",
+          "meta": {
+            "keyword": "And ",
+            "text": "the supplier rfq \"GS-SRFQ-0141-B\" has status \"Partial reply\""
+          }
+        }
+      }
+    },
+    "49": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only supply chain and management link supplier replies": {
+          "target": "Only supply chain and management link supplier replies",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "50": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I mark the message \"prices as requested\" as not related": {
+          "target": "51",
+          "meta": {
+            "keyword": "When ",
+            "text": "I mark the message \"prices as requested\" as not related"
+          }
+        },
+        "When I match the message \"Inquiry MV Polar Bay – provisions & cabin stores\"": {
+          "target": "55",
+          "meta": {
+            "keyword": "When ",
+            "text": "I match the message \"Inquiry MV Polar Bay – provisions & cabin stores\""
+          }
+        }
+      }
+    },
+    "51": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "52",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "52": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I am stopped with \"Only supply chain and management can do this.\"": {
+          "target": "53",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am stopped with \"Only supply chain and management can do this.\""
+          }
+        }
+      }
+    },
+    "53": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"prices as requested\" has status \"Needs review\"": {
+          "target": "54",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"prices as requested\" has status \"Needs review\""
+          }
+        }
+      }
+    },
+    "54": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales cannot set a supplier reply aside": {
+          "target": "Sales cannot set a supplier reply aside",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "55": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "56",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "56": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I am stopped with \"Only supply chain and management can do this.\"": {
+          "target": "57",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am stopped with \"Only supply chain and management can do this.\""
+          }
+        }
+      }
+    },
+    "57": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"Inquiry MV Polar Bay – provisions & cabin stores\" has status \"New\"": {
+          "target": "58",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"Inquiry MV Polar Bay – provisions & cabin stores\" has status \"New\""
+          }
+        }
+      }
+    },
+    "58": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales cannot match a supplier reply": {
+          "target": "Sales cannot match a supplier reply",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "59": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I take back my review of the message \"prices as requested\"": {
+          "target": "60",
+          "meta": {
+            "keyword": "When ",
+            "text": "I take back my review of the message \"prices as requested\""
+          }
+        },
+        "And I am signed in as \"Karim Balbaa\"": {
+          "target": "63",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        }
+      }
+    },
+    "60": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Back in the review queue\"": {
+          "target": "61",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Back in the review queue\""
+          }
+        }
+      }
+    },
+    "61": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"prices as requested\" has status \"Needs review\"": {
+          "target": "62",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"prices as requested\" has status \"Needs review\""
+          }
+        }
+      }
+    },
+    "62": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The person who set a message aside can put it back in the queue": {
+          "target": "The person who set a message aside can put it back in the queue",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "63": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I take back my review of the message \"prices as requested\"": {
+          "target": "64",
+          "meta": {
+            "keyword": "When ",
+            "text": "I take back my review of the message \"prices as requested\""
+          }
+        }
+      }
+    },
+    "64": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Karim Youssef filed this message, so only they can take it back.\"": {
+          "target": "65",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Karim Youssef filed this message, so only they can take it back.\""
+          }
+        }
+      }
+    },
+    "65": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only the person who filed a message can take it back": {
+          "target": "Only the person who filed a message can take it back",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "66": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I take back my review of the message \"prices as requested\"": {
+          "target": "67",
+          "meta": {
+            "keyword": "When ",
+            "text": "I take back my review of the message \"prices as requested\""
+          }
+        }
+      }
+    },
+    "67": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"The supplier's reply is already counted on the case, so the link can't be taken back.\"": {
+          "target": "68",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"The supplier's reply is already counted on the case, so the link can't be taken back.\""
+          }
+        }
+      }
+    },
+    "68": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A link that counted a supplier's reply cannot be taken back": {
+          "target": "A link that counted a supplier's reply cannot be taken back",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "69": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I take back my review of the message \"Inquiry MV Polar Bay – provisions & cabin stores\"": {
+          "target": "70",
+          "meta": {
+            "keyword": "When ",
+            "text": "I take back my review of the message \"Inquiry MV Polar Bay – provisions & cabin stores\""
+          }
+        }
+      }
+    },
+    "70": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Back in the review queue\"": {
+          "target": "71",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Back in the review queue\""
+          }
+        }
+      }
+    },
+    "71": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A link that counted nothing can be taken back": {
+          "target": "A link that counted nothing can be taken back",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "72": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"This message isn't filed by a review, so there is nothing to take back.\"": {
+          "target": "73",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"This message isn't filed by a review, so there is nothing to take back.\""
+          }
+        }
+      }
+    },
+    "73": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only a message filed by a review can be taken back": {
+          "target": "Only a message filed by a review can be taken back",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "A reply that quotes our supplier RFQ reference is matched to its case": {
+      "type": "final",
+      "meta": {
+        "label": "A reply that quotes our supplier RFQ reference is matched to its case",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A reply that quotes our supplier RFQ reference is matched to its case"
+        }
+      }
+    },
+    "A matched reply from the invited supplier counts as their answer": {
+      "type": "final",
+      "meta": {
+        "label": "A matched reply from the invited supplier counts as their answer",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A matched reply from the invited supplier counts as their answer"
+        }
+      }
+    },
+    "A reply that quotes another supplier's reference waits for review": {
+      "type": "final",
+      "meta": {
+        "label": "A reply that quotes another supplier's reference waits for review",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A reply that quotes another supplier's reference waits for review"
+        }
+      }
+    },
+    "A reply without our reference waits for a person to review it": {
+      "type": "final",
+      "meta": {
+        "label": "A reply without our reference waits for a person to review it",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A reply without our reference waits for a person to review it"
+        }
+      }
+    },
+    "A message from an unknown sender without a reference waits for review": {
+      "type": "final",
+      "meta": {
+        "label": "A message from an unknown sender without a reference waits for review",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A message from an unknown sender without a reference waits for review"
+        }
+      }
+    },
+    "A forward of a request we already have is a duplicate of its case": {
+      "type": "final",
+      "meta": {
+        "label": "A forward of a request we already have is a duplicate of its case",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A forward of a request we already have is a duplicate of its case"
+        }
+      }
+    },
+    "The same attachments sent again are kept with the first message, not sent to review": {
+      "type": "final",
+      "meta": {
+        "label": "The same attachments sent again are kept with the first message, not sent to review",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The same attachments sent again are kept with the first message, not sent to review"
+        }
+      }
+    },
+    "Reading a duplicate files it with the original case": {
+      "type": "final",
+      "meta": {
+        "label": "Reading a duplicate files it with the original case",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Reading a duplicate files it with the original case"
+        }
+      }
+    },
+    "Linking a reviewed reply counts it on the supplier's RFQ": {
+      "type": "final",
+      "meta": {
+        "label": "Linking a reviewed reply counts it on the supplier's RFQ",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Linking a reviewed reply counts it on the supplier's RFQ"
+        }
+      }
+    },
+    "A reply cannot be linked without a case": {
+      "type": "final",
+      "meta": {
+        "label": "A reply cannot be linked without a case",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A reply cannot be linked without a case"
+        }
+      }
+    },
+    "A message that is not related is set aside": {
+      "type": "final",
+      "meta": {
+        "label": "A message that is not related is set aside",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A message that is not related is set aside"
+        }
+      }
+    },
+    "Management can link a reply": {
+      "type": "final",
+      "meta": {
+        "label": "Management can link a reply",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Management can link a reply"
+        }
+      }
+    },
+    "Only supply chain and management link supplier replies": {
+      "type": "final",
+      "meta": {
+        "label": "Only supply chain and management link supplier replies",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Only supply chain and management link supplier replies",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person"],
+              "rows": [["Soaad Amer"], ["Ahmedy"], ["Mohamed Helmy"], ["Esraa Mohamed"]]
+            }
+          ]
+        }
+      }
+    },
+    "Sales cannot set a supplier reply aside": {
+      "type": "final",
+      "meta": {
+        "label": "Sales cannot set a supplier reply aside",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales cannot set a supplier reply aside"
+        }
+      }
+    },
+    "Sales cannot match a supplier reply": {
+      "type": "final",
+      "meta": {
+        "label": "Sales cannot match a supplier reply",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales cannot match a supplier reply"
+        }
+      }
+    },
+    "The person who set a message aside can put it back in the queue": {
+      "type": "final",
+      "meta": {
+        "label": "The person who set a message aside can put it back in the queue",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The person who set a message aside can put it back in the queue"
+        }
+      }
+    },
+    "Only the person who filed a message can take it back": {
+      "type": "final",
+      "meta": {
+        "label": "Only the person who filed a message can take it back",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only the person who filed a message can take it back"
+        }
+      }
+    },
+    "A link that counted a supplier's reply cannot be taken back": {
+      "type": "final",
+      "meta": {
+        "label": "A link that counted a supplier's reply cannot be taken back",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A link that counted a supplier's reply cannot be taken back"
+        }
+      }
+    },
+    "A link that counted nothing can be taken back": {
+      "type": "final",
+      "meta": {
+        "label": "A link that counted nothing can be taken back",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A link that counted nothing can be taken back"
+        }
+      }
+    },
+    "Only a message filed by a review can be taken back": {
+      "type": "final",
+      "meta": {
+        "label": "Only a message filed by a review can be taken back",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only a message filed by a review can be taken back"
+        }
+      }
+    }
+  }
+}

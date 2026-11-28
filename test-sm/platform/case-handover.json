@@ -1,0 +1,1273 @@
+{
+  "id": "platform/case-handover",
+  "initial": "start",
+  "description": "Case overview and handover",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Case overview and handover",
+      "description": "Every case has an owner, a backup, a next action and a deadline, so nothing falls through on leave.\nThe owner, the backup, the supply-chain desk or management can hand a case over, with a note and an AI draft to start from.\nA handover keeps the case's backup unless it names a new one."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the overview of case \"GS-RFQ-0142\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the overview of case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The case overview needs a signed-in person": {
+          "target": "The case overview needs a signed-in person",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the overview of a case that does not exist": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the overview of a case that does not exist"
+          }
+        },
+        "When I open the overview of case \"<case>\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the overview of case \"<case>\""
+          }
+        },
+        "And the case \"GS-RFQ-0142\" has its deadline set to \"2026-11-18T08:00:00.000Z\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0142\" has its deadline set to \"2026-11-18T08:00:00.000Z\""
+          }
+        },
+        "And the case \"GS-RFQ-0142\" has its stage set to \"Lost\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0142\" has its stage set to \"Lost\""
+          }
+        },
+        "When I open the overview of case \"GS-RFQ-0142\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the overview of case \"GS-RFQ-0142\""
+          }
+        },
+        "When I ask for a handover draft of case \"GS-RFQ-0142\" for \"Soaad Amer\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask for a handover draft of case \"GS-RFQ-0142\" for \"Soaad Amer\""
+          }
+        },
+        "When I ask for a handover draft of case \"GS-RFQ-0142\" for \"Esraa Mohamed\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask for a handover draft of case \"GS-RFQ-0142\" for \"Esraa Mohamed\""
+          }
+        },
+        "When I hand case \"GS-RFQ-0142\" over to \"Ahmedy\" without a note": {
+          "target": "36",
+          "meta": {
+            "keyword": "When ",
+            "text": "I hand case \"GS-RFQ-0142\" over to \"Ahmedy\" without a note"
+          }
+        },
+        "When I hand case \"GS-RFQ-0142\" over to \"Karim Youssef\" with the note \"Back to me\"": {
+          "target": "39",
+          "meta": {
+            "keyword": "When ",
+            "text": "I hand case \"GS-RFQ-0142\" over to \"Karim Youssef\" with the note \"Back to me\""
+          }
+        },
+        "When I hand case \"GS-RFQ-0142\" over to \"Nancy Elsobhy\" with the note \"Please cover\"": {
+          "target": "41",
+          "meta": {
+            "keyword": "When ",
+            "text": "I hand case \"GS-RFQ-0142\" over to \"Nancy Elsobhy\" with the note \"Please cover\""
+          }
+        },
+        "When I hand case \"GS-RFQ-0142\" over to \"Ahmedy\" with the note \"On leave from tomorrow\"": {
+          "target": "45",
+          "meta": {
+            "keyword": "When ",
+            "text": "I hand case \"GS-RFQ-0142\" over to \"Ahmedy\" with the note \"On leave from tomorrow\""
+          }
+        },
+        "When I hand case \"GS-RFQ-0142\" over to \"Ahmedy\" with \"Karim Balbaa\" as the new backup and the note \"On leave from tomorrow\"": {
+          "target": "51",
+          "meta": {
+            "keyword": "When ",
+            "text": "I hand case \"GS-RFQ-0142\" over to \"Ahmedy\" with \"Karim Balbaa\" as the new backup and the note \"On leave from tomorrow\""
+          }
+        },
+        "When I hand case \"GS-RFQ-0142\" over to \"Ahmedy\" with \"Esraa Mohamed\" as the new backup and the note \"On leave from tomorrow\"": {
+          "target": "53",
+          "meta": {
+            "keyword": "When ",
+            "text": "I hand case \"GS-RFQ-0142\" over to \"Ahmedy\" with \"Esraa Mohamed\" as the new backup and the note \"On leave from tomorrow\""
+          }
+        },
+        "When I hand case \"GS-RFQ-0142\" over to \"Soaad Amer\" with the note \"On leave from tomorrow\"": {
+          "target": "56",
+          "meta": {
+            "keyword": "When ",
+            "text": "I hand case \"GS-RFQ-0142\" over to \"Soaad Amer\" with the note \"On leave from tomorrow\""
+          }
+        },
+        "And I ask for a handover draft of case \"GS-RFQ-0142\" for \"Soaad Amer\"": {
+          "target": "58",
+          "meta": {
+            "keyword": "And ",
+            "text": "I ask for a handover draft of case \"GS-RFQ-0142\" for \"Soaad Amer\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Case not found.\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Case not found.\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A case that does not exist has no overview": {
+          "target": "A case that does not exist has no overview",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the case overview gives the quote deadline as \"<deadline>\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case overview gives the quote deadline as \"<deadline>\""
+          }
+        },
+        "Then the case overview is at step \"<step>\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case overview is at step \"<step>\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The overview warns when the quote deadline is close or passed": {
+          "target": "The overview warns when the quote deadline is close or passed",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the overview of case \"GS-RFQ-0142\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the overview of case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the case overview gives the quote deadline as \"Wed 18 Nov 10:00 (within 24 h)\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case overview gives the quote deadline as \"Wed 18 Nov 10:00 (within 24 h)\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A quote deadline less than a day away is flagged": {
+          "target": "A quote deadline less than a day away is flagged",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case overview shows the case as \"<state>\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case overview shows the case as \"<state>\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The overview shows where the case stands in the lifecycle": {
+          "target": "The overview shows where the case stands in the lifecycle",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the overview of case \"GS-RFQ-0142\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the overview of case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the case overview shows the case as \"stopped\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case overview shows the case as \"stopped\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A lost case shows as stopped": {
+          "target": "A lost case shows as stopped",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the overview of case \"GS-RFQ-0133\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the overview of case \"GS-RFQ-0133\""
+          }
+        },
+        "When I open the overview of case \"GS-RFQ-0131\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the overview of case \"GS-RFQ-0131\""
+          }
+        },
+        "When I ask for a handover draft of case \"GS-RFQ-0142\" for \"Soaad Amer\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "When ",
+            "text": "I ask for a handover draft of case \"GS-RFQ-0142\" for \"Soaad Amer\""
+          }
+        },
+        "When I hand case \"GS-RFQ-0142\" over to \"Ahmedy\" with the note \"I'll take it\"": {
+          "target": "43",
+          "meta": {
+            "keyword": "When ",
+            "text": "I hand case \"GS-RFQ-0142\" over to \"Ahmedy\" with the note \"I'll take it\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the case overview counts \"4 ordered, 2 received, 0 delivered, 0 invoiced of 9\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case overview counts \"4 ordered, 2 received, 0 delivered, 0 invoiced of 9\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case overview notes \"DN-0002 planned, not counted as delivered until confirmed\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case overview notes \"DN-0002 planned, not counted as delivered until confirmed\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A delivery counts only once it is confirmed": {
+          "target": "A delivery counts only once it is confirmed",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the case overview counts \"4 ordered, 4 received, 4 delivered, 4 invoiced of 4\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case overview counts \"4 ordered, 4 received, 4 delivered, 4 invoiced of 4\""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An invoiced case counts its delivered and invoiced lines": {
+          "target": "An invoiced case counts its delivered and invoiced lines",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the overview of case \"GS-RFQ-0142\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the overview of case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I <may> hand the case over": {
+          "target": "25",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I <may> hand the case over"
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Who may hand a case over": {
+          "target": "Who may hand a case over",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the case can be handed to \"Karim Youssef, Karim Balbaa, Soaad Amer, Ahmedy\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case can be handed to \"Karim Youssef, Karim Balbaa, Soaad Amer, Ahmedy\""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A case can only go to someone on the desk": {
+          "target": "A case can only go to someone on the desk",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the handover draft says \"Handover: GS-RFQ-0142 for Soaad Amer\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the handover draft says \"Handover: GS-RFQ-0142 for Soaad Amer\""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the handover draft says \"Check line 6 (Flame-retardant coverall, navy, EN ISO 11612): AI read it at 58%.\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "And ",
+            "text": "the handover draft says \"Check line 6 (Flame-retardant coverall, navy, EN ISO 11612): AI read it at 58%.\""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the AI work \"Handover note for GS-RFQ-0142 to Soaad Amer\" is logged as \"Waiting for review\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "And ",
+            "text": "the AI work \"Handover note for GS-RFQ-0142 to Soaad Amer\" is logged as \"Waiting for review\""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The handover draft covers open questions and lines to check": {
+          "target": "The handover draft covers open questions and lines to check",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Only the owner, the backup, the supply-chain desk or management can reassign.\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Only the owner, the backup, the supply-chain desk or management can reassign.\""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Someone who may not reassign gets no handover draft": {
+          "target": "Someone who may not reassign gets no handover draft",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Pick someone on the desk to hand over to.\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Pick someone on the desk to hand over to.\""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A handover draft is only for someone on the desk": {
+          "target": "A handover draft is only for someone on the desk",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"A handover note is required.\"": {
+          "target": "37",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"A handover note is required.\""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And case \"GS-RFQ-0142\" is owned by \"Karim Youssef\" with \"Soaad Amer\" as backup": {
+          "target": "38",
+          "meta": {
+            "keyword": "And ",
+            "text": "case \"GS-RFQ-0142\" is owned by \"Karim Youssef\" with \"Soaad Amer\" as backup"
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A handover needs a note": {
+          "target": "A handover needs a note",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Karim Youssef already owns GS-RFQ-0142.\"": {
+          "target": "40",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Karim Youssef already owns GS-RFQ-0142.\""
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A case cannot be handed to its own owner": {
+          "target": "A case cannot be handed to its own owner",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Pick someone on the desk to hand over to.\"": {
+          "target": "42",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Pick someone on the desk to hand over to.\""
+          }
+        }
+      }
+    },
+    "42": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A case cannot be handed to someone off the desk": {
+          "target": "A case cannot be handed to someone off the desk",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "43": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Only the owner, the backup, the supply-chain desk or management can reassign.\"": {
+          "target": "44",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Only the owner, the backup, the supply-chain desk or management can reassign.\""
+          }
+        }
+      }
+    },
+    "44": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only the owner, the backup, the desk or management reassigns": {
+          "target": "Only the owner, the backup, the desk or management reassigns",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "45": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"GS-RFQ-0142 handed over to Ahmedy · 3 open tasks moved · note logged on the timeline\"": {
+          "target": "46",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"GS-RFQ-0142 handed over to Ahmedy · 3 open tasks moved · note logged on the timeline\""
+          }
+        }
+      }
+    },
+    "46": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And case \"GS-RFQ-0142\" is owned by \"Ahmedy\" with \"Soaad Amer\" as backup": {
+          "target": "47",
+          "meta": {
+            "keyword": "And ",
+            "text": "case \"GS-RFQ-0142\" is owned by \"Ahmedy\" with \"Soaad Amer\" as backup"
+          }
+        }
+      }
+    },
+    "47": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0142\" has handover note \"On leave from tomorrow\"": {
+          "target": "48",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0142\" has handover note \"On leave from tomorrow\""
+          }
+        }
+      }
+    },
+    "48": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the open tasks on case \"GS-RFQ-0142\" belong to \"Ahmedy\"": {
+          "target": "49",
+          "meta": {
+            "keyword": "And ",
+            "text": "the open tasks on case \"GS-RFQ-0142\" belong to \"Ahmedy\""
+          }
+        }
+      }
+    },
+    "49": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"Ahmedy\" is notified \"You now own GS-RFQ-0142\"": {
+          "target": "50",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"Ahmedy\" is notified \"You now own GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "50": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Handing a case over moves the open tasks and keeps the backup": {
+          "target": "Handing a case over moves the open tasks and keeps the backup",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "51": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then case \"GS-RFQ-0142\" is owned by \"Ahmedy\" with \"Karim Balbaa\" as backup": {
+          "target": "52",
+          "meta": {
+            "keyword": "Then ",
+            "text": "case \"GS-RFQ-0142\" is owned by \"Ahmedy\" with \"Karim Balbaa\" as backup"
+          }
+        }
+      }
+    },
+    "52": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A handover can name a new backup": {
+          "target": "A handover can name a new backup",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "53": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Pick someone on the desk to hand over to.\"": {
+          "target": "54",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Pick someone on the desk to hand over to.\""
+          }
+        }
+      }
+    },
+    "54": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And case \"GS-RFQ-0142\" is owned by \"Karim Youssef\" with \"Soaad Amer\" as backup": {
+          "target": "55",
+          "meta": {
+            "keyword": "And ",
+            "text": "case \"GS-RFQ-0142\" is owned by \"Karim Youssef\" with \"Soaad Amer\" as backup"
+          }
+        }
+      }
+    },
+    "55": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A new backup must be someone on the desk": {
+          "target": "A new backup must be someone on the desk",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "56": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then case \"GS-RFQ-0142\" is owned by \"Soaad Amer\" with \"Karim Youssef\" as backup": {
+          "target": "57",
+          "meta": {
+            "keyword": "Then ",
+            "text": "case \"GS-RFQ-0142\" is owned by \"Soaad Amer\" with \"Karim Youssef\" as backup"
+          }
+        }
+      }
+    },
+    "57": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Handing a case to its backup makes the previous owner the backup": {
+          "target": "Handing a case to its backup makes the previous owner the backup",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "58": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I hand case \"GS-RFQ-0142\" over to \"Soaad Amer\" with the note \"Draft checked\"": {
+          "target": "59",
+          "meta": {
+            "keyword": "When ",
+            "text": "I hand case \"GS-RFQ-0142\" over to \"Soaad Amer\" with the note \"Draft checked\""
+          }
+        }
+      }
+    },
+    "59": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the AI work \"Handover note for GS-RFQ-0142 to Soaad Amer\" is logged as \"Confirmed by a person\"": {
+          "target": "60",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the AI work \"Handover note for GS-RFQ-0142 to Soaad Amer\" is logged as \"Confirmed by a person\""
+          }
+        }
+      }
+    },
+    "60": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The handover draft counts as reviewed once the case is handed over": {
+          "target": "The handover draft counts as reviewed once the case is handed over",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am not signed in": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am not signed in"
+          }
+        },
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        },
+        "Given I am signed in as \"Ahmedy\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Ahmedy\""
+          }
+        },
+        "Given I am signed in as \"<person>\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"<person>\""
+          }
+        }
+      }
+    },
+    "The case overview needs a signed-in person": {
+      "type": "final",
+      "meta": {
+        "label": "The case overview needs a signed-in person",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The case overview needs a signed-in person"
+        }
+      }
+    },
+    "A case that does not exist has no overview": {
+      "type": "final",
+      "meta": {
+        "label": "A case that does not exist has no overview",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A case that does not exist has no overview"
+        }
+      }
+    },
+    "The overview warns when the quote deadline is close or passed": {
+      "type": "final",
+      "meta": {
+        "label": "The overview warns when the quote deadline is close or passed",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "The overview warns when the quote deadline is close or passed",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["case", "deadline"],
+              "rows": [
+                ["GS-RFQ-0142", "Wed 18 Nov 16:00"],
+                ["GS-RFQ-0140", "Thu 19 Nov 14:00"],
+                ["GS-RFQ-0139", "Thu 12 Nov 14:00 (passed)"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "A quote deadline less than a day away is flagged": {
+      "type": "final",
+      "meta": {
+        "label": "A quote deadline less than a day away is flagged",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A quote deadline less than a day away is flagged"
+        }
+      }
+    },
+    "The overview shows where the case stands in the lifecycle": {
+      "type": "final",
+      "meta": {
+        "label": "The overview shows where the case stands in the lifecycle",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "The overview shows where the case stands in the lifecycle",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["case", "step", "state"],
+              "rows": [
+                ["GS-RFQ-0142", "Compare", "moving"],
+                ["GS-RFQ-0130", "Decision", "paused"],
+                ["GS-RFQ-0133", "Deliver", "moving"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "A lost case shows as stopped": {
+      "type": "final",
+      "meta": {
+        "label": "A lost case shows as stopped",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A lost case shows as stopped"
+        }
+      }
+    },
+    "A delivery counts only once it is confirmed": {
+      "type": "final",
+      "meta": {
+        "label": "A delivery counts only once it is confirmed",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A delivery counts only once it is confirmed"
+        }
+      }
+    },
+    "An invoiced case counts its delivered and invoiced lines": {
+      "type": "final",
+      "meta": {
+        "label": "An invoiced case counts its delivered and invoiced lines",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An invoiced case counts its delivered and invoiced lines"
+        }
+      }
+    },
+    "Who may hand a case over": {
+      "type": "final",
+      "meta": {
+        "label": "Who may hand a case over",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Who may hand a case over",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person", "may"],
+              "rows": [
+                ["Karim Youssef", "can"],
+                ["Soaad Amer", "can"],
+                ["Karim Balbaa", "can"],
+                ["Ahmedy", "cannot"],
+                ["Esraa Mohamed", "cannot"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "A case can only go to someone on the desk": {
+      "type": "final",
+      "meta": {
+        "label": "A case can only go to someone on the desk",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A case can only go to someone on the desk"
+        }
+      }
+    },
+    "The handover draft covers open questions and lines to check": {
+      "type": "final",
+      "meta": {
+        "label": "The handover draft covers open questions and lines to check",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The handover draft covers open questions and lines to check"
+        }
+      }
+    },
+    "Someone who may not reassign gets no handover draft": {
+      "type": "final",
+      "meta": {
+        "label": "Someone who may not reassign gets no handover draft",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Someone who may not reassign gets no handover draft"
+        }
+      }
+    },
+    "A handover draft is only for someone on the desk": {
+      "type": "final",
+      "meta": {
+        "label": "A handover draft is only for someone on the desk",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A handover draft is only for someone on the desk"
+        }
+      }
+    },
+    "A handover needs a note": {
+      "type": "final",
+      "meta": {
+        "label": "A handover needs a note",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A handover needs a note"
+        }
+      }
+    },
+    "A case cannot be handed to its own owner": {
+      "type": "final",
+      "meta": {
+        "label": "A case cannot be handed to its own owner",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A case cannot be handed to its own owner"
+        }
+      }
+    },
+    "A case cannot be handed to someone off the desk": {
+      "type": "final",
+      "meta": {
+        "label": "A case cannot be handed to someone off the desk",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A case cannot be handed to someone off the desk"
+        }
+      }
+    },
+    "Only the owner, the backup, the desk or management reassigns": {
+      "type": "final",
+      "meta": {
+        "label": "Only the owner, the backup, the desk or management reassigns",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only the owner, the backup, the desk or management reassigns"
+        }
+      }
+    },
+    "Handing a case over moves the open tasks and keeps the backup": {
+      "type": "final",
+      "meta": {
+        "label": "Handing a case over moves the open tasks and keeps the backup",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Handing a case over moves the open tasks and keeps the backup"
+        }
+      }
+    },
+    "A handover can name a new backup": {
+      "type": "final",
+      "meta": {
+        "label": "A handover can name a new backup",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A handover can name a new backup"
+        }
+      }
+    },
+    "A new backup must be someone on the desk": {
+      "type": "final",
+      "meta": {
+        "label": "A new backup must be someone on the desk",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A new backup must be someone on the desk"
+        }
+      }
+    },
+    "Handing a case to its backup makes the previous owner the backup": {
+      "type": "final",
+      "meta": {
+        "label": "Handing a case to its backup makes the previous owner the backup",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Handing a case to its backup makes the previous owner the backup"
+        }
+      }
+    },
+    "The handover draft counts as reviewed once the case is handed over": {
+      "type": "final",
+      "meta": {
+        "label": "The handover draft counts as reviewed once the case is handed over",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The handover draft counts as reviewed once the case is handed over"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1207 @@
+{
+  "id": "platform/integrations",
+  "initial": "start",
+  "description": "Integrations, backups and languages",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Integrations, backups and languages",
+      "description": "Golden Sea's mailboxes, e-invoicing and backups are run from the integrations page.\nOperations and the office reconnect a mailbox; only management refreshes the staging copy or changes company languages."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the integrations page": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the integrations page"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The integrations page needs a signed-in person": {
+          "target": "The integrations page needs a signed-in person",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the integrations page": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the integrations page"
+          }
+        },
+        "When I reconnect the mailbox \"purchasing@\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "When ",
+            "text": "I reconnect the mailbox \"purchasing@\""
+          }
+        },
+        "When I set my dashboard language to \"Arabic\"": {
+          "target": "38",
+          "meta": {
+            "keyword": "When ",
+            "text": "I set my dashboard language to \"Arabic\""
+          }
+        },
+        "And I set my dashboard language to \"Arabic\"": {
+          "target": "41",
+          "meta": {
+            "keyword": "And ",
+            "text": "I set my dashboard language to \"Arabic\""
+          }
+        },
+        "When I set the company default language to \"Arabic\"": {
+          "target": "45",
+          "meta": {
+            "keyword": "When ",
+            "text": "I set the company default language to \"Arabic\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the acknowledgement preview has the subject \"We received your RFQ NSM-REQ-55821 — MV Aurora Crest (GS-RFQ-0142)\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the acknowledgement preview has the subject \"We received your RFQ NSM-REQ-55821 — MV Aurora Crest (GS-RFQ-0142)\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the acknowledgement is \"Approved\" version 3 by \"Karim Balbaa\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "the acknowledgement is \"Approved\" version 3 by \"Karim Balbaa\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The acknowledgement customers receive is the approved template": {
+          "target": "The acknowledgement customers receive is the approved template",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Management, operations or the office manager reconnect mailboxes.\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Management, operations or the office manager reconnect mailboxes.\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the mailbox \"purchasing@\" is \"Token expired\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "And ",
+            "text": "the mailbox \"purchasing@\" is \"Token expired\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales cannot reconnect a mailbox": {
+          "target": "Sales cannot reconnect a mailbox",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I reconnect the mailbox \"purchasing@\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "When ",
+            "text": "I reconnect the mailbox \"purchasing@\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Reconnected purchasing@. Re-checked mailbox:purchasing@: 12 messages waiting, 0 already imported → 12 imported. No duplicate cases or acknowledgements.\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Reconnected purchasing@. Re-checked mailbox:purchasing@: 12 messages waiting, 0 already imported → 12 imported. No duplicate cases or acknowledgements.\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the mailbox \"purchasing@\" is \"Connected\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "And ",
+            "text": "the mailbox \"purchasing@\" is \"Connected\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the exception \"purchasing@ mailbox token expired\" has status \"Resolved\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "And ",
+            "text": "the exception \"purchasing@ mailbox token expired\" has status \"Resolved\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Reconnecting a mailbox imports what was waiting, once": {
+          "target": "Reconnecting a mailbox imports what was waiting, once",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I reconnect the mailbox \"sales@\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "When ",
+            "text": "I reconnect the mailbox \"sales@\""
+          }
+        },
+        "And the exception \"purchasing@ mailbox token expired\" has its status set to \"Resolved\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "And ",
+            "text": "the exception \"purchasing@ mailbox token expired\" has its status set to \"Resolved\""
+          }
+        },
+        "When I reconnect the mailbox \"info@\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "When ",
+            "text": "I reconnect the mailbox \"info@\""
+          }
+        },
+        "When I refresh the staging copy": {
+          "target": "27",
+          "meta": {
+            "keyword": "When ",
+            "text": "I refresh the staging copy"
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Reconnected sales@.\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Reconnected sales@.\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the mailbox \"sales@\" is \"Connected\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "And ",
+            "text": "the mailbox \"sales@\" is \"Connected\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the activity log records \"Reconnected Outlook mailbox sales@.\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "And ",
+            "text": "the activity log records \"Reconnected Outlook mailbox sales@.\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Reconnecting a mailbox with nothing waiting just signs it back in": {
+          "target": "Reconnecting a mailbox with nothing waiting just signs it back in",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I reconnect the mailbox \"purchasing@\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "When ",
+            "text": "I reconnect the mailbox \"purchasing@\""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Reconnected purchasing@.\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Reconnected purchasing@.\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the mailbox \"purchasing@\" is \"Connected\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "And ",
+            "text": "the mailbox \"purchasing@\" is \"Connected\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A mailbox whose exception is already resolved is only signed back in": {
+          "target": "A mailbox whose exception is already resolved is only signed back in",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Connection not found.\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Connection not found.\""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An unknown mailbox cannot be reconnected": {
+          "target": "An unknown mailbox cannot be reconnected",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Only management refreshes the staging copy.\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Only management refreshes the staging copy.\""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the staging copy is still from \"2026-11-16 00:00\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "And ",
+            "text": "the staging copy is still from \"2026-11-16 00:00\""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only management refreshes the staging copy": {
+          "target": "Only management refreshes the staging copy",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I refresh the staging copy": {
+          "target": "31",
+          "meta": {
+            "keyword": "When ",
+            "text": "I refresh the staging copy"
+          }
+        },
+        "When I set the company default language to \"Arabic\"": {
+          "target": "48",
+          "meta": {
+            "keyword": "When ",
+            "text": "I set the company default language to \"Arabic\""
+          }
+        },
+        "When I stop issuing documents in \"Arabic\"": {
+          "target": "51",
+          "meta": {
+            "keyword": "When ",
+            "text": "I stop issuing documents in \"Arabic\""
+          }
+        },
+        "And I stop issuing documents in \"English\"": {
+          "target": "53",
+          "meta": {
+            "keyword": "And ",
+            "text": "I stop issuing documents in \"English\""
+          }
+        },
+        "And I stop issuing documents in \"Arabic\"": {
+          "target": "56",
+          "meta": {
+            "keyword": "And ",
+            "text": "I stop issuing documents in \"Arabic\""
+          }
+        },
+        "When I change the language setting \"currency\"": {
+          "target": "59",
+          "meta": {
+            "keyword": "When ",
+            "text": "I change the language setting \"currency\""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the staging copy is fresh": {
+          "target": "32",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the staging copy is fresh"
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the activity log records \"Staging copy refreshed from last night's backup (emails and integrations disabled on staging).\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "And ",
+            "text": "the activity log records \"Staging copy refreshed from last night's backup (emails and integrations disabled on staging).\""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Management refreshes the staging copy and it is logged": {
+          "target": "Management refreshes the staging copy and it is logged",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the integrations page": {
+          "target": "35",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the integrations page"
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I <can>": {
+          "target": "36",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I <can>"
+          }
+        },
+        "Then the company language settings are <state> for me": {
+          "target": "37",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the company language settings are <state> for me"
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The staging refresh button is only active for management": {
+          "target": "The staging refresh button is only active for management",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Company language settings are locked for everyone but management": {
+          "target": "Company language settings are locked for everyone but management",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Your dashboard language: Arabic (applies after go-live translation)\"": {
+          "target": "39",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Your dashboard language: Arabic (applies after go-live translation)\""
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the user \"Soaad Amer\" has language \"العربية (Arabic)\"": {
+          "target": "40",
+          "meta": {
+            "keyword": "And ",
+            "text": "the user \"Soaad Amer\" has language \"العربية (Arabic)\""
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Anyone chooses their own dashboard language": {
+          "target": "Anyone chooses their own dashboard language",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I set my dashboard language to \"English\"": {
+          "target": "42",
+          "meta": {
+            "keyword": "When ",
+            "text": "I set my dashboard language to \"English\""
+          }
+        }
+      }
+    },
+    "42": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Your dashboard language: English\"": {
+          "target": "43",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Your dashboard language: English\""
+          }
+        }
+      }
+    },
+    "43": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the user \"Soaad Amer\" has language \"English\"": {
+          "target": "44",
+          "meta": {
+            "keyword": "And ",
+            "text": "the user \"Soaad Amer\" has language \"English\""
+          }
+        }
+      }
+    },
+    "44": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Switching back to English": {
+          "target": "Switching back to English",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "45": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Company settings are changed by management.\"": {
+          "target": "46",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Company settings are changed by management.\""
+          }
+        }
+      }
+    },
+    "46": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the company default language is \"English\"": {
+          "target": "47",
+          "meta": {
+            "keyword": "And ",
+            "text": "the company default language is \"English\""
+          }
+        }
+      }
+    },
+    "47": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only management changes the company default language": {
+          "target": "Only management changes the company default language",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "48": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Language settings saved\"": {
+          "target": "49",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Language settings saved\""
+          }
+        }
+      }
+    },
+    "49": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the company default language is \"Arabic\"": {
+          "target": "50",
+          "meta": {
+            "keyword": "And ",
+            "text": "the company default language is \"Arabic\""
+          }
+        }
+      }
+    },
+    "50": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Management changes the company default language": {
+          "target": "Management changes the company default language",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "51": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then documents are issued in \"English\"": {
+          "target": "52",
+          "meta": {
+            "keyword": "Then ",
+            "text": "documents are issued in \"English\""
+          }
+        }
+      }
+    },
+    "52": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Management stops issuing documents in Arabic": {
+          "target": "Management stops issuing documents in Arabic",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "53": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I stop issuing documents in \"Arabic\"": {
+          "target": "54",
+          "meta": {
+            "keyword": "When ",
+            "text": "I stop issuing documents in \"Arabic\""
+          }
+        }
+      }
+    },
+    "54": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then documents are issued in \"English\"": {
+          "target": "55",
+          "meta": {
+            "keyword": "Then ",
+            "text": "documents are issued in \"English\""
+          }
+        }
+      }
+    },
+    "55": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Documents are always issued in at least English": {
+          "target": "Documents are always issued in at least English",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "56": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I start issuing documents in \"Arabic\"": {
+          "target": "57",
+          "meta": {
+            "keyword": "When ",
+            "text": "I start issuing documents in \"Arabic\""
+          }
+        }
+      }
+    },
+    "57": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then documents are issued in \"English and Arabic\"": {
+          "target": "58",
+          "meta": {
+            "keyword": "Then ",
+            "text": "documents are issued in \"English and Arabic\""
+          }
+        }
+      }
+    },
+    "58": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A document language can be added back": {
+          "target": "A document language can be added back",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "59": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Unknown setting.\"": {
+          "target": "60",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Unknown setting.\""
+          }
+        }
+      }
+    },
+    "60": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An unknown language setting is refused": {
+          "target": "An unknown language setting is refused",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am not signed in": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am not signed in"
+          }
+        },
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        },
+        "Given I am signed in as \"Esraa Mohamed\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Esraa Mohamed\""
+          }
+        },
+        "Given I am signed in as \"Ahmedy\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Ahmedy\""
+          }
+        },
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "Given I am signed in as \"<person>\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"<person>\""
+          }
+        }
+      }
+    },
+    "The integrations page needs a signed-in person": {
+      "type": "final",
+      "meta": {
+        "label": "The integrations page needs a signed-in person",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The integrations page needs a signed-in person"
+        }
+      }
+    },
+    "The acknowledgement customers receive is the approved template": {
+      "type": "final",
+      "meta": {
+        "label": "The acknowledgement customers receive is the approved template",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The acknowledgement customers receive is the approved template"
+        }
+      }
+    },
+    "Sales cannot reconnect a mailbox": {
+      "type": "final",
+      "meta": {
+        "label": "Sales cannot reconnect a mailbox",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales cannot reconnect a mailbox"
+        }
+      }
+    },
+    "Reconnecting a mailbox imports what was waiting, once": {
+      "type": "final",
+      "meta": {
+        "label": "Reconnecting a mailbox imports what was waiting, once",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Reconnecting a mailbox imports what was waiting, once"
+        }
+      }
+    },
+    "Reconnecting a mailbox with nothing waiting just signs it back in": {
+      "type": "final",
+      "meta": {
+        "label": "Reconnecting a mailbox with nothing waiting just signs it back in",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Reconnecting a mailbox with nothing waiting just signs it back in"
+        }
+      }
+    },
+    "A mailbox whose exception is already resolved is only signed back in": {
+      "type": "final",
+      "meta": {
+        "label": "A mailbox whose exception is already resolved is only signed back in",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A mailbox whose exception is already resolved is only signed back in"
+        }
+      }
+    },
+    "An unknown mailbox cannot be reconnected": {
+      "type": "final",
+      "meta": {
+        "label": "An unknown mailbox cannot be reconnected",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An unknown mailbox cannot be reconnected"
+        }
+      }
+    },
+    "Only management refreshes the staging copy": {
+      "type": "final",
+      "meta": {
+        "label": "Only management refreshes the staging copy",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only management refreshes the staging copy"
+        }
+      }
+    },
+    "Management refreshes the staging copy and it is logged": {
+      "type": "final",
+      "meta": {
+        "label": "Management refreshes the staging copy and it is logged",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Management refreshes the staging copy and it is logged"
+        }
+      }
+    },
+    "The staging refresh button is only active for management": {
+      "type": "final",
+      "meta": {
+        "label": "The staging refresh button is only active for management",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "The staging refresh button is only active for management",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person", "can"],
+              "rows": [
+                ["Karim Balbaa", "can refresh the staging copy"],
+                ["Ahmedy", "cannot refresh the staging copy because \"Only management refreshes staging.\""]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Company language settings are locked for everyone but management": {
+      "type": "final",
+      "meta": {
+        "label": "Company language settings are locked for everyone but management",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Company language settings are locked for everyone but management",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person", "state"],
+              "rows": [
+                ["Karim Balbaa", "open"],
+                ["Soaad Amer", "locked"],
+                ["Mohamed Helmy", "locked"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Anyone chooses their own dashboard language": {
+      "type": "final",
+      "meta": {
+        "label": "Anyone chooses their own dashboard language",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Anyone chooses their own dashboard language"
+        }
+      }
+    },
+    "Switching back to English": {
+      "type": "final",
+      "meta": {
+        "label": "Switching back to English",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Switching back to English"
+        }
+      }
+    },
+    "Only management changes the company default language": {
+      "type": "final",
+      "meta": {
+        "label": "Only management changes the company default language",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only management changes the company default language"
+        }
+      }
+    },
+    "Management changes the company default language": {
+      "type": "final",
+      "meta": {
+        "label": "Management changes the company default language",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Management changes the company default language"
+        }
+      }
+    },
+    "Management stops issuing documents in Arabic": {
+      "type": "final",
+      "meta": {
+        "label": "Management stops issuing documents in Arabic",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Management stops issuing documents in Arabic"
+        }
+      }
+    },
+    "Documents are always issued in at least English": {
+      "type": "final",
+      "meta": {
+        "label": "Documents are always issued in at least English",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Documents are always issued in at least English"
+        }
+      }
+    },
+    "A document language can be added back": {
+      "type": "final",
+      "meta": {
+        "label": "A document language can be added back",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A document language can be added back"
+        }
+      }
+    },
+    "An unknown language setting is refused": {
+      "type": "final",
+      "meta": {
+        "label": "An unknown language setting is refused",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An unknown language setting is refused"
+        }
+      }
+    }
+  }
+}

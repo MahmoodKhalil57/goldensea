@@ -1,0 +1,166 @@
+{
+  "id": "05-po-check",
+  "initial": "start",
+  "description": "The PO doesn't match the quote",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "The PO doesn't match the quote",
+      "description": "A customer PO with an old price and the wrong quantity is caught before anything is ordered.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Order & purchasing\" tab of case \"GS-RFQ-0136\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Order & purchasing\" tab of case \"GS-RFQ-0136\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Customer PO check\" and says \"The PO is checked line by line\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Customer PO check\" and says \"The PO is checked line by line\"",
+            "docString": {
+              "content": "Nordvik's PO is matched to the approved quotation version. An old pack size, an expired v1 price\nand 15 instead of 10 helmets block the commitment until the customer agrees in writing."
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Partial award\" and says \"Partial awards, never silent\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Partial award\" and says \"Partial awards, never silent\"",
+            "docString": {
+              "content": "Lines the customer didn't order stay open for a revision or close with a recorded reason."
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Supplier purchase orders\" and says \"Purchase orders per supplier\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Supplier purchase orders\" and says \"Purchase orders per supplier\"",
+            "docString": {
+              "content": "Once the PO is agreed, supplier POs are prepared — drop-shipped or through the warehouse — and\neach is re-checked against the latest offer first."
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Supplier bills\" and says \"Three-way match\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Supplier bills\" and says \"Three-way match\"",
+            "docString": {
+              "content": "Each supplier bill is matched to its PO and the goods received; a duplicate bill is refused."
+            }
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Karim Balbaa\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Karim Balbaa\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Supplier purchase orders\" and says \"Karim Balbaa confirms\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Supplier purchase orders\" and says \"Karim Balbaa confirms\"",
+            "docString": {
+              "content": "Signed in as the CEO: a flagged price change on a supplier PO is shown before he commits, and\ndeposits wait for a payment approval."
+            }
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The tour": {
+          "target": "The tour",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        }
+      }
+    },
+    "The tour": {
+      "type": "final",
+      "meta": {
+        "label": "The tour",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The tour"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,758 @@
+{
+  "id": "sourcing/rfq-intake",
+  "initial": "start",
+  "description": "Turning inbox messages into cases",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Turning inbox messages into cases",
+      "description": "Supply chain reads each customer message in the inbox and turns a real request into a case.\nThe inbox makes one case per request and acknowledges the customer once, so no RFQ is lost or answered twice.\nOnly supply chain and management create cases. Everyone else can read the inbox."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I create a case from the message \"RFQ – MV Helios Star – engine stores – urgent\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I create a case from the message \"RFQ – MV Helios Star – engine stores – urgent\""
+          }
+        },
+        "When I create a case from the message \"Quick quote — Lalizas life jackets & lifebuoys, Abu Qir rig\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "When ",
+            "text": "I create a case from the message \"Quick quote — Lalizas life jackets & lifebuoys, Abu Qir rig\""
+          }
+        },
+        "When I create a case from the message \"Spares for MV Aurora Crest — DHL AWB 41 2233 9081 — please clear & deliver with stores\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "When ",
+            "text": "I create a case from the message \"Spares for MV Aurora Crest — DHL AWB 41 2233 9081 — please clear & deliver with stores\""
+          }
+        },
+        "Given I create a case from the message \"RFQ – MV Helios Star – engine stores – urgent\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I create a case from the message \"RFQ – MV Helios Star – engine stores – urgent\""
+          }
+        },
+        "When I read the message \"RFQ – MV Helios Star – engine stores – urgent\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the message \"RFQ – MV Helios Star – engine stores – urgent\""
+          }
+        },
+        "When I create a case from the message \"RE: Price enquiry – belt grip spray\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "When ",
+            "text": "I create a case from the message \"RE: Price enquiry – belt grip spray\""
+          }
+        },
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "Given I am signed in as \"<person>\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"<person>\""
+          }
+        },
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        },
+        "Given I am not signed in": {
+          "target": "34",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am not signed in"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Case GS-RFQ-0143 created · acknowledgement sent once\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Case GS-RFQ-0143 created · acknowledgement sent once\""
+          }
+        },
+        "Then the case \"GS-RFQ-0143\" has stage \"Validating\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case \"GS-RFQ-0143\" has stage \"Validating\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"RFQ – MV Helios Star – engine stores – urgent\" has status \"Case created\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"RFQ – MV Helios Star – engine stores – urgent\" has status \"Case created\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0143\" has vessel \"MV Helios Star\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0143\" has vessel \"MV Helios Star\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A new RFQ by email becomes a case and the customer is acknowledged once": {
+          "target": "A new RFQ by email becomes a case and the customer is acknowledged once",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A case with an unclear line starts in validation": {
+          "target": "A case with an unclear line starts in validation",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the case \"GS-RFQ-0143\" has stage \"Sourcing\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case \"GS-RFQ-0143\" has stage \"Sourcing\""
+          }
+        },
+        "Then I am told \"Case GS-RFQ-0143 created · acknowledge by hand\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Case GS-RFQ-0143 created · acknowledge by hand\""
+          }
+        },
+        "Then the customer \"Petro Delta\" has country \"Egypt\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the customer \"Petro Delta\" has country \"Egypt\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A case with every line clear starts in sourcing": {
+          "target": "A case with every line clear starts in sourcing",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A request from a website form is acknowledged by hand": {
+          "target": "A request from a website form is acknowledged by hand",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A request from a new customer adds the customer": {
+          "target": "A request from a new customer adds the customer",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the case \"GS-SVC-0001\" has stage \"Customs clearance\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case \"GS-SVC-0001\" has stage \"Customs clearance\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"Spares for MV Aurora Crest — DHL AWB 41 2233 9081 — please clear & deliver with stores\" has classification \"Service request\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"Spares for MV Aurora Crest — DHL AWB 41 2233 9081 — please clear & deliver with stores\" has classification \"Service request\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A customs clearance request becomes a service case": {
+          "target": "A customs clearance request becomes a service case",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I create a case from the message \"RFQ – MV Helios Star – engine stores – urgent\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "When ",
+            "text": "I create a case from the message \"RFQ – MV Helios Star – engine stores – urgent\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Case GS-RFQ-0143 was already created from this message\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Case GS-RFQ-0143 was already created from this message\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A message makes only one case": {
+          "target": "A message makes only one case",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the intake message \"RFQ – MV Helios Star – engine stores – urgent\" has status \"New\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the intake message \"RFQ – MV Helios Star – engine stores – urgent\" has status \"New\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"RFQ – MV Helios Star – engine stores – urgent\" has classification \"New RFQ\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"RFQ – MV Helios Star – engine stores – urgent\" has classification \"New RFQ\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Reading a new RFQ does not create a case by itself": {
+          "target": "Reading a new RFQ does not create a case by itself",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Nothing extracted from this message yet.\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Nothing extracted from this message yet.\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A message with nothing read from it cannot become a case": {
+          "target": "A message with nothing read from it cannot become a case",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I create a case from the message \"RFQ – MV Helios Star – engine stores – urgent\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "When ",
+            "text": "I create a case from the message \"RFQ – MV Helios Star – engine stores – urgent\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Case GS-RFQ-0143 created · acknowledgement sent once\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Case GS-RFQ-0143 created · acknowledgement sent once\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Management can create a case": {
+          "target": "Management can create a case",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I create a case from the message \"RFQ – MV Helios Star – engine stores – urgent\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "When ",
+            "text": "I create a case from the message \"RFQ – MV Helios Star – engine stores – urgent\""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "27",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I am stopped with \"Only supply chain and management can do this.\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am stopped with \"Only supply chain and management can do this.\""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"RFQ – MV Helios Star – engine stores – urgent\" has status \"New\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"RFQ – MV Helios Star – engine stores – urgent\" has status \"New\""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And there is no case \"GS-RFQ-0143\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "And ",
+            "text": "there is no case \"GS-RFQ-0143\""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only supply chain and management create cases": {
+          "target": "Only supply chain and management create cases",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I read the message \"RFQ – MV Helios Star – engine stores – urgent\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the message \"RFQ – MV Helios Star – engine stores – urgent\""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the intake message \"RFQ – MV Helios Star – engine stores – urgent\" has classification \"New RFQ\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the intake message \"RFQ – MV Helios Star – engine stores – urgent\" has classification \"New RFQ\""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Everyone signed in can read a new RFQ": {
+          "target": "Everyone signed in can read a new RFQ",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I create a case from the message \"RFQ – MV Helios Star – engine stores – urgent\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "When ",
+            "text": "I create a case from the message \"RFQ – MV Helios Star – engine stores – urgent\""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "36",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only signed-in people can work the inbox": {
+          "target": "Only signed-in people can work the inbox",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "A new RFQ by email becomes a case and the customer is acknowledged once": {
+      "type": "final",
+      "meta": {
+        "label": "A new RFQ by email becomes a case and the customer is acknowledged once",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A new RFQ by email becomes a case and the customer is acknowledged once"
+        }
+      }
+    },
+    "A case with an unclear line starts in validation": {
+      "type": "final",
+      "meta": {
+        "label": "A case with an unclear line starts in validation",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A case with an unclear line starts in validation"
+        }
+      }
+    },
+    "A case with every line clear starts in sourcing": {
+      "type": "final",
+      "meta": {
+        "label": "A case with every line clear starts in sourcing",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A case with every line clear starts in sourcing"
+        }
+      }
+    },
+    "A request from a website form is acknowledged by hand": {
+      "type": "final",
+      "meta": {
+        "label": "A request from a website form is acknowledged by hand",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A request from a website form is acknowledged by hand"
+        }
+      }
+    },
+    "A request from a new customer adds the customer": {
+      "type": "final",
+      "meta": {
+        "label": "A request from a new customer adds the customer",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A request from a new customer adds the customer"
+        }
+      }
+    },
+    "A customs clearance request becomes a service case": {
+      "type": "final",
+      "meta": {
+        "label": "A customs clearance request becomes a service case",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A customs clearance request becomes a service case"
+        }
+      }
+    },
+    "A message makes only one case": {
+      "type": "final",
+      "meta": {
+        "label": "A message makes only one case",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A message makes only one case"
+        }
+      }
+    },
+    "Reading a new RFQ does not create a case by itself": {
+      "type": "final",
+      "meta": {
+        "label": "Reading a new RFQ does not create a case by itself",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Reading a new RFQ does not create a case by itself"
+        }
+      }
+    },
+    "A message with nothing read from it cannot become a case": {
+      "type": "final",
+      "meta": {
+        "label": "A message with nothing read from it cannot become a case",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A message with nothing read from it cannot become a case"
+        }
+      }
+    },
+    "Management can create a case": {
+      "type": "final",
+      "meta": {
+        "label": "Management can create a case",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Management can create a case"
+        }
+      }
+    },
+    "Only supply chain and management create cases": {
+      "type": "final",
+      "meta": {
+        "label": "Only supply chain and management create cases",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Only supply chain and management create cases",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person"],
+              "rows": [["Soaad Amer"], ["Ahmedy"], ["Mohamed Helmy"], ["Esraa Mohamed"]]
+            }
+          ]
+        }
+      }
+    },
+    "Everyone signed in can read a new RFQ": {
+      "type": "final",
+      "meta": {
+        "label": "Everyone signed in can read a new RFQ",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Everyone signed in can read a new RFQ"
+        }
+      }
+    },
+    "Only signed-in people can work the inbox": {
+      "type": "final",
+      "meta": {
+        "label": "Only signed-in people can work the inbox",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only signed-in people can work the inbox"
+        }
+      }
+    }
+  }
+}

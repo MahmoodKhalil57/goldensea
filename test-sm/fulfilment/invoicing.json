@@ -1,0 +1,527 @@
+{
+  "id": "fulfilment/invoicing",
+  "initial": "start",
+  "description": "Invoicing delivered goods",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Invoicing delivered goods",
+      "description": "Operations and finance invoice each confirmed delivery for the quantities delivered and no more. VAT follows\nthe customer: Egyptian customers pay 14%, foreign vessels in transit pay none."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I confirm delivery \"DN-0001\" signed by \"Chief Officer M. Saleh\" with the signed delivery note": {
+          "target": "2",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I confirm delivery \"DN-0001\" signed by \"Chief Officer M. Saleh\" with the signed delivery note"
+          }
+        },
+        "When I invoice delivery \"DN-0001\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "When ",
+            "text": "I invoice delivery \"DN-0001\""
+          }
+        },
+        "When I invoice delivery \"DN-0131\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "When ",
+            "text": "I invoice delivery \"DN-0131\""
+          }
+        },
+        "Given the invoice \"INV/2026/0412\" has its status set to \"Cancelled\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the invoice \"INV/2026/0412\" has its status set to \"Cancelled\""
+          }
+        },
+        "When I open the order page of case \"GS-RFQ-0131\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the order page of case \"GS-RFQ-0131\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I am signed in as \"<person>\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"<person>\""
+          }
+        },
+        "When I invoice delivery \"DN-0001\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "When ",
+            "text": "I invoice delivery \"DN-0001\""
+          }
+        },
+        "When I open the order page of case \"GS-RFQ-0133\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the order page of case \"GS-RFQ-0133\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I invoice delivery \"DN-0001\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "When ",
+            "text": "I invoice delivery \"DN-0001\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"INV/2026/0420 created from DN-0001, for delivered quantities only.\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"INV/2026/0420 created from DN-0001, for delivered quantities only.\""
+          }
+        },
+        "Then I am stopped with \"Invoices are issued by operations & finance.\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Invoices are issued by operations & finance.\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Operations and finance issue invoices": {
+          "target": "Operations and finance issue invoices",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Other roles cannot issue invoices": {
+          "target": "Other roles cannot issue invoices",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Only a delivery confirmed with a signed delivery note can be invoiced.\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Only a delivery confirmed with a signed delivery note can be invoiced.\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only a confirmed delivery can be invoiced": {
+          "target": "Only a confirmed delivery can be invoiced",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the invoice \"INV/2026/0420\" has vat treatment \"14% standard\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the invoice \"INV/2026/0420\" has vat treatment \"14% standard\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the invoice \"INV/2026/0420\" has currency \"EGP\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0420\" has currency \"EGP\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the invoice \"INV/2026/0420\" has status \"Open\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0420\" has status \"Open\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the invoice \"INV/2026/0420\" has e-invoice (tax authority) \"Not submitted\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0420\" has e-invoice (tax authority) \"Not submitted\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0133\" has next action \"Submit INV/2026/0420 to the tax authority (e-invoice)\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0133\" has next action \"Submit INV/2026/0420 to the tax authority (e-invoice)\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An Egyptian customer is invoiced with 14% VAT on its payment terms": {
+          "target": "An Egyptian customer is invoiced with 14% VAT on its payment terms",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Line 1: invoicing more than delivered (6 already invoiced).\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Line 1: invoicing more than delivered (6 already invoiced).\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A delivery cannot be invoiced twice": {
+          "target": "A delivery cannot be invoiced twice",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I invoice delivery \"DN-0131\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "When ",
+            "text": "I invoice delivery \"DN-0131\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"INV/2026/0420 created from DN-0131, for delivered quantities only.\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"INV/2026/0420 created from DN-0131, for delivered quantities only.\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the invoice \"INV/2026/0420\" has vat treatment \"0% — foreign vessel in transit\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0420\" has vat treatment \"0% — foreign vessel in transit\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the invoice \"INV/2026/0420\" has currency \"USD\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0420\" has currency \"USD\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A cancelled invoice frees the delivery to be invoiced again, without VAT for a foreign vessel": {
+          "target": "A cancelled invoice frees the delivery to be invoiced again, without VAT for a foreign vessel",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then delivery \"DN-0131\" shows invoice \"INV/2026/0412\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "Then ",
+            "text": "delivery \"DN-0131\" shows invoice \"INV/2026/0412\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The order page shows which invoice covers each delivery": {
+          "target": "The order page shows which invoice covers each delivery",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then delivery \"DN-0001\" shows no invoice": {
+          "target": "25",
+          "meta": {
+            "keyword": "Then ",
+            "text": "delivery \"DN-0001\" shows no invoice"
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A delivery not yet invoiced shows no invoice": {
+          "target": "A delivery not yet invoiced shows no invoice",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Ahmedy\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Ahmedy\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "Operations and finance issue invoices": {
+      "type": "final",
+      "meta": {
+        "label": "Operations and finance issue invoices",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Operations and finance issue invoices",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person"],
+              "rows": [["Karim Balbaa"], ["Mohamed Helmy"], ["Ahmedy"]]
+            }
+          ]
+        }
+      }
+    },
+    "Other roles cannot issue invoices": {
+      "type": "final",
+      "meta": {
+        "label": "Other roles cannot issue invoices",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Other roles cannot issue invoices",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person"],
+              "rows": [["Soaad Amer"], ["Karim Youssef"], ["Esraa Mohamed"]]
+            }
+          ]
+        }
+      }
+    },
+    "Only a confirmed delivery can be invoiced": {
+      "type": "final",
+      "meta": {
+        "label": "Only a confirmed delivery can be invoiced",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only a confirmed delivery can be invoiced"
+        }
+      }
+    },
+    "An Egyptian customer is invoiced with 14% VAT on its payment terms": {
+      "type": "final",
+      "meta": {
+        "label": "An Egyptian customer is invoiced with 14% VAT on its payment terms",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An Egyptian customer is invoiced with 14% VAT on its payment terms"
+        }
+      }
+    },
+    "A delivery cannot be invoiced twice": {
+      "type": "final",
+      "meta": {
+        "label": "A delivery cannot be invoiced twice",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A delivery cannot be invoiced twice"
+        }
+      }
+    },
+    "A cancelled invoice frees the delivery to be invoiced again, without VAT for a foreign vessel": {
+      "type": "final",
+      "meta": {
+        "label": "A cancelled invoice frees the delivery to be invoiced again, without VAT for a foreign vessel",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A cancelled invoice frees the delivery to be invoiced again, without VAT for a foreign vessel"
+        }
+      }
+    },
+    "The order page shows which invoice covers each delivery": {
+      "type": "final",
+      "meta": {
+        "label": "The order page shows which invoice covers each delivery",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The order page shows which invoice covers each delivery"
+        }
+      }
+    },
+    "A delivery not yet invoiced shows no invoice": {
+      "type": "final",
+      "meta": {
+        "label": "A delivery not yet invoiced shows no invoice",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A delivery not yet invoiced shows no invoice"
+        }
+      }
+    }
+  }
+}

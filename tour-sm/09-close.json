@@ -1,0 +1,135 @@
+{
+  "id": "09-close",
+  "initial": "start",
+  "description": "Settle and close a case",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Settle and close a case",
+      "description": "Estimates become actuals, FX and claims are accounted for, and only green checks close the case.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Profit & close\" tab of case \"GS-RFQ-0131\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Profit & close\" tab of case \"GS-RFQ-0131\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Expected vs actual\" and says \"Estimates become actuals\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Expected vs actual\" and says \"Estimates become actuals\"",
+            "docString": {
+              "content": "The profit promised at quotation against the real result: the launch cost more than estimated\nonce it was billed."
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"FX differences\" and says \"FX is real money\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"FX differences\" and says \"FX is real money\"",
+            "docString": {
+              "content": "USD 10,000 arrived at 48.80 against the quoted 48.60 — a gain of EGP 2,000, on the case where it\nhappened."
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Claims\" and says \"Claims settle against credit notes\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Claims\" and says \"Claims settle against credit notes\"",
+            "docString": {
+              "content": "Two helmets cracked in transit; the supplier's credit note settles the claim."
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Close checklist\" and says \"Only green closes\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Close checklist\" and says \"Only green closes\"",
+            "docString": {
+              "content": "Bills matched, deliveries signed, invoices accepted by the tax authority and paid, claims\nsettled — then the case can close."
+            }
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The tour": {
+          "target": "The tour",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Mohamed Helmy\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Mohamed Helmy\""
+          }
+        }
+      }
+    },
+    "The tour": {
+      "type": "final",
+      "meta": {
+        "label": "The tour",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The tour"
+        }
+      }
+    }
+  }
+}

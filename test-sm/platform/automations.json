@@ -1,0 +1,1369 @@
+{
+  "id": "platform/automations",
+  "initial": "start",
+  "description": "Automations and the exception queue",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Automations and the exception queue",
+      "description": "Golden Sea runs automation rules for intake, reminders, checks and briefings, and anything uncertain waits for a person.\nManagement decides which rules run. Anyone can retry a failed integration safely, without sending or creating anything twice.\nWhat the AI was unsure about waits for a person: it is reviewed, never retried."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the automations page": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the automations page"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The automations page needs a signed-in person": {
+          "target": "The automations page needs a signed-in person",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the automations page": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the automations page"
+          }
+        },
+        "When I pause the automation rule \"Supplier reminder\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "When ",
+            "text": "I pause the automation rule \"Supplier reminder\""
+          }
+        },
+        "When I retry the exception \"Low confidence on 3 fields (PolarBay .docx)\"": {
+          "target": "55",
+          "meta": {
+            "keyword": "When ",
+            "text": "I retry the exception \"Low confidence on 3 fields (PolarBay .docx)\""
+          }
+        },
+        "When I mark the exception \"Low confidence on 3 fields (PolarBay .docx)\" as reviewed": {
+          "target": "60",
+          "meta": {
+            "keyword": "When ",
+            "text": "I mark the exception \"Low confidence on 3 fields (PolarBay .docx)\" as reviewed"
+          }
+        },
+        "When I mark the exception \"Low confidence on 3 fields (PolarBay .docx)\" as reviewed with the note \"IMPA codes checked against the catalogue.\"": {
+          "target": "63",
+          "meta": {
+            "keyword": "When ",
+            "text": "I mark the exception \"Low confidence on 3 fields (PolarBay .docx)\" as reviewed with the note \"IMPA codes checked against the catalogue.\""
+          }
+        },
+        "And I mark the exception \"Low confidence on 3 fields (PolarBay .docx)\" as reviewed": {
+          "target": "65",
+          "meta": {
+            "keyword": "And ",
+            "text": "I mark the exception \"Low confidence on 3 fields (PolarBay .docx)\" as reviewed"
+          }
+        },
+        "When I mark the exception \"purchasing@ mailbox token expired\" as reviewed": {
+          "target": "68",
+          "meta": {
+            "keyword": "When ",
+            "text": "I mark the exception \"purchasing@ mailbox token expired\" as reviewed"
+          }
+        },
+        "When I mark an exception that does not exist as reviewed": {
+          "target": "71",
+          "meta": {
+            "keyword": "When ",
+            "text": "I mark an exception that does not exist as reviewed"
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the automations page shows \"Rules enabled\" as \"21 (21 of 21 rules)\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the automations page shows \"Rules enabled\" as \"21 (21 of 21 rules)\""
+          }
+        },
+        "Then the review queue holds 3 items": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the review queue holds 3 items"
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the automations page shows \"AI-assisted\" as \"7 (7 of 21 rules)\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "the automations page shows \"AI-assisted\" as \"7 (7 of 21 rules)\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The automations page counts the rules that run and the ones that use AI": {
+          "target": "The automations page counts the rules that run and the ones that use AI",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"AI extraction: Low confidence on 3 fields (PolarBay .docx)\" in the review queue can be marked reviewed": {
+          "target": "9",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"AI extraction: Low confidence on 3 fields (PolarBay .docx)\" in the review queue can be marked reviewed"
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"Delta Marine Stores: prices as requested\" in the review queue can only be opened": {
+          "target": "10",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"Delta Marine Stores: prices as requested\" in the review queue can only be opened"
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"GS-RFQ-0142 line 6: Flame-retardant coverall, navy, EN ISO 11612\" in the review queue shows a confidence of \"58%\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"GS-RFQ-0142 line 6: Flame-retardant coverall, navy, EN ISO 11612\" in the review queue shows a confidence of \"58%\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The review queue holds what the AI was not sure about": {
+          "target": "The review queue holds what the AI was not sure about",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I lower the confidence needed to create a case from an RFQ email to \"50%\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "And ",
+            "text": "I lower the confidence needed to create a case from an RFQ email to \"50%\""
+          }
+        },
+        "When I pause the automation rule \"Supplier reminder\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "When ",
+            "text": "I pause the automation rule \"Supplier reminder\""
+          }
+        },
+        "And I pause the automation rule \"Supplier reminder\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "And ",
+            "text": "I pause the automation rule \"Supplier reminder\""
+          }
+        },
+        "When I pause the automation rule \"Send birthday cards\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "When ",
+            "text": "I pause the automation rule \"Send birthday cards\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the automations page": {
+          "target": "14",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the automations page"
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the review queue does not include \"GS-RFQ-0142 line 6: Flame-retardant coverall, navy, EN ISO 11612\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the review queue does not include \"GS-RFQ-0142 line 6: Flame-retardant coverall, navy, EN ISO 11612\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A line read above the confidence threshold needs no review": {
+          "target": "A line read above the confidence threshold needs no review",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Management can pause or enable rules.\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Management can pause or enable rules.\""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the automation rule \"Supplier reminder\" is running": {
+          "target": "18",
+          "meta": {
+            "keyword": "And ",
+            "text": "the automation rule \"Supplier reminder\" is running"
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only management pauses an automation rule": {
+          "target": "Only management pauses an automation rule",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Supplier reminder paused (logged)\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Supplier reminder paused (logged)\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the automation rule \"Supplier reminder\" is paused": {
+          "target": "21",
+          "meta": {
+            "keyword": "And ",
+            "text": "the automation rule \"Supplier reminder\" is paused"
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the rule change can be undone": {
+          "target": "22",
+          "meta": {
+            "keyword": "And ",
+            "text": "the rule change can be undone"
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the activity log records \"Paused automation “Supplier reminder”.\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "And ",
+            "text": "the activity log records \"Paused automation “Supplier reminder”.\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Pausing a rule is logged and can be undone": {
+          "target": "Pausing a rule is logged and can be undone",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the automations page": {
+          "target": "25",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the automations page"
+          }
+        },
+        "When I enable the automation rule \"Supplier reminder\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "When ",
+            "text": "I enable the automation rule \"Supplier reminder\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the automations page shows \"Rules enabled\" as \"20 (20 of 21 rules)\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the automations page shows \"Rules enabled\" as \"20 (20 of 21 rules)\""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A paused rule no longer counts as enabled": {
+          "target": "A paused rule no longer counts as enabled",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Supplier reminder enabled (logged)\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Supplier reminder enabled (logged)\""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the automation rule \"Supplier reminder\" is running": {
+          "target": "29",
+          "meta": {
+            "keyword": "And ",
+            "text": "the automation rule \"Supplier reminder\" is running"
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the activity log records \"Enabled automation “Supplier reminder”.\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "And ",
+            "text": "the activity log records \"Enabled automation “Supplier reminder”.\""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Management can enable a paused rule again": {
+          "target": "Management can enable a paused rule again",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Rule not found.\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Rule not found.\""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An unknown rule cannot be switched": {
+          "target": "An unknown rule cannot be switched",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I retry the exception \"purchasing@ mailbox token expired\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "When ",
+            "text": "I retry the exception \"purchasing@ mailbox token expired\""
+          }
+        },
+        "And I retry the exception \"purchasing@ mailbox token expired\"": {
+          "target": "41",
+          "meta": {
+            "keyword": "And ",
+            "text": "I retry the exception \"purchasing@ mailbox token expired\""
+          }
+        },
+        "When I retry an exception that does not exist": {
+          "target": "58",
+          "meta": {
+            "keyword": "When ",
+            "text": "I retry an exception that does not exist"
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Retried safely: Re-checked mailbox:purchasing@: 12 messages waiting, 0 already imported → 12 imported. No duplicate cases or acknowledgements.\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Retried safely: Re-checked mailbox:purchasing@: 12 messages waiting, 0 already imported → 12 imported. No duplicate cases or acknowledgements.\""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the exception \"purchasing@ mailbox token expired\" has status \"Resolved\"": {
+          "target": "36",
+          "meta": {
+            "keyword": "And ",
+            "text": "the exception \"purchasing@ mailbox token expired\" has status \"Resolved\""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the exception \"purchasing@ mailbox token expired\" has retries \"4\"": {
+          "target": "37",
+          "meta": {
+            "keyword": "And ",
+            "text": "the exception \"purchasing@ mailbox token expired\" has retries \"4\""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the mailbox \"purchasing@\" is \"Connected\"": {
+          "target": "38",
+          "meta": {
+            "keyword": "And ",
+            "text": "the mailbox \"purchasing@\" is \"Connected\""
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the mailbox \"purchasing@\" has imported 1324 emails": {
+          "target": "39",
+          "meta": {
+            "keyword": "And ",
+            "text": "the mailbox \"purchasing@\" has imported 1324 emails"
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the activity log records \"Outlook: purchasing@ mailbox token expired. Re-checked mailbox:purchasing@\"": {
+          "target": "40",
+          "meta": {
+            "keyword": "And ",
+            "text": "the activity log records \"Outlook: purchasing@ mailbox token expired. Re-checked mailbox:purchasing@\""
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A safe retry imports the waiting emails once and reconnects the mailbox": {
+          "target": "A safe retry imports the waiting emails once and reconnects the mailbox",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I retry the exception \"purchasing@ mailbox token expired\"": {
+          "target": "42",
+          "meta": {
+            "keyword": "When ",
+            "text": "I retry the exception \"purchasing@ mailbox token expired\""
+          }
+        }
+      }
+    },
+    "42": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Already resolved. Key mailbox:purchasing@ checked, nothing re-run or re-sent.\"": {
+          "target": "43",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Already resolved. Key mailbox:purchasing@ checked, nothing re-run or re-sent.\""
+          }
+        }
+      }
+    },
+    "43": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the exception \"purchasing@ mailbox token expired\" has retries \"4\"": {
+          "target": "44",
+          "meta": {
+            "keyword": "And ",
+            "text": "the exception \"purchasing@ mailbox token expired\" has retries \"4\""
+          }
+        }
+      }
+    },
+    "44": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the mailbox \"purchasing@\" has imported 1324 emails": {
+          "target": "45",
+          "meta": {
+            "keyword": "And ",
+            "text": "the mailbox \"purchasing@\" has imported 1324 emails"
+          }
+        }
+      }
+    },
+    "45": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Retrying a resolved exception re-runs nothing": {
+          "target": "Retrying a resolved exception re-runs nothing",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "46": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I retry the exception \"INV/2026/0419 — signature service unreachable\"": {
+          "target": "47",
+          "meta": {
+            "keyword": "When ",
+            "text": "I retry the exception \"INV/2026/0419 — signature service unreachable\""
+          }
+        },
+        "And the exception \"INV/2026/0419 — signature service unreachable\" has its status set to \"Open\"": {
+          "target": "50",
+          "meta": {
+            "keyword": "And ",
+            "text": "the exception \"INV/2026/0419 — signature service unreachable\" has its status set to \"Open\""
+          }
+        }
+      }
+    },
+    "47": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Retried safely: Re-checked invoice:INV/2026/0419: not yet accepted by the tax authority → signed and submitted once. Status: Valid.\"": {
+          "target": "48",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Retried safely: Re-checked invoice:INV/2026/0419: not yet accepted by the tax authority → signed and submitted once. Status: Valid.\""
+          }
+        }
+      }
+    },
+    "48": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the exception \"INV/2026/0419 — signature service unreachable\" has status \"Resolved\"": {
+          "target": "49",
+          "meta": {
+            "keyword": "And ",
+            "text": "the exception \"INV/2026/0419 — signature service unreachable\" has status \"Resolved\""
+          }
+        }
+      }
+    },
+    "49": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A safe retry submits a failed e-invoice once": {
+          "target": "A safe retry submits a failed e-invoice once",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "50": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I retry the exception \"INV/2026/0419 — signature service unreachable\"": {
+          "target": "51",
+          "meta": {
+            "keyword": "And ",
+            "text": "I retry the exception \"INV/2026/0419 — signature service unreachable\""
+          }
+        }
+      }
+    },
+    "51": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the exception \"INV/2026/0419 — signature service unreachable\" has its status set to \"Open\"": {
+          "target": "52",
+          "meta": {
+            "keyword": "And ",
+            "text": "the exception \"INV/2026/0419 — signature service unreachable\" has its status set to \"Open\""
+          }
+        }
+      }
+    },
+    "52": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I retry the exception \"INV/2026/0419 — signature service unreachable\"": {
+          "target": "53",
+          "meta": {
+            "keyword": "When ",
+            "text": "I retry the exception \"INV/2026/0419 — signature service unreachable\""
+          }
+        }
+      }
+    },
+    "53": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Retried safely: Re-checked invoice:INV/2026/0419: already accepted by the tax authority, not submitted again.\"": {
+          "target": "54",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Retried safely: Re-checked invoice:INV/2026/0419: already accepted by the tax authority, not submitted again.\""
+          }
+        }
+      }
+    },
+    "54": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An e-invoice the tax authority already accepted is not submitted again": {
+          "target": "An e-invoice the tax authority already accepted is not submitted again",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "55": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"This exception needs a person to check it. Review it and mark it reviewed instead of retrying.\"": {
+          "target": "56",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"This exception needs a person to check it. Review it and mark it reviewed instead of retrying.\""
+          }
+        }
+      }
+    },
+    "56": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the exception \"Low confidence on 3 fields (PolarBay .docx)\" has status \"Waiting for review\"": {
+          "target": "57",
+          "meta": {
+            "keyword": "And ",
+            "text": "the exception \"Low confidence on 3 fields (PolarBay .docx)\" has status \"Waiting for review\""
+          }
+        }
+      }
+    },
+    "57": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An exception that needs a person cannot be retried": {
+          "target": "An exception that needs a person cannot be retried",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "58": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Exception not found.\"": {
+          "target": "59",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Exception not found.\""
+          }
+        }
+      }
+    },
+    "59": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Retrying an exception that does not exist is refused": {
+          "target": "Retrying an exception that does not exist is refused",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "60": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the exception \"Low confidence on 3 fields (PolarBay .docx)\" has status \"Resolved\"": {
+          "target": "61",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the exception \"Low confidence on 3 fields (PolarBay .docx)\" has status \"Resolved\""
+          }
+        }
+      }
+    },
+    "61": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the activity log records \"Reviewed: Low confidence on 3 fields (PolarBay .docx). Fields confirmed by a person.\"": {
+          "target": "62",
+          "meta": {
+            "keyword": "And ",
+            "text": "the activity log records \"Reviewed: Low confidence on 3 fields (PolarBay .docx). Fields confirmed by a person.\""
+          }
+        }
+      }
+    },
+    "62": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A person confirms the fields the AI was unsure about": {
+          "target": "A person confirms the fields the AI was unsure about",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "63": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the activity log records \"Reviewed: Low confidence on 3 fields (PolarBay .docx). IMPA codes checked against the catalogue.\"": {
+          "target": "64",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the activity log records \"Reviewed: Low confidence on 3 fields (PolarBay .docx). IMPA codes checked against the catalogue.\""
+          }
+        }
+      }
+    },
+    "64": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The reviewer's note goes on the activity log": {
+          "target": "The reviewer's note goes on the activity log",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "65": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the automations page": {
+          "target": "66",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the automations page"
+          }
+        }
+      }
+    },
+    "66": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the review queue holds 2 items": {
+          "target": "67",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the review queue holds 2 items"
+          }
+        }
+      }
+    },
+    "67": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A reviewed exception leaves the review queue": {
+          "target": "A reviewed exception leaves the review queue",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "68": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then nothing more needs reviewing there": {
+          "target": "69",
+          "meta": {
+            "keyword": "Then ",
+            "text": "nothing more needs reviewing there"
+          }
+        }
+      }
+    },
+    "69": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the exception \"purchasing@ mailbox token expired\" has status \"Open\"": {
+          "target": "70",
+          "meta": {
+            "keyword": "And ",
+            "text": "the exception \"purchasing@ mailbox token expired\" has status \"Open\""
+          }
+        }
+      }
+    },
+    "70": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only exceptions waiting for review can be marked reviewed": {
+          "target": "Only exceptions waiting for review can be marked reviewed",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "71": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Exception not found.\"": {
+          "target": "72",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Exception not found.\""
+          }
+        }
+      }
+    },
+    "72": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Marking an exception that does not exist is refused": {
+          "target": "Marking an exception that does not exist is refused",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am not signed in": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am not signed in"
+          }
+        },
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        },
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "Given I am signed in as \"Ahmedy\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Ahmedy\""
+          }
+        },
+        "Given I am signed in as \"Mohamed Helmy\"": {
+          "target": "46",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Mohamed Helmy\""
+          }
+        }
+      }
+    },
+    "The automations page needs a signed-in person": {
+      "type": "final",
+      "meta": {
+        "label": "The automations page needs a signed-in person",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The automations page needs a signed-in person"
+        }
+      }
+    },
+    "The automations page counts the rules that run and the ones that use AI": {
+      "type": "final",
+      "meta": {
+        "label": "The automations page counts the rules that run and the ones that use AI",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The automations page counts the rules that run and the ones that use AI"
+        }
+      }
+    },
+    "The review queue holds what the AI was not sure about": {
+      "type": "final",
+      "meta": {
+        "label": "The review queue holds what the AI was not sure about",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The review queue holds what the AI was not sure about"
+        }
+      }
+    },
+    "A line read above the confidence threshold needs no review": {
+      "type": "final",
+      "meta": {
+        "label": "A line read above the confidence threshold needs no review",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A line read above the confidence threshold needs no review"
+        }
+      }
+    },
+    "Only management pauses an automation rule": {
+      "type": "final",
+      "meta": {
+        "label": "Only management pauses an automation rule",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only management pauses an automation rule"
+        }
+      }
+    },
+    "Pausing a rule is logged and can be undone": {
+      "type": "final",
+      "meta": {
+        "label": "Pausing a rule is logged and can be undone",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Pausing a rule is logged and can be undone"
+        }
+      }
+    },
+    "A paused rule no longer counts as enabled": {
+      "type": "final",
+      "meta": {
+        "label": "A paused rule no longer counts as enabled",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A paused rule no longer counts as enabled"
+        }
+      }
+    },
+    "Management can enable a paused rule again": {
+      "type": "final",
+      "meta": {
+        "label": "Management can enable a paused rule again",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Management can enable a paused rule again"
+        }
+      }
+    },
+    "An unknown rule cannot be switched": {
+      "type": "final",
+      "meta": {
+        "label": "An unknown rule cannot be switched",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An unknown rule cannot be switched"
+        }
+      }
+    },
+    "A safe retry imports the waiting emails once and reconnects the mailbox": {
+      "type": "final",
+      "meta": {
+        "label": "A safe retry imports the waiting emails once and reconnects the mailbox",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A safe retry imports the waiting emails once and reconnects the mailbox"
+        }
+      }
+    },
+    "Retrying a resolved exception re-runs nothing": {
+      "type": "final",
+      "meta": {
+        "label": "Retrying a resolved exception re-runs nothing",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Retrying a resolved exception re-runs nothing"
+        }
+      }
+    },
+    "A safe retry submits a failed e-invoice once": {
+      "type": "final",
+      "meta": {
+        "label": "A safe retry submits a failed e-invoice once",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A safe retry submits a failed e-invoice once"
+        }
+      }
+    },
+    "An e-invoice the tax authority already accepted is not submitted again": {
+      "type": "final",
+      "meta": {
+        "label": "An e-invoice the tax authority already accepted is not submitted again",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An e-invoice the tax authority already accepted is not submitted again"
+        }
+      }
+    },
+    "An exception that needs a person cannot be retried": {
+      "type": "final",
+      "meta": {
+        "label": "An exception that needs a person cannot be retried",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An exception that needs a person cannot be retried"
+        }
+      }
+    },
+    "Retrying an exception that does not exist is refused": {
+      "type": "final",
+      "meta": {
+        "label": "Retrying an exception that does not exist is refused",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Retrying an exception that does not exist is refused"
+        }
+      }
+    },
+    "A person confirms the fields the AI was unsure about": {
+      "type": "final",
+      "meta": {
+        "label": "A person confirms the fields the AI was unsure about",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A person confirms the fields the AI was unsure about"
+        }
+      }
+    },
+    "The reviewer's note goes on the activity log": {
+      "type": "final",
+      "meta": {
+        "label": "The reviewer's note goes on the activity log",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The reviewer's note goes on the activity log"
+        }
+      }
+    },
+    "A reviewed exception leaves the review queue": {
+      "type": "final",
+      "meta": {
+        "label": "A reviewed exception leaves the review queue",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A reviewed exception leaves the review queue"
+        }
+      }
+    },
+    "Only exceptions waiting for review can be marked reviewed": {
+      "type": "final",
+      "meta": {
+        "label": "Only exceptions waiting for review can be marked reviewed",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only exceptions waiting for review can be marked reviewed"
+        }
+      }
+    },
+    "Marking an exception that does not exist is refused": {
+      "type": "final",
+      "meta": {
+        "label": "Marking an exception that does not exist is refused",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Marking an exception that does not exist is refused"
+        }
+      }
+    }
+  }
+}

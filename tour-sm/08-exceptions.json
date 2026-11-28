@@ -1,0 +1,149 @@
+{
+  "id": "08-exceptions",
+  "initial": "start",
+  "description": "Nothing fails silently",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Nothing fails silently",
+      "description": "A failed mailbox and a low-confidence AI result, handled safely; urgent RFQs reach the on-duty\nperson.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Automations\" page": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Automations\" page"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Exception queue\" and says \"Failures are visible\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Exception queue\" and says \"Failures are visible\"",
+            "docString": {
+              "content": "An expired Outlook token and an unreachable e-invoice signing service sit in a queue with an\nowner — not in a log nobody reads."
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"AI review queue\" and says \"Low confidence waits for a person\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"AI review queue\" and says \"Low confidence waits for a person\"",
+            "docString": {
+              "content": "Uncertain AI results are never applied automatically; someone reviews them here."
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Rule registry\" and says \"Every automation is explicit\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Rule registry\" and says \"Every automation is explicit\"",
+            "docString": {
+              "content": "Trigger, owner, due time, approval, retry behaviour and stop condition for each rule — switched\non and off by management, and logged."
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the \"Roles & permissions\" page": {
+          "target": "6",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the \"Roles & permissions\" page"
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"After-hours routing\" and says \"Urgent RFQs after hours\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"After-hours routing\" and says \"Urgent RFQs after hours\"",
+            "docString": {
+              "content": "Outside Sunday–Thursday office hours, urgent RFQs go to the on-duty person, with a backup if\nnobody answers."
+            }
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The tour": {
+          "target": "The tour",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        }
+      }
+    },
+    "The tour": {
+      "type": "final",
+      "meta": {
+        "label": "The tour",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The tour"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "id": "06-delivery-to-cash",
+  "initial": "start",
+  "description": "From the quay to the bank",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "From the quay to the bank",
+      "description": "An ETA change re-plans the delivery, proof of delivery unlocks the invoice, finance collects and\npays.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Delivery & billing\" tab of case \"GS-RFQ-0133\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Delivery & billing\" tab of case \"GS-RFQ-0133\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Vessel delivery plan\" and says \"The vessel moves, the plan follows\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Vessel delivery plan\" and says \"The vessel moves, the plan follows\"",
+            "docString": {
+              "content": "Port, ETA, agent, truck, boarding staff and launch in one plan. When the agent moves the ETA,\ndrop 2 is re-planned and the owner is alerted."
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Drops & proof of delivery\" and says \"No evidence, no \"Delivered\"\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Drops & proof of delivery\" and says \"No evidence, no \"Delivered\"\"",
+            "docString": {
+              "content": "Two drops for one order. A drop counts as delivered only with the signed delivery note from the\nvessel."
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Customer invoices & payments\" and says \"Invoice what was delivered, then e-invoice\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Customer invoices & payments\" and says \"Invoice what was delivered, then e-invoice\"",
+            "docString": {
+              "content": "Only delivered quantities are invoiced, each invoice goes to the Egyptian tax authority, and\nrejections or outages get a safe retry."
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Mohamed Helmy\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Mohamed Helmy\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Receivables & payables\" page": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Receivables & payables\" page"
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Payments needing approval\" and says \"A person approves, finance pays\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Payments needing approval\" and says \"A person approves, finance pays\"",
+            "docString": {
+              "content": "Receivables and payables side by side. Supplier payments wait for the Financial Director or the\nCEO."
+            }
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Karim Balbaa\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Karim Balbaa\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Receivables & payables\" page": {
+          "target": "10",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Receivables & payables\" page"
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"requested change\" and says \"Two different people, always\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"requested change\" and says \"Two different people, always\"",
+            "docString": {
+              "content": "A supplier's new bank account needs a call-back on the number on file and two approvers —\nFinance and the CEO."
+            }
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The tour": {
+          "target": "The tour",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Ahmedy\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Ahmedy\""
+          }
+        }
+      }
+    },
+    "The tour": {
+      "type": "final",
+      "meta": {
+        "label": "The tour",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The tour"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,786 @@
+{
+  "id": "platform/control-room",
+  "initial": "start",
+  "description": "Control room",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Control room",
+      "description": "Management and the office follow the business live in the control room: open RFQs, speed, win rate and suppliers.\nMoney figures are only for the people who answer for money: management, finance and operations."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the control room": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the control room"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The control room needs a signed-in person": {
+          "target": "The control room needs a signed-in person",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the control room": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the control room"
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the control room <money> money": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the control room <money> money"
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only management, finance and operations see money in the control room": {
+          "target": "Only management, finance and operations see money in the control room",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the control room": {
+          "target": "8",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the control room"
+          }
+        },
+        "And the case \"GS-RFQ-0142\" has its stage set to \"Lost\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0142\" has its stage set to \"Lost\""
+          }
+        },
+        "And the case \"GS-RFQ-0142\" has its wait set to \"Awaiting internal approval\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0142\" has its wait set to \"Awaiting internal approval\""
+          }
+        },
+        "When I open the control room for the \"last 4 weeks\"": {
+          "target": "36",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the control room for the \"last 4 weeks\""
+          }
+        },
+        "When I open the control room for the \"last year\"": {
+          "target": "38",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the control room for the \"last year\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the control room shows \"Open RFQs\" as \"20\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the control room shows \"Open RFQs\" as \"20\""
+          }
+        },
+        "Then the control room shows \"Waiting on suppliers\" as \"2\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the control room shows \"Waiting on suppliers\" as \"2\""
+          }
+        },
+        "Then the control room shows \"Win rate\" as \"36%\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the control room shows \"Win rate\" as \"36%\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the control room note under \"Open RFQs\" reads \"2 blocked or urgent\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "And ",
+            "text": "the control room note under \"Open RFQs\" reads \"2 blocked or urgent\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Open RFQs counts every live case and how many are blocked or urgent": {
+          "target": "Open RFQs counts every live case and how many are blocked or urgent",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the control room": {
+          "target": "12",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the control room"
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the control room shows \"Open RFQs\" as \"19\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the control room shows \"Open RFQs\" as \"19\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A lost case leaves the open RFQs": {
+          "target": "A lost case leaves the open RFQs",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the control room note under \"Waiting on suppliers\" reads \"5 supplier RFQs without a full reply\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "And ",
+            "text": "the control room note under \"Waiting on suppliers\" reads \"5 supplier RFQs without a full reply\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the control room marks \"Waiting on suppliers\" as needing attention": {
+          "target": "16",
+          "meta": {
+            "keyword": "And ",
+            "text": "the control room marks \"Waiting on suppliers\" as needing attention"
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Cases waiting on suppliers need attention": {
+          "target": "Cases waiting on suppliers need attention",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0141\" has its wait set to \"Awaiting internal approval\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0141\" has its wait set to \"Awaiting internal approval\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the control room": {
+          "target": "19",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the control room"
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the control room shows \"Waiting on suppliers\" as \"0\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the control room shows \"Waiting on suppliers\" as \"0\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the control room does not mark \"Waiting on suppliers\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "And ",
+            "text": "the control room does not mark \"Waiting on suppliers\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Nothing to flag once no case waits on a supplier": {
+          "target": "Nothing to flag once no case waits on a supplier",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the control room": {
+          "target": "23",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the control room"
+          }
+        },
+        "And the invoice \"INV/2026/0409\" has its paid set to \"8000\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0409\" has its paid set to \"8000\""
+          }
+        },
+        "And the invoice \"INV/2026/0409\" has its status set to \"Draft\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0409\" has its status set to \"Draft\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the control room shows \"Receivables open\" as \"USD 35.6k\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the control room shows \"Receivables open\" as \"USD 35.6k\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the control room note under \"Receivables open\" reads \"11 open invoices\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "And ",
+            "text": "the control room note under \"Receivables open\" reads \"11 open invoices\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the control room shares \"Receivables open\" as \"4 of 11 overdue\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "And ",
+            "text": "the control room shares \"Receivables open\" as \"4 of 11 overdue\""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Receivables count open USD balances and how many are overdue": {
+          "target": "Receivables count open USD balances and how many are overdue",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the control room": {
+          "target": "28",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the control room"
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the control room shows \"Receivables open\" as \"USD 27.6k\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the control room shows \"Receivables open\" as \"USD 27.6k\""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the control room shares \"Receivables open\" as \"4 of 10 overdue\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "And ",
+            "text": "the control room shares \"Receivables open\" as \"4 of 10 overdue\""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A paid invoice leaves the receivables": {
+          "target": "A paid invoice leaves the receivables",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the control room": {
+          "target": "32",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the control room"
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the control room note under \"Receivables open\" reads \"10 open invoices\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the control room note under \"Receivables open\" reads \"10 open invoices\""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A draft invoice is not a receivable yet": {
+          "target": "A draft invoice is not a receivable yet",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the control room note under \"Win rate\" reads \"42 won of 116 quoted, last 12 weeks\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "And ",
+            "text": "the control room note under \"Win rate\" reads \"42 won of 116 quoted, last 12 weeks\""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The win rate covers the last 12 weeks unless I pick another period": {
+          "target": "The win rate covers the last 12 weeks unless I pick another period",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the control room note under \"Win rate\" reads \"17 won of 48 quoted, last 4 weeks\"": {
+          "target": "37",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the control room note under \"Win rate\" reads \"17 won of 48 quoted, last 4 weeks\""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The win rate follows the period I pick": {
+          "target": "The win rate follows the period I pick",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the control room note under \"Win rate\" reads \"42 won of 116 quoted, last 12 weeks\"": {
+          "target": "39",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the control room note under \"Win rate\" reads \"42 won of 116 quoted, last 12 weeks\""
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An unknown period falls back to the last 12 weeks": {
+          "target": "An unknown period falls back to the last 12 weeks",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am not signed in": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am not signed in"
+          }
+        },
+        "Given I am signed in as \"<person>\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"<person>\""
+          }
+        },
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "Given I am signed in as \"Mohamed Helmy\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Mohamed Helmy\""
+          }
+        }
+      }
+    },
+    "The control room needs a signed-in person": {
+      "type": "final",
+      "meta": {
+        "label": "The control room needs a signed-in person",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The control room needs a signed-in person"
+        }
+      }
+    },
+    "Only management, finance and operations see money in the control room": {
+      "type": "final",
+      "meta": {
+        "label": "Only management, finance and operations see money in the control room",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Only management, finance and operations see money in the control room",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person", "money"],
+              "rows": [
+                ["Karim Balbaa", "shows"],
+                ["Mohamed Helmy", "shows"],
+                ["Ahmedy", "shows"],
+                ["Karim Youssef", "hides"],
+                ["Soaad Amer", "hides"],
+                ["Esraa Mohamed", "hides"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Open RFQs counts every live case and how many are blocked or urgent": {
+      "type": "final",
+      "meta": {
+        "label": "Open RFQs counts every live case and how many are blocked or urgent",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Open RFQs counts every live case and how many are blocked or urgent"
+        }
+      }
+    },
+    "A lost case leaves the open RFQs": {
+      "type": "final",
+      "meta": {
+        "label": "A lost case leaves the open RFQs",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A lost case leaves the open RFQs"
+        }
+      }
+    },
+    "Cases waiting on suppliers need attention": {
+      "type": "final",
+      "meta": {
+        "label": "Cases waiting on suppliers need attention",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Cases waiting on suppliers need attention"
+        }
+      }
+    },
+    "Nothing to flag once no case waits on a supplier": {
+      "type": "final",
+      "meta": {
+        "label": "Nothing to flag once no case waits on a supplier",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Nothing to flag once no case waits on a supplier"
+        }
+      }
+    },
+    "Receivables count open USD balances and how many are overdue": {
+      "type": "final",
+      "meta": {
+        "label": "Receivables count open USD balances and how many are overdue",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Receivables count open USD balances and how many are overdue"
+        }
+      }
+    },
+    "A paid invoice leaves the receivables": {
+      "type": "final",
+      "meta": {
+        "label": "A paid invoice leaves the receivables",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A paid invoice leaves the receivables"
+        }
+      }
+    },
+    "A draft invoice is not a receivable yet": {
+      "type": "final",
+      "meta": {
+        "label": "A draft invoice is not a receivable yet",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A draft invoice is not a receivable yet"
+        }
+      }
+    },
+    "The win rate covers the last 12 weeks unless I pick another period": {
+      "type": "final",
+      "meta": {
+        "label": "The win rate covers the last 12 weeks unless I pick another period",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The win rate covers the last 12 weeks unless I pick another period"
+        }
+      }
+    },
+    "The win rate follows the period I pick": {
+      "type": "final",
+      "meta": {
+        "label": "The win rate follows the period I pick",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The win rate follows the period I pick"
+        }
+      }
+    },
+    "An unknown period falls back to the last 12 weeks": {
+      "type": "final",
+      "meta": {
+        "label": "An unknown period falls back to the last 12 weeks",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An unknown period falls back to the last 12 weeks"
+        }
+      }
+    }
+  }
+}

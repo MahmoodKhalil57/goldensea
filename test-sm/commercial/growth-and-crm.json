@@ -1,0 +1,688 @@
+{
+  "id": "commercial/growth-and-crm",
+  "initial": "start",
+  "description": "Growth and sales follow-up",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Growth and sales follow-up",
+      "description": "Sales logs the outcome of every call or visit to a prospect and plans the next step, so no opportunity goes quiet.\nThe fleet view shows which ship managers and owners Golden Sea already supplies and which vessels are still to win."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I log the outcome \"Reached — positive\" for \"Gulf Star Shipping\" with the next step \"Send registration documents\" on \"2026-11-21\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I log the outcome \"Reached — positive\" for \"Gulf Star Shipping\" with the next step \"Send registration documents\" on \"2026-11-21\""
+          }
+        },
+        "When I log the outcome \"No answer\" for \"Gulf Star Shipping\" with the next step \"Call again\" on \"2026-11-19\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "When ",
+            "text": "I log the outcome \"No answer\" for \"Gulf Star Shipping\" with the next step \"Call again\" on \"2026-11-19\""
+          }
+        },
+        "When I log the outcome \"No answer\" for \"Aegean Ferries\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "When ",
+            "text": "I log the outcome \"No answer\" for \"Aegean Ferries\""
+          }
+        },
+        "When I log the outcome \"<outcome>\" for \"<opportunity>\" and move it to \"<stage>\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "When ",
+            "text": "I log the outcome \"<outcome>\" for \"<opportunity>\" and move it to \"<stage>\""
+          }
+        },
+        "When I log the outcome \"Thinking about it\" for \"Aegean Ferries\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "When ",
+            "text": "I log the outcome \"Thinking about it\" for \"Aegean Ferries\""
+          }
+        },
+        "When I log the outcome \"Reached — positive\" for \"Aegean Ferries\" and move it to \"Won\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "When ",
+            "text": "I log the outcome \"Reached — positive\" for \"Aegean Ferries\" and move it to \"Won\""
+          }
+        },
+        "When I log the outcome \"Reached — call back\" for \"Aegean Ferries\" with the next step \"Call back\" on \"next Tuesday\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "When ",
+            "text": "I log the outcome \"Reached — call back\" for \"Aegean Ferries\" with the next step \"Call back\" on \"next Tuesday\""
+          }
+        },
+        "Given I am not signed in": {
+          "target": "19",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am not signed in"
+          }
+        },
+        "When I look at the fleets": {
+          "target": "22",
+          "meta": {
+            "keyword": "When ",
+            "text": "I look at the fleets"
+          }
+        },
+        "Given I log the outcome \"Not interested\" for \"Medline Tankers\" and move it to \"Closed\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I log the outcome \"Not interested\" for \"Medline Tankers\" and move it to \"Closed\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Outcome saved. Next step “Send registration documents” planned for 21 Nov\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Outcome saved. Next step “Send registration documents” planned for 21 Nov\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the opportunity \"Gulf Star Shipping\" has next step \"Send registration documents\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the opportunity \"Gulf Star Shipping\" has next step \"Send registration documents\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And there is an open sales task \"Send registration documents: Gulf Star Shipping\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "there is an open sales task \"Send registration documents: Gulf Star Shipping\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An outcome with a next step plans the follow-up": {
+          "target": "An outcome with a next step plans the follow-up",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the task \"Call Gulf Star — registration decision date\" has status \"Done\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the task \"Call Gulf Star — registration decision date\" has status \"Done\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Logging an outcome completes the open follow-up task": {
+          "target": "Logging an outcome completes the open follow-up task",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Plan the next step and its date (or close the opportunity).\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Plan the next step and its date (or close the opportunity).\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An open opportunity needs a next step and its date": {
+          "target": "An open opportunity needs a next step and its date",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Outcome saved. <opportunity> is now “<stage>”\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Outcome saved. <opportunity> is now “<stage>”\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the opportunity \"<opportunity>\" has stage \"<stage>\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "And ",
+            "text": "the opportunity \"<opportunity>\" has stage \"<stage>\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A closed opportunity or an active account needs no next step": {
+          "target": "A closed opportunity or an active account needs no next step",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Choose an outcome.\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Choose an outcome.\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An outcome must be chosen": {
+          "target": "An outcome must be chosen",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Unknown stage.\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Unknown stage.\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The stage must be one of the growth stages": {
+          "target": "The stage must be one of the growth stages",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"The next step date isn't a date.\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"The next step date isn't a date.\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The next step date must be a date": {
+          "target": "The next step date must be a date",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I log the outcome \"No answer\" for \"Aegean Ferries\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "When ",
+            "text": "I log the outcome \"No answer\" for \"Aegean Ferries\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "21",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Logging an outcome needs a signed-in person": {
+          "target": "Logging an outcome needs a signed-in person",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the fleet of \"Helios Bulk Carriers\" shows 2 vessels, 2 supplied": {
+          "target": "23",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the fleet of \"Helios Bulk Carriers\" shows 2 vessels, 2 supplied"
+          }
+        },
+        "Then the fleet of \"Baltic Reefer Management\" shows 3 vessels, 0 supplied": {
+          "target": "26",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the fleet of \"Baltic Reefer Management\" shows 3 vessels, 0 supplied"
+          }
+        },
+        "Then the fleets do not show \"Delta Offshore Services\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the fleets do not show \"Delta Offshore Services\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the fleet of \"Mare Nostrum Shipping\" shows 1 vessels, 1 supplied": {
+          "target": "24",
+          "meta": {
+            "keyword": "And ",
+            "text": "the fleet of \"Mare Nostrum Shipping\" shows 1 vessels, 1 supplied"
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the fleet of \"Nordvik Ship Management\" shows 2 vessels, 2 supplied": {
+          "target": "25",
+          "meta": {
+            "keyword": "And ",
+            "text": "the fleet of \"Nordvik Ship Management\" shows 2 vessels, 2 supplied"
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The fleet view shows customer fleets and the vessels already supplied": {
+          "target": "The fleet view shows customer fleets and the vessels already supplied",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the fleet of \"Gulf Star Shipping\" shows 3 vessels, 0 supplied": {
+          "target": "27",
+          "meta": {
+            "keyword": "And ",
+            "text": "the fleet of \"Gulf Star Shipping\" shows 3 vessels, 0 supplied"
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The fleet view shows prospects with a known fleet": {
+          "target": "The fleet view shows prospects with a known fleet",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the fleets do not show \"Red Sea Dredging\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "And ",
+            "text": "the fleets do not show \"Red Sea Dredging\""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The fleet view leaves out companies without a fleet to win": {
+          "target": "The fleet view leaves out companies without a fleet to win",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I look at the fleets": {
+          "target": "31",
+          "meta": {
+            "keyword": "When ",
+            "text": "I look at the fleets"
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the fleets do not show \"Medline Tankers\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the fleets do not show \"Medline Tankers\""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A closed opportunity leaves the fleet view": {
+          "target": "A closed opportunity leaves the fleet view",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "An outcome with a next step plans the follow-up": {
+      "type": "final",
+      "meta": {
+        "label": "An outcome with a next step plans the follow-up",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An outcome with a next step plans the follow-up"
+        }
+      }
+    },
+    "Logging an outcome completes the open follow-up task": {
+      "type": "final",
+      "meta": {
+        "label": "Logging an outcome completes the open follow-up task",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Logging an outcome completes the open follow-up task"
+        }
+      }
+    },
+    "An open opportunity needs a next step and its date": {
+      "type": "final",
+      "meta": {
+        "label": "An open opportunity needs a next step and its date",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An open opportunity needs a next step and its date"
+        }
+      }
+    },
+    "A closed opportunity or an active account needs no next step": {
+      "type": "final",
+      "meta": {
+        "label": "A closed opportunity or an active account needs no next step",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "A closed opportunity or an active account needs no next step",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["outcome", "opportunity", "stage"],
+              "rows": [
+                ["Not interested", "Aegean Ferries", "Closed"],
+                ["Reached — positive", "Nordvik Ship Management", "Active account"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "An outcome must be chosen": {
+      "type": "final",
+      "meta": {
+        "label": "An outcome must be chosen",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An outcome must be chosen"
+        }
+      }
+    },
+    "The stage must be one of the growth stages": {
+      "type": "final",
+      "meta": {
+        "label": "The stage must be one of the growth stages",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The stage must be one of the growth stages"
+        }
+      }
+    },
+    "The next step date must be a date": {
+      "type": "final",
+      "meta": {
+        "label": "The next step date must be a date",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The next step date must be a date"
+        }
+      }
+    },
+    "Logging an outcome needs a signed-in person": {
+      "type": "final",
+      "meta": {
+        "label": "Logging an outcome needs a signed-in person",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Logging an outcome needs a signed-in person"
+        }
+      }
+    },
+    "The fleet view shows customer fleets and the vessels already supplied": {
+      "type": "final",
+      "meta": {
+        "label": "The fleet view shows customer fleets and the vessels already supplied",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The fleet view shows customer fleets and the vessels already supplied"
+        }
+      }
+    },
+    "The fleet view shows prospects with a known fleet": {
+      "type": "final",
+      "meta": {
+        "label": "The fleet view shows prospects with a known fleet",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The fleet view shows prospects with a known fleet"
+        }
+      }
+    },
+    "The fleet view leaves out companies without a fleet to win": {
+      "type": "final",
+      "meta": {
+        "label": "The fleet view leaves out companies without a fleet to win",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The fleet view leaves out companies without a fleet to win"
+        }
+      }
+    },
+    "A closed opportunity leaves the fleet view": {
+      "type": "final",
+      "meta": {
+        "label": "A closed opportunity leaves the fleet view",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A closed opportunity leaves the fleet view"
+        }
+      }
+    }
+  }
+}

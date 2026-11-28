@@ -1,0 +1,1261 @@
+{
+  "id": "fulfilment/supplier-payments",
+  "initial": "start",
+  "description": "Paying suppliers",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Paying suppliers",
+      "description": "Money only leaves Golden Sea against an approved payment approval, and a supplier's new bank details apply only\nafter a call-back on the number on file and two different approvers. Finance requests and records payments;\nKarim Balbaa and Mohamed Helmy approve them."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        },
+        "When I request payment approval for purchase order \"P0416\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I request payment approval for purchase order \"P0416\""
+          }
+        },
+        "Given I request payment approval for purchase order \"P0416\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I request payment approval for purchase order \"P0416\""
+          }
+        },
+        "When I request payment approval for purchase order \"P0418\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "When ",
+            "text": "I request payment approval for purchase order \"P0418\""
+          }
+        },
+        "When I request payment approval for purchase order \"P0417\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "When ",
+            "text": "I request payment approval for purchase order \"P0417\""
+          }
+        },
+        "When I request payment approval for purchase order \"P0402\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "When ",
+            "text": "I request payment approval for purchase order \"P0402\""
+          }
+        },
+        "Given I am signed in as \"<person>\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"<person>\""
+          }
+        },
+        "Given I am signed in as \"Ahmedy\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Ahmedy\""
+          }
+        },
+        "When I reject \"50% advance to Delta Marine Stores — EGP 96,400\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "When ",
+            "text": "I reject \"50% advance to Delta Marine Stores — EGP 96,400\""
+          }
+        },
+        "When I reject \"50% advance to Delta Marine Stores — EGP 96,400\" because \"Pro forma amount does not match the PO\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "When ",
+            "text": "I reject \"50% advance to Delta Marine Stores — EGP 96,400\" because \"Pro forma amount does not match the PO\""
+          }
+        },
+        "When I record the payment for \"50% advance to Delta Marine Stores — EGP 96,400\" with bank reference \"TRX-90120\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the payment for \"50% advance to Delta Marine Stores — EGP 96,400\" with bank reference \"TRX-90120\""
+          }
+        },
+        "Given I approve \"50% advance to Delta Marine Stores — EGP 96,400\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I approve \"50% advance to Delta Marine Stores — EGP 96,400\""
+          }
+        },
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "43",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "When I approve \"Port Said Welding requests new beneficiary bank account\" after calling back on the number on file": {
+          "target": "46",
+          "meta": {
+            "keyword": "When ",
+            "text": "I approve \"Port Said Welding requests new beneficiary bank account\" after calling back on the number on file"
+          }
+        },
+        "When I apply the approved bank details from \"Port Said Welding requests new beneficiary bank account\"": {
+          "target": "50",
+          "meta": {
+            "keyword": "When ",
+            "text": "I apply the approved bank details from \"Port Said Welding requests new beneficiary bank account\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the supplier payables": {
+          "target": "3",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the supplier payables"
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Supplier payables, payment approvals and bank details are not visible to Sales.\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Supplier payables, payment approvals and bank details are not visible to Sales.\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Supplier payables are hidden from Sales": {
+          "target": "Supplier payables are hidden from Sales",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the approval \"Pay Suez Industrial Supply EGP 83,160 for P0416\" has status \"Pending\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the approval \"Pay Suez Industrial Supply EGP 83,160 for P0416\" has status \"Pending\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the approval \"Pay Suez Industrial Supply EGP 83,160 for P0416\" has type \"Supplier payment\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "the approval \"Pay Suez Industrial Supply EGP 83,160 for P0416\" has type \"Supplier payment\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Finance asks for approval to pay a supplier's matched bill": {
+          "target": "Finance asks for approval to pay a supplier's matched bill",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I request payment approval for purchase order \"P0416\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "When ",
+            "text": "I request payment approval for purchase order \"P0416\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"An approval is already in progress for this payable.\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"An approval is already in progress for this payable.\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A payable gets only one approval at a time": {
+          "target": "A payable gets only one approval at a time",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"An approval is already in progress for this payable.\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"An approval is already in progress for this payable.\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A payable whose deposit is waiting for approval cannot get another approval": {
+          "target": "A payable whose deposit is waiting for approval cannot get another approval",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"The supplier bill for P0417 is on hold. Release the hold before asking for payment approval.\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"The supplier bill for P0417 is on hold. Release the hold before asking for payment approval.\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A bill on hold cannot be put up for payment, and Finance is told why": {
+          "target": "A bill on hold cannot be put up for payment, and Finance is told why",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Payable not found.\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Payable not found.\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A fully paid purchase order has nothing to pay": {
+          "target": "A fully paid purchase order has nothing to pay",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I request payment approval for purchase order \"P0416\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "When ",
+            "text": "I request payment approval for purchase order \"P0416\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Management and finance request payment approvals.\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Management and finance request payment approvals.\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only management and finance request payment approvals": {
+          "target": "Only management and finance request payment approvals",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I approve \"50% advance to Delta Marine Stores — EGP 96,400\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "When ",
+            "text": "I approve \"50% advance to Delta Marine Stores — EGP 96,400\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"You can't decide on this approval.\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"You can't decide on this approval.\""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only a named approver decides on a payment": {
+          "target": "Only a named approver decides on a payment",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Give a reason for rejecting.\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Give a reason for rejecting.\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the approval \"50% advance to Delta Marine Stores — EGP 96,400\" has status \"Pending\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "And ",
+            "text": "the approval \"50% advance to Delta Marine Stores — EGP 96,400\" has status \"Pending\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Rejecting a payment needs a reason": {
+          "target": "Rejecting a payment needs a reason",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the approval \"50% advance to Delta Marine Stores — EGP 96,400\" has status \"Rejected\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the approval \"50% advance to Delta Marine Stores — EGP 96,400\" has status \"Rejected\""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A rejected payment keeps its reason": {
+          "target": "A rejected payment keeps its reason",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"The payment isn't approved yet.\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"The payment isn't approved yet.\""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A payment cannot be recorded before it is approved": {
+          "target": "A payment cannot be recorded before it is approved",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I record the payment for \"50% advance to Delta Marine Stores — EGP 96,400\" with bank reference \"\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the payment for \"50% advance to Delta Marine Stores — EGP 96,400\" with bank reference \"\""
+          }
+        },
+        "When I record the payment for \"50% advance to Delta Marine Stores — EGP 96,400\" with bank reference \"TRX-90120\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the payment for \"50% advance to Delta Marine Stores — EGP 96,400\" with bank reference \"TRX-90120\""
+          }
+        },
+        "And I record the payment for \"50% advance to Delta Marine Stores — EGP 96,400\" with bank reference \"TRX-90120\"": {
+          "target": "37",
+          "meta": {
+            "keyword": "And ",
+            "text": "I record the payment for \"50% advance to Delta Marine Stores — EGP 96,400\" with bank reference \"TRX-90120\""
+          }
+        },
+        "And I am signed in as \"Karim Youssef\"": {
+          "target": "40",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Give the bank reference.\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Give the bank reference.\""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An approved payment needs the bank reference": {
+          "target": "An approved payment needs the bank reference",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the payment \"TRX-90120\" has amount \"48200\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the payment \"TRX-90120\" has amount \"48200\""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the payment \"TRX-90120\" has kind \"Deposit / advance\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "And ",
+            "text": "the payment \"TRX-90120\" has kind \"Deposit / advance\""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the payment \"TRX-90120\" has direction \"Supplier payment\"": {
+          "target": "36",
+          "meta": {
+            "keyword": "And ",
+            "text": "the payment \"TRX-90120\" has direction \"Supplier payment\""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An approved deposit is paid for its share of the PO": {
+          "target": "An approved deposit is paid for its share of the PO",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I record the payment for \"50% advance to Delta Marine Stores — EGP 96,400\" with bank reference \"TRX-90121\"": {
+          "target": "38",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the payment for \"50% advance to Delta Marine Stores — EGP 96,400\" with bank reference \"TRX-90121\""
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Approval not found.\"": {
+          "target": "39",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Approval not found.\""
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An approved payment is recorded once": {
+          "target": "An approved payment is recorded once",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I record the payment for \"50% advance to Delta Marine Stores — EGP 96,400\" with bank reference \"TRX-90120\"": {
+          "target": "41",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the payment for \"50% advance to Delta Marine Stores — EGP 96,400\" with bank reference \"TRX-90120\""
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Management and finance record payments.\"": {
+          "target": "42",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Management and finance record payments.\""
+          }
+        }
+      }
+    },
+    "42": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only management and finance record supplier payments": {
+          "target": "Only management and finance record supplier payments",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "43": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I approve \"Port Said Welding requests new beneficiary bank account\"": {
+          "target": "44",
+          "meta": {
+            "keyword": "When ",
+            "text": "I approve \"Port Said Welding requests new beneficiary bank account\""
+          }
+        },
+        "When I approve \"Port Said Welding requests new beneficiary bank account\" after calling back on the number on file": {
+          "target": "48",
+          "meta": {
+            "keyword": "When ",
+            "text": "I approve \"Port Said Welding requests new beneficiary bank account\" after calling back on the number on file"
+          }
+        },
+        "And I approve \"Port Said Welding requests new beneficiary bank account\" after calling back on the number on file": {
+          "target": "52",
+          "meta": {
+            "keyword": "And ",
+            "text": "I approve \"Port Said Welding requests new beneficiary bank account\" after calling back on the number on file"
+          }
+        }
+      }
+    },
+    "44": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Call back on the number on file and tick the confirmation first.\"": {
+          "target": "45",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Call back on the number on file and tick the confirmation first.\""
+          }
+        }
+      }
+    },
+    "45": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ New bank details need a call-back before approval": {
+          "target": "New bank details need a call-back before approval",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "46": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"You can't decide on this approval.\"": {
+          "target": "47",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"You can't decide on this approval.\""
+          }
+        }
+      }
+    },
+    "47": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ One person cannot approve a bank change twice": {
+          "target": "One person cannot approve a bank change twice",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "48": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the approval \"Port Said Welding requests new beneficiary bank account\" has status \"Approved\"": {
+          "target": "49",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the approval \"Port Said Welding requests new beneficiary bank account\" has status \"Approved\""
+          }
+        }
+      }
+    },
+    "49": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The second approver completes a bank change": {
+          "target": "The second approver completes a bank change",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "50": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Two different people must approve first.\"": {
+          "target": "51",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Two different people must approve first.\""
+          }
+        }
+      }
+    },
+    "51": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Bank details apply only after two approvers": {
+          "target": "Bank details apply only after two approvers",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "52": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I apply the approved bank details from \"Port Said Welding requests new beneficiary bank account\"": {
+          "target": "53",
+          "meta": {
+            "keyword": "When ",
+            "text": "I apply the approved bank details from \"Port Said Welding requests new beneficiary bank account\""
+          }
+        },
+        "And I apply the approved bank details from \"Port Said Welding requests new beneficiary bank account\"": {
+          "target": "56",
+          "meta": {
+            "keyword": "And ",
+            "text": "I apply the approved bank details from \"Port Said Welding requests new beneficiary bank account\""
+          }
+        },
+        "And I am signed in as \"Karim Youssef\"": {
+          "target": "59",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        }
+      }
+    },
+    "53": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the supplier \"Port Said Welding Co.\" has iban / account \"EG38 0019 0005 0000 0000 2631 8000 2\"": {
+          "target": "54",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier \"Port Said Welding Co.\" has iban / account \"EG38 0019 0005 0000 0000 2631 8000 2\""
+          }
+        }
+      }
+    },
+    "54": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the supplier \"Port Said Welding Co.\" has bank name \"Banque Misr\"": {
+          "target": "55",
+          "meta": {
+            "keyword": "And ",
+            "text": "the supplier \"Port Said Welding Co.\" has bank name \"Banque Misr\""
+          }
+        }
+      }
+    },
+    "55": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Approved bank details are applied and marked verified": {
+          "target": "Approved bank details are applied and marked verified",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "56": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I apply the approved bank details from \"Port Said Welding requests new beneficiary bank account\"": {
+          "target": "57",
+          "meta": {
+            "keyword": "When ",
+            "text": "I apply the approved bank details from \"Port Said Welding requests new beneficiary bank account\""
+          }
+        }
+      }
+    },
+    "57": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Two different people must approve first.\"": {
+          "target": "58",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Two different people must approve first.\""
+          }
+        }
+      }
+    },
+    "58": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Approved bank details are applied once": {
+          "target": "Approved bank details are applied once",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "59": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I apply the approved bank details from \"Port Said Welding requests new beneficiary bank account\"": {
+          "target": "60",
+          "meta": {
+            "keyword": "When ",
+            "text": "I apply the approved bank details from \"Port Said Welding requests new beneficiary bank account\""
+          }
+        }
+      }
+    },
+    "60": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Management and finance apply bank details.\"": {
+          "target": "61",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Management and finance apply bank details.\""
+          }
+        }
+      }
+    },
+    "61": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only management and finance apply bank details": {
+          "target": "Only management and finance apply bank details",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Mohamed Helmy\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Mohamed Helmy\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "Supplier payables are hidden from Sales": {
+      "type": "final",
+      "meta": {
+        "label": "Supplier payables are hidden from Sales",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Supplier payables are hidden from Sales"
+        }
+      }
+    },
+    "Finance asks for approval to pay a supplier's matched bill": {
+      "type": "final",
+      "meta": {
+        "label": "Finance asks for approval to pay a supplier's matched bill",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Finance asks for approval to pay a supplier's matched bill"
+        }
+      }
+    },
+    "A payable gets only one approval at a time": {
+      "type": "final",
+      "meta": {
+        "label": "A payable gets only one approval at a time",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A payable gets only one approval at a time"
+        }
+      }
+    },
+    "A payable whose deposit is waiting for approval cannot get another approval": {
+      "type": "final",
+      "meta": {
+        "label": "A payable whose deposit is waiting for approval cannot get another approval",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A payable whose deposit is waiting for approval cannot get another approval"
+        }
+      }
+    },
+    "A bill on hold cannot be put up for payment, and Finance is told why": {
+      "type": "final",
+      "meta": {
+        "label": "A bill on hold cannot be put up for payment, and Finance is told why",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A bill on hold cannot be put up for payment, and Finance is told why"
+        }
+      }
+    },
+    "A fully paid purchase order has nothing to pay": {
+      "type": "final",
+      "meta": {
+        "label": "A fully paid purchase order has nothing to pay",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A fully paid purchase order has nothing to pay"
+        }
+      }
+    },
+    "Only management and finance request payment approvals": {
+      "type": "final",
+      "meta": {
+        "label": "Only management and finance request payment approvals",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Only management and finance request payment approvals",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person"],
+              "rows": [["Karim Youssef"], ["Esraa Mohamed"]]
+            }
+          ]
+        }
+      }
+    },
+    "Only a named approver decides on a payment": {
+      "type": "final",
+      "meta": {
+        "label": "Only a named approver decides on a payment",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only a named approver decides on a payment"
+        }
+      }
+    },
+    "Rejecting a payment needs a reason": {
+      "type": "final",
+      "meta": {
+        "label": "Rejecting a payment needs a reason",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Rejecting a payment needs a reason"
+        }
+      }
+    },
+    "A rejected payment keeps its reason": {
+      "type": "final",
+      "meta": {
+        "label": "A rejected payment keeps its reason",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A rejected payment keeps its reason"
+        }
+      }
+    },
+    "A payment cannot be recorded before it is approved": {
+      "type": "final",
+      "meta": {
+        "label": "A payment cannot be recorded before it is approved",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A payment cannot be recorded before it is approved"
+        }
+      }
+    },
+    "An approved payment needs the bank reference": {
+      "type": "final",
+      "meta": {
+        "label": "An approved payment needs the bank reference",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An approved payment needs the bank reference"
+        }
+      }
+    },
+    "An approved deposit is paid for its share of the PO": {
+      "type": "final",
+      "meta": {
+        "label": "An approved deposit is paid for its share of the PO",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An approved deposit is paid for its share of the PO"
+        }
+      }
+    },
+    "An approved payment is recorded once": {
+      "type": "final",
+      "meta": {
+        "label": "An approved payment is recorded once",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An approved payment is recorded once"
+        }
+      }
+    },
+    "Only management and finance record supplier payments": {
+      "type": "final",
+      "meta": {
+        "label": "Only management and finance record supplier payments",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only management and finance record supplier payments"
+        }
+      }
+    },
+    "New bank details need a call-back before approval": {
+      "type": "final",
+      "meta": {
+        "label": "New bank details need a call-back before approval",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "New bank details need a call-back before approval"
+        }
+      }
+    },
+    "One person cannot approve a bank change twice": {
+      "type": "final",
+      "meta": {
+        "label": "One person cannot approve a bank change twice",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "One person cannot approve a bank change twice"
+        }
+      }
+    },
+    "The second approver completes a bank change": {
+      "type": "final",
+      "meta": {
+        "label": "The second approver completes a bank change",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The second approver completes a bank change"
+        }
+      }
+    },
+    "Bank details apply only after two approvers": {
+      "type": "final",
+      "meta": {
+        "label": "Bank details apply only after two approvers",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Bank details apply only after two approvers"
+        }
+      }
+    },
+    "Approved bank details are applied and marked verified": {
+      "type": "final",
+      "meta": {
+        "label": "Approved bank details are applied and marked verified",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Approved bank details are applied and marked verified"
+        }
+      }
+    },
+    "Approved bank details are applied once": {
+      "type": "final",
+      "meta": {
+        "label": "Approved bank details are applied once",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Approved bank details are applied once"
+        }
+      }
+    },
+    "Only management and finance apply bank details": {
+      "type": "final",
+      "meta": {
+        "label": "Only management and finance apply bank details",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only management and finance apply bank details"
+        }
+      }
+    }
+  }
+}

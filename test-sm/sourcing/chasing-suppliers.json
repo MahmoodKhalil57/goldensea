@@ -1,0 +1,870 @@
+{
+  "id": "sourcing/chasing-suppliers",
+  "initial": "start",
+  "description": "Chasing suppliers who have not replied",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Chasing suppliers who have not replied",
+      "description": "Supply chain reminds suppliers who owe an answer on a supplier RFQ.\nAfter two reminders the supplier RFQ is escalated and the case owner is warned, so a silent supplier never holds up a quotation unnoticed.\nOnly supply chain and management send reminders."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given the supplier rfq \"GS-SRFQ-0142-E\" has its reminders set to \"0\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the supplier rfq \"GS-SRFQ-0142-E\" has its reminders set to \"0\""
+          }
+        },
+        "When I remind the supplier on \"GS-SRFQ-0142-E\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "When ",
+            "text": "I remind the supplier on \"GS-SRFQ-0142-E\""
+          }
+        },
+        "Given I remind the supplier on \"GS-SRFQ-0142-E\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I remind the supplier on \"GS-SRFQ-0142-E\""
+          }
+        },
+        "When I remind the supplier on \"GS-SRFQ-0141-A\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "When ",
+            "text": "I remind the supplier on \"GS-SRFQ-0141-A\""
+          }
+        },
+        "When I remind the supplier on \"<supplier RFQ>\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "When ",
+            "text": "I remind the supplier on \"<supplier RFQ>\""
+          }
+        },
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "Given I am signed in as \"<person>\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"<person>\""
+          }
+        },
+        "When supplier replies arrive for case \"GS-RFQ-0142\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "When ",
+            "text": "supplier replies arrive for case \"GS-RFQ-0142\""
+          }
+        },
+        "When I sign in as \"Karim Balbaa\" and open the supplier RFQs of case \"GS-RFQ-0142\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Karim Balbaa\" and open the supplier RFQs of case \"GS-RFQ-0142\""
+          }
+        },
+        "When supplier replies arrive for case \"GS-RFQ-0139\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "When ",
+            "text": "supplier replies arrive for case \"GS-RFQ-0139\""
+          }
+        },
+        "Given I create a case from the message \"Quick quote — Lalizas life jackets & lifebuoys, Abu Qir rig\"": {
+          "target": "39",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I create a case from the message \"Quick quote — Lalizas life jackets & lifebuoys, Abu Qir rig\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I remind the supplier on \"GS-SRFQ-0142-E\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "When ",
+            "text": "I remind the supplier on \"GS-SRFQ-0142-E\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the supplier rfq \"GS-SRFQ-0142-E\" has reminders \"1\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier rfq \"GS-SRFQ-0142-E\" has reminders \"1\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the supplier rfq \"GS-SRFQ-0142-E\" has status \"Awaiting reply\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the supplier rfq \"GS-SRFQ-0142-E\" has status \"Awaiting reply\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the supplier rfq \"GS-SRFQ-0142-E\" has latest \"Reminder 1 sent (approved template, client hidden) · next in 24 h\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "And ",
+            "text": "the supplier rfq \"GS-SRFQ-0142-E\" has latest \"Reminder 1 sent (approved template, client hidden) · next in 24 h\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The first reminder keeps the supplier RFQ open": {
+          "target": "The first reminder keeps the supplier RFQ open",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the supplier rfq \"GS-SRFQ-0142-E\" has status \"Escalated\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier rfq \"GS-SRFQ-0142-E\" has status \"Escalated\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the supplier rfq \"GS-SRFQ-0142-E\" has latest \"Reminder 2 sent. No reply after 2 reminders, escalated to the case owner\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "And ",
+            "text": "the supplier rfq \"GS-SRFQ-0142-E\" has latest \"Reminder 2 sent. No reply after 2 reminders, escalated to the case owner\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The second reminder escalates to the case owner": {
+          "target": "The second reminder escalates to the case owner",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I remind the supplier on \"GS-SRFQ-0142-E\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "When ",
+            "text": "I remind the supplier on \"GS-SRFQ-0142-E\""
+          }
+        },
+        "When supplier replies arrive for case \"GS-RFQ-0142\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "When ",
+            "text": "supplier replies arrive for case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the supplier rfq \"GS-SRFQ-0142-E\" has status \"No response\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier rfq \"GS-SRFQ-0142-E\" has status \"No response\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A supplier still silent after escalation has not responded": {
+          "target": "A supplier still silent after escalation has not responded",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the supplier rfq \"GS-SRFQ-0141-A\" has status \"No response\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier rfq \"GS-SRFQ-0141-A\" has status \"No response\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A supplier reminded twice before has not responded": {
+          "target": "A supplier reminded twice before has not responded",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Reminders stop once a supplier has answered.\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Reminders stop once a supplier has answered.\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Reminders stop once a supplier has answered": {
+          "target": "Reminders stop once a supplier has answered",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I remind the supplier on \"GS-SRFQ-0142-E\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "When ",
+            "text": "I remind the supplier on \"GS-SRFQ-0142-E\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the supplier rfq \"GS-SRFQ-0142-E\" has reminders \"2\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier rfq \"GS-SRFQ-0142-E\" has reminders \"2\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Management can send a reminder": {
+          "target": "Management can send a reminder",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I remind the supplier on \"GS-SRFQ-0142-E\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "When ",
+            "text": "I remind the supplier on \"GS-SRFQ-0142-E\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "22",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I am stopped with \"Only supply chain and management can do this.\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "And ",
+            "text": "I am stopped with \"Only supply chain and management can do this.\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the supplier rfq \"GS-SRFQ-0142-E\" has reminders \"1\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "And ",
+            "text": "the supplier rfq \"GS-SRFQ-0142-E\" has reminders \"1\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only supply chain and management send reminders": {
+          "target": "Only supply chain and management send reminders",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the supplier rfq \"GS-SRFQ-0142-E\" has status \"Replied\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier rfq \"GS-SRFQ-0142-E\" has status \"Replied\""
+          }
+        },
+        "And I sign in as \"Karim Balbaa\" and open the supplier RFQs of case \"GS-RFQ-0142\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "And ",
+            "text": "I sign in as \"Karim Balbaa\" and open the supplier RFQs of case \"GS-RFQ-0142\""
+          }
+        },
+        "Then the supplier \"Alex Weld Trading\" has status \"New\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier \"Alex Weld Trading\" has status \"New\""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Replies arriving for open supplier RFQs count as answers": {
+          "target": "Replies arriving for open supplier RFQs count as answers",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the case shows replies that just arrived": {
+          "target": "28",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case shows replies that just arrived"
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Replies that just arrived show on the case for everyone": {
+          "target": "Replies that just arrived show on the case for everyone",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the case shows no replies just in": {
+          "target": "30",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case shows no replies just in"
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A case starts with no replies just in": {
+          "target": "A case starts with no replies just in",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the supplier rfq \"GS-SRFQ-0142-E\" has status \"Replied\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier rfq \"GS-SRFQ-0142-E\" has status \"Replied\""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An escalated supplier can still reply": {
+          "target": "An escalated supplier can still reply",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the intake message \"price offer\" has status \"Needs review\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "And ",
+            "text": "the intake message \"price offer\" has status \"Needs review\""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A supplier that replies without being asked is saved as a new supplier": {
+          "target": "A supplier that replies without being asked is saved as a new supplier",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"No supplier RFQs are waiting for a reply.\"": {
+          "target": "36",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"No supplier RFQs are waiting for a reply.\""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And there is no supplier \"Alex Weld Trading\"": {
+          "target": "37",
+          "meta": {
+            "keyword": "And ",
+            "text": "there is no supplier \"Alex Weld Trading\""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the supplier rfq \"GS-SRFQ-0139-A\" has status \"Replied\"": {
+          "target": "38",
+          "meta": {
+            "keyword": "And ",
+            "text": "the supplier rfq \"GS-SRFQ-0139-A\" has status \"Replied\""
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ No replies arrive when every supplier has already answered": {
+          "target": "No replies arrive when every supplier has already answered",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When supplier replies arrive for case \"GS-RFQ-0143\"": {
+          "target": "40",
+          "meta": {
+            "keyword": "When ",
+            "text": "supplier replies arrive for case \"GS-RFQ-0143\""
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"No supplier RFQs are waiting for a reply.\"": {
+          "target": "41",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"No supplier RFQs are waiting for a reply.\""
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And there is no supplier \"Alex Weld Trading\"": {
+          "target": "42",
+          "meta": {
+            "keyword": "And ",
+            "text": "there is no supplier \"Alex Weld Trading\""
+          }
+        }
+      }
+    },
+    "42": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ No replies arrive before any supplier RFQ is sent": {
+          "target": "No replies arrive before any supplier RFQ is sent",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "The first reminder keeps the supplier RFQ open": {
+      "type": "final",
+      "meta": {
+        "label": "The first reminder keeps the supplier RFQ open",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The first reminder keeps the supplier RFQ open"
+        }
+      }
+    },
+    "The second reminder escalates to the case owner": {
+      "type": "final",
+      "meta": {
+        "label": "The second reminder escalates to the case owner",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The second reminder escalates to the case owner"
+        }
+      }
+    },
+    "A supplier still silent after escalation has not responded": {
+      "type": "final",
+      "meta": {
+        "label": "A supplier still silent after escalation has not responded",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A supplier still silent after escalation has not responded"
+        }
+      }
+    },
+    "A supplier reminded twice before has not responded": {
+      "type": "final",
+      "meta": {
+        "label": "A supplier reminded twice before has not responded",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A supplier reminded twice before has not responded"
+        }
+      }
+    },
+    "Reminders stop once a supplier has answered": {
+      "type": "final",
+      "meta": {
+        "label": "Reminders stop once a supplier has answered",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Reminders stop once a supplier has answered",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["supplier RFQ", "status"],
+              "rows": [
+                ["GS-SRFQ-0142-A", "Replied"],
+                ["GS-SRFQ-0142-B", "Revised offer received"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Management can send a reminder": {
+      "type": "final",
+      "meta": {
+        "label": "Management can send a reminder",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Management can send a reminder"
+        }
+      }
+    },
+    "Only supply chain and management send reminders": {
+      "type": "final",
+      "meta": {
+        "label": "Only supply chain and management send reminders",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Only supply chain and management send reminders",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person"],
+              "rows": [["Soaad Amer"], ["Ahmedy"], ["Mohamed Helmy"], ["Esraa Mohamed"]]
+            }
+          ]
+        }
+      }
+    },
+    "Replies arriving for open supplier RFQs count as answers": {
+      "type": "final",
+      "meta": {
+        "label": "Replies arriving for open supplier RFQs count as answers",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Replies arriving for open supplier RFQs count as answers"
+        }
+      }
+    },
+    "Replies that just arrived show on the case for everyone": {
+      "type": "final",
+      "meta": {
+        "label": "Replies that just arrived show on the case for everyone",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Replies that just arrived show on the case for everyone"
+        }
+      }
+    },
+    "A case starts with no replies just in": {
+      "type": "final",
+      "meta": {
+        "label": "A case starts with no replies just in",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A case starts with no replies just in"
+        }
+      }
+    },
+    "An escalated supplier can still reply": {
+      "type": "final",
+      "meta": {
+        "label": "An escalated supplier can still reply",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An escalated supplier can still reply"
+        }
+      }
+    },
+    "A supplier that replies without being asked is saved as a new supplier": {
+      "type": "final",
+      "meta": {
+        "label": "A supplier that replies without being asked is saved as a new supplier",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A supplier that replies without being asked is saved as a new supplier"
+        }
+      }
+    },
+    "No replies arrive when every supplier has already answered": {
+      "type": "final",
+      "meta": {
+        "label": "No replies arrive when every supplier has already answered",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "No replies arrive when every supplier has already answered"
+        }
+      }
+    },
+    "No replies arrive before any supplier RFQ is sent": {
+      "type": "final",
+      "meta": {
+        "label": "No replies arrive before any supplier RFQ is sent",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "No replies arrive before any supplier RFQ is sent"
+        }
+      }
+    }
+  }
+}

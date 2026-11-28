@@ -1,0 +1,404 @@
+{
+  "id": "fulfilment/e-invoices",
+  "initial": "start",
+  "description": "Egyptian e-invoices",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Egyptian e-invoices",
+      "description": "Finance signs every invoice and submits it to the Egyptian Tax Authority, then reads back whether it is valid.\nA 14% VAT invoice needs the buyer's 9-digit tax registration number, or the tax authority rejects it."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I submit invoice \"INV/2026/0419\" to the tax authority": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I submit invoice \"INV/2026/0419\" to the tax authority"
+          }
+        },
+        "When I submit invoice \"INV/2026/0418\" to the tax authority": {
+          "target": "6",
+          "meta": {
+            "keyword": "When ",
+            "text": "I submit invoice \"INV/2026/0418\" to the tax authority"
+          }
+        },
+        "When I submit invoice \"INV/2026/0412\" to the tax authority": {
+          "target": "8",
+          "meta": {
+            "keyword": "When ",
+            "text": "I submit invoice \"INV/2026/0412\" to the tax authority"
+          }
+        },
+        "When I submit invoice \"INV/2026/0417\" to the tax authority": {
+          "target": "10",
+          "meta": {
+            "keyword": "When ",
+            "text": "I submit invoice \"INV/2026/0417\" to the tax authority"
+          }
+        },
+        "When I submit invoice \"INV/2026/0417\" to the tax authority with buyer tax ID \"100200300\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "When ",
+            "text": "I submit invoice \"INV/2026/0417\" to the tax authority with buyer tax ID \"100200300\""
+          }
+        },
+        "Given I am signed in as \"<person>\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"<person>\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Tax authority: INV/2026/0419 is valid.\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Tax authority: INV/2026/0419 is valid.\""
+          }
+        },
+        "Then the exception \"INV/2026/0419 — signature service unreachable\" has status \"Resolved\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the exception \"INV/2026/0419 — signature service unreachable\" has status \"Resolved\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the invoice \"INV/2026/0419\" has e-invoice (tax authority) \"Valid\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0419\" has e-invoice (tax authority) \"Valid\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An invoice is signed, submitted and read back as valid": {
+          "target": "An invoice is signed, submitted and read back as valid",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A successful submission resolves the failed earlier attempt": {
+          "target": "A successful submission resolves the failed earlier attempt",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Tax authority: INV/2026/0418 is valid.\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Tax authority: INV/2026/0418 is valid.\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A submitted invoice is read back as valid": {
+          "target": "A submitted invoice is read back as valid",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Already accepted, so not resubmitted.\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Already accepted, so not resubmitted.\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ An accepted invoice is not submitted again": {
+          "target": "An accepted invoice is not submitted again",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Rejected by the tax authority: buyer tax ID.\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Rejected by the tax authority: buyer tax ID.\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the invoice \"INV/2026/0417\" has e-invoice (tax authority) \"Rejected\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0417\" has e-invoice (tax authority) \"Rejected\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A 14% VAT invoice without a 9-digit buyer tax ID is rejected": {
+          "target": "A 14% VAT invoice without a 9-digit buyer tax ID is rejected",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Tax authority: INV/2026/0417 is valid.\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Tax authority: INV/2026/0417 is valid.\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the invoice \"INV/2026/0417\" has tax id \"100200300\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0417\" has tax id \"100200300\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Correcting the buyer tax ID lets the invoice through": {
+          "target": "Correcting the buyer tax ID lets the invoice through",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I submit invoice \"INV/2026/0419\" to the tax authority": {
+          "target": "17",
+          "meta": {
+            "keyword": "When ",
+            "text": "I submit invoice \"INV/2026/0419\" to the tax authority"
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"E-invoices are submitted by operations & finance.\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"E-invoices are submitted by operations & finance.\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only operations and finance submit e-invoices": {
+          "target": "Only operations and finance submit e-invoices",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Mohamed Helmy\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Mohamed Helmy\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "An invoice is signed, submitted and read back as valid": {
+      "type": "final",
+      "meta": {
+        "label": "An invoice is signed, submitted and read back as valid",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An invoice is signed, submitted and read back as valid"
+        }
+      }
+    },
+    "A successful submission resolves the failed earlier attempt": {
+      "type": "final",
+      "meta": {
+        "label": "A successful submission resolves the failed earlier attempt",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A successful submission resolves the failed earlier attempt"
+        }
+      }
+    },
+    "A submitted invoice is read back as valid": {
+      "type": "final",
+      "meta": {
+        "label": "A submitted invoice is read back as valid",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A submitted invoice is read back as valid"
+        }
+      }
+    },
+    "An accepted invoice is not submitted again": {
+      "type": "final",
+      "meta": {
+        "label": "An accepted invoice is not submitted again",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "An accepted invoice is not submitted again"
+        }
+      }
+    },
+    "A 14% VAT invoice without a 9-digit buyer tax ID is rejected": {
+      "type": "final",
+      "meta": {
+        "label": "A 14% VAT invoice without a 9-digit buyer tax ID is rejected",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A 14% VAT invoice without a 9-digit buyer tax ID is rejected"
+        }
+      }
+    },
+    "Correcting the buyer tax ID lets the invoice through": {
+      "type": "final",
+      "meta": {
+        "label": "Correcting the buyer tax ID lets the invoice through",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Correcting the buyer tax ID lets the invoice through"
+        }
+      }
+    },
+    "Only operations and finance submit e-invoices": {
+      "type": "final",
+      "meta": {
+        "label": "Only operations and finance submit e-invoices",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "Only operations and finance submit e-invoices",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["person"],
+              "rows": [["Soaad Amer"], ["Karim Youssef"], ["Nancy Elsobhy"]]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

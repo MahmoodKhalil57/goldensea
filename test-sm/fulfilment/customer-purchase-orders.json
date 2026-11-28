@@ -1,0 +1,924 @@
+{
+  "id": "fulfilment/customer-purchase-orders",
+  "initial": "start",
+  "description": "Customer purchase orders and sales orders",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Customer purchase orders and sales orders",
+      "description": "When a customer wins a quotation they send their own purchase order. The team reads it against the quotation\nand confirms the sales order only when every difference has the customer's written agreement, so Golden Sea\nnever commits to suppliers on terms the customer did not accept."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I read the customer PO for case \"GS-RFQ-0142\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the customer PO for case \"GS-RFQ-0142\""
+          }
+        },
+        "When I read the customer PO for case \"GS-RFQ-0136\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the customer PO for case \"GS-RFQ-0136\""
+          }
+        },
+        "When I read the customer PO for case \"GS-RFQ-0139\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the customer PO for case \"GS-RFQ-0139\""
+          }
+        },
+        "When I confirm the sales order for case \"GS-RFQ-0139\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "When ",
+            "text": "I confirm the sales order for case \"GS-RFQ-0139\""
+          }
+        },
+        "When I confirm the sales order for case \"GS-RFQ-0136\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "When ",
+            "text": "I confirm the sales order for case \"GS-RFQ-0136\""
+          }
+        },
+        "When I record the customer's agreement on customer PO \"NSM-PO-77104\" line 3 \"Quantity\" as \"\" with their written confirmation": {
+          "target": "17",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the customer's agreement on customer PO \"NSM-PO-77104\" line 3 \"Quantity\" as \"\" with their written confirmation"
+          }
+        },
+        "When I record the customer's agreement on customer PO \"NSM-PO-77104\" line 3 \"Quantity\" as \"Customer confirmed 10 EA\" without their written confirmation": {
+          "target": "19",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the customer's agreement on customer PO \"NSM-PO-77104\" line 3 \"Quantity\" as \"Customer confirmed 10 EA\" without their written confirmation"
+          }
+        },
+        "When I record the customer's agreement on customer PO \"NSM-PO-77104\" line 2 \"Price\" as \"Agreed\" with their written confirmation": {
+          "target": "21",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the customer's agreement on customer PO \"NSM-PO-77104\" line 2 \"Price\" as \"Agreed\" with their written confirmation"
+          }
+        },
+        "When I record the customer's agreement on customer PO \"NSM-PO-77104\" line 3 \"Quantity\" as \"Customer confirmed 10 EA\" with their written confirmation": {
+          "target": "23",
+          "meta": {
+            "keyword": "When ",
+            "text": "I record the customer's agreement on customer PO \"NSM-PO-77104\" line 3 \"Quantity\" as \"Customer confirmed 10 EA\" with their written confirmation"
+          }
+        },
+        "Given every mismatch on customer PO \"NSM-PO-77104\" is agreed in writing": {
+          "target": "26",
+          "meta": {
+            "keyword": "Given ",
+            "text": "every mismatch on customer PO \"NSM-PO-77104\" is agreed in writing"
+          }
+        },
+        "Given I read the customer PO for case \"GS-RFQ-0142\"": {
+          "target": "30",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I read the customer PO for case \"GS-RFQ-0142\""
+          }
+        },
+        "When I confirm the sales order for case \"GS-RFQ-0131\"": {
+          "target": "39",
+          "meta": {
+            "keyword": "When ",
+            "text": "I confirm the sales order for case \"GS-RFQ-0131\""
+          }
+        },
+        "Given the case \"GS-RFQ-0131\" has stage \"Invoiced — partially paid\"": {
+          "target": "41",
+          "meta": {
+            "keyword": "Given ",
+            "text": "the case \"GS-RFQ-0131\" has stage \"Invoiced — partially paid\""
+          }
+        },
+        "Given I am not signed in": {
+          "target": "44",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am not signed in"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Customer PO read and checked: 2 mismatch(es) block commitment.\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Customer PO read and checked: 2 mismatch(es) block commitment.\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And customer PO \"NSM-PO-77231\" is \"Blocked — mismatch\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "customer PO \"NSM-PO-77231\" is \"Blocked — mismatch\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0142\" has stage \"Won — PO mismatch\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0142\" has stage \"Won — PO mismatch\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0142\" has next action \"Resolve 2 PO mismatches before confirming the sales order\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0142\" has next action \"Resolve 2 PO mismatches before confirming the sales order\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0142\" has blocker \"Commitment blocked\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0142\" has blocker \"Commitment blocked\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Reading a customer PO checks it against the quotation and blocks commitment on mismatches": {
+          "target": "Reading a customer PO checks it against the quotation and blocks commitment on mismatches",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"PO re-checked: 3 mismatch(es) block commitment.\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"PO re-checked: 3 mismatch(es) block commitment.\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Reading a customer PO again re-checks the one on file": {
+          "target": "Reading a customer PO again re-checks the one on file",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"No customer PO has been received for this case yet.\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"No customer PO has been received for this case yet.\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A case without a customer PO has nothing to read": {
+          "target": "A case without a customer PO has nothing to read",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"No customer PO on file.\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"No customer PO on file.\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A sales order cannot be confirmed without a customer PO": {
+          "target": "A sales order cannot be confirmed without a customer PO",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Commitment blocked: 3 PO mismatch(es) need written customer agreement.\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Commitment blocked: 3 PO mismatch(es) need written customer agreement.\""
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0136\" has stage \"Won — PO mismatch\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0136\" has stage \"Won — PO mismatch\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Open mismatches block the sales order": {
+          "target": "Open mismatches block the sales order",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Describe the customer's written agreement (who, when, what).\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Describe the customer's written agreement (who, when, what).\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Resolving a mismatch needs a description of the customer's agreement": {
+          "target": "Resolving a mismatch needs a description of the customer's agreement",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Attach the customer's written confirmation (email or signed amendment).\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Attach the customer's written confirmation (email or signed amendment).\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Resolving a mismatch needs the customer's written confirmation": {
+          "target": "Resolving a mismatch needs the customer's written confirmation",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"That check has no mismatch to resolve.\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"That check has no mismatch to resolve.\""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only a mismatch can be resolved": {
+          "target": "Only a mismatch can be resolved",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then customer PO \"NSM-PO-77104\" has 2 open mismatches": {
+          "target": "24",
+          "meta": {
+            "keyword": "Then ",
+            "text": "customer PO \"NSM-PO-77104\" has 2 open mismatches"
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And customer PO \"NSM-PO-77104\" is \"Blocked — mismatch\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "And ",
+            "text": "customer PO \"NSM-PO-77104\" is \"Blocked — mismatch\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A resolved mismatch no longer blocks the customer PO": {
+          "target": "A resolved mismatch no longer blocks the customer PO",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then customer PO \"NSM-PO-77104\" is \"Validated\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "Then ",
+            "text": "customer PO \"NSM-PO-77104\" is \"Validated\""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0136\" has next action \"Confirm the sales order & prepare supplier POs\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0136\" has next action \"Confirm the sales order & prepare supplier POs\""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0136\" has blocker \"\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0136\" has blocker \"\""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Resolving the last mismatch validates the customer PO and clears the blocker": {
+          "target": "Resolving the last mismatch validates the customer PO and clears the blocker",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And every mismatch on customer PO \"NSM-PO-77231\" is agreed in writing": {
+          "target": "31",
+          "meta": {
+            "keyword": "And ",
+            "text": "every mismatch on customer PO \"NSM-PO-77231\" is agreed in writing"
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I confirm the sales order for case \"GS-RFQ-0142\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "When ",
+            "text": "I confirm the sales order for case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Sales order confirmed · supplier POs P0419, P0420, P0421, P0422 prepared for re-check & approval.\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Sales order confirmed · supplier POs P0419, P0420, P0421, P0422 prepared for re-check & approval.\""
+          }
+        },
+        "Then the purchase order \"P0421\" has route \"Direct to vessel (dropship)\"": {
+          "target": "37",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the purchase order \"P0421\" has route \"Direct to vessel (dropship)\""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0142\" has stage \"Won — sales order confirmed\"": {
+          "target": "34",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0142\" has stage \"Won — sales order confirmed\""
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the case \"GS-RFQ-0142\" has next action \"Re-check supplier costs, then approve supplier POs\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0142\" has next action \"Re-check supplier costs, then approve supplier POs\""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the purchase order \"P0419\" has status \"Awaiting approval\"": {
+          "target": "36",
+          "meta": {
+            "keyword": "And ",
+            "text": "the purchase order \"P0419\" has status \"Awaiting approval\""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Confirming the sales order prepares one supplier PO for each supplier": {
+          "target": "Confirming the sales order prepares one supplier PO for each supplier",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the purchase order \"P0420\" has route \"Alexandria\"": {
+          "target": "38",
+          "meta": {
+            "keyword": "And ",
+            "text": "the purchase order \"P0420\" has route \"Alexandria\""
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A supplier PO for drop-shipped goods goes straight to the vessel": {
+          "target": "A supplier PO for drop-shipped goods goes straight to the vessel",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am told \"Sales order confirmed.\"": {
+          "target": "40",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am told \"Sales order confirmed.\""
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A sales order whose supplier POs already exist prepares no new ones": {
+          "target": "A sales order whose supplier POs already exist prepares no new ones",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I confirm the sales order for case \"GS-RFQ-0131\"": {
+          "target": "42",
+          "meta": {
+            "keyword": "When ",
+            "text": "I confirm the sales order for case \"GS-RFQ-0131\""
+          }
+        }
+      }
+    },
+    "42": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the case \"GS-RFQ-0131\" has stage \"Invoiced — partially paid\"": {
+          "target": "43",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the case \"GS-RFQ-0131\" has stage \"Invoiced — partially paid\""
+          }
+        }
+      }
+    },
+    "43": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Confirming the sales order never moves a case back to an earlier stage": {
+          "target": "Confirming the sales order never moves a case back to an earlier stage",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "44": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I read the customer PO for case \"GS-RFQ-0142\"": {
+          "target": "45",
+          "meta": {
+            "keyword": "When ",
+            "text": "I read the customer PO for case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "45": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "46",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "46": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Reading a customer PO needs a signed-in person": {
+          "target": "Reading a customer PO needs a signed-in person",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "Reading a customer PO checks it against the quotation and blocks commitment on mismatches": {
+      "type": "final",
+      "meta": {
+        "label": "Reading a customer PO checks it against the quotation and blocks commitment on mismatches",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Reading a customer PO checks it against the quotation and blocks commitment on mismatches"
+        }
+      }
+    },
+    "Reading a customer PO again re-checks the one on file": {
+      "type": "final",
+      "meta": {
+        "label": "Reading a customer PO again re-checks the one on file",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Reading a customer PO again re-checks the one on file"
+        }
+      }
+    },
+    "A case without a customer PO has nothing to read": {
+      "type": "final",
+      "meta": {
+        "label": "A case without a customer PO has nothing to read",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A case without a customer PO has nothing to read"
+        }
+      }
+    },
+    "A sales order cannot be confirmed without a customer PO": {
+      "type": "final",
+      "meta": {
+        "label": "A sales order cannot be confirmed without a customer PO",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A sales order cannot be confirmed without a customer PO"
+        }
+      }
+    },
+    "Open mismatches block the sales order": {
+      "type": "final",
+      "meta": {
+        "label": "Open mismatches block the sales order",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Open mismatches block the sales order"
+        }
+      }
+    },
+    "Resolving a mismatch needs a description of the customer's agreement": {
+      "type": "final",
+      "meta": {
+        "label": "Resolving a mismatch needs a description of the customer's agreement",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Resolving a mismatch needs a description of the customer's agreement"
+        }
+      }
+    },
+    "Resolving a mismatch needs the customer's written confirmation": {
+      "type": "final",
+      "meta": {
+        "label": "Resolving a mismatch needs the customer's written confirmation",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Resolving a mismatch needs the customer's written confirmation"
+        }
+      }
+    },
+    "Only a mismatch can be resolved": {
+      "type": "final",
+      "meta": {
+        "label": "Only a mismatch can be resolved",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only a mismatch can be resolved"
+        }
+      }
+    },
+    "A resolved mismatch no longer blocks the customer PO": {
+      "type": "final",
+      "meta": {
+        "label": "A resolved mismatch no longer blocks the customer PO",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A resolved mismatch no longer blocks the customer PO"
+        }
+      }
+    },
+    "Resolving the last mismatch validates the customer PO and clears the blocker": {
+      "type": "final",
+      "meta": {
+        "label": "Resolving the last mismatch validates the customer PO and clears the blocker",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Resolving the last mismatch validates the customer PO and clears the blocker"
+        }
+      }
+    },
+    "Confirming the sales order prepares one supplier PO for each supplier": {
+      "type": "final",
+      "meta": {
+        "label": "Confirming the sales order prepares one supplier PO for each supplier",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Confirming the sales order prepares one supplier PO for each supplier"
+        }
+      }
+    },
+    "A supplier PO for drop-shipped goods goes straight to the vessel": {
+      "type": "final",
+      "meta": {
+        "label": "A supplier PO for drop-shipped goods goes straight to the vessel",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A supplier PO for drop-shipped goods goes straight to the vessel"
+        }
+      }
+    },
+    "A sales order whose supplier POs already exist prepares no new ones": {
+      "type": "final",
+      "meta": {
+        "label": "A sales order whose supplier POs already exist prepares no new ones",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A sales order whose supplier POs already exist prepares no new ones"
+        }
+      }
+    },
+    "Confirming the sales order never moves a case back to an earlier stage": {
+      "type": "final",
+      "meta": {
+        "label": "Confirming the sales order never moves a case back to an earlier stage",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Confirming the sales order never moves a case back to an earlier stage"
+        }
+      }
+    },
+    "Reading a customer PO needs a signed-in person": {
+      "type": "final",
+      "meta": {
+        "label": "Reading a customer PO needs a signed-in person",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Reading a customer PO needs a signed-in person"
+        }
+      }
+    }
+  }
+}

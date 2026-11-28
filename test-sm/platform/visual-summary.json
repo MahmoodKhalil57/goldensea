@@ -1,0 +1,813 @@
+{
+  "id": "platform/visual-summary",
+  "initial": "start",
+  "description": "Visual summary of deadlines, calendar and targets",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Visual summary of deadlines, calendar and targets",
+      "description": "The visual summary shows each person their deadlines this month, a calendar of quotes, arrivals and deliveries, and how the team does against its targets.\nThe sourcing desk and sales follow their own cases; invoices and money appear only for management, finance and operations.\nA quote is due only while the quotation has not yet gone to the customer."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my visual summary": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my visual summary"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The visual summary needs a signed-in person": {
+          "target": "The visual summary needs a signed-in person",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my visual summary": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my visual summary"
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then my deadlines include \"MV Corallo: quote due\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my deadlines include \"MV Corallo: quote due\""
+          }
+        },
+        "Then the calendar shows no invoices": {
+          "target": "37",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the calendar shows no invoices"
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my deadlines do not include \"MV Aurora Crest: quote due\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "my deadlines do not include \"MV Aurora Crest: quote due\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales counts down to their own quote deadlines only": {
+          "target": "Sales counts down to their own quote deadlines only",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my visual summary": {
+          "target": "9",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my visual summary"
+          }
+        },
+        "And the case \"GS-RFQ-0139\" has its stage set to \"Revision requested\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "And ",
+            "text": "the case \"GS-RFQ-0139\" has its stage set to \"Revision requested\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then my deadlines include \"MV Aurora Crest: quote due\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my deadlines include \"MV Aurora Crest: quote due\""
+          }
+        },
+        "Then my deadlines do not include \"MT Atlas Pearl: quote due\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my deadlines do not include \"MT Atlas Pearl: quote due\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my deadlines do not include \"MV Helios Star: quote due\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "my deadlines do not include \"MV Helios Star: quote due\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The sourcing desk counts down to its own quote deadlines only": {
+          "target": "The sourcing desk counts down to its own quote deadlines only",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my deadlines include \"MT Atlas Pearl arrives\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "And ",
+            "text": "my deadlines include \"MT Atlas Pearl arrives\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A quote already with the customer leaves the countdown": {
+          "target": "A quote already with the customer leaves the countdown",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my visual summary": {
+          "target": "15",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my visual summary"
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then my deadlines include \"MT Atlas Pearl: quote due\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my deadlines include \"MT Atlas Pearl: quote due\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A quote the customer asked to revise is back in the countdown": {
+          "target": "A quote the customer asked to revise is back in the countdown",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my visual summary": {
+          "target": "18",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my visual summary"
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the calendar shows \"Quote due · Rig support · DOS Falcon\" on \"2026-11-11\" as \"overdue\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the calendar shows \"Quote due · Rig support · DOS Falcon\" on \"2026-11-11\" as \"overdue\""
+          }
+        },
+        "Then the calendar does not show \"Quote due · MV Helios Dawn\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the calendar does not show \"Quote due · MV Helios Dawn\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the calendar shows \"Quote due · MV Aurora Crest\" on \"2026-11-18\" as \"due soon\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "And ",
+            "text": "the calendar shows \"Quote due · MV Aurora Crest\" on \"2026-11-18\" as \"due soon\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the calendar shows \"Quote due · MV Corallo\" on \"2026-11-19\" as \"planned\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "And ",
+            "text": "the calendar shows \"Quote due · MV Corallo\" on \"2026-11-19\" as \"planned\""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The calendar marks quote deadlines by how close they are": {
+          "target": "The calendar marks quote deadlines by how close they are",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the calendar does not show \"Quote due · MV Nordic Tern\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "And ",
+            "text": "the calendar does not show \"Quote due · MV Nordic Tern\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the calendar does not show \"Quote due · MT Atlas Pearl\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "And ",
+            "text": "the calendar does not show \"Quote due · MT Atlas Pearl\""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Invoiced, won and quoted cases show no quote deadline in the calendar": {
+          "target": "Invoiced, won and quoted cases show no quote deadline in the calendar",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my visual summary": {
+          "target": "26",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my visual summary"
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the calendar shows \"Delivery DN-0131 · Delivered — confirmed\" on \"2026-11-09\" as \"done\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the calendar shows \"Delivery DN-0131 · Delivered — confirmed\" on \"2026-11-09\" as \"done\""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the calendar shows \"Delivery DN-0002 · Planned\" on \"2026-11-21\" as \"planned\"": {
+          "target": "28",
+          "meta": {
+            "keyword": "And ",
+            "text": "the calendar shows \"Delivery DN-0002 · Planned\" on \"2026-11-21\" as \"planned\""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A confirmed delivery shows as done in the calendar": {
+          "target": "A confirmed delivery shows as done in the calendar",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my visual summary": {
+          "target": "30",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my visual summary"
+          }
+        },
+        "And the invoice \"INV/2026/0405\" has its paid set to \"465000\"": {
+          "target": "33",
+          "meta": {
+            "keyword": "And ",
+            "text": "the invoice \"INV/2026/0405\" has its paid set to \"465000\""
+          }
+        }
+      }
+    },
+    "30": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the calendar shows \"Invoice INV/2026/0396 due · Nordvik Ship Management\" on \"2026-11-02\" as \"overdue\"": {
+          "target": "31",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the calendar shows \"Invoice INV/2026/0396 due · Nordvik Ship Management\" on \"2026-11-02\" as \"overdue\""
+          }
+        }
+      }
+    },
+    "31": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the calendar shows \"Invoice INV/2026/0405 due · Delta Offshore Services\" on \"2026-11-18\" as \"planned\"": {
+          "target": "32",
+          "meta": {
+            "keyword": "And ",
+            "text": "the calendar shows \"Invoice INV/2026/0405 due · Delta Offshore Services\" on \"2026-11-18\" as \"planned\""
+          }
+        }
+      }
+    },
+    "32": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Money roles see invoices falling due in the calendar": {
+          "target": "Money roles see invoices falling due in the calendar",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "33": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my visual summary": {
+          "target": "34",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my visual summary"
+          }
+        }
+      }
+    },
+    "34": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the calendar shows \"Quote due · MV Aurora Crest\"": {
+          "target": "35",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the calendar shows \"Quote due · MV Aurora Crest\""
+          }
+        }
+      }
+    },
+    "35": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the calendar shows no invoice \"INV/2026/0405\"": {
+          "target": "36",
+          "meta": {
+            "keyword": "And ",
+            "text": "the calendar shows no invoice \"INV/2026/0405\""
+          }
+        }
+      }
+    },
+    "36": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A paid invoice leaves the calendar": {
+          "target": "A paid invoice leaves the calendar",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "37": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Sales sees no invoices in the calendar": {
+          "target": "Sales sees no invoices in the calendar",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "38": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open my visual summary": {
+          "target": "39",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open my visual summary"
+          }
+        }
+      }
+    },
+    "39": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then my visual summary shows the target \"Win rate, 12 weeks\" at \"36%\"": {
+          "target": "40",
+          "meta": {
+            "keyword": "Then ",
+            "text": "my visual summary shows the target \"Win rate, 12 weeks\" at \"36%\""
+          }
+        }
+      }
+    },
+    "40": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my visual summary shows the target \"Deliveries on time, 6 weeks\" at \"78%\"": {
+          "target": "41",
+          "meta": {
+            "keyword": "And ",
+            "text": "my visual summary shows the target \"Deliveries on time, 6 weeks\" at \"78%\""
+          }
+        }
+      }
+    },
+    "41": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And my visual summary shows the target \"Time to acknowledge\" at \"4 min\"": {
+          "target": "42",
+          "meta": {
+            "keyword": "And ",
+            "text": "my visual summary shows the target \"Time to acknowledge\" at \"4 min\""
+          }
+        }
+      }
+    },
+    "42": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Targets show the team against its goals": {
+          "target": "Targets show the team against its goals",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am not signed in": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am not signed in"
+          }
+        },
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        },
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        },
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "Given I am signed in as \"Ahmedy\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Ahmedy\""
+          }
+        },
+        "Given I am signed in as \"Mohamed Helmy\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Mohamed Helmy\""
+          }
+        },
+        "Given I am signed in as \"Esraa Mohamed\"": {
+          "target": "38",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Esraa Mohamed\""
+          }
+        }
+      }
+    },
+    "The visual summary needs a signed-in person": {
+      "type": "final",
+      "meta": {
+        "label": "The visual summary needs a signed-in person",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The visual summary needs a signed-in person"
+        }
+      }
+    },
+    "Sales counts down to their own quote deadlines only": {
+      "type": "final",
+      "meta": {
+        "label": "Sales counts down to their own quote deadlines only",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales counts down to their own quote deadlines only"
+        }
+      }
+    },
+    "The sourcing desk counts down to its own quote deadlines only": {
+      "type": "final",
+      "meta": {
+        "label": "The sourcing desk counts down to its own quote deadlines only",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The sourcing desk counts down to its own quote deadlines only"
+        }
+      }
+    },
+    "A quote already with the customer leaves the countdown": {
+      "type": "final",
+      "meta": {
+        "label": "A quote already with the customer leaves the countdown",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A quote already with the customer leaves the countdown"
+        }
+      }
+    },
+    "A quote the customer asked to revise is back in the countdown": {
+      "type": "final",
+      "meta": {
+        "label": "A quote the customer asked to revise is back in the countdown",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A quote the customer asked to revise is back in the countdown"
+        }
+      }
+    },
+    "The calendar marks quote deadlines by how close they are": {
+      "type": "final",
+      "meta": {
+        "label": "The calendar marks quote deadlines by how close they are",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The calendar marks quote deadlines by how close they are"
+        }
+      }
+    },
+    "Invoiced, won and quoted cases show no quote deadline in the calendar": {
+      "type": "final",
+      "meta": {
+        "label": "Invoiced, won and quoted cases show no quote deadline in the calendar",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Invoiced, won and quoted cases show no quote deadline in the calendar"
+        }
+      }
+    },
+    "A confirmed delivery shows as done in the calendar": {
+      "type": "final",
+      "meta": {
+        "label": "A confirmed delivery shows as done in the calendar",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A confirmed delivery shows as done in the calendar"
+        }
+      }
+    },
+    "Money roles see invoices falling due in the calendar": {
+      "type": "final",
+      "meta": {
+        "label": "Money roles see invoices falling due in the calendar",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Money roles see invoices falling due in the calendar"
+        }
+      }
+    },
+    "A paid invoice leaves the calendar": {
+      "type": "final",
+      "meta": {
+        "label": "A paid invoice leaves the calendar",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A paid invoice leaves the calendar"
+        }
+      }
+    },
+    "Sales sees no invoices in the calendar": {
+      "type": "final",
+      "meta": {
+        "label": "Sales sees no invoices in the calendar",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Sales sees no invoices in the calendar"
+        }
+      }
+    },
+    "Targets show the team against its goals": {
+      "type": "final",
+      "meta": {
+        "label": "Targets show the team against its goals",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Targets show the team against its goals"
+        }
+      }
+    }
+  }
+}

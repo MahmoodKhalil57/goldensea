@@ -1,0 +1,580 @@
+{
+  "id": "platform/roles-and-permissions",
+  "initial": "start",
+  "description": "Roles and permissions",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Roles and permissions",
+      "description": "Each role at Golden Sea sees and approves only what it should. Sales never sees supplier costs, and bank-detail changes need two people.\nOnly management changes what a role may do, and every change goes on the activity log."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open roles and permissions": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open roles and permissions"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am not allowed": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am not allowed"
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Roles and permissions need a signed-in person": {
+          "target": "Roles and permissions need a signed-in person",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open roles and permissions": {
+          "target": "5",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open roles and permissions"
+          }
+        },
+        "And the bank detail change rule no longer needs two people": {
+          "target": "10",
+          "meta": {
+            "keyword": "And ",
+            "text": "the bank detail change rule no longer needs two people"
+          }
+        },
+        "When I give \"Office admin\" the permission \"Margins\"": {
+          "target": "21",
+          "meta": {
+            "keyword": "When ",
+            "text": "I give \"Office admin\" the permission \"Margins\""
+          }
+        },
+        "When I take the permission \"Accounting postings\" away from \"Operations & finance\"": {
+          "target": "24",
+          "meta": {
+            "keyword": "When ",
+            "text": "I take the permission \"Accounting postings\" away from \"Operations & finance\""
+          }
+        },
+        "When I give \"Ship captain\" the permission \"Margins\"": {
+          "target": "26",
+          "meta": {
+            "keyword": "When ",
+            "text": "I give \"Ship captain\" the permission \"Margins\""
+          }
+        },
+        "When I save the permissions of \"Sales\" without changing any": {
+          "target": "28",
+          "meta": {
+            "keyword": "When ",
+            "text": "I save the permissions of \"Sales\" without changing any"
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the check \"Sales never sees supplier costs\" is \"Verified\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the check \"Sales never sees supplier costs\" is \"Verified\""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the check \"Sales never sees supplier costs\" explains \"Read an offer as Soaad Amer: the price field is removed by field access.\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "And ",
+            "text": "the check \"Sales never sees supplier costs\" explains \"Read an offer as Soaad Amer: the price field is removed by field access.\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the check \"Bank-detail changes need two people (Finance + CEO)\" is \"Verified\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "And ",
+            "text": "the check \"Bank-detail changes need two people (Finance + CEO)\" is \"Verified\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the check \"Bank-detail changes need two people (Finance + CEO)\" explains \"Approval rule “Bank detail change”: two-person on, approvers Karim Balbaa and Mohamed Helmy.\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "And ",
+            "text": "the check \"Bank-detail changes need two people (Finance + CEO)\" explains \"Approval rule “Bank detail change”: two-person on, approvers Karim Balbaa and Mohamed Helmy.\""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The live checks prove that the key rules hold": {
+          "target": "The live checks prove that the key rules hold",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open roles and permissions": {
+          "target": "11",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open roles and permissions"
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the check \"Bank-detail changes need two people (Finance + CEO)\" is \"Failing\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the check \"Bank-detail changes need two people (Finance + CEO)\" is \"Failing\""
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the check \"Bank-detail changes need two people (Finance + CEO)\" explains \"Approval rule “Bank detail change”: two-person off, approvers Karim Balbaa and Mohamed Helmy.\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "And ",
+            "text": "the check \"Bank-detail changes need two people (Finance + CEO)\" explains \"Approval rule “Bank detail change”: two-person off, approvers Karim Balbaa and Mohamed Helmy.\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The bank-detail check fails when the rule no longer needs two people": {
+          "target": "The bank-detail check fails when the rule no longer needs two people",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open roles and permissions": {
+          "target": "15",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open roles and permissions"
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the permission \"Supplier costs\" is enforced by \"Field access on offers, supplier prices and case pricing (hidden from Sales)\"": {
+          "target": "16",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the permission \"Supplier costs\" is enforced by \"Field access on offers, supplier prices and case pricing (hidden from Sales)\""
+          }
+        }
+      }
+    },
+    "16": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Each permission says where it is enforced": {
+          "target": "Each permission says where it is enforced",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "17": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I give \"Sales\" the permission \"Supplier costs\"": {
+          "target": "18",
+          "meta": {
+            "keyword": "When ",
+            "text": "I give \"Sales\" the permission \"Supplier costs\""
+          }
+        }
+      }
+    },
+    "18": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Only management edits permissions.\"": {
+          "target": "19",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Only management edits permissions.\""
+          }
+        }
+      }
+    },
+    "19": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And \"Sales\" does not have the permission \"Supplier costs\"": {
+          "target": "20",
+          "meta": {
+            "keyword": "And ",
+            "text": "\"Sales\" does not have the permission \"Supplier costs\""
+          }
+        }
+      }
+    },
+    "20": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Only management changes permissions": {
+          "target": "Only management changes permissions",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "21": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then \"Office admin\" has the permission \"Margins\"": {
+          "target": "22",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"Office admin\" has the permission \"Margins\""
+          }
+        }
+      }
+    },
+    "22": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the activity log records \"Updated the Office admin permissions in the roles & permissions matrix.\"": {
+          "target": "23",
+          "meta": {
+            "keyword": "And ",
+            "text": "the activity log records \"Updated the Office admin permissions in the roles & permissions matrix.\""
+          }
+        }
+      }
+    },
+    "23": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Management gives a role a permission and it is logged": {
+          "target": "Management gives a role a permission and it is logged",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "24": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then \"Operations & finance\" does not have the permission \"Accounting postings\"": {
+          "target": "25",
+          "meta": {
+            "keyword": "Then ",
+            "text": "\"Operations & finance\" does not have the permission \"Accounting postings\""
+          }
+        }
+      }
+    },
+    "25": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Management takes a permission away": {
+          "target": "Management takes a permission away",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "26": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Role not found.\"": {
+          "target": "27",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Role not found.\""
+          }
+        }
+      }
+    },
+    "27": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A role that does not exist cannot be changed": {
+          "target": "A role that does not exist cannot be changed",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "28": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then I am stopped with \"Unknown permission.\"": {
+          "target": "29",
+          "meta": {
+            "keyword": "Then ",
+            "text": "I am stopped with \"Unknown permission.\""
+          }
+        }
+      }
+    },
+    "29": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ Saving a role without a permission change is refused": {
+          "target": "Saving a role without a permission change is refused",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am not signed in": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am not signed in"
+          }
+        },
+        "Given I am signed in as \"Karim Balbaa\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Balbaa\""
+          }
+        },
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\""
+          }
+        },
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "17",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        }
+      }
+    },
+    "Roles and permissions need a signed-in person": {
+      "type": "final",
+      "meta": {
+        "label": "Roles and permissions need a signed-in person",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Roles and permissions need a signed-in person"
+        }
+      }
+    },
+    "The live checks prove that the key rules hold": {
+      "type": "final",
+      "meta": {
+        "label": "The live checks prove that the key rules hold",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The live checks prove that the key rules hold"
+        }
+      }
+    },
+    "The bank-detail check fails when the rule no longer needs two people": {
+      "type": "final",
+      "meta": {
+        "label": "The bank-detail check fails when the rule no longer needs two people",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The bank-detail check fails when the rule no longer needs two people"
+        }
+      }
+    },
+    "Each permission says where it is enforced": {
+      "type": "final",
+      "meta": {
+        "label": "Each permission says where it is enforced",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Each permission says where it is enforced"
+        }
+      }
+    },
+    "Only management changes permissions": {
+      "type": "final",
+      "meta": {
+        "label": "Only management changes permissions",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Only management changes permissions"
+        }
+      }
+    },
+    "Management gives a role a permission and it is logged": {
+      "type": "final",
+      "meta": {
+        "label": "Management gives a role a permission and it is logged",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Management gives a role a permission and it is logged"
+        }
+      }
+    },
+    "Management takes a permission away": {
+      "type": "final",
+      "meta": {
+        "label": "Management takes a permission away",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Management takes a permission away"
+        }
+      }
+    },
+    "A role that does not exist cannot be changed": {
+      "type": "final",
+      "meta": {
+        "label": "A role that does not exist cannot be changed",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A role that does not exist cannot be changed"
+        }
+      }
+    },
+    "Saving a role without a permission change is refused": {
+      "type": "final",
+      "meta": {
+        "label": "Saving a role without a permission change is refused",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "Saving a role without a permission change is refused"
+        }
+      }
+    }
+  }
+}

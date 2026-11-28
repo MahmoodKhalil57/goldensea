@@ -1,0 +1,270 @@
+{
+  "id": "04-quote",
+  "initial": "start",
+  "description": "From offers to an approved quotation",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "From offers to an approved quotation",
+      "description": "The buyer compares and prices, the CEO approves, the customer gets Golden Sea's own layout.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Compare offers\" tab of case \"GS-RFQ-0142\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Compare offers\" tab of case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I click \"Landed cost\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "And ",
+            "text": "I click \"Landed cost\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"How offers are compared\" and says \"Cheapest isn't always cheapest on board\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"How offers are compared\" and says \"Cheapest isn't always cheapest on board\"",
+            "docString": {
+              "content": "Every offer is normalised to EGP per base unit. Switch to landed cost and freight to Port Said\nre-ranks them."
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"L2 · LOCTITE 243\" and says \"The wrong part is caught\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"L2 · LOCTITE 243\" and says \"The wrong part is caught\"",
+            "docString": {
+              "content": "242 was offered for an exact-part 243 line, so the line is blocked from pricing. v1 is kept for\nthe record; the corrected v2 is used."
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"L5 · Safety helmet\" and says \"Own stock and split sourcing\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"L5 · Safety helmet\" and says \"Own stock and split sourcing\"",
+            "docString": {
+              "content": "Alexandria stock is cheapest per unit but dearest delivered. The proposal splits 10 + 5 across\ntwo suppliers, both before the vessel's ETA."
+            }
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the \"Pricing\" tab of case \"GS-RFQ-0142\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the \"Pricing\" tab of case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Margin = profit ÷ selling price\" and says \"Margin, not markup\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Margin = profit ÷ selling price\" and says \"Margin, not markup\"",
+            "docString": {
+              "content": "Shared charges are spread over the lines; policy is checked on margin, and every line shows\ncost, charges and profit."
+            }
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Approval\" and says \"A person approves\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Approval\" and says \"A person approves\"",
+            "docString": {
+              "content": "The quotation and its exceptions go to Karim Balbaa with one click. AI never prices on its own."
+            }
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I sign in as \"Karim Balbaa\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "When ",
+            "text": "I sign in as \"Karim Balbaa\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Approvals\" page": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Approvals\" page"
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Waiting for you\" and says \"Evidence first\"": {
+          "target": "12",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Waiting for you\" and says \"Evidence first\"",
+            "docString": {
+              "content": "Karim Balbaa sees what he's deciding and why — the margin, the FX rate, the deposit, and the\nbank change Mohamed Helmy already approved."
+            }
+          }
+        }
+      }
+    },
+    "12": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I open the \"Preview & send\" tab of quotation \"GS-Q-0142 v1\"": {
+          "target": "13",
+          "meta": {
+            "keyword": "When ",
+            "text": "I open the \"Preview & send\" tab of quotation \"GS-Q-0142 v1\""
+          }
+        }
+      }
+    },
+    "13": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I click \"العربية\"": {
+          "target": "14",
+          "meta": {
+            "keyword": "And ",
+            "text": "I click \"العربية\""
+          }
+        }
+      }
+    },
+    "14": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Decision state\" and says \"Their layout, their language\"": {
+          "target": "15",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Decision state\" and says \"Their layout, their language\"",
+            "docString": {
+              "content": "The same quotation in Golden Sea's own layout, in English or Arabic, in EGP or USD. Nothing goes\nto the customer until a person confirms the email."
+            }
+          }
+        }
+      }
+    },
+    "15": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The tour": {
+          "target": "The tour",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        }
+      }
+    },
+    "The tour": {
+      "type": "final",
+      "meta": {
+        "label": "The tour",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The tour"
+        }
+      }
+    }
+  }
+}

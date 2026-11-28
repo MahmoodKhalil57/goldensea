@@ -1,0 +1,135 @@
+{
+  "id": "07-handover",
+  "initial": "start",
+  "description": "Handover without losing anything",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Handover without losing anything",
+      "description": "One case from first email to last payment, and a handover AI drafts for a person to confirm.",
+      "tags": ["@tour"]
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And I open the \"Overview\" tab of case \"GS-RFQ-0142\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "I open the \"Overview\" tab of case \"GS-RFQ-0142\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the tour points at \"Lifecycle\" and says \"One case, sixteen steps\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the tour points at \"Lifecycle\" and says \"One case, sixteen steps\"",
+            "docString": {
+              "content": "From the first email to the last payment, everything happens on one case. GS-RFQ-0142 is\ncomparing offers."
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Line progress\" and says \"Never complete too early\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Line progress\" and says \"Never complete too early\"",
+            "docString": {
+              "content": "Three of six lines are ready and one is blocked by a clarification — a case only looks done when\nevery line is."
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Owner & backup\" and says \"AI drafts the handover\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Owner & backup\" and says \"AI drafts the handover\"",
+            "docString": {
+              "content": "Reassigning asks AI for a handover note — open questions, tasks, the customer's contact rule. A\nperson edits and confirms it."
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the tour points at \"Activity timeline\" and says \"Every step logged\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "And ",
+            "text": "the tour points at \"Activity timeline\" and says \"Every step logged\"",
+            "docString": {
+              "content": "Automatic steps name the rule that fired; human steps name the person. That's the audit trail."
+            }
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The tour": {
+          "target": "The tour",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        }
+      }
+    },
+    "The tour": {
+      "type": "final",
+      "meta": {
+        "label": "The tour",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The tour"
+        }
+      }
+    }
+  }
+}
