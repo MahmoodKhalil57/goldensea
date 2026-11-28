@@ -1,3 +1,4 @@
+import { arabicOf } from "../../lib/i18n.ts";
 import { t } from "../../lib/i18n.ts";
 import type { CollectionConfig } from "payload";
 import { DAY, TODAY, words, choices, computed } from "../../lib/collections.ts";
@@ -72,32 +73,29 @@ export const GROWTH_STAGES = [
   "Closed",
 ];
 
-export const GROWTH_STAGE_OPTIONS = choices(GROWTH_STAGES, {
-  Prospect: "عميل محتمل",
-  Introduced: "تم التعارف",
-  "Registration submitted": "قُدّم التسجيل",
-  "Approved vendor": "مورّد معتمد",
-  "First RFQ": "أول طلب عرض",
-  "Active account": "حساب نشط",
-  Closed: "مغلق",
-});
+export const GROWTH_STAGE_OPTIONS = choices(
+  GROWTH_STAGES,
+  arabicOf("growth_stage", [
+    "Prospect",
+    "Introduced",
+    "Registration submitted",
+    "Approved vendor",
+    "First RFQ",
+    "Active account",
+    "Closed",
+  ]),
+);
 
 export const SALES_CHANNELS = ["Call", "Email", "WhatsApp", "Site visit", "Meeting"];
-const SALES_CHANNEL_OPTIONS = choices(SALES_CHANNELS, {
-  Call: "مكالمة",
-  Email: "البريد الإلكتروني",
-  WhatsApp: "WhatsApp",
-  "Site visit": "زيارة موقع",
-  Meeting: "اجتماع",
-});
+const SALES_CHANNEL_OPTIONS = choices(SALES_CHANNELS, arabicOf("sales_channel", SALES_CHANNELS));
 export const SALES_RESULTS = ["Reached — positive", "Reached — call back", "No answer", "Not interested", "Sent"];
-export const SALES_RESULT_AR: Record<string, string> = {
-  "Reached — positive": "تم الوصول — إيجابي",
-  "Reached — call back": "تم الوصول — معاودة الاتصال",
-  "No answer": "لا رد",
-  "Not interested": "غير مهتم",
-  Sent: "مُرسل",
-};
+export const SALES_RESULT_AR: Record<string, string> = arabicOf("sales_result", [
+  "Reached — positive",
+  "Reached — call back",
+  "No answer",
+  "Not interested",
+  "Sent",
+]);
 export const SALES_RESULT_OPTIONS = choices(SALES_RESULTS, SALES_RESULT_AR);
 
 export const TODAY_START = TODAY.toISOString().slice(0, 10);

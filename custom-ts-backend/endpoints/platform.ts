@@ -1415,9 +1415,12 @@ export const rolesHandler: At<Endpoint, ["handler"]> = async (req) => {
   );
   const bankApprovers = ((bank?.approvers as unknown[] | undefined) ?? []).map((u) => idOf(u));
   const view: RolesView = {
-    permissions: PERMISSIONS.map((p) =>
-      t.locale === "ar" ? { ...p, label: p.ar.label, enforced: fixed(p.enforced, "ar") } : { ...p },
-    ),
+    permissions: PERMISSIONS.map((p) => ({
+      key: p.key,
+      label: p.label[t.locale === "ar" ? "ar" : "en"],
+      hint: p.hint[t.locale === "ar" ? "ar" : "en"],
+      enforced: p.enforced[t.locale === "ar" ? "ar" : "en"],
+    })),
     checks: [
       {
         label: m.api_platform_check_sales_costs({}, t),

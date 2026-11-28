@@ -1,3 +1,4 @@
+import { arabicOf } from "../../lib/i18n.ts";
 import { t } from "../../lib/i18n.ts";
 import type { CollectionConfig } from "payload";
 import { TODAY, scalar, rowComputed, choices, computed, words } from "../../lib/collections.ts";
@@ -57,30 +58,30 @@ export const STAGES = [
   "Expired",
 ];
 
-export const STAGE_AR: Record<string, string> = {
-  New: "جديد",
-  Validating: "قيد التحقق",
-  Sourcing: "قيد التوريد",
-  "Awaiting supplier": "بانتظار المورّد",
-  "Comparing offers": "مقارنة العروض",
-  "Awaiting corrected offer": "بانتظار عرض مصحَّح",
-  "Awaiting management approval": "بانتظار موافقة الإدارة",
-  "Quotation submitted": "قُدّم عرض السعر",
-  "Awaiting customer decision": "بانتظار قرار العميل",
-  "Revision requested": "طُلبت مراجعة",
-  "Won — PO mismatch": "فوز — عدم تطابق أمر الشراء",
-  "Won — sales order confirmed": "فوز — تأكيد أمر البيع",
-  Purchasing: "قيد الشراء",
-  Delivering: "قيد التسليم",
-  Delivered: "تم التسليم",
-  "Invoiced — partially paid": "مفوتر — مدفوع جزئيًا",
-  "Customs clearance": "التخليص الجمركي",
-  "Held for vessel": "محتجز للسفينة",
-  "Closed — settled": "مغلق — تمت التسوية",
-  "On hold": "معلّق",
-  Lost: "خسارة",
-  Expired: "منتهي",
-};
+export const STAGE_AR: Record<string, string> = arabicOf("stage", [
+  "New",
+  "Validating",
+  "Sourcing",
+  "Awaiting supplier",
+  "Comparing offers",
+  "Awaiting corrected offer",
+  "Awaiting management approval",
+  "Quotation submitted",
+  "Awaiting customer decision",
+  "Revision requested",
+  "Won — PO mismatch",
+  "Won — sales order confirmed",
+  "Purchasing",
+  "Delivering",
+  "Delivered",
+  "Invoiced — partially paid",
+  "Customs clearance",
+  "Held for vessel",
+  "Closed — settled",
+  "On hold",
+  "Lost",
+  "Expired",
+]);
 export const STAGE_OPTIONS = choices(STAGES, STAGE_AR);
 
 export const WAITS = [
@@ -91,13 +92,16 @@ export const WAITS = [
   "Awaiting delivery or payment",
 ];
 
-export const WAIT_OPTIONS = choices(WAITS, {
-  "Awaiting supplier": "بانتظار المورّد",
-  "Awaiting corrected offer": "بانتظار عرض مصحَّح",
-  "Awaiting internal approval": "بانتظار موافقة داخلية",
-  "Awaiting customer decision": "بانتظار قرار العميل",
-  "Awaiting delivery or payment": "بانتظار التسليم أو الدفع",
-});
+export const WAIT_OPTIONS = choices(
+  WAITS,
+  arabicOf("wait", [
+    "Awaiting supplier",
+    "Awaiting corrected offer",
+    "Awaiting internal approval",
+    "Awaiting customer decision",
+    "Awaiting delivery or payment",
+  ]),
+);
 
 export type LineBucket = "ready" | "waiting" | "blocked" | "noOffer" | "closed";
 
@@ -130,20 +134,23 @@ const LINE_STATUSES = [
   "Closed — not awarded",
 ];
 
-const LINE_STATUS_OPTIONS = choices(LINE_STATUSES, {
-  "Clarification needed": "يحتاج توضيحًا",
-  "Not sourced": "لم يُورَّد",
-  "Awaiting supplier": "بانتظار المورّد",
-  "Ready to select": "جاهز للاختيار",
-  "Awaiting customer acceptance": "بانتظار قبول العميل",
-  "Offer selected": "اختير العرض",
-  "Split offer selected": "اختير عرض مجزّأ",
-  Ordered: "تم الطلب",
-  Received: "تم الاستلام",
-  Delivered: "تم التسليم",
-  Invoiced: "مفوتر",
-  "Closed — not awarded": "مغلق — لم يُرسَ",
-});
+const LINE_STATUS_OPTIONS = choices(
+  LINE_STATUSES,
+  arabicOf("line_statuse", [
+    "Clarification needed",
+    "Not sourced",
+    "Awaiting supplier",
+    "Ready to select",
+    "Awaiting customer acceptance",
+    "Offer selected",
+    "Split offer selected",
+    "Ordered",
+    "Received",
+    "Delivered",
+    "Invoiced",
+    "Closed — not awarded",
+  ]),
+);
 
 export const Cases: Config<CollectionConfig> = {
   slug: "cases",

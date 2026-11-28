@@ -1,3 +1,4 @@
+import { arabicOf } from "../../lib/i18n.ts";
 import { t } from "../../lib/i18n.ts";
 import type { GlobalConfig, Field } from "payload";
 import { CURRENCIES, ROLE_OPTIONS, STORE_OPTIONS } from "../collections/shared.ts";
@@ -46,62 +47,51 @@ export const LANGUAGES = [
 export const PERMISSIONS = [
   {
     key: "clientInfo",
-    label: "Client info",
-    hint: "Lets the role open customers, vessels and cases.",
-    enforced: "Read access on customers, vessels and cases",
-    ar: { label: "بيانات العملاء", hint: "يتيح للدور فتح العملاء والسفن والملفات." },
+    label: t("permission_clientInfo_label"),
+    hint: t("permission_clientInfo_hint"),
+    enforced: t("permission_clientInfo_enforced"),
   },
   {
     key: "supplierCosts",
-    label: "Supplier costs",
-    hint: "Lets the role see what suppliers charge. Hidden from Sales.",
-    enforced: "Field access on offers, supplier prices and case pricing (hidden from Sales)",
-    ar: { label: "تكاليف الموردين", hint: "يتيح للدور رؤية أسعار الموردين. مخفي عن المبيعات." },
+    label: t("permission_supplierCosts_label"),
+    hint: t("permission_supplierCosts_hint"),
+    enforced: t("permission_supplierCosts_enforced"),
   },
   {
     key: "margins",
-    label: "Margins",
-    hint: "Lets the role see line margins and profit. Hidden from Sales.",
-    enforced: "Field access on line margins and profit (hidden from Sales)",
-    ar: { label: "الهوامش", hint: "يتيح للدور رؤية هوامش البنود والربح. مخفي عن المبيعات." },
+    label: t("permission_margins_label"),
+    hint: t("permission_margins_hint"),
+    enforced: t("permission_margins_enforced"),
   },
   {
     key: "approveQuotes",
-    label: "Approve quotes & discounts",
-    hint: "Lets the role approve customer quotations and discounts.",
-    enforced: "Approval rules: customer quotation, discount",
-    ar: { label: "اعتماد العروض والخصومات", hint: "يتيح للدور اعتماد عروض أسعار العملاء والخصومات." },
+    label: t("permission_approveQuotes_label"),
+    hint: t("permission_approveQuotes_hint"),
+    enforced: t("permission_approveQuotes_enforced"),
   },
   {
     key: "approvePOs",
-    label: "Approve supplier POs",
-    hint: "Lets the role approve purchase orders to suppliers.",
-    enforced: "Approval rules: supplier PO",
-    ar: { label: "اعتماد أوامر شراء الموردين", hint: "يتيح للدور اعتماد أوامر الشراء للموردين." },
+    label: t("permission_approvePOs_label"),
+    hint: t("permission_approvePOs_hint"),
+    enforced: t("permission_approvePOs_enforced"),
   },
   {
     key: "approvePayments",
-    label: "Approve payments & bank changes",
-    hint: "Lets the role approve deposits, payments and bank detail changes.",
-    enforced: "Approval rules: deposits and payments; bank changes need two people",
-    ar: {
-      label: "اعتماد المدفوعات وتغييرات البنك",
-      hint: "يتيح للدور اعتماد الدفعات المقدمة والمدفوعات وتغيير البيانات البنكية.",
-    },
+    label: t("permission_approvePayments_label"),
+    hint: t("permission_approvePayments_hint"),
+    enforced: t("permission_approvePayments_enforced"),
   },
   {
     key: "sendExternal",
-    label: "Send external messages",
-    hint: "Lets the role email or message customers and suppliers.",
-    enforced: "Only approved templates send automatically; anything else is sent by a person",
-    ar: { label: "إرسال رسائل خارجية", hint: "يتيح للدور مراسلة العملاء والموردين بالبريد أو الرسائل." },
+    label: t("permission_sendExternal_label"),
+    hint: t("permission_sendExternal_hint"),
+    enforced: t("permission_sendExternal_enforced"),
   },
   {
     key: "accounting",
-    label: "Accounting postings",
-    hint: "Lets the role post invoices, bills and payments.",
-    enforced: "Create / update on invoices, bills and payments",
-    ar: { label: "القيود المحاسبية", hint: "يتيح للدور ترحيل الفواتير وفواتير الموردين والمدفوعات." },
+    label: t("permission_accounting_label"),
+    hint: t("permission_accounting_hint"),
+    enforced: t("permission_accounting_enforced"),
   },
 ] as const;
 
@@ -125,8 +115,8 @@ const permissionsMatrix = {
         fields: PERMISSIONS.map((p) => ({
           type: "checkbox",
           name: p.key,
-          label: words({ en: p.label, ar: p.ar.label }),
-          admin: { description: words({ en: p.hint, ar: p.ar.hint }) },
+          label: words(p.label),
+          admin: { description: words(p.hint) },
           defaultValue: `$row.${p.key}`,
         })),
         done: words(t("globals_index_permissions_matrix_custom_actions_done")),
@@ -181,8 +171,8 @@ const permissionsMatrix = {
       fields: PERMISSIONS.map((p) => ({
         name: p.key,
         type: "checkbox" as const,
-        label: { en: p.label, ar: p.ar.label },
-        admin: { description: { en: p.hint, ar: p.ar.hint } },
+        label: p.label,
+        admin: { description: p.hint },
         defaultValue: false,
         custom: { toneWhen: [{ when: { [p.key]: { equals: true } }, tone: "success" as const }] },
       })),
@@ -1234,7 +1224,7 @@ const connectionFields: Config<Field[]> = [
           placeholder: words(t("globals_index_connection_fields_0_kind_placeholder")),
         },
         options: [
-          ...choices(MAILBOXES, { "Outlook mailbox": "صندوق بريد Outlook", "Gmail mailbox": "صندوق بريد Gmail" }),
+          ...choices(MAILBOXES, arabicOf("mailboxe", ["Outlook mailbox", "Gmail mailbox"])),
           { value: "Website form", label: t("globals_index_connection_fields_0_kind_options_website_form_label") },
           { value: "WhatsApp", label: t("globals_index_connection_fields_0_kind_options_whats_app_label") },
           { value: "AI extraction", label: t("globals_index_connection_fields_0_kind_options_ai_extraction_label") },
@@ -1988,14 +1978,17 @@ export const ServiceUsage: Config<GlobalConfig> = {
               type: "select",
               label: t("globals_index_service_usage_plan_1_source_label"),
               required: true,
-              options: choices(USAGE_SOURCES, {
-                "AI log: reading": "سجل الذكاء الاصطناعي: القراءة",
-                "AI log: questions": "سجل الذكاء الاصطناعي: الأسئلة",
-                "AI log: briefings": "سجل الذكاء الاصطناعي: الملخصات",
-                Inbox: "صندوق الوارد",
-                "Support log": "سجل الدعم",
-                "Change requests": "طلبات التغيير",
-              }),
+              options: choices(
+                USAGE_SOURCES,
+                arabicOf("usage_source", [
+                  "AI log: reading",
+                  "AI log: questions",
+                  "AI log: briefings",
+                  "Inbox",
+                  "Support log",
+                  "Change requests",
+                ]),
+              ),
               admin: {
                 description: t("globals_index_service_usage_plan_1_source_description"),
                 placeholder: words(t("globals_index_service_usage_plan_1_source_placeholder")),

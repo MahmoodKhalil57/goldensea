@@ -1,8 +1,8 @@
 import * as link from "../../payloadcms-config-frontend/links.ts";
+import { tEach, arabicOf, t } from "../../lib/i18n.ts";
 import type { CollectionConfig } from "payload";
 import { choices, computed, words } from "../../lib/collections.ts";
 import type { Config } from "../../lib/config.ts";
-import { t } from "../../lib/i18n.ts";
 import { formats, tones, type CollectionSettings } from "saastemlycrm-design-system/contracts";
 import { CURRENCIES, WAREHOUSES, WAREHOUSE_OPTIONS, caseRef, deskAccess, evidence, financeAccess } from "./shared.ts";
 import type { payableOf } from "../../custom-ts-backend/collections/fulfilment.ts";
@@ -11,48 +11,48 @@ export type Doc = Record<string, unknown>;
 
 export const labelled = (ar: Record<string, string>) => choices(Object.keys(ar), ar);
 
-export const APPROVAL_STATUS_AR: Record<string, string> = {
-  Pending: "بانتظار القرار",
-  "Approved 1 of 2": "اعتُمد 1 من 2",
-  Approved: "معتمد",
-  Rejected: "مرفوض",
-};
+export const APPROVAL_STATUS_AR: Record<string, string> = arabicOf("approval_status", [
+  "Pending",
+  "Approved 1 of 2",
+  "Approved",
+  "Rejected",
+]);
 
 export const FINANCE_ROLES = ["management", "finance-director", "operations"];
 
-export const PO_STATUS_AR: Record<string, string> = {
-  Draft: "مسودة",
-  "Awaiting approval": "بانتظار الاعتماد",
-  Confirmed: "مؤكَّد",
-  Acknowledged: "أقرّه المورّد",
-  "Deposit paid": "المقدّم مدفوع",
-  "Partially received": "مستلم جزئيًا",
-  Received: "مستلم",
-  Billed: "مفوتر",
-  Closed: "مغلق",
-  Cancelled: "ملغى",
-};
+export const PO_STATUS_AR: Record<string, string> = arabicOf("po_status", [
+  "Draft",
+  "Awaiting approval",
+  "Confirmed",
+  "Acknowledged",
+  "Deposit paid",
+  "Partially received",
+  "Received",
+  "Billed",
+  "Closed",
+  "Cancelled",
+]);
 
-export const QC_AR: Record<string, string> = {
-  OK: "سليم",
-  Short: "ناقص",
-  Damaged: "تالف",
-  "Wrong item": "صنف خاطئ",
-  "Shelf life too short": "مدة الصلاحية قصيرة",
-  "Certificate missing": "الشهادة ناقصة",
-};
+export const QC_AR: Record<string, string> = arabicOf("qc", [
+  "OK",
+  "Short",
+  "Damaged",
+  "Wrong item",
+  "Shelf life too short",
+  "Certificate missing",
+]);
 
 export const CASE_PLACEHOLDER = t("collections_fulfilment_case_placeholder");
 
-export const BILL_STATUS_AR: Record<string, string> = {
-  Received: "مستلمة",
-  Matched: "مطابَقة",
-  "On hold": "معلّقة",
-  "Approved for payment": "معتمدة للدفع",
-  Paid: "مدفوعة",
-  "Credit note": "إشعار دائن",
-  Cancelled: "ملغاة",
-};
+export const BILL_STATUS_AR: Record<string, string> = arabicOf("bill_status", [
+  "Received",
+  "Matched",
+  "On hold",
+  "Approved for payment",
+  "Paid",
+  "Credit note",
+  "Cancelled",
+]);
 
 export const PAYABLE_STAGES = [
   "Deposit to pay",
@@ -257,7 +257,7 @@ export const PurchaseOrders: Config<CollectionConfig> = {
           },
           options: [
             ...WAREHOUSE_OPTIONS.map((o) => ({
-              label: { en: `Warehouse · ${o.label.en}`, ar: `مخزن · ${o.label.ar}` },
+              label: tEach("collections_fulfilment_warehouse_option", { warehouse: o.label }),
               value: o.value,
             })),
             {
@@ -499,13 +499,7 @@ export const PurchaseOrders: Config<CollectionConfig> = {
             name: "state",
             type: "select",
             label: t("collections_fulfilment_purchase_orders_9_state_label"),
-            options: labelled({
-              Paid: "مدفوع",
-              Approved: "معتمد",
-              Rejected: "مرفوض",
-              "In approval": "قيد الاعتماد",
-              "Needs approval": "يحتاج إلى اعتماد",
-            }),
+            options: labelled(arabicOf("state", ["Paid", "Approved", "Rejected", "In approval", "Needs approval"])),
             admin: {
               description: t("collections_fulfilment_purchase_orders_9_state_description"),
               placeholder: words(t("collections_fulfilment_purchase_orders_9_state_placeholder")),
@@ -538,14 +532,16 @@ export const PurchaseOrders: Config<CollectionConfig> = {
             name: "stage",
             type: "select",
             label: t("collections_fulfilment_purchase_orders_10_stage_label"),
-            options: labelled({
-              "Deposit to pay": "مقدّم مستحق الدفع",
-              "Balance due": "رصيد مستحق",
-              "Bill matched": "فاتورة مطابَقة",
-              "Balance on delivery": "رصيد عند التسليم",
-              "Awaiting bill": "بانتظار الفاتورة",
-              "Bill on hold": "فاتورة معلّقة",
-            } satisfies Record<(typeof PAYABLE_STAGES)[number], string>),
+            options: labelled(
+              arabicOf("stage", [
+                "Deposit to pay",
+                "Balance due",
+                "Bill matched",
+                "Balance on delivery",
+                "Awaiting bill",
+                "Bill on hold",
+              ]) satisfies Record<(typeof PAYABLE_STAGES)[number], string>,
+            ),
             admin: {
               description: t("collections_fulfilment_purchase_orders_10_stage_description"),
               placeholder: words(t("collections_fulfilment_purchase_orders_10_stage_placeholder")),
@@ -1197,10 +1193,7 @@ export const Receipts: Config<CollectionConfig> = {
               description: t("collections_fulfilment_receipts_7_risk_description"),
               placeholder: words(t("collections_fulfilment_receipts_7_risk_placeholder")),
             },
-            options: labelled({
-              "Arrives after the drop is packed": "يصل بعد تجهيز الشحنة",
-              "In time for the drop": "في الموعد للشحنة",
-            }),
+            options: labelled(arabicOf("risk", ["Arrives after the drop is packed", "In time for the drop"])),
             custom: tones({ "Arrives after the drop is packed": "error", "In time for the drop": "success" }),
           },
         ],
@@ -1379,12 +1372,7 @@ export const Deliveries: Config<CollectionConfig> = {
                   name: "point",
                   type: "select",
                   label: t("collections_fulfilment_deliveries_plan_temperature_log_point_label"),
-                  options: labelled({
-                    Loading: "التحميل",
-                    Base: "القاعدة",
-                    "Boat transfer": "النقل بالقارب",
-                    "On board": "على متن السفينة",
-                  }),
+                  options: labelled(arabicOf("point", ["Loading", "Base", "Boat transfer", "On board"])),
                   admin: {
                     description: t("collections_fulfilment_deliveries_plan_temperature_log_point_description"),
                     placeholder: words(t("collections_fulfilment_deliveries_plan_temperature_log_point_placeholder")),
@@ -1500,15 +1488,17 @@ export const Deliveries: Config<CollectionConfig> = {
       required: true,
       defaultValue: "Planned",
       label: t("collections_fulfilment_deliveries_status_label"),
-      options: labelled({
-        Planned: "مخطط",
-        Ready: "جاهز",
-        Dispatched: "أُرسل",
-        "Delivered — confirmed": "سُلّم — مؤكَّد",
-        "Partially delivered": "سُلّم جزئيًا",
-        Rescheduled: "أُعيدت جدولته",
-        Cancelled: "ملغى",
-      }),
+      options: labelled(
+        arabicOf("status_2", [
+          "Planned",
+          "Ready",
+          "Dispatched",
+          "Delivered — confirmed",
+          "Partially delivered",
+          "Rescheduled",
+          "Cancelled",
+        ]),
+      ),
       admin: {
         position: "sidebar",
         description: t("collections_fulfilment_deliveries_status_description"),

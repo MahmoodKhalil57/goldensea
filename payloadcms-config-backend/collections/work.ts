@@ -1,4 +1,4 @@
-import { t } from "../../lib/i18n.ts";
+import { wordsOf, arabicOf, t } from "../../lib/i18n.ts";
 import type { CollectionConfig } from "payload";
 import { type Words, asText, choices, computed, words } from "../../lib/collections.ts";
 import { type CollectionAction, tones, type CollectionSettings } from "saastemlycrm-design-system/contracts";
@@ -225,7 +225,7 @@ export const Tasks: Config<CollectionConfig> = {
         name: "when",
         type: "text",
         label: t("collections_work_tasks_2_label"),
-        custom: { toneWhen: [{ when: { when: { in: ["Overdue", "متأخرة"] } }, tone: "error" }] },
+        custom: { toneWhen: [{ when: { when: { in: wordsOf("tone_overdue") } }, tone: "error" }] },
         admin: {
           position: "sidebar",
           description: t("collections_work_tasks_2_description"),
@@ -669,16 +669,19 @@ export const AiCalls: Config<CollectionConfig> = {
           type: "select",
           label: t("collections_work_ai_calls_0_task_label"),
           required: true,
-          options: choices(AI_TASKS, {
-            "Read an email": "قراءة بريد",
-            "Read an attachment": "قراءة مرفق",
-            "Match a reply": "مطابقة رد",
-            "Check an offer": "فحص عرض",
-            "Draft a handover": "صياغة مذكرة تسليم",
-            "Write the briefing": "كتابة الملخص",
-            "Answer a question": "الإجابة عن سؤال",
-            "Draft a reminder": "صياغة تذكير",
-          }),
+          options: choices(
+            AI_TASKS,
+            arabicOf("ai_task", [
+              "Read an email",
+              "Read an attachment",
+              "Match a reply",
+              "Check an offer",
+              "Draft a handover",
+              "Write the briefing",
+              "Answer a question",
+              "Draft a reminder",
+            ]),
+          ),
           admin: {
             description: t("collections_work_ai_calls_0_task_description"),
             placeholder: words(t("collections_work_ai_calls_0_task_placeholder")),

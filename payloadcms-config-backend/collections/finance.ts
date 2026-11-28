@@ -1,3 +1,4 @@
+import { arabicOf } from "../../lib/i18n.ts";
 import type { Config } from "../../lib/config.ts";
 import { statusStrip } from "../../payloadcms-config-frontend/widgets/breakdowns.ts";
 import { t } from "../../lib/i18n.ts";
@@ -9,19 +10,19 @@ import { CASE_PLACEHOLDER, FINANCE_ROLES, labelled } from "./fulfilment.ts";
 
 export const AGE_BUCKETS = ["Not due", "1–30 days", "31–60 days", "60+ days"] as const;
 
-export const BASIS_AR: Record<string, string> = {
-  Delivery: "تسليم",
-  Milestone: "مرحلة إنجاز",
-  Deposit: "مقدّم",
-  Installment: "قسط",
-  "Final balance": "الرصيد النهائي",
-  "Service fees": "رسوم خدمة",
-};
-export const VAT_AR: Record<string, string> = {
-  "14% standard": "14% قياسي",
-  "0% — foreign vessel in transit": "0% — سفينة أجنبية عابرة",
-  Exempt: "معفاة",
-};
+export const BASIS_AR: Record<string, string> = arabicOf("basis", [
+  "Delivery",
+  "Milestone",
+  "Deposit",
+  "Installment",
+  "Final balance",
+  "Service fees",
+]);
+export const VAT_AR: Record<string, string> = arabicOf("vat", [
+  "14% standard",
+  "0% — foreign vessel in transit",
+  "Exempt",
+]);
 
 export const Invoices: Config<CollectionConfig> = {
   slug: "invoices",
@@ -111,7 +112,7 @@ export const Invoices: Config<CollectionConfig> = {
                   name: "taxId",
                   label: words(t("collections_finance_invoices_custom_actions_3_tax_id_label")),
                   defaultValue: "$row.billing.taxId",
-                  admin: { description: "9 digits, from the customer's tax card on file." },
+                  admin: { description: words(t("collections_finance_invoices_tax_id_hint")) },
                 },
               ]
             : undefined,
@@ -366,12 +367,12 @@ export const Invoices: Config<CollectionConfig> = {
             name: "ageBucket",
             type: "select",
             label: t("collections_finance_invoices_4_2_label"),
-            options: labelled({
-              "Not due": "غير مستحقة",
-              "1–30 days": "1–30 يومًا",
-              "31–60 days": "31–60 يومًا",
-              "60+ days": "أكثر من 60 يومًا",
-            } satisfies Record<(typeof AGE_BUCKETS)[number], string>),
+            options: labelled(
+              arabicOf("age_bucket", ["Not due", "1–30 days", "31–60 days", "60+ days"]) satisfies Record<
+                (typeof AGE_BUCKETS)[number],
+                string
+              >,
+            ),
             admin: {
               description: t("collections_finance_invoices_4_2_description"),
             },
@@ -645,14 +646,9 @@ export const Invoices: Config<CollectionConfig> = {
               name: "status",
               type: "select",
               label: t("collections_finance_invoices_e_invoice_0_status_label"),
-              options: labelled({
-                "Not submitted": "لم تُرسل",
-                Submitted: "مُرسَلة",
-                Valid: "صالحة",
-                Invalid: "غير صالحة",
-                Rejected: "مرفوضة",
-                Cancelled: "ملغاة",
-              }),
+              options: labelled(
+                arabicOf("status", ["Not submitted", "Submitted", "Valid", "Invalid", "Rejected", "Cancelled"]),
+              ),
               defaultValue: "Not submitted",
               admin: {
                 description: t("collections_finance_invoices_e_invoice_0_status_description"),
@@ -702,14 +698,7 @@ export const Invoices: Config<CollectionConfig> = {
       type: "select",
       defaultValue: "Draft",
       label: t("collections_finance_invoices_status_label"),
-      options: labelled({
-        Draft: "مسودة",
-        Open: "مفتوحة",
-        "Partially paid": "مدفوعة جزئيًا",
-        Paid: "مدفوعة",
-        Overdue: "متأخرة",
-        Cancelled: "ملغاة",
-      }),
+      options: labelled(arabicOf("status", ["Draft", "Open", "Partially paid", "Paid", "Overdue", "Cancelled"])),
       custom: tones({
         Draft: "neutral",
         Open: "info",
@@ -873,12 +862,7 @@ export const Payments: Config<CollectionConfig> = {
       name: "kind",
       type: "select",
       label: t("collections_finance_payments_kind_label"),
-      options: labelled({
-        "Deposit / advance": "مقدّم / دفعة مسبقة",
-        Installment: "قسط",
-        Balance: "رصيد",
-        Full: "كامل",
-      }),
+      options: labelled(arabicOf("kind", ["Deposit / advance", "Installment", "Balance", "Full"])),
       defaultValue: "Full",
       admin: {
         description: t("collections_finance_payments_kind_description"),
@@ -901,7 +885,7 @@ export const Payments: Config<CollectionConfig> = {
       type: "select",
       defaultValue: "Recorded",
       label: t("collections_finance_payments_status_label"),
-      options: labelled({ Planned: "مخطط", Recorded: "مسجّل", Reconciled: "مسوّى", Reversed: "معكوس" }),
+      options: labelled(arabicOf("status", ["Planned", "Recorded", "Reconciled", "Reversed"])),
       admin: {
         position: "sidebar",
         description: t("collections_finance_payments_status_description"),

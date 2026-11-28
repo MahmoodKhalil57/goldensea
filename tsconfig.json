@@ -16,6 +16,7 @@
     "transformers",
     "test-features",
     "tour-features",
-    "vite.config.ts"
+    "vite.config.ts",
+    "mock-seed"
   ]
 }

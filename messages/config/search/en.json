@@ -1,0 +1,20 @@
+{
+  "search_synonyms_1": "customer, client, buyer, shipowner, operator, manager, company",
+  "search_synonyms_2": "vessel, ship, boat, tanker, carrier, rig, fleet, imo",
+  "search_synonyms_3": "offer, bid, response, supplier quote",
+  "search_synonyms_4": "rfq, request, inquiry, enquiry, tender, case, requisition",
+  "search_synonyms_5": "message, email, mail, inbox, intake, whatsapp, chat",
+  "search_synonyms_6": "customer",
+  "search_synonyms_7": "vessel",
+  "search_synonyms_8": "offer",
+  "search_synonyms_9": "rfq",
+  "search_synonyms_10": "message",
+  "search_synonyms_11": "supplier",
+  "search_synonyms_12": "quotation",
+  "status_words_neutral": "not awarded, superseded",
+  "status_words_error": "short, damaged, unreachable, clarification, not sourced",
+  "status_words_warning": "approved 1, deposit to pay, on watch, documents pending",
+  "status_words_info": "validating, sourcing, comparing, purchasing, delivering, customs, loading, dispatched, on board, boat transfer, trial, introduced, prospect",
+  "status_words_success": "first rfq",
+  "tone_overdue": "Overdue"
+}

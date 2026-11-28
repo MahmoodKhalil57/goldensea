@@ -1,3 +1,4 @@
+import { localization } from "../lib/l10n.ts";
 import type { BackendConfig } from "saastemlycrm-design-system/contracts";
 import type { Code } from "../lib/code.ts";
 import type { FrontendCode } from "../lib/code-frontend.ts";
@@ -53,14 +54,7 @@ export const collections = withLooks(
 );
 
 const config: BackendConfig<Code, FrontendCode> = {
-  localization: {
-    locales: [
-      { code: "en", label: "English" },
-      { code: "ar", label: "العربية", rtl: true },
-    ],
-    defaultLocale: "en",
-    fallback: true,
-  },
+  localization,
   admin: { user: "users" },
   collections,
   globals,

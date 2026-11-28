@@ -24,7 +24,7 @@ import {
   type ExtractedField,
   type ExtractedLine,
   type Scenario,
-} from "../../payloadcms-config-backend/endpoints/sourcing-data.ts";
+} from "../../mock-seed/simulations.ts";
 import { m } from "#i18n/messages.js";
 import { type Lang, intlLocale, langOf, optionLabel } from "../../custom-ts-frontend/endpoints/insights-shared.ts";
 import { sourcingInArabic } from "./sourcing-ar.ts";

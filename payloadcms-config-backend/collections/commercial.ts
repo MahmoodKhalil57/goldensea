@@ -1,3 +1,4 @@
+import { arabicOf } from "../../lib/i18n.ts";
 import * as link from "../../payloadcms-config-frontend/links.ts";
 import { t } from "../../lib/i18n.ts";
 import type { CollectionConfig } from "payload";
@@ -26,14 +27,14 @@ export function bankChangeSupplierHref(): string {
   }
 }
 
-export const QUOTE_STATUS_AR: Record<string, string> = {
-  Draft: "مسودة",
-  "Awaiting approval": "بانتظار الاعتماد",
-  Approved: "معتمد",
-  Returned: "مُعاد",
-  Submitted: "مُرسَل",
-  Superseded: "مستبدَل",
-};
+export const QUOTE_STATUS_AR: Record<string, string> = arabicOf("quote_status", [
+  "Draft",
+  "Awaiting approval",
+  "Approved",
+  "Returned",
+  "Submitted",
+  "Superseded",
+]);
 const QUOTE_STATUSES = labelled(QUOTE_STATUS_AR);
 const QUOTE_TONES = tones({
   Draft: "neutral",
@@ -72,7 +73,7 @@ export const Quotations: Config<CollectionConfig> = {
           preview: {
             Component: quotePreview,
             path: "/preview",
-            tab: { label: "Preview & send", href: "/preview" },
+            tab: { label: words(t("collections_commercial_quotations_preview_tab")), href: "/preview" },
           },
         },
       },
@@ -498,10 +499,7 @@ export const Quotations: Config<CollectionConfig> = {
             {
               name: "method",
               type: "select",
-              options: labelled({
-                "Email from Odoo": "بريد إلكتروني من Odoo",
-                "Customer procurement portal": "بوابة مشتريات العميل",
-              }),
+              options: labelled(arabicOf("method", ["Email from Odoo", "Customer procurement portal"])),
               defaultValue: "Email from Odoo",
               label: t("collections_commercial_quotations_submission_0_method_label"),
               admin: {
@@ -644,20 +642,20 @@ export const Quotations: Config<CollectionConfig> = {
   ],
 };
 
-export const APPROVAL_TYPES_AR: Record<string, string> = {
-  "Customer quotation": "عرض سعر للعميل",
-  "Quotation margin exception": "استثناء هامش ربح عرض السعر",
-  "Customer discount": "خصم للعميل",
-  "Alternative product (internal)": "منتج بديل (داخلي)",
-  "Supplier PO": "أمر شراء من مورّد",
-  "Supplier deposit (payment)": "مقدّم للمورّد (دفعة)",
-  "Supplier payment": "دفعة لمورّد",
-  "Bank detail change": "تغيير بيانات بنكية",
-  "Exchange rate": "سعر الصرف",
-  "Agency pricelist": "قائمة أسعار الوكالة",
-  "Approved-vendor status": "صفة المورّد المعتمد",
-  "Close with exception": "إغلاق باستثناء",
-};
+export const APPROVAL_TYPES_AR: Record<string, string> = arabicOf("approval_types", [
+  "Customer quotation",
+  "Quotation margin exception",
+  "Customer discount",
+  "Alternative product (internal)",
+  "Supplier PO",
+  "Supplier deposit (payment)",
+  "Supplier payment",
+  "Bank detail change",
+  "Exchange rate",
+  "Agency pricelist",
+  "Approved-vendor status",
+  "Close with exception",
+]);
 const APPROVAL_TYPES = Object.keys(APPROVAL_TYPES_AR);
 
 export const APPROVAL_STATUSES = ["Pending", "Approved 1 of 2", "Approved", "Rejected"];
@@ -919,7 +917,7 @@ export const Approvals: Config<CollectionConfig> = {
             {
               name: "decision",
               type: "select",
-              options: labelled({ Approve: "اعتماد", Reject: "إعادة" }),
+              options: labelled(arabicOf("decision", ["Approve", "Reject"])),
               required: true,
               label: t("collections_commercial_approvals_decisions_0_decision_label"),
               admin: {
@@ -1253,18 +1251,20 @@ export const CustomerPOs: Config<CollectionConfig> = {
                 description: t("collections_commercial_customer_pos_checks_0_field_description"),
                 placeholder: words(t("collections_commercial_customer_pos_checks_0_field_placeholder")),
               },
-              options: labelled({
-                Price: "السعر",
-                Quantity: "الكمية",
-                "Pack size": "حجم العبوة",
-                Specification: "المواصفات",
-                Currency: "العملة",
-                Taxes: "الضرائب",
-                "Delivery terms": "شروط التسليم",
-                "Billing entity": "جهة الفوترة",
-                "Payment terms": "شروط الدفع",
-                "Quote validity": "صلاحية العرض",
-              }),
+              options: labelled(
+                arabicOf("field", [
+                  "Price",
+                  "Quantity",
+                  "Pack size",
+                  "Specification",
+                  "Currency",
+                  "Taxes",
+                  "Delivery terms",
+                  "Billing entity",
+                  "Payment terms",
+                  "Quote validity",
+                ]),
+              ),
             },
             {
               name: "matches",
@@ -1347,7 +1347,7 @@ export const CustomerPOs: Config<CollectionConfig> = {
             {
               name: "outcome",
               type: "select",
-              options: labelled({ "Open — revision to follow": "مفتوح — يتبعه عرض معدَّل", Closed: "مغلق" }),
+              options: labelled(arabicOf("outcome", ["Open — revision to follow", "Closed"])),
               required: true,
               label: t("collections_commercial_customer_pos_unawarded_outcome_label"),
               admin: {

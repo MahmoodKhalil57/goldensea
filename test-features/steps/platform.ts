@@ -447,7 +447,7 @@ When("the bank detail change rule no longer needs two people", async (world: Bus
 });
 
 const roleValue = (label: string) => ROLES.find((r) => r.label === label)?.value ?? label;
-const permissionKey = (label: string) => PERMISSIONS.find((p) => p.label === label)?.key ?? label;
+const permissionKey = (label: string) => PERMISSIONS.find((p) => p.label.en === label)?.key ?? label;
 
 const setPermission = (world: BusinessWorld, role: string, permission: string, value: boolean) =>
   world.send("POST", "/roles/permission", { role: roleValue(role), [permissionKey(permission)]: value });

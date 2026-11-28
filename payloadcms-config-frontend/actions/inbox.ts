@@ -1,10 +1,6 @@
 import type { Action, PromptField } from "saastemlycrm-design-system/contracts";
 import type { ExtractionResult, InboxMessage } from "../../custom-ts-backend/endpoints/sourcing.ts";
-import {
-  SIMULATED_FORWARD,
-  SIMULATED_REPLY,
-  SIMULATED_RFQ,
-} from "../../payloadcms-config-backend/endpoints/sourcing-data.ts";
+import { SIMULATED_FORWARD, SIMULATED_REPLY, SIMULATED_RFQ } from "../../mock-seed/simulations.ts";
 import { m } from "#i18n/messages.js";
 import { IS_MOCK } from "saastemlycrm-design-system/env";
 

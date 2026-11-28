@@ -5,7 +5,7 @@ import type {
   InboxMessage,
   InboxPayload,
 } from "../custom-ts-backend/endpoints/sourcing.ts";
-import type { ExtractedField, ExtractedLine } from "../payloadcms-config-backend/endpoints/sourcing-data.ts";
+import type { ExtractedField, ExtractedLine } from "../mock-seed/simulations.ts";
 
 const caseRef = z.object({ id: z.string(), caseId: z.string() });
 

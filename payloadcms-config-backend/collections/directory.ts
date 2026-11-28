@@ -1,3 +1,4 @@
+import { arabicOf } from "../../lib/i18n.ts";
 import type { Config } from "../../lib/config.ts";
 import { t } from "../../lib/i18n.ts";
 import type { CollectionConfig } from "payload";
@@ -18,17 +19,20 @@ export const CATEGORIES = [
   ...STORES.filter((s) => s !== "Deck stores"),
 ];
 const CATEGORY_OPTIONS = [
-  ...choices(CATEGORIES.slice(0, 9), {
-    Chemicals: "الكيماويات",
-    "Deck & engine stores": "مستلزمات السطح والمحركات",
-    "Deck stores": "مستلزمات سطح السفينة",
-    "Engine spares": "قطع غيار المحركات",
-    Paints: "الدهانات",
-    "Safety & PPE": "السلامة ومعدات الوقاية",
-    Welding: "اللحام",
-    Adhesives: "المواد اللاصقة",
-    Lubricants: "مواد التشحيم",
-  }),
+  ...choices(
+    CATEGORIES.slice(0, 9),
+    arabicOf("category", [
+      "Chemicals",
+      "Deck & engine stores",
+      "Deck stores",
+      "Engine spares",
+      "Paints",
+      "Safety & PPE",
+      "Welding",
+      "Adhesives",
+      "Lubricants",
+    ]),
+  ),
   ...STORE_OPTIONS.filter((o) => o.value !== "Deck stores"),
 ];
 

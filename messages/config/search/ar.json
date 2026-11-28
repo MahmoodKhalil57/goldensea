@@ -1,0 +1,20 @@
+{
+  "search_synonyms_1": "",
+  "search_synonyms_2": "",
+  "search_synonyms_3": "",
+  "search_synonyms_4": "",
+  "search_synonyms_5": "",
+  "search_synonyms_6": "عميل، زبون، مشتري، مالك سفن، مشغل، مدير سفن، شركة",
+  "search_synonyms_7": "سفينة، مركب، باخرة، ناقلة، حفار، أسطول",
+  "search_synonyms_8": "عرض، عطاء، رد المورد، عرض مورد",
+  "search_synonyms_9": "طلب عرض أسعار، طلب، استفسار، مناقصة، ملف، طلب توريد",
+  "search_synonyms_10": "رسالة، بريد، إيميل، صندوق الوارد، واتساب، محادثة",
+  "search_synonyms_11": "مورد، مورّد، بائع",
+  "search_synonyms_12": "عرض سعر، تسعيرة",
+  "status_words_neutral": "لم يُرسَ، مُستبدَل",
+  "status_words_error": "نقص، تالف، توضيح، لم يُورَّد",
+  "status_words_warning": "دفعة مقدمة للدفع، تحت المراقبة، مستندات معلّقة",
+  "status_words_info": "قيد التحقق، قيد التوريد، مقارنة، قيد الشراء، قيد التسليم، التخليص الجمركي، على متن، تجريبي، تم التعارف، عميل محتمل",
+  "status_words_success": "أول طلب عرض",
+  "tone_overdue": "متأخرة"
+}

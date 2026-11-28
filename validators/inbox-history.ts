@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { HistoryPayload, HistoryReviewItem } from "../custom-ts-backend/endpoints/sourcing.ts";
-import type { HistoryMailbox } from "../payloadcms-config-backend/endpoints/sourcing-data.ts";
+import type { HistoryMailbox } from "../mock-seed/simulations.ts";
 
 export const historyMailbox = z.object({
   mailbox: z.string(),
