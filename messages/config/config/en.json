@@ -68,5 +68,9 @@
   "config_components_views_usage_meta_title": "Service usage",
   "config_components_views_usage_meta_description": "This month's use of the service, counted in units.",
   "config_components_views_usage_nav_group": "Configuration",
-  "config_components_views_usage_nav_label": "Service usage"
+  "config_components_views_usage_nav_label": "Service usage",
+  "config_components_views_workflows_meta_title": "Workflows",
+  "config_components_views_workflows_meta_description": "How each record moves from one status to the next.",
+  "config_components_views_workflows_nav_group": "Configuration",
+  "config_components_views_workflows_nav_label": "Workflows"
 }

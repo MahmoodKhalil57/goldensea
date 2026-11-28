@@ -563,5 +563,12 @@
   "page_value_payback": "متى تسترد المنصة تكلفتها",
   "page_value_plan": "خطة التنفيذ",
   "page_value_subtitle": "الطلبات الإضافية المكتسبة والساعات الموفَّرة، بأرقامك أنت. حرّك المؤشرات؛ لا يُحفظ شيء. وفي الأسفل، ما وفّره عمل الذكاء الاصطناعي هذا الشهر.",
-  "page_value_usage": "استخدام الخدمة"
+  "page_value_usage": "استخدام الخدمة",
+  "page_workflows_heading": "مسارات العمل",
+  "page_workflows_subtitle": "كيف ينتقل كل سجل من حالة إلى أخرى. يرفض التطبيق أي تغيير غير مرسوم هنا.",
+  "page_workflows_cases": "مراحل الملفات",
+  "page_workflows_approvals": "الاعتمادات",
+  "page_workflows_supplier_rfqs": "طلبات الأسعار من الموردين",
+  "page_workflows_purchase_orders": "أوامر الشراء من الموردين",
+  "page_workflows_supplier_bills": "فواتير الموردين"
 }

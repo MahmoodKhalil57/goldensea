@@ -563,5 +563,12 @@
   "page_value_payback": "When it pays for itself",
   "page_value_plan": "Delivery plan",
   "page_value_subtitle": "Extra orders won and hours saved, in your own figures. Move the sliders; nothing is saved. Below, what the AI's work saved this month.",
-  "page_value_usage": "Service usage"
+  "page_value_usage": "Service usage",
+  "page_workflows_heading": "Workflows",
+  "page_workflows_subtitle": "How each record moves from one status to the next. The app refuses any change that isn't drawn here.",
+  "page_workflows_cases": "Case stages",
+  "page_workflows_approvals": "Approvals",
+  "page_workflows_supplier_rfqs": "Supplier RFQs",
+  "page_workflows_purchase_orders": "Supplier purchase orders",
+  "page_workflows_supplier_bills": "Supplier bills"
 }

@@ -68,5 +68,9 @@
   "config_components_views_usage_meta_title": "استخدام الخدمة",
   "config_components_views_usage_meta_description": "استخدام الخدمة هذا الشهر، محسوبًا بالوحدات.",
   "config_components_views_usage_nav_group": "الإعدادات",
-  "config_components_views_usage_nav_label": "استخدام الخدمة"
+  "config_components_views_usage_nav_label": "استخدام الخدمة",
+  "config_components_views_workflows_meta_title": "مسارات العمل",
+  "config_components_views_workflows_meta_description": "كيف ينتقل كل سجل من حالة إلى أخرى.",
+  "config_components_views_workflows_nav_group": "الإعدادات",
+  "config_components_views_workflows_nav_label": "مسارات العمل"
 }

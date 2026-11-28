@@ -278,7 +278,7 @@ export const Cases: Config<CollectionConfig> = {
     delete: "#collections.cases.casesAccessDelete",
   },
   hooks: {
-    beforeChange: ["#collections.cases.casesBeforeChange"],
+    beforeChange: ["#collections.cases.casesBeforeChange", "#machines.caseStageMove"],
     beforeValidate: ["#collections.cases.casesBeforeValidate"],
     afterChange: ["#collections.cases.casesAfterChange"],
   },

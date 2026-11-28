@@ -1361,7 +1361,7 @@ export const SupplierRfqs: Config<CollectionConfig> = {
   access: deskAccess,
   hooks: {
     beforeValidate: ["#collections.sourcing.supplierRfqsBeforeValidate"],
-    beforeChange: ["#collections.sourcing.supplierRfqsBeforeChange"],
+    beforeChange: ["#collections.sourcing.supplierRfqsBeforeChange", "#machines.supplierRfqStatusMove"],
     afterChange: ["#collections.sourcing.supplierRfqsAfterChange"],
   },
   fields: [

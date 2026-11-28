@@ -797,7 +797,7 @@ export const Approvals: Config<CollectionConfig> = {
     delete: "#collections.commercial.approvalsAccessDelete",
   },
   hooks: {
-    beforeChange: ["#collections.commercial.approvalsBeforeChange"],
+    beforeChange: ["#collections.commercial.approvalsBeforeChange", "#machines.approvalStatusMove"],
     afterChange: ["#collections.commercial.approvalsAfterChange"],
   },
   fields: [

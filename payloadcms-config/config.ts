@@ -14,6 +14,7 @@ import { integrationsPage } from "./pages/integrations.ts";
 import { projectPage } from "./pages/project.ts";
 import { usagePage } from "./pages/usage.ts";
 import { valuePage } from "./pages/value.ts";
+import { workflowsPage } from "./pages/workflows.ts";
 import { rolesPage } from "./pages/roles.ts";
 import { Cases } from "./collections/cases.ts";
 import { Pricelists, Products, Stock, SupplierPrices } from "./collections/catalog.ts";
@@ -346,6 +347,18 @@ export default defineConfig(
             nav: {
               group: words(t("config_components_views_usage_nav_group")),
               label: words(t("config_components_views_usage_nav_label")),
+            },
+          },
+          workflows: {
+            Component: workflowsPage,
+            path: "/workflows",
+            meta: {
+              title: words(t("config_components_views_workflows_meta_title")),
+              description: words(t("config_components_views_workflows_meta_description")),
+            },
+            nav: {
+              group: words(t("config_components_views_workflows_nav_group")),
+              label: words(t("config_components_views_workflows_nav_label")),
             },
           },
           pipeline: sourcingPipeline,

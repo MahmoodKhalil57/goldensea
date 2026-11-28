@@ -30,6 +30,7 @@ import * as endpoints_sourcing from "../custom-ts/endpoints/sourcing.ts";
 import * as endpoints_visuals from "../custom-ts/endpoints/visuals.ts";
 import * as globals_dashboard from "../custom-ts/globals/dashboard.ts";
 import * as globals_index from "../custom-ts/globals/index.ts";
+import * as machines from "../custom-ts/machines.ts";
 import * as lib_collections from "./collections.ts";
 import * as lib_i18n from "./i18n.ts";
 import * as lib_looks from "./looks.ts";
@@ -68,6 +69,7 @@ export const code = registry({
   "endpoints.visuals": endpoints_visuals,
   "globals.dashboard": globals_dashboard,
   "globals.index": globals_index,
+  machines: machines,
   "lib.collections": lib_collections,
   "lib.i18n": lib_i18n,
   "lib.looks": lib_looks,

@@ -100,7 +100,7 @@ export const PurchaseOrders: Config<CollectionConfig> = {
   },
   hooks: {
     beforeValidate: ["#collections.fulfilment.purchaseOrdersBeforeValidate"],
-    beforeChange: ["#collections.fulfilment.purchaseOrdersBeforeChange"],
+    beforeChange: ["#collections.fulfilment.purchaseOrdersBeforeChange", "#machines.purchaseOrderStatusMove"],
   },
   fields: [
     {
@@ -708,6 +708,7 @@ export const SupplierBills: Config<CollectionConfig> = {
     beforeChange: [
       "#collections.fulfilment.supplierBillsBeforeChange",
       "#collections.fulfilment.supplierBillsBeforeChange2",
+      "#machines.supplierBillStatusMove",
     ],
   },
   fields: [

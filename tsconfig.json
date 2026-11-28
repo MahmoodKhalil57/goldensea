@@ -7,6 +7,7 @@
   },
   "include": [
     "payloadcms-config",
+    "state-machines",
     "lib",
     "custom-ts",
     "validators",
