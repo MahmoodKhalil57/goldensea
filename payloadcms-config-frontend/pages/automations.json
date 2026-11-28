@@ -1,0 +1,173 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "automationsPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "eyebrow": { "$m": "page_automations_eyebrow" },
+          "heading": { "$m": "page_automations_heading" },
+          "subtitle": { "$m": "page_automations_subtitle" },
+          "actions": [
+            {
+              "label": { "$m": "page_automations_all_exceptions" },
+              "href": "/collections/integration-exceptions"
+            },
+            {
+              "label": { "$m": "page_automations_activity_log" },
+              "href": "/collections/activities"
+            }
+          ]
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.figures",
+            "with": [
+              {
+                "data": { "$ref": "payloadcms-config-frontend/queries/automations.json#/automations" },
+                "labels": ["Rules enabled", "AI-assisted"],
+                "name": { "$fn": "#transformers.views.automations.automationFigureName" },
+                "format": { "$fn": "#transformers.views.automations.automationFigures" }
+              }
+            ]
+          },
+          {
+            "size": "s",
+            "metrics": {
+              "collection": "integration-exceptions",
+              "items": [
+                {
+                  "label": { "$m": "page_automations_open_exceptions" },
+                  "where": { "$ref": "payloadcms-config-frontend/queries/automations.json#/openExceptions" },
+                  "tone": {
+                    "some": "error",
+                    "none": "success"
+                  },
+                  "note": { "$m": "page_automations_nothing_silent" }
+                },
+                {
+                  "label": { "$m": "page_automations_auto_resolved" },
+                  "where": { "$ref": "payloadcms-config-frontend/queries/automations.json#/autoResolvedExceptions" },
+                  "tone": "success",
+                  "note": { "$m": "page_automations_duplicates_caught" }
+                }
+              ]
+            }
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": { "$m": "page_automations_review_queue" },
+                "size": "s",
+                "skeleton": "list",
+                "data": { "$ref": "payloadcms-config-frontend/queries/automations.json#/automations" },
+                "format": { "$fn": "#transformers.views.automations.reviewQueue" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": { "$m": "page_automations_automatic" },
+                "size": "s",
+                "format": { "$fn": "#frontend.pages.automations.automaticLines" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": { "$m": "page_automations_by_people" },
+                "size": "s",
+                "format": { "$fn": "#frontend.pages.automations.byPeopleLines" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_automations_queue_title" },
+            "subhead": { "$m": "page_automations_queue_subhead" },
+            "size": "l",
+            "records": {
+              "collection": "integration-exceptions",
+              "sort": "-occurredAt",
+              "limit": 20,
+              "columns": ["occurredAt", "summary", "idempotencyKey", "retries", "status"],
+              "supporting": {
+                "occurredAt": "source",
+                "summary": "impact"
+              },
+              "labels": {
+                "occurredAt": "When",
+                "summary": "What happened"
+              },
+              "more": true
+            }
+          },
+          {
+            "title": { "$m": "page_automations_registry_title" },
+            "subhead": { "$m": "page_automations_registry_subhead" },
+            "size": "l",
+            "records": {
+              "global": "automation-rules",
+              "field": "rules",
+              "columns": ["name", "trigger", "action", "owner", "approval", "retry", "stop", "state"],
+              "supporting": {
+                "name": "mode",
+                "action": "aiReview",
+                "owner": "due"
+              },
+              "labels": {
+                "name": "Rule",
+                "owner": "Owner · due"
+              }
+            }
+          },
+          {
+            "title": { "$m": "page_automations_audit_title" },
+            "subhead": { "$m": "page_automations_audit_subhead" },
+            "size": "l",
+            "records": {
+              "collection": "activities",
+              "sort": "-at",
+              "limit": 40,
+              "columns": ["at", "kind", "text", "case"],
+              "supporting": {
+                "kind": "actor",
+                "text": "rule"
+              },
+              "labels": {
+                "at": "When",
+                "kind": "Who",
+                "text": "What"
+              }
+            }
+          },
+          {
+            "title": { "$m": "page_usage_ai_log" },
+            "subhead": { "$m": "page_automations_ai_log_subhead" },
+            "size": "l",
+            "records": {
+              "collection": "ai-calls",
+              "sort": "-at",
+              "limit": 20,
+              "columns": ["at", "task", "subject", "confidence", "outcome"],
+              "supporting": {
+                "task": "model",
+                "subject": "case",
+                "outcome": "reviewedBy"
+              },
+              "labels": {
+                "at": "When",
+                "subject": "What it read"
+              },
+              "more": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,15 +1,17 @@
-import {
-  FINAL_APPROVAL,
-  QUOTE_STATUS_AR,
-  APPROVAL_TYPES_AR,
-} from "../../payloadcms-config-backend/collections/commercial.ts";
 import type { CollectionConfig, PayloadRequest } from "payload";
 import { computedHook, activeRate, type FxRate, idOf, logActivity, ruleError, scalar } from "../../lib/collections.ts";
 import { t } from "../../lib/i18n.ts";
 import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastemlycrm-design-system/env";
-import { PO_STATUS_AR, APPROVAL_STATUS_AR } from "../../payloadcms-config-backend/collections/fulfilment.ts";
 import { arabic } from "./fulfilment.ts";
 import type { At } from "saastemlycrm-design-system/contracts";
+import collectionsCommercialJson from "../../payloadcms-config-backend/collections/commercial.json";
+import { value } from "../../lib/values.ts";
+
+const FINAL_APPROVAL = collectionsCommercialJson.FINAL_APPROVAL;
+const QUOTE_STATUS_AR = value("payloadcms-config-backend/collections/commercial.json", "QUOTE_STATUS_AR");
+const APPROVAL_TYPES_AR = value("payloadcms-config-backend/collections/commercial.json", "APPROVAL_TYPES_AR");
+const PO_STATUS_AR = value("payloadcms-config-backend/collections/fulfilment.json", "PO_STATUS_AR");
+const APPROVAL_STATUS_AR = value("payloadcms-config-backend/collections/fulfilment.json", "APPROVAL_STATUS_AR");
 
 export type Json = Record<string, unknown>;
 

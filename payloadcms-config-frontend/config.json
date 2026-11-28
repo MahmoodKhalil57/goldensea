@@ -1,0 +1,2073 @@
+{
+  "$schema": "../node_modules/.cache/test-runner/config.schema.json",
+  "default": {
+    "admin": {
+      "custom": {
+        "today": "2026-11-17T09:30:00.000Z",
+        "nav": {
+          "groups": [
+            {
+              "label": { "$t": "config_custom_nav_groups_0_label" },
+              "icon": "inbox",
+              "section": { "$t": "config_custom_nav_groups_0_section" }
+            },
+            {
+              "label": { "$t": "config_custom_nav_groups_1_label" },
+              "icon": "briefcase",
+              "section": { "$t": "config_custom_nav_groups_1_section" }
+            },
+            {
+              "label": { "$t": "config_custom_nav_groups_2_label" },
+              "icon": "truck",
+              "section": { "$t": "config_custom_nav_groups_2_section" }
+            },
+            {
+              "label": { "$t": "config_custom_nav_groups_3_label" },
+              "icon": "banknotes",
+              "section": { "$t": "config_custom_nav_groups_3_section" }
+            },
+            {
+              "label": { "$t": "config_custom_nav_groups_4_label" },
+              "icon": "chart",
+              "section": { "$t": "config_custom_nav_groups_4_section" }
+            },
+            {
+              "label": { "$t": "config_custom_nav_groups_5_label" },
+              "icon": "trending-up",
+              "section": { "$t": "config_custom_nav_groups_5_section" }
+            },
+            {
+              "label": { "$t": "config_custom_nav_groups_6_label" },
+              "icon": "clipboard",
+              "section": { "$t": "config_custom_nav_groups_6_section" }
+            },
+            {
+              "label": { "$t": "config_custom_nav_groups_7_label" },
+              "icon": "users",
+              "section": { "$t": "config_custom_nav_groups_7_section" }
+            },
+            {
+              "label": { "$t": "config_custom_nav_groups_8_label" },
+              "icon": "cube",
+              "section": { "$t": "config_custom_nav_groups_8_section" }
+            },
+            {
+              "label": { "$t": "config_custom_nav_groups_9_label" },
+              "icon": "user",
+              "section": { "$t": "config_custom_nav_groups_9_section" }
+            },
+            {
+              "label": { "$t": "config_custom_nav_groups_10_label" },
+              "icon": "settings",
+              "section": { "$t": "config_custom_nav_groups_10_section" }
+            }
+          ]
+        },
+        "aside": { "$ref": "payloadcms-config-frontend/pages/aside.json#/aside" },
+        "search": {
+          "synonyms": [
+            {
+              "$use": "#lib.i18n.wordsOf",
+              "with": ["search_synonyms_1"]
+            },
+            {
+              "$use": "#lib.i18n.wordsOf",
+              "with": ["search_synonyms_2"]
+            },
+            {
+              "$use": "#lib.i18n.wordsOf",
+              "with": ["search_synonyms_3"]
+            },
+            {
+              "$use": "#lib.i18n.wordsOf",
+              "with": ["search_synonyms_4"]
+            },
+            {
+              "$use": "#lib.i18n.wordsOf",
+              "with": ["search_synonyms_5"]
+            },
+            {
+              "$use": "#lib.i18n.wordsOf",
+              "with": ["search_synonyms_6"]
+            },
+            {
+              "$use": "#lib.i18n.wordsOf",
+              "with": ["search_synonyms_7"]
+            },
+            {
+              "$use": "#lib.i18n.wordsOf",
+              "with": ["search_synonyms_8"]
+            },
+            {
+              "$use": "#lib.i18n.wordsOf",
+              "with": ["search_synonyms_9"]
+            },
+            {
+              "$use": "#lib.i18n.wordsOf",
+              "with": ["search_synonyms_10"]
+            },
+            {
+              "$use": "#lib.i18n.wordsOf",
+              "with": ["search_synonyms_11"]
+            },
+            {
+              "$use": "#lib.i18n.wordsOf",
+              "with": ["search_synonyms_12"]
+            }
+          ]
+        },
+        "statusWords": {
+          "neutral": {
+            "$use": "#lib.i18n.wordsOf",
+            "with": ["status_words_neutral"]
+          },
+          "error": {
+            "$use": "#lib.i18n.wordsOf",
+            "with": ["status_words_error"]
+          },
+          "warning": {
+            "$use": "#lib.i18n.wordsOf",
+            "with": ["status_words_warning"]
+          },
+          "info": {
+            "$use": "#lib.i18n.wordsOf",
+            "with": ["status_words_info"]
+          },
+          "success": {
+            "$use": "#lib.i18n.wordsOf",
+            "with": ["status_words_success"]
+          }
+        }
+      },
+      "meta": {
+        "$use": "#lib.branding.meta",
+        "with": []
+      },
+      "components": {
+        "views": {
+          "dashboard": {
+            "Component": { "$ref": "payloadcms-config-frontend/pages/home.json#/homePage" },
+            "path": "/"
+          },
+          "inbox": {
+            "Component": { "$ref": "payloadcms-config-frontend/pages/inbox.json#/inboxPage" },
+            "path": "/inbox",
+            "meta": {
+              "title": { "$t": "config_components_views_inbox_meta_title" },
+              "description": { "$t": "config_components_views_inbox_meta_description" }
+            },
+            "nav": {
+              "group": { "$t": "config_components_views_inbox_nav_group" },
+              "label": { "$t": "config_components_views_inbox_nav_label" }
+            }
+          },
+          "history": {
+            "Component": { "$ref": "payloadcms-config-frontend/pages/inbox-history.json#/inboxHistoryPage" },
+            "path": "/inbox-history",
+            "meta": {
+              "title": { "$t": "config_components_views_history_meta_title" },
+              "description": { "$t": "config_components_views_history_meta_description" }
+            },
+            "nav": {
+              "group": { "$t": "config_components_views_history_nav_group" },
+              "label": { "$t": "config_components_views_history_nav_label" }
+            }
+          },
+          "approvals": {
+            "Component": { "$ref": "payloadcms-config-frontend/pages/approvals.json#/approvalsPage" },
+            "path": "/approvals",
+            "meta": {
+              "title": { "$t": "config_components_views_approvals_meta_title" },
+              "description": { "$t": "config_components_views_approvals_meta_description" }
+            },
+            "nav": {
+              "group": { "$t": "config_components_views_approvals_nav_group" },
+              "label": { "$t": "config_components_views_approvals_nav_label" }
+            }
+          },
+          "cash": {
+            "Component": { "$ref": "payloadcms-config-frontend/pages/cash.json#/cashPage" },
+            "path": "/cash",
+            "meta": {
+              "title": { "$t": "config_components_views_cash_meta_title" },
+              "description": { "$t": "config_components_views_cash_meta_description" }
+            },
+            "nav": {
+              "group": { "$t": "config_components_views_cash_nav_group" },
+              "label": { "$t": "config_components_views_cash_nav_label" }
+            }
+          },
+          "controlRoom": {
+            "Component": { "$ref": "payloadcms-config-frontend/pages/control-room.json#/controlRoom" },
+            "path": "/control-room",
+            "meta": {
+              "title": { "$t": "config_components_views_control_room_meta_title" },
+              "description": { "$t": "config_components_views_control_room_meta_description" }
+            },
+            "nav": {
+              "group": { "$t": "config_components_views_control_room_nav_group" },
+              "label": { "$t": "config_components_views_control_room_nav_label" }
+            }
+          },
+          "growth": {
+            "Component": { "$ref": "payloadcms-config-frontend/pages/growth.json#/growthPage" },
+            "path": "/growth",
+            "meta": {
+              "title": { "$t": "config_components_views_growth_meta_title" },
+              "description": { "$t": "config_components_views_growth_meta_description" }
+            },
+            "nav": {
+              "group": { "$t": "config_components_views_growth_nav_group" },
+              "label": { "$t": "config_components_views_growth_nav_label" }
+            }
+          },
+          "automations": {
+            "Component": { "$ref": "payloadcms-config-frontend/pages/automations.json#/automationsPage" },
+            "path": "/automations",
+            "meta": {
+              "title": { "$t": "config_components_views_automations_meta_title" },
+              "description": { "$t": "config_components_views_automations_meta_description" }
+            },
+            "nav": {
+              "group": { "$t": "config_components_views_automations_nav_group" },
+              "label": { "$t": "config_components_views_automations_nav_label" }
+            }
+          },
+          "roles": {
+            "Component": { "$ref": "payloadcms-config-frontend/pages/roles.json#/rolesPage" },
+            "path": "/roles",
+            "meta": {
+              "title": { "$t": "config_components_views_roles_meta_title" },
+              "description": { "$t": "config_components_views_roles_meta_description" }
+            },
+            "nav": {
+              "group": { "$t": "config_components_views_roles_nav_group" },
+              "label": { "$t": "config_components_views_roles_nav_label" }
+            }
+          },
+          "integrations": {
+            "Component": { "$ref": "payloadcms-config-frontend/pages/integrations.json#/integrationsPage" },
+            "path": "/integrations",
+            "meta": {
+              "title": { "$t": "config_components_views_integrations_meta_title" },
+              "description": { "$t": "config_components_views_integrations_meta_description" }
+            },
+            "nav": {
+              "group": { "$t": "config_components_views_integrations_nav_group" },
+              "label": { "$t": "config_components_views_integrations_nav_label" }
+            }
+          },
+          "project": {
+            "Component": { "$ref": "payloadcms-config-frontend/pages/project.json#/projectPage" },
+            "path": "/project",
+            "meta": {
+              "title": { "$t": "config_components_views_project_meta_title" },
+              "description": { "$t": "config_components_views_project_meta_description" }
+            },
+            "nav": {
+              "group": { "$t": "config_components_views_project_nav_group" },
+              "label": { "$t": "config_components_views_project_nav_label" }
+            }
+          },
+          "value": {
+            "Component": { "$ref": "payloadcms-config-frontend/pages/value.json#/valuePage" },
+            "path": "/value",
+            "meta": {
+              "title": { "$t": "config_components_views_value_meta_title" },
+              "description": { "$t": "config_components_views_value_meta_description" }
+            },
+            "nav": {
+              "group": { "$t": "config_components_views_value_nav_group" },
+              "label": { "$t": "config_components_views_value_nav_label" }
+            }
+          },
+          "usage": {
+            "Component": { "$ref": "payloadcms-config-frontend/pages/usage.json#/usagePage" },
+            "path": "/usage",
+            "meta": {
+              "title": { "$t": "config_components_views_usage_meta_title" },
+              "description": { "$t": "config_components_views_usage_meta_description" }
+            },
+            "nav": {
+              "group": { "$t": "config_components_views_usage_nav_group" },
+              "label": { "$t": "config_components_views_usage_nav_label" }
+            }
+          },
+          "workflows": {
+            "Component": { "$ref": "payloadcms-config-frontend/pages/workflows.json#/workflowsPage" },
+            "path": "/workflows",
+            "meta": {
+              "title": { "$t": "config_components_views_workflows_meta_title" },
+              "description": { "$t": "config_components_views_workflows_meta_description" }
+            },
+            "nav": {
+              "group": { "$t": "config_components_views_workflows_nav_group" },
+              "label": { "$t": "config_components_views_workflows_nav_label" }
+            }
+          },
+          "pipeline": { "$ref": "payloadcms-config-frontend/pages.json#/sourcingPipeline" },
+          "list:cases": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.share",
+                      "with": ["cases", "stage", "Cases by stage"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.treemap",
+                      "with": ["cases", "customer", "Case value by customer", "value"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["cases", "owner", "Cases per owner"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "collection": "cases"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/cases",
+            "nav": "auto"
+          },
+          "list:customers": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.treemap",
+                      "with": ["invoices", "customer", "Who owes us (USD)", "balanceUsd"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["customers", "type", "Customers by type"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.share",
+                      "with": ["customers", "contactRule", "Contact rules"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "cards",
+                        "collection": "customers"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/customers",
+            "nav": "auto"
+          },
+          "list:suppliers": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["suppliers", "country", "Suppliers by country"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.share",
+                      "with": ["suppliers", "kind", "Kinds of supplier"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.treemap",
+                      "with": ["purchase-orders", "supplier", "Orders by supplier", "total"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "cards",
+                        "collection": "suppliers"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/suppliers",
+            "nav": "auto"
+          },
+          "list:users": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["users", "role", "The team by role"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "cards",
+                        "collection": "users"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/users",
+            "nav": "auto"
+          },
+          "list:media": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "collection": {
+                        "home": true,
+                        "collection": "media"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/media",
+            "nav": "auto"
+          },
+          "list:intake-messages": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.byStatus",
+                      "with": ["intake-messages", "status"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["intake-messages", "channel", "Where messages come from"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.overTime",
+                      "with": ["intake-messages", "receivedAt", "Messages per day", "day"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "collection": "intake-messages"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/intake-messages",
+            "nav": "auto"
+          },
+          "list:supplier-rfqs": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.byStatus",
+                      "with": ["supplier-rfqs", "status"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.share",
+                      "with": ["supplier-rfqs", "supplier", "Requests per supplier"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "list",
+                        "collection": "supplier-rfqs"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/supplier-rfqs",
+            "nav": "auto"
+          },
+          "list:offers": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["offers", "compliance", "Offers by compliance"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.share",
+                      "with": ["offers", "supplier", "Offers per supplier"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "cards",
+                        "collection": "offers"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/offers",
+            "nav": "auto"
+          },
+          "list:quotations": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.byStatus",
+                      "with": ["quotations", "status"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.share",
+                      "with": ["quotations", "status", "Quoted value by status", "totalExVat"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "cards",
+                        "collection": "quotations"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/quotations",
+            "nav": "auto"
+          },
+          "list:approvals": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.byStatus",
+                      "with": ["approvals", "status"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["approvals", "type", "Decisions by kind"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "list",
+                        "collection": "approvals"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/approvals",
+            "nav": "auto"
+          },
+          "list:customer-pos": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.overTime",
+                      "with": ["customer-pos", "receivedAt", "Customer POs per week", "week"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "collection": "customer-pos"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/customer-pos",
+            "nav": "auto"
+          },
+          "list:purchase-orders": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.byStatus",
+                      "with": ["purchase-orders", "status"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.treemap",
+                      "with": ["purchase-orders", "supplier", "Order value by supplier", "total"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "cards",
+                        "collection": "purchase-orders"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/purchase-orders",
+            "nav": "auto"
+          },
+          "list:supplier-bills": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.byStatus",
+                      "with": ["supplier-bills", "status"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.overTime",
+                      "with": ["supplier-bills", "dueDate", "Bills falling due, by week", "week"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "collection": "supplier-bills"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/supplier-bills",
+            "nav": "auto"
+          },
+          "list:receipts": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.byStatus",
+                      "with": ["receipts", "qc"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["receipts", "warehouse", "Receipts by warehouse"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "list",
+                        "collection": "receipts"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/receipts",
+            "nav": "auto"
+          },
+          "list:deliveries": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["deliveries", "status", "Deliveries by status"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.share",
+                      "with": ["deliveries", "case", "Deliveries per case"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "calendar",
+                        "collection": "deliveries"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/deliveries",
+            "nav": "auto"
+          },
+          "list:invoices": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.share",
+                      "with": ["invoices", "ageBucket", "Open balance by age (USD)", "balanceUsd"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.treemap",
+                      "with": ["invoices", "customer", "Open balance by customer (USD)", "balanceUsd"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "collection": "invoices"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/invoices",
+            "nav": "auto"
+          },
+          "list:payments": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["payments", "direction", "Money in and out", "amount"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.overTime",
+                      "with": ["payments", "paidAt", "Payments per week", "week"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "list",
+                        "collection": "payments"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/payments",
+            "nav": "auto"
+          },
+          "list:vessels": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["vessels", "vesselType", "Vessels by type"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.share",
+                      "with": ["vessels", "customer", "Vessels per customer"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "cards",
+                        "collection": "vessels"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/vessels",
+            "nav": "auto"
+          },
+          "list:products": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.treemap",
+                      "with": ["stock", "product", "Stock on hand by product", "onHand"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["products", "store", "Products by store"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "list",
+                        "collection": "products"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/products",
+            "nav": "auto"
+          },
+          "list:supplier-prices": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.share",
+                      "with": ["supplier-prices", "supplier", "Prices per supplier"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "list",
+                        "collection": "supplier-prices"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/supplier-prices",
+            "nav": "auto"
+          },
+          "list:pricelists": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["pricelists", "principal", "Price lists per principal"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "cards",
+                        "collection": "pricelists"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/pricelists",
+            "nav": "auto"
+          },
+          "list:stock": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["stock", "warehouse", "Units on hand by warehouse", "onHand"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.treemap",
+                      "with": ["stock", "product", "Available by product", "available"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "list",
+                        "collection": "stock"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/stock",
+            "nav": "auto"
+          },
+          "list:tasks": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.byStatus",
+                      "with": ["tasks", "status"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.share",
+                      "with": ["tasks", "type", "Tasks by type"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "board",
+                        "collection": "tasks"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/tasks",
+            "nav": "auto"
+          },
+          "list:activities": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["activities", "kind", "Activity by kind"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.overTime",
+                      "with": ["activities", "at", "Activity per day", "day"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "list",
+                        "collection": "activities"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/activities",
+            "nav": "auto"
+          },
+          "list:integration-exceptions": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.byStatus",
+                      "with": ["integration-exceptions", "status"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["integration-exceptions", "source", "Exceptions by source"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "list",
+                        "collection": "integration-exceptions"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/integration-exceptions",
+            "nav": "auto"
+          },
+          "list:ai-calls": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.byStatus",
+                      "with": ["ai-calls", "outcome"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["ai-calls", "task", "AI calls by task"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "list",
+                        "collection": "ai-calls"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/ai-calls",
+            "nav": "auto"
+          },
+          "list:opportunities": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.share",
+                      "with": ["opportunities", "source", "Where prospects come from"]
+                    },
+                    {
+                      "$use": "#frontend.widgets.breakdowns.ring",
+                      "with": ["opportunities", "segment", "By segment"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "board",
+                        "collection": "opportunities"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/opportunities",
+            "nav": "auto"
+          },
+          "list:vendor-registrations": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.byStatus",
+                      "with": ["vendor-registrations", "status"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "cards",
+                        "collection": "vendor-registrations"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/vendor-registrations",
+            "nav": "auto"
+          },
+          "list:campaigns": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "$use": "#frontend.widgets.breakdowns.byStatus",
+                      "with": ["campaigns", "contentStatus"]
+                    },
+                    {
+                      "collection": {
+                        "home": true,
+                        "layout": "cards",
+                        "collection": "campaigns"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/campaigns",
+            "nav": "auto"
+          },
+          "list:notifications": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "collection": {
+                        "home": true,
+                        "collection": "notifications"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/notifications",
+            "nav": "auto"
+          },
+          "list:guide-topics": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "collection": {
+                        "home": true,
+                        "collection": "guide-topics"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/guide-topics",
+            "nav": "auto"
+          },
+          "list:tours": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "collection": {
+                        "home": true,
+                        "collection": "tours"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/tours",
+            "nav": "auto"
+          },
+          "doc:cases": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "cases",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/cases/:id"
+          },
+          "doc:customers": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "customers",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/customers/:id"
+          },
+          "doc:suppliers": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "suppliers",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/suppliers/:id"
+          },
+          "doc:users": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "users",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/users/:id"
+          },
+          "doc:media": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "media",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/media/:id"
+          },
+          "doc:intake-messages": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "intake-messages",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/intake-messages/:id"
+          },
+          "doc:supplier-rfqs": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "supplier-rfqs",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/supplier-rfqs/:id"
+          },
+          "doc:offers": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "offers",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/offers/:id"
+          },
+          "doc:quotations": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "quotations",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/quotations/:id"
+          },
+          "doc:approvals": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "approvals",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/approvals/:id"
+          },
+          "doc:customer-pos": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "customer-pos",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/customer-pos/:id"
+          },
+          "doc:purchase-orders": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "purchase-orders",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/purchase-orders/:id"
+          },
+          "doc:supplier-bills": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "supplier-bills",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/supplier-bills/:id"
+          },
+          "doc:receipts": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "receipts",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/receipts/:id"
+          },
+          "doc:deliveries": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "deliveries",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/deliveries/:id"
+          },
+          "doc:invoices": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "invoices",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/invoices/:id"
+          },
+          "doc:payments": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "payments",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/payments/:id"
+          },
+          "doc:vessels": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "vessels",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/vessels/:id"
+          },
+          "doc:products": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "products",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/products/:id"
+          },
+          "doc:supplier-prices": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "supplier-prices",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/supplier-prices/:id"
+          },
+          "doc:pricelists": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "pricelists",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/pricelists/:id"
+          },
+          "doc:stock": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "stock",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/stock/:id"
+          },
+          "doc:tasks": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "tasks",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/tasks/:id"
+          },
+          "doc:activities": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "activities",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/activities/:id"
+          },
+          "doc:integration-exceptions": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "integration-exceptions",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/integration-exceptions/:id"
+          },
+          "doc:ai-calls": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "ai-calls",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/ai-calls/:id"
+          },
+          "doc:opportunities": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "opportunities",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/opportunities/:id"
+          },
+          "doc:vendor-registrations": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "vendor-registrations",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/vendor-registrations/:id"
+          },
+          "doc:campaigns": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "campaigns",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/campaigns/:id"
+          },
+          "doc:notifications": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "notifications",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/notifications/:id"
+          },
+          "doc:bookmarks": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "bookmarks",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/bookmarks/:id"
+          },
+          "doc:guide-topics": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "guide-topics",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/guide-topics/:id"
+          },
+          "doc:tours": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "document": {
+                        "home": true,
+                        "collection": "tours",
+                        "id": "$param.id"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/collections/tours/:id"
+          },
+          "global:assistant": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "global": {
+                        "home": true,
+                        "global": "assistant"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/globals/assistant",
+            "nav": "auto"
+          },
+          "global:settings": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "global": {
+                        "home": true,
+                        "global": "settings"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/globals/settings",
+            "nav": "auto"
+          },
+          "global:fx-rates": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "global": {
+                        "home": true,
+                        "global": "fx-rates"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/globals/fx-rates",
+            "nav": "auto"
+          },
+          "global:pricing-policy": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "global": {
+                        "home": true,
+                        "global": "pricing-policy"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/globals/pricing-policy",
+            "nav": "auto"
+          },
+          "global:approval-rules": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "global": {
+                        "home": true,
+                        "global": "approval-rules"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/globals/approval-rules",
+            "nav": "auto"
+          },
+          "global:automation-rules": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "global": {
+                        "home": true,
+                        "global": "automation-rules"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/globals/automation-rules",
+            "nav": "auto"
+          },
+          "global:message-templates": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "global": {
+                        "home": true,
+                        "global": "message-templates"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/globals/message-templates",
+            "nav": "auto"
+          },
+          "global:integrations": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "global": {
+                        "home": true,
+                        "global": "integrations"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/globals/integrations",
+            "nav": "auto"
+          },
+          "global:on-call-roster": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "global": {
+                        "home": true,
+                        "global": "on-call-roster"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/globals/on-call-roster",
+            "nav": "auto"
+          },
+          "global:service-usage": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "global": {
+                        "home": true,
+                        "global": "service-usage"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/globals/service-usage",
+            "nav": "auto"
+          },
+          "global:branding": {
+            "Component": {
+              "$use": "#lib.ds.widgets",
+              "with": [
+                {
+                  "widgets": [
+                    {
+                      "global": {
+                        "home": true,
+                        "global": "branding"
+                      },
+                      "size": "full"
+                    }
+                  ]
+                }
+              ]
+            },
+            "path": "/globals/branding",
+            "nav": "auto"
+          }
+        }
+      }
+    },
+    "endpoints": { "$ref": "payloadcms-config-frontend/endpoints/index.json#/endpoints" }
+  }
+}

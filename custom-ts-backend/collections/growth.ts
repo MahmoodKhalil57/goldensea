@@ -1,10 +1,14 @@
 import * as fields from "../../validators/fields.ts";
-import { SALES_RESULT_AR, TODAY_START } from "../../payloadcms-config-backend/collections/growth.ts";
 import { computedHook, inLanguage, related, scalar } from "../../lib/collections.ts";
 import { t } from "../../lib/i18n.ts";
 import { field } from "saastemlycrm-design-system/payload";
 import type { CollectionConfig } from "payload";
 import type { At } from "saastemlycrm-design-system/contracts";
+import collectionsGrowthJson from "../../payloadcms-config-backend/collections/growth.json";
+import { value } from "../../lib/values.ts";
+
+const SALES_RESULT_AR = value("payloadcms-config-backend/collections/growth.json", "SALES_RESULT_AR");
+const TODAY_START = collectionsGrowthJson.TODAY_START;
 
 export const day = (v: unknown, req?: { locale?: unknown }) =>
   typeof v === "string" && v

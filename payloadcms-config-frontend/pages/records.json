@@ -1,0 +1,356 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "LIST_PAGES": {
+    "cases": {
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.share",
+          "with": ["cases", "stage", "Cases by stage"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.treemap",
+          "with": ["cases", "customer", "Case value by customer", "value"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["cases", "owner", "Cases per owner"]
+        }
+      ]
+    },
+    "customers": {
+      "layout": "cards",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.treemap",
+          "with": ["invoices", "customer", "Who owes us (USD)", "balanceUsd"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["customers", "type", "Customers by type"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.share",
+          "with": ["customers", "contactRule", "Contact rules"]
+        }
+      ]
+    },
+    "suppliers": {
+      "layout": "cards",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["suppliers", "country", "Suppliers by country"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.share",
+          "with": ["suppliers", "kind", "Kinds of supplier"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.treemap",
+          "with": ["purchase-orders", "supplier", "Orders by supplier", "total"]
+        }
+      ]
+    },
+    "users": {
+      "layout": "cards",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["users", "role", "The team by role"]
+        }
+      ]
+    },
+    "intake-messages": {
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.byStatus",
+          "with": ["intake-messages", "status"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["intake-messages", "channel", "Where messages come from"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.overTime",
+          "with": ["intake-messages", "receivedAt", "Messages per day", "day"]
+        }
+      ]
+    },
+    "supplier-rfqs": {
+      "layout": "list",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.byStatus",
+          "with": ["supplier-rfqs", "status"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.share",
+          "with": ["supplier-rfqs", "supplier", "Requests per supplier"]
+        }
+      ]
+    },
+    "offers": {
+      "layout": "cards",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["offers", "compliance", "Offers by compliance"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.share",
+          "with": ["offers", "supplier", "Offers per supplier"]
+        }
+      ]
+    },
+    "quotations": {
+      "layout": "cards",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.byStatus",
+          "with": ["quotations", "status"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.share",
+          "with": ["quotations", "status", "Quoted value by status", "totalExVat"]
+        }
+      ]
+    },
+    "approvals": {
+      "layout": "list",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.byStatus",
+          "with": ["approvals", "status"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["approvals", "type", "Decisions by kind"]
+        }
+      ]
+    },
+    "customer-pos": {
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.overTime",
+          "with": ["customer-pos", "receivedAt", "Customer POs per week", "week"]
+        }
+      ]
+    },
+    "purchase-orders": {
+      "layout": "cards",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.byStatus",
+          "with": ["purchase-orders", "status"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.treemap",
+          "with": ["purchase-orders", "supplier", "Order value by supplier", "total"]
+        }
+      ]
+    },
+    "supplier-bills": {
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.byStatus",
+          "with": ["supplier-bills", "status"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.overTime",
+          "with": ["supplier-bills", "dueDate", "Bills falling due, by week", "week"]
+        }
+      ]
+    },
+    "receipts": {
+      "layout": "list",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.byStatus",
+          "with": ["receipts", "qc"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["receipts", "warehouse", "Receipts by warehouse"]
+        }
+      ]
+    },
+    "deliveries": {
+      "layout": "calendar",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["deliveries", "status", "Deliveries by status"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.share",
+          "with": ["deliveries", "case", "Deliveries per case"]
+        }
+      ]
+    },
+    "invoices": {
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.share",
+          "with": ["invoices", "ageBucket", "Open balance by age (USD)", "balanceUsd"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.treemap",
+          "with": ["invoices", "customer", "Open balance by customer (USD)", "balanceUsd"]
+        }
+      ]
+    },
+    "payments": {
+      "layout": "list",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["payments", "direction", "Money in and out", "amount"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.overTime",
+          "with": ["payments", "paidAt", "Payments per week", "week"]
+        }
+      ]
+    },
+    "vessels": {
+      "layout": "cards",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["vessels", "vesselType", "Vessels by type"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.share",
+          "with": ["vessels", "customer", "Vessels per customer"]
+        }
+      ]
+    },
+    "products": {
+      "layout": "list",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.treemap",
+          "with": ["stock", "product", "Stock on hand by product", "onHand"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["products", "store", "Products by store"]
+        }
+      ]
+    },
+    "supplier-prices": {
+      "layout": "list",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.share",
+          "with": ["supplier-prices", "supplier", "Prices per supplier"]
+        }
+      ]
+    },
+    "pricelists": {
+      "layout": "cards",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["pricelists", "principal", "Price lists per principal"]
+        }
+      ]
+    },
+    "stock": {
+      "layout": "list",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["stock", "warehouse", "Units on hand by warehouse", "onHand"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.treemap",
+          "with": ["stock", "product", "Available by product", "available"]
+        }
+      ]
+    },
+    "tasks": {
+      "layout": "board",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.byStatus",
+          "with": ["tasks", "status"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.share",
+          "with": ["tasks", "type", "Tasks by type"]
+        }
+      ]
+    },
+    "activities": {
+      "layout": "list",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["activities", "kind", "Activity by kind"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.overTime",
+          "with": ["activities", "at", "Activity per day", "day"]
+        }
+      ]
+    },
+    "ai-calls": {
+      "layout": "list",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.byStatus",
+          "with": ["ai-calls", "outcome"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["ai-calls", "task", "AI calls by task"]
+        }
+      ]
+    },
+    "integration-exceptions": {
+      "layout": "list",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.byStatus",
+          "with": ["integration-exceptions", "status"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["integration-exceptions", "source", "Exceptions by source"]
+        }
+      ]
+    },
+    "opportunities": {
+      "layout": "board",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.share",
+          "with": ["opportunities", "source", "Where prospects come from"]
+        },
+        {
+          "$use": "#frontend.widgets.breakdowns.ring",
+          "with": ["opportunities", "segment", "By segment"]
+        }
+      ]
+    },
+    "vendor-registrations": {
+      "layout": "cards",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.byStatus",
+          "with": ["vendor-registrations", "status"]
+        }
+      ]
+    },
+    "campaigns": {
+      "layout": "cards",
+      "before": [
+        {
+          "$use": "#frontend.widgets.breakdowns.byStatus",
+          "with": ["campaigns", "contentStatus"]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "cash": {
+    "endpoint": "/operations/cash"
+  },
+  "payables": {
+    "endpoint": "/cash/payables"
+  },
+  "openInvoices": {
+    "balance": {
+      "greater_than": 0
+    },
+    "status": {
+      "not_in": ["Draft", "Cancelled"]
+    }
+  },
+  "overdueInvoices": {
+    "balance": {
+      "greater_than": 0
+    },
+    "status": {
+      "not_in": ["Draft", "Cancelled"]
+    },
+    "dueDate": {
+      "less_than": "$today"
+    }
+  },
+  "payablePurchaseOrders": {
+    "status": {
+      "not_in": ["Draft", "Awaiting approval", "Cancelled", "Closed"]
+    }
+  },
+  "openPayables": {
+    "payable.balance": {
+      "greater_than": 0
+    }
+  },
+  "paymentsToApprove": {
+    "type": {
+      "in": ["Supplier deposit (payment)", "Supplier payment"]
+    },
+    "status": {
+      "equals": "Pending"
+    }
+  }
+}

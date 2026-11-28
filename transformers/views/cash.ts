@@ -1,6 +1,6 @@
 import { view, type Action, type Figure, type KindData, type WidgetScope } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
-import { decideActions, decisionLines } from "../../payloadcms-config-frontend/actions/cash.ts";
+import { decideActions, decisionLines } from "../../custom-ts-frontend/actions/cash.ts";
 import type { BankChange, CashPayables } from "../../custom-ts-backend/endpoints/cash.ts";
 import { m } from "#i18n/messages.js";
 import { bankChange as bankChangeSchema, cash, cashPayables } from "../../validators/cash.ts";

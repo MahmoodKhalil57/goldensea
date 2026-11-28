@@ -1,8 +1,7 @@
-import * as link from "../../payloadcms-config-frontend/links.ts";
+import * as link from "../../lib/links.ts";
 import type { Endpoint, PayloadRequest } from "payload";
 import type { Doc, At } from "saastemlycrm-design-system/contracts";
 import { idOf, logActivity, scalar } from "../../lib/collections.ts";
-import { SOURCING_ROLES } from "../../payloadcms-config-backend/collections/sourcing.ts";
 import { urgencyOf } from "../collections/sourcing.ts";
 import { DEMO_NOW } from "../../custom-ts-frontend/endpoints/home.ts";
 import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastemlycrm-design-system/env";
@@ -28,7 +27,12 @@ import {
 import { m } from "#i18n/messages.js";
 import { type Lang, intlLocale, langOf, optionLabel } from "../../custom-ts-frontend/endpoints/insights-shared.ts";
 import { sourcingInArabic } from "./sourcing-ar.ts";
-import { OPEN_RFQ_STATUSES, WAITING_RFQ_STATUSES } from "../../payloadcms-config-backend/collections/shared.ts";
+import collectionsSourcingJson from "../../payloadcms-config-backend/collections/sourcing.json";
+import collectionsSharedJson from "../../payloadcms-config-backend/collections/shared.json";
+
+const SOURCING_ROLES = collectionsSourcingJson.SOURCING_ROLES;
+const OPEN_RFQ_STATUSES = collectionsSharedJson.OPEN_RFQ_STATUSES;
+const WAITING_RFQ_STATUSES = collectionsSharedJson.WAITING_RFQ_STATUSES;
 
 type Req = PayloadRequest;
 

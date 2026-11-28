@@ -1,4 +1,4 @@
-import * as link from "../../payloadcms-config-frontend/links.ts";
+import * as link from "../../lib/links.ts";
 import { t } from "../../lib/i18n.ts";
 import type { PayloadRequest } from "payload";
 import { reminderDraft } from "../collections/finance.ts";

@@ -1,0 +1,109 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "quotePreview": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "params": {
+          "currency": "quote",
+          "lang": "en"
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.steps",
+            "with": [
+              {
+                "title": { "$m": "page_quote_decision" },
+                "size": "m",
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/quotation" },
+                "format": { "$fn": "#transformers.views.commercial.quoteDecision" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_quote_approvals" },
+            "size": "s",
+            "collection": {
+              "collection": "approvals",
+              "key": "approvals",
+              "layout": "list",
+              "where": {
+                "subject.value": {
+                  "equals": "$doc.id"
+                }
+              },
+              "sort": "-createdAt",
+              "hide": ["export", "columns", "select", "around", "search", "filters", "create"]
+            }
+          },
+          {
+            "title": { "$m": "page_quote_versions" },
+            "size": "s",
+            "records": {
+              "doc": true,
+              "field": "versions",
+              "columns": ["number", "status", "totalExVat"],
+              "empty": "No other versions."
+            }
+          },
+          {
+            "title": { "$m": "page_quote_internal" },
+            "size": "s",
+            "visible": {
+              "$use": "#frontend.widgets.visibility.exceptRoles",
+              "with": ["sales"]
+            },
+            "fields": {
+              "fields": [
+                "internal.landedCostEGP",
+                "internal.grossProfitEGP",
+                "internal.marginPct",
+                "internal.minMarginPct",
+                "internal.exceptions"
+              ]
+            }
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": { "$m": "page_quote_portal" },
+                "size": "m",
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/quotation" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.quote-preview.noPortal" },
+                  "heading": { "$m": "page_quote_no_portal" },
+                  "description": { "$m": "page_quote_no_portal_description" }
+                },
+                "format": { "$fn": "#transformers.views.commercial.portalCheck" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.actions",
+            "with": [
+              {
+                "title": { "$m": "page_quote_copy" },
+                "subhead": { "$m": "page_quote_copy_subhead" },
+                "size": "full",
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/quotation" },
+                "format": { "$fn": "#transformers.views.commercial.quoteCurrency" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.document",
+            "with": [
+              {
+                "size": "l",
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/quotation" },
+                "format": { "$fn": "#transformers.views.commercial.customerCopy" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

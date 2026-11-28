@@ -1,0 +1,63 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "rfqs": {
+    "endpoint": "/sourcing/cases/$doc.id"
+  },
+  "caseSupplierRfqs": {
+    "case": {
+      "equals": "$doc.id"
+    }
+  },
+  "repliedRfqs": {
+    "case": {
+      "equals": "$doc.id"
+    },
+    "status": {
+      "in": ["Replied", "Revised offer received"]
+    }
+  },
+  "waitingRfqs": {
+    "case": {
+      "equals": "$doc.id"
+    },
+    "status": {
+      "in": { "$ref": "payloadcms-config-backend/collections/shared.json#/OPEN_RFQ_STATUSES" }
+    }
+  },
+  "closedRfqs": {
+    "case": {
+      "equals": "$doc.id"
+    },
+    "status": {
+      "in": ["Declined", "No response"]
+    }
+  },
+  "repliesOnCase": {
+    "match.case": {
+      "equals": "$doc.id"
+    },
+    "classification": {
+      "equals": "Supplier reply"
+    },
+    "status": {
+      "not_equals": "Needs review"
+    }
+  },
+  "repliesToReview": {
+    "status": {
+      "equals": "Needs review"
+    },
+    "or": [
+      {
+        "match.case": {
+          "equals": "$doc.id"
+        }
+      },
+      {
+        "match.candidates.case": {
+          "equals": "$doc.id"
+        }
+      }
+    ]
+  }
+}

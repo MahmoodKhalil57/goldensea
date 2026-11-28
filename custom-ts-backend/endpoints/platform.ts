@@ -1,16 +1,20 @@
-import * as link from "../../payloadcms-config-frontend/links.ts";
+import * as link from "../../lib/links.ts";
 import type { Endpoint, PayloadRequest } from "payload";
 import type { Doc, At } from "saastemlycrm-design-system/contracts";
-import { type LineBucket, bucketOf } from "../../payloadcms-config-backend/collections/cases.ts";
 import { HANDOVER_ROLES, lineCounts, mayReassign } from "../collections/cases.ts";
-import { CONTACT_RULE_OPTIONS, ROLE_OPTIONS } from "../../payloadcms-config-backend/collections/shared.ts";
 import { logAiCall } from "../../lib/collections.ts";
-import { PERMISSIONS } from "../../payloadcms-config-backend/globals/index.ts";
 import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastemlycrm-design-system/env";
 import { DEMO_NOW } from "../../custom-ts-frontend/endpoints/home.ts";
 import { m } from "#i18n/messages.js";
 import { type Lang, intlLocale, langOf, optionLabel } from "../../custom-ts-frontend/endpoints/insights-shared.ts";
 import { inArabic } from "./platform-ar.ts";
+import { type LineBucket } from "../../validators/shared.ts";
+import { bucketOf } from "../../custom-ts-frontend/rules.ts";
+import { value } from "../../lib/values.ts";
+
+const CONTACT_RULE_OPTIONS = value("payloadcms-config-backend/collections/shared.json", "CONTACT_RULE_OPTIONS");
+const ROLE_OPTIONS = value("payloadcms-config-backend/collections/shared.json", "ROLE_OPTIONS");
+const PERMISSIONS = value("payloadcms-config-backend/globals/index.json", "PERMISSIONS");
 
 type Req = PayloadRequest;
 

@@ -1,0 +1,339 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "ROLES": {
+    "$use": "#lib.i18n.englishOptions",
+    "with": ["role", ["supply-chain", "management", "sales", "operations", "finance-director", "office-admin"]]
+  },
+  "ROLE_OPTIONS": [
+    {
+      "value": "supply-chain",
+      "label": { "$t": "option_role_supply_chain" }
+    },
+    {
+      "value": "management",
+      "label": { "$t": "option_role_management" }
+    },
+    {
+      "value": "sales",
+      "label": { "$t": "option_role_sales" }
+    },
+    {
+      "value": "operations",
+      "label": { "$t": "option_role_operations" }
+    },
+    {
+      "value": "finance-director",
+      "label": { "$t": "option_role_finance_director" }
+    },
+    {
+      "value": "office-admin",
+      "label": { "$t": "option_role_office_admin" }
+    }
+  ],
+  "CURRENCIES": ["EGP", "USD", "EUR"],
+  "PORTS": ["Port Said", "Suez", "Damietta", "Alexandria", "Abu Qir", "Dekheila", "Offshore"],
+  "PORT_OPTIONS": [
+    {
+      "value": "Port Said",
+      "label": { "$t": "option_port_port_said" }
+    },
+    {
+      "value": "Suez",
+      "label": { "$t": "option_port_suez" }
+    },
+    {
+      "value": "Damietta",
+      "label": { "$t": "option_port_damietta" }
+    },
+    {
+      "value": "Alexandria",
+      "label": { "$t": "option_port_alexandria" }
+    },
+    {
+      "value": "Abu Qir",
+      "label": { "$t": "option_port_abu_qir" }
+    },
+    {
+      "value": "Dekheila",
+      "label": { "$t": "option_port_dekheila" }
+    },
+    {
+      "value": "Offshore",
+      "label": { "$t": "option_port_offshore" }
+    }
+  ],
+  "WAREHOUSES": ["Cairo (6th October)", "Alexandria"],
+  "WAREHOUSE_OPTIONS": [
+    {
+      "value": "Cairo (6th October)",
+      "label": { "$t": "option_warehouse_cairo_6th_october" }
+    },
+    {
+      "value": "Alexandria",
+      "label": { "$t": "option_port_alexandria" }
+    }
+  ],
+  "STORES": [
+    "Engine stores",
+    "Deck stores",
+    "Cabin stores",
+    "Electrical stores",
+    "Safety stores",
+    "Medicine stores",
+    "Stationery stores",
+    "Provision stores",
+    "Bond stores"
+  ],
+  "STORE_OPTIONS": [
+    {
+      "value": "Engine stores",
+      "label": { "$t": "option_store_engine_stores" }
+    },
+    {
+      "value": "Deck stores",
+      "label": { "$t": "option_store_deck_stores" }
+    },
+    {
+      "value": "Cabin stores",
+      "label": { "$t": "option_store_cabin_stores" }
+    },
+    {
+      "value": "Electrical stores",
+      "label": { "$t": "option_store_electrical_stores" }
+    },
+    {
+      "value": "Safety stores",
+      "label": { "$t": "option_store_safety_stores" }
+    },
+    {
+      "value": "Medicine stores",
+      "label": { "$t": "option_store_medicine_stores" }
+    },
+    {
+      "value": "Stationery stores",
+      "label": { "$t": "option_store_stationery_stores" }
+    },
+    {
+      "value": "Provision stores",
+      "label": { "$t": "option_store_provision_stores" }
+    },
+    {
+      "value": "Bond stores",
+      "label": { "$t": "option_store_bond_stores" }
+    }
+  ],
+  "UNITS": ["pcs", "EA", "kg", "ltr", "L", "m", "set", "roll", "pack", "can", "drum", "carton"],
+  "UNIT_OPTIONS": [
+    {
+      "value": "pcs",
+      "label": { "$t": "option_unit_pcs" }
+    },
+    {
+      "value": "EA",
+      "label": { "$t": "option_unit_ea" }
+    },
+    {
+      "value": "kg",
+      "label": { "$t": "option_unit_kg" }
+    },
+    {
+      "value": "ltr",
+      "label": { "$t": "option_unit_ltr" }
+    },
+    {
+      "value": "L",
+      "label": { "$t": "option_unit_l" }
+    },
+    {
+      "value": "m",
+      "label": { "$t": "option_unit_m" }
+    },
+    {
+      "value": "set",
+      "label": { "$t": "option_unit_set" }
+    },
+    {
+      "value": "roll",
+      "label": { "$t": "option_unit_roll" }
+    },
+    {
+      "value": "pack",
+      "label": { "$t": "option_unit_pack" }
+    },
+    {
+      "value": "can",
+      "label": { "$t": "option_unit_can" }
+    },
+    {
+      "value": "drum",
+      "label": { "$t": "option_unit_drum" }
+    },
+    {
+      "value": "carton",
+      "label": { "$t": "option_unit_carton" }
+    }
+  ],
+  "CASE_TYPES": [
+    {
+      "label": { "$t": "collections_shared_case_types_rfq_label" },
+      "value": "rfq"
+    },
+    {
+      "label": { "$t": "collections_shared_case_types_service_label" },
+      "value": "service"
+    },
+    {
+      "label": { "$t": "collections_shared_case_types_held_label" },
+      "value": "held"
+    }
+  ],
+  "SUPPLIER_RFQ_STATUSES": [
+    "Draft",
+    "Sent",
+    "Awaiting reply",
+    "Partial reply",
+    "Clarification needed",
+    "Escalated",
+    "Replied",
+    "Revised offer received",
+    "Declined",
+    "No response"
+  ],
+  "WAITING_RFQ_STATUSES": ["Sent", "Awaiting reply", "Escalated"],
+  "AWAITING_REPLY_STATUSES": ["Awaiting reply", "Escalated"],
+  "UNANSWERED_RFQ_STATUSES": ["Sent", "Awaiting reply", "Escalated", "No response"],
+  "OPEN_RFQ_STATUSES": ["Sent", "Awaiting reply", "Escalated", "Partial reply", "Clarification needed"],
+  "OUTSTANDING_RFQ_STATUSES": [
+    "Sent",
+    "Awaiting reply",
+    "Escalated",
+    "Partial reply",
+    "Clarification needed",
+    "No response"
+  ],
+  "SUPPLIER_RFQ_STATUS_OPTIONS": [
+    {
+      "value": "Draft",
+      "label": { "$t": "option_status_draft" }
+    },
+    {
+      "value": "Sent",
+      "label": { "$t": "option_sales_result_sent" }
+    },
+    {
+      "value": "Awaiting reply",
+      "label": { "$t": "option_supplier_rfq_statuse_awaiting_reply" }
+    },
+    {
+      "value": "Partial reply",
+      "label": { "$t": "state_machines_event_partial" }
+    },
+    {
+      "value": "Clarification needed",
+      "label": { "$t": "option_line_statuse_clarification_needed" }
+    },
+    {
+      "value": "Escalated",
+      "label": { "$t": "option_supplier_rfq_statuse_escalated" }
+    },
+    {
+      "value": "Replied",
+      "label": { "$t": "option_supplier_rfq_statuse_replied" }
+    },
+    {
+      "value": "Revised offer received",
+      "label": { "$t": "option_supplier_rfq_statuse_revised_offer_received" }
+    },
+    {
+      "value": "Declined",
+      "label": { "$t": "option_supplier_rfq_statuse_declined" }
+    },
+    {
+      "value": "No response",
+      "label": { "$t": "option_supplier_rfq_statuse_no_response" }
+    }
+  ],
+  "QUOTE_DECISIONS": [
+    "Quotation prepared",
+    "Awaiting management approval",
+    "Submitted",
+    "Awaiting customer decision",
+    "Revision requested",
+    "Won",
+    "Lost",
+    "Expired",
+    "On hold"
+  ],
+  "QUOTE_DECISION_OPTIONS": [
+    {
+      "value": "Quotation prepared",
+      "label": { "$t": "option_quote_decision_quotation_prepared" }
+    },
+    {
+      "value": "Awaiting management approval",
+      "label": { "$t": "option_stage_awaiting_management_approval" }
+    },
+    {
+      "value": "Submitted",
+      "label": { "$t": "option_quote_decision_submitted" }
+    },
+    {
+      "value": "Awaiting customer decision",
+      "label": { "$t": "option_wait_awaiting_customer_decision" }
+    },
+    {
+      "value": "Revision requested",
+      "label": { "$t": "option_stage_revision_requested" }
+    },
+    {
+      "value": "Won",
+      "label": { "$t": "state_machines_event_win" }
+    },
+    {
+      "value": "Lost",
+      "label": { "$t": "option_stage_lost" }
+    },
+    {
+      "value": "Expired",
+      "label": { "$t": "option_stage_expired" }
+    },
+    {
+      "value": "On hold",
+      "label": { "$t": "option_stage_on_hold" }
+    },
+    {
+      "value": "Partially won",
+      "label": { "$t": "option_quote_decision_partially_won" }
+    }
+  ],
+  "CONTACT_RULES": {
+    "$use": "#lib.i18n.englishOptions",
+    "with": ["contact_rule", ["allowed", "one-follow-up", "do-not-chase"]]
+  },
+  "CONTACT_RULE_OPTIONS": [
+    {
+      "value": "allowed",
+      "label": { "$t": "option_contact_rule_allowed" }
+    },
+    {
+      "value": "one-follow-up",
+      "label": { "$t": "option_contact_rule_one_follow_up" }
+    },
+    {
+      "value": "do-not-chase",
+      "label": { "$t": "option_contact_rule_do_not_chase" }
+    }
+  ],
+  "deskAccess": {
+    "read": "#lib.collections.deskAccessRead",
+    "create": "#lib.collections.deskAccessCreate",
+    "update": "#lib.collections.deskAccessUpdate",
+    "delete": "#lib.collections.management"
+  },
+  "financeAccess": {
+    "read": "#lib.collections.financeAccessRead",
+    "create": "#lib.collections.finance",
+    "update": "#lib.collections.finance",
+    "delete": "#lib.collections.management"
+  }
+}

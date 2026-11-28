@@ -1,0 +1,214 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "growthPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "eyebrow": { "$m": "page_growth_eyebrow" },
+          "heading": { "$m": "page_growth_heading" },
+          "subtitle": { "$m": "page_growth_subtitle" },
+          "actions": [
+            {
+              "label": { "$m": "page_growth_campaigns" },
+              "href": "/collections/campaigns"
+            },
+            {
+              "label": { "$m": "page_growth_add" },
+              "href": "/collections/opportunities/create",
+              "main": true
+            }
+          ]
+        },
+        "widgets": [
+          {
+            "title": { "$m": "page_growth_funnel" },
+            "subhead": { "$m": "page_growth_funnel_subhead" },
+            "size": "s",
+            "rows": 8,
+            "maxRows": 10,
+            "counts": {
+              "collection": "opportunities",
+              "layout": "funnel",
+              "items": { "$ref": "payloadcms-config-frontend/queries/growth.json#/funnelStages" }
+            }
+          },
+          {
+            "title": { "$m": "page_growth_sources" },
+            "size": "m",
+            "rows": 4,
+            "maxRows": 5,
+            "breakdown": {
+              "collection": "opportunities",
+              "by": "source",
+              "as": "share"
+            }
+          },
+          {
+            "size": "s",
+            "width": 4,
+            "metrics": {
+              "collection": "opportunities",
+              "items": [
+                {
+                  "label": { "$m": "page_growth_open" },
+                  "where": { "$ref": "payloadcms-config-frontend/queries/growth.json#/openOpportunities" },
+                  "note": { "$m": "page_growth_open_note" }
+                },
+                {
+                  "label": { "$m": "page_growth_this_week" },
+                  "where": {
+                    "stage": {
+                      "not_equals": "Closed"
+                    },
+                    "nextStepDue": {
+                      "less_than_equal": "$today+7d"
+                    }
+                  },
+                  "note": { "$m": "page_growth_this_week_note" }
+                },
+                {
+                  "label": { "$m": "page_growth_no_step" },
+                  "where": {
+                    "noNextStep": {
+                      "equals": true
+                    }
+                  },
+                  "note": { "$m": "page_growth_no_step_note" },
+                  "tone": {
+                    "some": "error",
+                    "none": "neutral"
+                  }
+                },
+                {
+                  "label": { "$m": "page_growth_registrations" },
+                  "collection": "vendor-registrations",
+                  "where": { "$ref": "payloadcms-config-frontend/queries/growth.json#/registrationsInProgress" },
+                  "note": { "$m": "page_growth_registrations_note" },
+                  "tone": {
+                    "some": "warning",
+                    "none": "neutral"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "title": { "$m": "page_growth_pipeline" },
+            "size": "full",
+            "rows": 10,
+            "minRows": 8,
+            "collection": {
+              "collection": "opportunities",
+              "key": "board",
+              "layout": "board",
+              "sort": "nextStepDue",
+              "hide": ["export", "columns", "select", "around", "search", "filters", "create"]
+            }
+          },
+          {
+            "title": { "$m": "page_growth_next_steps" },
+            "size": "m",
+            "subhead": { "$m": "page_growth_next_steps_subhead" },
+            "records": {
+              "collection": "opportunities",
+              "where": { "$ref": "payloadcms-config-frontend/queries/growth.json#/nextSteps" },
+              "sort": "nextStepDue",
+              "limit": 50,
+              "columns": ["name", "step", "contact", "stage", "owner"],
+              "tags": ["channel"],
+              "layout": "entries",
+              "text": "brief",
+              "facts": ["script"],
+              "notes": "lastOutcome"
+            }
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": { "$m": "page_growth_fleets" },
+                "size": "s",
+                "skeleton": "list",
+                "data": { "$ref": "payloadcms-config-frontend/queries/growth.json#/growth" },
+                "format": { "$fn": "#transformers.views.growth.fleets" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": { "$m": "page_growth_vessels" },
+                "size": "l",
+                "skeleton": "table",
+                "subhead": { "$m": "page_growth_vessels_subhead" },
+                "data": { "$ref": "payloadcms-config-frontend/queries/growth.json#/growth" },
+                "format": { "$fn": "#transformers.views.growth.fleetVessels" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_growth_vendor_title" },
+            "subhead": { "$m": "page_growth_vendor_subhead" },
+            "size": "l",
+            "records": {
+              "collection": "vendor-registrations",
+              "sort": "renewBy",
+              "limit": 50,
+              "columns": ["company", "status", "dates", "paperwork", "nextStep"],
+              "supporting": {
+                "company": "portal"
+              },
+              "labels": {
+                "nextStep": "Next"
+              },
+              "more": true
+            }
+          },
+          {
+            "$use": "#lib.ds.custom",
+            "with": [
+              {
+                "title": { "$m": "page_growth_documents" },
+                "size": "s",
+                "skeleton": "text",
+                "format": { "$fn": "#transformers.views.growth.registrationReader" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_growth_campaigns" },
+            "size": "l",
+            "head": { "$fn": "#frontend.pages.growth.campaignsHead" },
+            "records": {
+              "collection": "campaigns",
+              "limit": 50,
+              "columns": ["name", "contentStatus", "status", "results"],
+              "supporting": {
+                "name": "reach",
+                "status": "scheduledAt"
+              },
+              "labels": {
+                "name": "Campaign",
+                "contentStatus": "Content"
+              }
+            }
+          },
+          {
+            "title": { "$m": "page_growth_registrations_glance" },
+            "size": "l",
+            "rows": 9,
+            "minRows": 6,
+            "collection": {
+              "collection": "vendor-registrations",
+              "key": "registrations",
+              "layout": "cards",
+              "hide": ["export", "columns", "select", "around", "search", "filters", "create"]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "usagePage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "eyebrow": { "$m": "page_usage_eyebrow" },
+          "heading": { "$m": "page_value_usage" },
+          "subtitle": { "$m": "page_usage_subtitle" },
+          "actions": [
+            {
+              "label": { "$m": "page_usage_ai_log" },
+              "href": "/collections/ai-calls",
+              "main": true
+            },
+            {
+              "label": { "$m": "page_usage_edit_plan" },
+              "href": "/globals/service-usage"
+            }
+          ]
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.bullet",
+            "with": [
+              {
+                "title": { "$m": "page_usage_against_plan" },
+                "size": "l",
+                "rows": 8,
+                "skeleton": "list",
+                "data": { "$ref": "payloadcms-config-frontend/queries/service.json#/usage" },
+                "format": { "$fn": "#transformers.views.service.againstPlan" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_usage_ai_calls" },
+            "size": "s",
+            "rows": 8,
+            "breakdown": {
+              "collection": "ai-calls",
+              "by": "task",
+              "as": "ring"
+            }
+          },
+          {
+            "$use": "#frontend.widgets.usage.measured",
+            "with": []
+          },
+          {
+            "title": { "$m": "page_usage_support_title" },
+            "subhead": { "$m": "page_usage_support_subhead" },
+            "size": "m",
+            "records": {
+              "global": "service-usage",
+              "field": "support",
+              "columns": ["date", "topic", "kind", "hours"]
+            }
+          },
+          {
+            "title": { "$m": "page_usage_changes_title" },
+            "subhead": { "$m": "page_usage_changes_subhead" },
+            "size": "m",
+            "records": {
+              "global": "service-usage",
+              "field": "changes",
+              "columns": ["requestedAt", "title", "requestedBy", "status"]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

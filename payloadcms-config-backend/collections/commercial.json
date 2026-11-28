@@ -1,0 +1,1808 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "FINAL_APPROVAL": ["Approved", "Rejected"],
+  "QUOTE_STATUS_AR": {
+    "$use": "#lib.i18n.arabicOf",
+    "with": ["quote_status", ["Draft", "Awaiting approval", "Approved", "Returned", "Submitted", "Superseded"]]
+  },
+  "Quotations": {
+    "slug": "quotations",
+    "labels": {
+      "singular": { "$t": "collections_commercial_quotations_labels_singular" },
+      "plural": { "$t": "collections_commercial_quotations_labels_plural" }
+    },
+    "custom": {
+      "edit": {
+        "steps": {
+          "field": "status",
+          "skip": ["Returned", "Superseded"]
+        }
+      },
+      "actions": [
+        {
+          "label": { "$t": "collections_commercial_quotations_custom_actions_label" },
+          "roles": ["supply-chain", "management", "operations", "finance-director", "office-admin"],
+          "href": "/collections/cases/$row.case/pricing"
+        }
+      ]
+    },
+    "admin": {
+      "useAsTitle": "number",
+      "defaultColumns": ["number", "case", "version", "status", "decision", "totalExVat", "currency", "validUntil"],
+      "group": { "$t": "collections_commercial_quotations_group" },
+      "components": {
+        "views": {
+          "edit": {
+            "preview": {
+              "Component": { "$ref": "payloadcms-config-frontend/pages/quote-preview.json#/quotePreview" },
+              "path": "/preview",
+              "tab": {
+                "label": { "$t": "collections_commercial_quotations_preview_tab" },
+                "href": "/preview"
+              }
+            }
+          }
+        }
+      }
+    },
+    "access": { "$ref": "payloadcms-config-backend/collections/shared.json#/deskAccess" },
+    "hooks": {
+      "beforeValidate": ["#backend.collections.commercial.quotationsBeforeValidate"],
+      "beforeChange": ["#backend.collections.commercial.quotationsBeforeChange"],
+      "afterChange": ["#backend.collections.commercial.quotationsAfterChange"]
+    },
+    "fields": [
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "number",
+            "type": "text",
+            "unique": true,
+            "label": { "$t": "collections_commercial_quotations_0_number_label" },
+            "admin": {
+              "readOnly": true,
+              "description": { "$t": "collections_commercial_quotations_0_number_description" }
+            },
+            "custom": {
+              "about": { "$t": "collections_commercial_quotations_0_number_custom_about" }
+            }
+          },
+          {
+            "name": "case",
+            "type": "relationship",
+            "label": { "$t": "collections_shared_case_ref_label" },
+            "relationTo": "cases",
+            "required": true,
+            "index": true,
+            "admin": {
+              "description": { "$t": "collections_commercial_quotations_0_1_hint" },
+              "placeholder": { "$ref": "payloadcms-config-backend/collections/fulfilment.json#/CASE_PLACEHOLDER" }
+            }
+          },
+          {
+            "name": "version",
+            "type": "number",
+            "min": 1,
+            "label": { "$t": "collections_commercial_quotations_0_version_label" },
+            "admin": {
+              "readOnly": true,
+              "description": { "$t": "collections_commercial_quotations_0_version_description" }
+            }
+          },
+          {
+            "name": "previousVersion",
+            "type": "relationship",
+            "relationTo": "quotations",
+            "label": { "$t": "collections_commercial_quotations_0_previous_version_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_quotations_0_previous_version_description" },
+              "placeholder": { "$t": "collections_commercial_quotations_0_previous_version_placeholder" }
+            }
+          }
+        ]
+      },
+      {
+        "name": "lines",
+        "type": "array",
+        "label": { "$t": "collections_commercial_quotations_lines_label" },
+        "labels": {
+          "singular": { "$t": "collections_commercial_quotations_lines_labels_singular" },
+          "plural": { "$t": "collections_commercial_quotations_lines_labels_plural" }
+        },
+        "admin": {
+          "description": { "$t": "collections_commercial_quotations_lines_description" }
+        },
+        "fields": [
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "lineNo",
+                "type": "number",
+                "min": 1,
+                "label": { "$t": "collections_commercial_quotations_lines_0_line_no_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_quotations_lines_0_line_no_description" },
+                  "placeholder": { "$t": "collections_commercial_quotations_lines_0_line_no_placeholder" }
+                }
+              },
+              {
+                "name": "partNo",
+                "type": "text",
+                "label": { "$t": "collections_commercial_quotations_lines_0_part_no_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_quotations_lines_0_part_no_description" },
+                  "placeholder": { "$t": "collections_commercial_quotations_lines_0_part_no_placeholder" }
+                }
+              },
+              {
+                "name": "description",
+                "type": "text",
+                "required": true,
+                "localized": true,
+                "label": { "$t": "collections_commercial_quotations_lines_0_description_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_quotations_lines_0_description_description" },
+                  "placeholder": { "$t": "collections_commercial_quotations_lines_0_description_placeholder" }
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "unit",
+                "type": "select",
+                "options": { "$ref": "payloadcms-config-backend/collections/shared.json#/UNIT_OPTIONS" },
+                "label": { "$t": "collections_commercial_quotations_lines_1_unit_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_quotations_lines_1_unit_description" },
+                  "placeholder": { "$t": "collections_commercial_quotations_lines_1_unit_placeholder" }
+                }
+              },
+              {
+                "name": "qty",
+                "type": "number",
+                "min": 0,
+                "required": true,
+                "label": { "$t": "collections_commercial_quotations_lines_1_qty_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_quotations_lines_1_qty_description" },
+                  "placeholder": { "$t": "collections_commercial_quotations_lines_1_qty_placeholder" }
+                }
+              },
+              {
+                "name": "unitPrice",
+                "type": "number",
+                "min": 0,
+                "required": true,
+                "label": { "$t": "collections_commercial_quotations_lines_1_unit_price_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_quotations_lines_1_unit_price_description" },
+                  "placeholder": { "$t": "collections_commercial_quotations_lines_1_unit_price_placeholder" }
+                }
+              },
+              {
+                "name": "lead",
+                "type": "text",
+                "defaultValue": "On arrival",
+                "localized": true,
+                "label": { "$t": "collections_commercial_quotations_lines_1_lead_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_quotations_lines_1_lead_description" },
+                  "placeholder": { "$t": "collections_commercial_quotations_lines_1_lead_placeholder" }
+                }
+              }
+            ]
+          },
+          {
+            "name": "alternative",
+            "type": "checkbox",
+            "label": { "$t": "collections_commercial_quotations_lines_alternative_label" },
+            "defaultValue": false,
+            "admin": {
+              "description": { "$t": "collections_commercial_quotations_lines_alternative_description" }
+            }
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "select",
+            "options": { "$ref": "payloadcms-config-backend/collections/shared.json#/CURRENCIES" },
+            "defaultValue": "USD",
+            "label": { "$t": "collections_commercial_quotations_2_currency_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_quotations_2_currency_description" },
+              "placeholder": { "$t": "collections_commercial_quotations_2_currency_placeholder" }
+            }
+          },
+          {
+            "name": "fxRate",
+            "type": "number",
+            "min": 0,
+            "label": { "$t": "collections_commercial_quotations_2_fx_rate_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_quotations_2_fx_rate_description" },
+              "placeholder": { "$t": "collections_commercial_quotations_2_fx_rate_placeholder" }
+            }
+          },
+          {
+            "name": "discountPct",
+            "type": "number",
+            "min": 0,
+            "max": 50,
+            "defaultValue": 0,
+            "label": { "$t": "collections_commercial_quotations_2_discount_pct_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_quotations_2_discount_pct_description" },
+              "placeholder": { "$t": "collections_commercial_quotations_2_discount_pct_placeholder" }
+            }
+          },
+          {
+            "name": "totalExVat",
+            "type": "number",
+            "min": 0,
+            "label": { "$t": "collections_commercial_quotations_2_total_ex_vat_label" },
+            "admin": {
+              "readOnly": true,
+              "description": { "$t": "collections_commercial_quotations_2_total_ex_vat_description" }
+            },
+            "custom": {
+              "number": {
+                "unit": "money",
+                "currencyField": "currency",
+                "decimals": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "internal",
+        "type": "group",
+        "label": { "$t": "collections_commercial_quotations_internal_label" },
+        "admin": {
+          "description": { "$t": "collections_commercial_quotations_internal_description" }
+        },
+        "access": {
+          "read": "#lib.collections.costVisible"
+        },
+        "fields": [
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "landedCostEGP",
+                "type": "number",
+                "min": 0,
+                "label": { "$t": "collections_commercial_quotations_internal_0_landed_cost_egp_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_quotations_internal_0_landed_cost_egp_description" },
+                  "placeholder": { "$t": "collections_commercial_quotations_internal_0_landed_cost_egp_placeholder" }
+                },
+                "custom": {
+                  "number": {
+                    "unit": "money",
+                    "currency": "EGP"
+                  }
+                }
+              },
+              {
+                "name": "grossProfitEGP",
+                "type": "number",
+                "label": { "$t": "collections_commercial_quotations_internal_0_gross_profit_egp_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_quotations_internal_0_gross_profit_egp_description" },
+                  "placeholder": { "$t": "collections_commercial_quotations_internal_0_gross_profit_egp_placeholder" }
+                },
+                "custom": {
+                  "number": {
+                    "unit": "money",
+                    "currency": "EGP"
+                  }
+                }
+              },
+              {
+                "name": "marginPct",
+                "type": "number",
+                "label": { "$t": "collections_commercial_quotations_internal_0_margin_pct_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_quotations_internal_0_margin_pct_description" },
+                  "placeholder": { "$t": "collections_commercial_quotations_internal_0_margin_pct_placeholder" }
+                },
+                "custom": {
+                  "about": { "$t": "collections_commercial_quotations_internal_0_margin_pct_custom_about" },
+                  "number": {
+                    "unit": "pct",
+                    "decimals": 1
+                  },
+                  "toneWhen": [
+                    {
+                      "when": {
+                        "internal.belowMinimum": {
+                          "equals": true
+                        }
+                      },
+                      "tone": "warning"
+                    },
+                    {
+                      "when": {
+                        "internal.marginPct": {
+                          "exists": true
+                        }
+                      },
+                      "tone": "success"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "exceptions",
+            "type": "textarea",
+            "localized": true,
+            "label": { "$t": "collections_commercial_quotations_internal_exceptions_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_quotations_internal_exceptions_description" },
+              "placeholder": { "$t": "collections_commercial_quotations_internal_exceptions_placeholder" }
+            },
+            "custom": {
+              "about": { "$t": "collections_commercial_quotations_internal_exceptions_custom_about" }
+            }
+          },
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "minMarginPct",
+                "type": "number",
+                "label": { "$t": "collections_commercial_quotations_internal_2_0_label" },
+                "admin": {
+                  "readOnly": true,
+                  "description": { "$t": "collections_commercial_quotations_internal_2_0_description" }
+                },
+                "custom": {
+                  "number": {
+                    "unit": "pct",
+                    "decimals": 0
+                  }
+                },
+                "virtual": true,
+                "hooks": {
+                  "afterRead": ["#backend.collections.commercial.quotationsInternalMinMarginPct"]
+                }
+              },
+              {
+                "name": "belowMinimum",
+                "type": "checkbox",
+                "label": { "$t": "collections_commercial_quotations_internal_2_1_label" },
+                "admin": {
+                  "readOnly": true,
+                  "description": { "$t": "collections_commercial_quotations_internal_2_1_description" }
+                },
+                "virtual": true,
+                "hooks": {
+                  "afterRead": ["#backend.collections.commercial.quotationsInternalBelowMinimum"]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "validUntil",
+            "type": "date",
+            "label": { "$t": "collections_commercial_quotations_4_valid_until_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_quotations_4_valid_until_description" }
+            }
+          },
+          {
+            "name": "paymentTerms",
+            "type": "text",
+            "defaultValue": "90 days from invoice date",
+            "localized": true,
+            "label": { "$t": "collections_commercial_quotations_4_payment_terms_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_quotations_4_payment_terms_description" },
+              "placeholder": { "$t": "collections_commercial_quotations_4_payment_terms_placeholder" }
+            }
+          },
+          {
+            "name": "deliveryTerms",
+            "type": "text",
+            "localized": true,
+            "label": { "$t": "collections_commercial_quotations_4_delivery_terms_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_quotations_4_delivery_terms_description" },
+              "placeholder": { "$t": "collections_commercial_quotations_4_delivery_terms_placeholder" }
+            }
+          }
+        ]
+      },
+      {
+        "name": "remarks",
+        "type": "textarea",
+        "localized": true,
+        "label": { "$t": "collections_commercial_quotations_remarks_label" },
+        "admin": {
+          "description": { "$t": "collections_commercial_quotations_remarks_description" },
+          "placeholder": { "$t": "collections_commercial_quotations_remarks_placeholder" }
+        }
+      },
+      {
+        "name": "versions",
+        "type": "array",
+        "label": { "$t": "collections_commercial_quotations_6_label" },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": { "$t": "collections_commercial_quotations_6_description" }
+        },
+        "fields": [
+          {
+            "name": "number",
+            "type": "text",
+            "label": { "$t": "collections_commercial_quotations_6_number_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_quotations_6_number_description" },
+              "placeholder": { "$t": "collections_commercial_quotations_6_number_placeholder" }
+            },
+            "custom": {
+              "href": "/collections/quotations/$row.id/preview"
+            }
+          },
+          {
+            "name": "version",
+            "type": "number",
+            "label": { "$t": "collections_commercial_quotations_6_version_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_quotations_6_version_description" },
+              "placeholder": { "$t": "collections_commercial_quotations_6_version_placeholder" }
+            }
+          },
+          {
+            "name": "status",
+            "type": "select",
+            "options": [
+              {
+                "value": "Draft",
+                "label": { "$t": "option_status_draft" }
+              },
+              {
+                "value": "Awaiting approval",
+                "label": { "$t": "option_po_status_awaiting_approval" }
+              },
+              {
+                "value": "Approved",
+                "label": { "$t": "option_state_approved" }
+              },
+              {
+                "value": "Returned",
+                "label": { "$t": "option_quote_status_returned" }
+              },
+              {
+                "value": "Submitted",
+                "label": { "$t": "option_quote_status_submitted" }
+              },
+              {
+                "value": "Superseded",
+                "label": { "$t": "option_quote_status_superseded" }
+              }
+            ],
+            "label": { "$t": "collections_commercial_quotations_6_status_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_quotations_6_status_description" },
+              "placeholder": { "$t": "collections_commercial_quotations_6_status_placeholder" }
+            },
+            "custom": {
+              "tones": {
+                "Draft": "neutral",
+                "Awaiting approval": "warning",
+                "Approved": "success",
+                "Returned": "error",
+                "Submitted": "info",
+                "Superseded": "neutral"
+              }
+            }
+          },
+          {
+            "name": "totalExVat",
+            "type": "number",
+            "label": { "$t": "collections_commercial_quotations_6_total_ex_vat_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_quotations_6_total_ex_vat_description" },
+              "placeholder": { "$t": "collections_commercial_quotations_6_total_ex_vat_placeholder" }
+            },
+            "custom": {
+              "number": {
+                "unit": "money",
+                "currencyField": "currency",
+                "decimals": 2
+              }
+            }
+          },
+          {
+            "name": "currency",
+            "type": "text",
+            "label": { "$t": "collections_commercial_quotations_6_currency_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_quotations_6_currency_description" },
+              "placeholder": { "$t": "collections_commercial_quotations_6_currency_placeholder" }
+            }
+          }
+        ],
+        "virtual": true,
+        "hooks": {
+          "afterRead": ["#backend.collections.commercial.quotationsVersions"]
+        }
+      },
+      {
+        "name": "submission",
+        "type": "group",
+        "label": { "$t": "collections_commercial_quotations_submission_label" },
+        "admin": {
+          "description": { "$t": "collections_commercial_quotations_submission_description" }
+        },
+        "fields": [
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "method",
+                "type": "select",
+                "options": [
+                  {
+                    "value": "Email from Odoo",
+                    "label": { "$t": "option_method_email_from_odoo" }
+                  },
+                  {
+                    "value": "Customer procurement portal",
+                    "label": { "$t": "option_method_customer_procurement_portal" }
+                  }
+                ],
+                "defaultValue": "Email from Odoo",
+                "label": { "$t": "collections_commercial_quotations_submission_0_method_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_quotations_submission_0_method_description" },
+                  "placeholder": { "$t": "collections_commercial_quotations_submission_0_method_placeholder" }
+                }
+              },
+              {
+                "name": "submittedAt",
+                "type": "date",
+                "label": { "$t": "collections_commercial_quotations_submission_0_submitted_at_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_quotations_submission_0_submitted_at_description" }
+                }
+              },
+              {
+                "name": "followUpAt",
+                "type": "date",
+                "label": { "$t": "collections_commercial_quotations_submission_0_follow_up_at_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_quotations_submission_0_follow_up_at_description" }
+                }
+              }
+            ]
+          },
+          {
+            "name": "portalCheck",
+            "type": "array",
+            "label": { "$t": "collections_commercial_quotations_submission_portal_check_label" },
+            "labels": {
+              "singular": { "$t": "collections_commercial_quotations_submission_portal_check_labels_singular" },
+              "plural": { "$t": "collections_commercial_quotations_submission_portal_check_labels_plural" }
+            },
+            "admin": {
+              "description": { "$t": "collections_commercial_quotations_submission_portal_check_description" },
+              "condition": "#frontend.collections.commercial.quotationsSubmissionPortalCheckCondition"
+            },
+            "fields": [
+              {
+                "type": "row",
+                "fields": [
+                  {
+                    "name": "field",
+                    "type": "text",
+                    "required": true,
+                    "localized": true,
+                    "label": { "$t": "collections_commercial_quotations_submission_portal_check_field_label" },
+                    "admin": {
+                      "description": {
+                        "$t": "collections_commercial_quotations_submission_portal_check_field_description"
+                      },
+                      "placeholder": {
+                        "$t": "collections_commercial_quotations_submission_portal_check_field_placeholder"
+                      }
+                    }
+                  },
+                  {
+                    "name": "portal",
+                    "type": "text",
+                    "label": { "$t": "collections_commercial_quotations_submission_portal_check_portal_label" },
+                    "admin": {
+                      "description": {
+                        "$t": "collections_commercial_quotations_submission_portal_check_portal_description"
+                      },
+                      "placeholder": {
+                        "$t": "collections_commercial_quotations_submission_portal_check_portal_placeholder"
+                      }
+                    }
+                  },
+                  {
+                    "name": "quote",
+                    "type": "text",
+                    "label": { "$t": "collections_commercial_quotations_submission_portal_check_quote_label" },
+                    "admin": {
+                      "description": {
+                        "$t": "collections_commercial_quotations_submission_portal_check_quote_description"
+                      },
+                      "placeholder": {
+                        "$t": "collections_commercial_quotations_submission_portal_check_quote_placeholder"
+                      }
+                    }
+                  },
+                  {
+                    "name": "matches",
+                    "type": "checkbox",
+                    "defaultValue": false,
+                    "label": { "$t": "collections_commercial_quotations_submission_portal_check_matches_label" },
+                    "admin": {
+                      "description": {
+                        "$t": "collections_commercial_quotations_submission_portal_check_matches_description"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "receipt",
+            "type": "upload",
+            "relationTo": "media",
+            "label": { "$t": "collections_commercial_quotations_submission_2" },
+            "admin": {
+              "description": { "$t": "collections_commercial_quotations_submission_2_hint" }
+            }
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "required": true,
+        "defaultValue": "Draft",
+        "options": [
+          {
+            "value": "Draft",
+            "label": { "$t": "option_status_draft" }
+          },
+          {
+            "value": "Awaiting approval",
+            "label": { "$t": "option_po_status_awaiting_approval" }
+          },
+          {
+            "value": "Approved",
+            "label": { "$t": "option_state_approved" }
+          },
+          {
+            "value": "Returned",
+            "label": { "$t": "option_quote_status_returned" }
+          },
+          {
+            "value": "Submitted",
+            "label": { "$t": "option_quote_status_submitted" }
+          },
+          {
+            "value": "Superseded",
+            "label": { "$t": "option_quote_status_superseded" }
+          }
+        ],
+        "custom": {
+          "tones": {
+            "Draft": "neutral",
+            "Awaiting approval": "warning",
+            "Approved": "success",
+            "Returned": "error",
+            "Submitted": "info",
+            "Superseded": "neutral"
+          }
+        },
+        "label": { "$t": "collections_commercial_quotations_status_label" },
+        "admin": {
+          "position": "sidebar",
+          "description": { "$t": "collections_commercial_quotations_status_description" },
+          "placeholder": { "$t": "collections_commercial_quotations_status_placeholder" }
+        }
+      },
+      {
+        "name": "decision",
+        "type": "select",
+        "options": { "$ref": "payloadcms-config-backend/collections/shared.json#/QUOTE_DECISION_OPTIONS" },
+        "label": { "$t": "collections_commercial_quotations_decision_label" },
+        "admin": {
+          "position": "sidebar",
+          "description": { "$t": "collections_commercial_quotations_decision_description" },
+          "placeholder": { "$t": "collections_commercial_quotations_decision_placeholder" }
+        }
+      },
+      {
+        "name": "preparedBy",
+        "type": "relationship",
+        "relationTo": "users",
+        "label": { "$t": "collections_commercial_quotations_prepared_by_label" },
+        "admin": {
+          "position": "sidebar",
+          "description": { "$t": "collections_commercial_quotations_prepared_by_description" },
+          "placeholder": { "$t": "collections_commercial_quotations_prepared_by_placeholder" }
+        }
+      },
+      {
+        "name": "approvedBy",
+        "type": "relationship",
+        "relationTo": "users",
+        "label": { "$t": "collections_commercial_quotations_approved_by_label" },
+        "admin": {
+          "position": "sidebar",
+          "readOnly": true,
+          "description": { "$t": "collections_commercial_quotations_approved_by_description" }
+        }
+      }
+    ]
+  },
+  "APPROVAL_TYPES_AR": {
+    "$use": "#lib.i18n.arabicOf",
+    "with": [
+      "approval_types",
+      [
+        "Customer quotation",
+        "Quotation margin exception",
+        "Customer discount",
+        "Alternative product (internal)",
+        "Supplier PO",
+        "Supplier deposit (payment)",
+        "Supplier payment",
+        "Bank detail change",
+        "Exchange rate",
+        "Agency pricelist",
+        "Approved-vendor status",
+        "Close with exception"
+      ]
+    ]
+  },
+  "APPROVAL_STATUSES": ["Pending", "Approved 1 of 2", "Approved", "Rejected"],
+  "PAYMENT_APPROVALS": ["Supplier deposit (payment)", "Supplier payment"],
+  "Approvals": {
+    "slug": "approvals",
+    "labels": {
+      "singular": { "$t": "collections_commercial_approvals_labels_singular" },
+      "plural": { "$t": "collections_commercial_approvals_labels_plural" }
+    },
+    "custom": {
+      "actions": [
+        {
+          "label": { "$t": "collections_commercial_approvals_custom_actions_0_label" },
+          "href": "/collections/cases/$row.case/overview",
+          "when": {
+            "case": {
+              "exists": true
+            }
+          }
+        },
+        {
+          "label": { "$t": "collections_commercial_approvals_custom_actions_1_label" },
+          "href": "/collections/quotations/$row.quotation/preview",
+          "when": {
+            "quotation": {
+              "exists": true
+            }
+          }
+        },
+        {
+          "label": { "$t": "collections_commercial_approvals_custom_actions_2_label" },
+          "roles": ["supply-chain", "management", "operations", "finance-director", "office-admin"],
+          "href": "/collections/cases/$row.case/pricing",
+          "when": {
+            "quotation": {
+              "exists": true
+            },
+            "case": {
+              "exists": true
+            }
+          }
+        },
+        {
+          "label": { "$t": "collections_commercial_approvals_custom_actions_3_label" },
+          "href": "/globals/fx-rates",
+          "when": {
+            "type": {
+              "equals": "Exchange rate"
+            }
+          }
+        },
+        {
+          "label": { "$t": "collections_commercial_approvals_custom_actions_4_label" },
+          "href": "/collections/suppliers/S3",
+          "when": {
+            "type": {
+              "equals": "Bank detail change"
+            }
+          }
+        },
+        {
+          "label": { "$t": "collections_commercial_approvals_custom_actions_5_label" },
+          "href": "/collections/purchase-orders/$row.payment.po",
+          "when": {
+            "payment.po": {
+              "exists": true
+            }
+          }
+        },
+        {
+          "label": { "$t": "collections_commercial_approvals_custom_actions_6_label" },
+          "roles": ["management", "finance-director", "operations"],
+          "when": {
+            "status": {
+              "equals": "Approved"
+            },
+            "payment.recorded": {
+              "equals": false
+            }
+          },
+          "call": {
+            "path": "/cash/record-payment",
+            "body": {
+              "approval": "$row.id"
+            }
+          },
+          "confirm": {
+            "heading": { "$t": "collections_commercial_approvals_custom_actions_6_confirm_heading" },
+            "text": { "$t": "collections_commercial_approvals_custom_actions_6_confirm_text" },
+            "label": { "$t": "collections_commercial_approvals_custom_actions_6_confirm_label" }
+          },
+          "fields": [
+            {
+              "type": "text",
+              "name": "reference",
+              "label": { "$t": "collections_commercial_approvals_custom_actions_6_reference_label" },
+              "required": true,
+              "defaultValue": "$row.payment.reference"
+            }
+          ],
+          "done": { "$t": "collections_commercial_approvals_custom_actions_6_done" }
+        },
+        {
+          "label": { "$t": "collections_commercial_approvals_custom_actions_7_label" },
+          "tone": "error",
+          "when": {
+            "canDecide": {
+              "equals": true
+            }
+          },
+          "call": {
+            "path": "/commercial/approvals/$row.id/decide",
+            "body": {
+              "decision": "Reject"
+            }
+          },
+          "confirm": {
+            "heading": { "$t": "collections_commercial_approvals_custom_actions_7_confirm_heading" },
+            "text": {
+              "$use": "#lib.i18n.around",
+              "with": ["$row.title\n", "collections_commercial_recorded"]
+            },
+            "label": { "$t": "collections_commercial_approvals_custom_actions_7_confirm_label" },
+            "tone": "error"
+          },
+          "fields": [
+            {
+              "type": "textarea",
+              "name": "reason",
+              "label": { "$t": "collections_commercial_approvals_custom_actions_7_reason_label" },
+              "required": true,
+              "admin": {
+                "placeholder": { "$t": "collections_commercial_approvals_custom_actions_7_reason_placeholder" }
+              }
+            }
+          ],
+          "reply": true
+        },
+        {
+          "label": { "$t": "collections_commercial_approvals_custom_actions_8_label" },
+          "main": true,
+          "when": {
+            "canDecide": {
+              "equals": true
+            },
+            "twoPerson": {
+              "not_equals": true
+            }
+          },
+          "call": {
+            "path": "/commercial/approvals/$row.id/decide",
+            "body": {
+              "decision": "Approve"
+            }
+          },
+          "reply": true
+        },
+        {
+          "label": { "$t": "collections_commercial_approvals_custom_actions_9_label" },
+          "main": true,
+          "when": {
+            "canDecide": {
+              "equals": true
+            },
+            "twoPerson": {
+              "equals": true
+            }
+          },
+          "call": {
+            "path": "/commercial/approvals/$row.id/decide",
+            "body": {
+              "decision": "Approve"
+            }
+          },
+          "confirm": {
+            "heading": { "$t": "collections_commercial_approvals_custom_actions_9_confirm_heading" },
+            "text": {
+              "$use": "#lib.i18n.around",
+              "with": ["$row.title$row.afterYou\n", "collections_commercial_recorded"]
+            },
+            "label": { "$t": "collections_commercial_approvals_custom_actions_9_confirm_label" }
+          },
+          "fields": [
+            {
+              "type": "textarea",
+              "name": "reason",
+              "label": { "$t": "collections_commercial_approvals_custom_actions_9_reason_label" },
+              "admin": {
+                "placeholder": { "$t": "collections_commercial_approvals_custom_actions_9_reason_placeholder" }
+              }
+            }
+          ],
+          "reply": true
+        }
+      ]
+    },
+    "admin": {
+      "useAsTitle": "title",
+      "defaultColumns": ["title", "type", "status", "requestedBy", "createdAt"],
+      "group": { "$t": "collections_commercial_approvals_group" }
+    },
+    "defaultSort": "-createdAt",
+    "access": {
+      "read": "#backend.collections.commercial.approvalsAccessRead",
+      "create": "#backend.collections.commercial.approvalsAccessCreate",
+      "update": "#backend.collections.commercial.approvalsAccessUpdate",
+      "delete": "#backend.collections.commercial.approvalsAccessDelete"
+    },
+    "hooks": {
+      "beforeChange": ["#backend.collections.commercial.approvalsBeforeChange", "#backend.machines.approvalStatusMove"],
+      "afterChange": ["#backend.collections.commercial.approvalsAfterChange"]
+    },
+    "fields": [
+      {
+        "name": "title",
+        "type": "text",
+        "required": true,
+        "localized": true,
+        "label": { "$t": "collections_commercial_approvals_title_label" },
+        "admin": {
+          "description": { "$t": "collections_commercial_approvals_title_description" },
+          "placeholder": { "$t": "collections_commercial_approvals_title_placeholder" }
+        }
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "type",
+            "type": "select",
+            "required": true,
+            "access": {
+              "read": "#backend.collections.commercial.hiddenFromSales"
+            },
+            "label": { "$t": "collections_commercial_approvals_1_type_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_approvals_1_type_description" },
+              "placeholder": { "$t": "collections_commercial_approvals_1_type_placeholder" }
+            },
+            "custom": {
+              "tones": {
+                "Customer quotation": "primary",
+                "Quotation margin exception": "primary",
+                "Customer discount": "primary",
+                "Alternative product (internal)": "primary",
+                "Supplier PO": "primary",
+                "Supplier deposit (payment)": "primary",
+                "Supplier payment": "primary",
+                "Bank detail change": "primary",
+                "Exchange rate": "primary",
+                "Agency pricelist": "primary",
+                "Approved-vendor status": "primary",
+                "Close with exception": "primary"
+              }
+            },
+            "options": [
+              {
+                "value": "Customer quotation",
+                "label": { "$t": "option_approval_types_customer_quotation" }
+              },
+              {
+                "value": "Quotation margin exception",
+                "label": { "$t": "option_approval_types_quotation_margin_exception" }
+              },
+              {
+                "value": "Customer discount",
+                "label": { "$t": "option_approval_types_customer_discount" }
+              },
+              {
+                "value": "Alternative product (internal)",
+                "label": { "$t": "option_approval_types_alternative_product_internal" }
+              },
+              {
+                "value": "Supplier PO",
+                "label": { "$t": "option_approval_types_supplier_po" }
+              },
+              {
+                "value": "Supplier deposit (payment)",
+                "label": { "$t": "option_approval_types_supplier_deposit_payment" }
+              },
+              {
+                "value": "Supplier payment",
+                "label": { "$t": "option_approval_types_supplier_payment" }
+              },
+              {
+                "value": "Bank detail change",
+                "label": { "$t": "option_approval_types_bank_detail_change" }
+              },
+              {
+                "value": "Exchange rate",
+                "label": { "$t": "option_approval_types_exchange_rate" }
+              },
+              {
+                "value": "Agency pricelist",
+                "label": { "$t": "option_approval_types_agency_pricelist" }
+              },
+              {
+                "value": "Approved-vendor status",
+                "label": { "$t": "option_approval_types_approved_vendor_status" }
+              },
+              {
+                "value": "Close with exception",
+                "label": { "$t": "option_approval_types_close_with_exception" }
+              }
+            ]
+          },
+          {
+            "name": "case",
+            "type": "relationship",
+            "label": { "$t": "collections_shared_case_ref_label" },
+            "relationTo": "cases",
+            "required": false,
+            "index": true,
+            "admin": {
+              "description": { "$t": "collections_commercial_approvals_1_1_hint" },
+              "placeholder": { "$ref": "payloadcms-config-backend/collections/fulfilment.json#/CASE_PLACEHOLDER" }
+            }
+          }
+        ]
+      },
+      {
+        "name": "detail",
+        "type": "textarea",
+        "localized": true,
+        "access": {
+          "read": "#backend.collections.commercial.hiddenFromSales"
+        },
+        "label": { "$t": "collections_commercial_approvals_detail_label" },
+        "admin": {
+          "description": { "$t": "collections_commercial_approvals_detail_description" },
+          "placeholder": { "$t": "collections_commercial_approvals_detail_placeholder" }
+        }
+      },
+      {
+        "name": "subject",
+        "type": "relationship",
+        "relationTo": ["quotations", "purchase-orders", "payments", "suppliers", "pricelists"],
+        "label": { "$t": "collections_commercial_approvals_subject_label" },
+        "admin": {
+          "description": { "$t": "collections_commercial_approvals_subject_description" },
+          "placeholder": { "$t": "collections_commercial_approvals_subject_placeholder" }
+        }
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "requestedBy",
+            "type": "relationship",
+            "relationTo": "users",
+            "defaultValue": "#backend.collections.commercial.approvalsRequestedByDefaultValue",
+            "label": { "$t": "collections_commercial_approvals_4_requested_by_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_approvals_4_requested_by_description" },
+              "placeholder": { "$t": "collections_commercial_people" }
+            }
+          },
+          {
+            "name": "approvers",
+            "type": "relationship",
+            "relationTo": "users",
+            "hasMany": true,
+            "label": { "$t": "collections_commercial_approvals_4_approvers_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_approvals_4_approvers_description" },
+              "placeholder": { "$t": "collections_commercial_people" }
+            }
+          },
+          {
+            "name": "twoPerson",
+            "type": "checkbox",
+            "label": { "$t": "collections_commercial_approvals_4_two_person_label" },
+            "defaultValue": false,
+            "admin": {
+              "description": { "$t": "collections_commercial_approvals_4_two_person_description" }
+            }
+          }
+        ]
+      },
+      {
+        "name": "decisions",
+        "type": "array",
+        "label": { "$t": "collections_commercial_approvals_decisions_label" },
+        "labels": {
+          "singular": { "$t": "collections_commercial_approvals_decisions_labels_singular" },
+          "plural": { "$t": "collections_commercial_approvals_decisions_labels_plural" }
+        },
+        "admin": {
+          "description": { "$t": "collections_commercial_approvals_decisions_description" }
+        },
+        "fields": [
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "user",
+                "type": "relationship",
+                "relationTo": "users",
+                "label": { "$t": "collections_commercial_approvals_decisions_0_user_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_approvals_decisions_0_user_description" },
+                  "placeholder": { "$t": "collections_commercial_people" }
+                }
+              },
+              {
+                "name": "decision",
+                "type": "select",
+                "options": [
+                  {
+                    "value": "Approve",
+                    "label": { "$t": "option_decision_approve" }
+                  },
+                  {
+                    "value": "Reject",
+                    "label": { "$t": "option_decision_reject" }
+                  }
+                ],
+                "required": true,
+                "label": { "$t": "collections_commercial_approvals_decisions_0_decision_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_approvals_decisions_0_decision_description" },
+                  "placeholder": { "$t": "collections_commercial_approvals_decisions_0_decision_placeholder" }
+                }
+              },
+              {
+                "name": "at",
+                "type": "date",
+                "label": { "$t": "collections_commercial_approvals_decisions_0_at_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_approvals_decisions_0_at_description" }
+                }
+              }
+            ]
+          },
+          {
+            "name": "reason",
+            "type": "textarea",
+            "localized": true,
+            "label": { "$t": "collections_commercial_approvals_decisions_reason_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_approvals_decisions_reason_description" },
+              "placeholder": { "$t": "collections_commercial_approvals_decisions_reason_placeholder" }
+            }
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "options": [
+          {
+            "value": "Pending",
+            "label": { "$t": "option_approval_status_pending" }
+          },
+          {
+            "value": "Approved 1 of 2",
+            "label": { "$t": "option_approval_status_approved_1_of_2" }
+          },
+          {
+            "value": "Approved",
+            "label": { "$t": "option_state_approved" }
+          },
+          {
+            "value": "Rejected",
+            "label": { "$t": "option_state_rejected" }
+          }
+        ],
+        "defaultValue": "Pending",
+        "label": { "$t": "collections_commercial_approvals_status_label" },
+        "custom": {
+          "tones": {
+            "Pending": "warning",
+            "Approved 1 of 2": "info",
+            "Approved": "success",
+            "Rejected": "error"
+          }
+        },
+        "admin": {
+          "position": "sidebar",
+          "readOnly": true,
+          "description": { "$t": "collections_commercial_approvals_status_description" }
+        }
+      },
+      {
+        "name": "canDecide",
+        "type": "checkbox",
+        "label": { "$t": "collections_commercial_approvals_7_label" },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": { "$t": "collections_commercial_approvals_7_description" }
+        },
+        "virtual": true,
+        "hooks": {
+          "afterRead": ["#backend.collections.commercial.approvalsCanDecide"]
+        }
+      },
+      {
+        "name": "progress",
+        "type": "text",
+        "label": { "$t": "collections_commercial_approvals_8_label" },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": { "$t": "collections_commercial_approvals_8_description" }
+        },
+        "virtual": true,
+        "hooks": {
+          "afterRead": ["#backend.collections.commercial.approvalsProgress"]
+        }
+      },
+      {
+        "name": "whoDecides",
+        "type": "text",
+        "label": { "$t": "collections_commercial_approvals_9_label" },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": { "$t": "collections_commercial_approvals_9_description" }
+        },
+        "virtual": true,
+        "hooks": {
+          "afterRead": ["#backend.collections.commercial.approvalsWhoDecides"]
+        }
+      },
+      {
+        "name": "why",
+        "type": "text",
+        "label": { "$t": "collections_commercial_approvals_10_label" },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": { "$t": "collections_commercial_approvals_10_description" }
+        },
+        "virtual": true,
+        "hooks": {
+          "afterRead": ["#backend.collections.commercial.approvalsWhy"]
+        }
+      },
+      {
+        "name": "afterYou",
+        "type": "text",
+        "admin": {
+          "readOnly": true,
+          "hidden": true
+        },
+        "virtual": true,
+        "hooks": {
+          "afterRead": ["#backend.collections.commercial.approvalsAfterYou"]
+        }
+      },
+      {
+        "name": "rule",
+        "type": "text",
+        "label": { "$t": "collections_commercial_approvals_12_label" },
+        "admin": {
+          "readOnly": true,
+          "hidden": true
+        },
+        "custom": {
+          "toneWhen": [
+            {
+              "when": {
+                "twoPerson": {
+                  "equals": true
+                }
+              },
+              "tone": "warning"
+            }
+          ]
+        },
+        "virtual": true,
+        "hooks": {
+          "afterRead": ["#backend.collections.commercial.approvalsRule"]
+        }
+      },
+      {
+        "name": "evidence",
+        "type": "textarea",
+        "label": { "$t": "collections_commercial_approvals_13_label" },
+        "admin": {
+          "readOnly": true,
+          "description": { "$t": "collections_commercial_approvals_13_description" }
+        },
+        "virtual": true,
+        "hooks": {
+          "afterRead": ["#backend.collections.commercial.approvalsEvidence"]
+        }
+      },
+      {
+        "name": "quotation",
+        "type": "relationship",
+        "relationTo": "quotations",
+        "label": { "$t": "collections_commercial_approvals_14_label" },
+        "admin": {
+          "readOnly": true,
+          "position": "sidebar",
+          "description": { "$t": "collections_commercial_approvals_14_description" }
+        },
+        "virtual": true,
+        "hooks": {
+          "afterRead": ["#backend.collections.commercial.approvalsQuotation"]
+        }
+      },
+      {
+        "name": "payment",
+        "type": "group",
+        "label": { "$t": "collections_commercial_approvals_15_label" },
+        "admin": {
+          "readOnly": true,
+          "description": { "$t": "collections_commercial_approvals_15_description" },
+          "condition": "#frontend.collections.commercial.approvalsCondition"
+        },
+        "fields": [
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "purchaseOrder",
+                "type": "text",
+                "label": { "$t": "collections_commercial_approvals_15_0_purchase_order_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_approvals_15_0_purchase_order_description" },
+                  "placeholder": { "$t": "collections_commercial_approvals_15_0_purchase_order_placeholder" }
+                }
+              },
+              {
+                "name": "supplier",
+                "type": "text",
+                "label": { "$t": "collections_commercial_approvals_15_0_supplier_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_approvals_15_0_supplier_description" },
+                  "placeholder": { "$t": "collections_commercial_approvals_15_0_supplier_placeholder" }
+                }
+              },
+              {
+                "name": "currency",
+                "type": "text",
+                "label": { "$t": "collections_commercial_approvals_15_0_currency_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_approvals_15_0_currency_description" },
+                  "placeholder": { "$t": "collections_commercial_approvals_15_0_currency_placeholder" }
+                }
+              },
+              {
+                "name": "amount",
+                "type": "number",
+                "label": { "$t": "collections_commercial_approvals_15_0_amount_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_approvals_15_0_amount_description" },
+                  "placeholder": { "$t": "collections_commercial_approvals_15_0_amount_placeholder" }
+                },
+                "custom": {
+                  "number": {
+                    "unit": "money",
+                    "currencyField": "currency"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "kind",
+                "type": "text",
+                "label": { "$t": "collections_commercial_approvals_15_1_kind_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_approvals_15_1_kind_description" },
+                  "placeholder": { "$t": "collections_commercial_approvals_15_1_kind_placeholder" }
+                }
+              },
+              {
+                "name": "recorded",
+                "type": "checkbox",
+                "label": { "$t": "collections_commercial_approvals_15_1_recorded_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_approvals_15_1_recorded_description" }
+                }
+              },
+              {
+                "name": "open",
+                "type": "checkbox",
+                "label": { "$t": "collections_commercial_approvals_15_1_open_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_approvals_15_1_open_description" }
+                }
+              }
+            ]
+          },
+          {
+            "name": "po",
+            "type": "text",
+            "admin": {
+              "hidden": true
+            }
+          },
+          {
+            "name": "amountText",
+            "type": "text",
+            "admin": {
+              "hidden": true
+            }
+          },
+          {
+            "name": "reference",
+            "type": "text",
+            "label": { "$t": "collections_commercial_approvals_15_reference_label" },
+            "admin": {
+              "hidden": true
+            }
+          }
+        ],
+        "virtual": true,
+        "hooks": {
+          "afterRead": ["#backend.collections.commercial.approvalsPayment"]
+        }
+      }
+    ]
+  },
+  "CustomerPOs": {
+    "slug": "customer-pos",
+    "labels": {
+      "singular": { "$t": "collections_commercial_customer_pos_labels_singular" },
+      "plural": { "$t": "collections_commercial_customer_pos_labels_plural" }
+    },
+    "admin": {
+      "useAsTitle": "number",
+      "defaultColumns": ["number", "case", "quotation", "status", "receivedAt"],
+      "group": { "$t": "collections_commercial_customer_pos_group" }
+    },
+    "access": { "$ref": "payloadcms-config-backend/collections/shared.json#/deskAccess" },
+    "hooks": {
+      "beforeChange": ["#backend.collections.commercial.customerPOsBeforeChange"]
+    },
+    "fields": [
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "number",
+            "type": "text",
+            "required": true,
+            "unique": true,
+            "label": { "$t": "collections_commercial_customer_pos_0_number_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_customer_pos_0_number_description" },
+              "placeholder": { "$t": "collections_commercial_customer_pos_0_number_placeholder" }
+            }
+          },
+          {
+            "name": "case",
+            "type": "relationship",
+            "label": { "$t": "collections_shared_case_ref_label" },
+            "relationTo": "cases",
+            "required": true,
+            "index": true,
+            "admin": {
+              "description": { "$t": "collections_commercial_customer_pos_0_1_hint" },
+              "placeholder": { "$ref": "payloadcms-config-backend/collections/fulfilment.json#/CASE_PLACEHOLDER" }
+            }
+          },
+          {
+            "name": "quotation",
+            "type": "relationship",
+            "relationTo": "quotations",
+            "required": true,
+            "label": { "$t": "collections_commercial_customer_pos_0_quotation_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_customer_pos_0_quotation_description" },
+              "placeholder": { "$t": "collections_commercial_customer_pos_0_quotation_placeholder" }
+            }
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "receivedAt",
+            "type": "date",
+            "label": { "$t": "collections_commercial_customer_pos_1_received_at_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_customer_pos_1_received_at_description" }
+            }
+          },
+          {
+            "name": "billingEntity",
+            "type": "text",
+            "label": { "$t": "collections_commercial_customer_pos_1_billing_entity_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_customer_pos_1_billing_entity_description" },
+              "placeholder": { "$t": "collections_commercial_customer_pos_1_billing_entity_placeholder" }
+            }
+          },
+          {
+            "name": "file",
+            "type": "upload",
+            "relationTo": "media",
+            "label": { "$t": "collections_commercial_customer_pos_1_file_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_customer_pos_1_file_description" }
+            }
+          }
+        ]
+      },
+      {
+        "name": "checks",
+        "type": "array",
+        "label": { "$t": "collections_commercial_customer_pos_checks_label" },
+        "labels": {
+          "singular": { "$t": "collections_commercial_customer_pos_checks_labels_singular" },
+          "plural": { "$t": "collections_commercial_customer_pos_checks_labels_plural" }
+        },
+        "admin": {
+          "description": { "$t": "collections_commercial_customer_pos_checks_description" }
+        },
+        "fields": [
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "lineNo",
+                "type": "number",
+                "min": 0,
+                "label": { "$t": "collections_commercial_customer_pos_checks_0_line_no_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_customer_pos_checks_0_line_no_description" },
+                  "placeholder": { "$t": "collections_commercial_customer_pos_checks_0_line_no_placeholder" }
+                }
+              },
+              {
+                "name": "field",
+                "type": "select",
+                "required": true,
+                "label": { "$t": "collections_commercial_customer_pos_checks_0_field_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_customer_pos_checks_0_field_description" },
+                  "placeholder": { "$t": "collections_commercial_customer_pos_checks_0_field_placeholder" }
+                },
+                "options": [
+                  {
+                    "value": "Price",
+                    "label": { "$t": "option_field_price" }
+                  },
+                  {
+                    "value": "Quantity",
+                    "label": { "$t": "option_field_quantity" }
+                  },
+                  {
+                    "value": "Pack size",
+                    "label": { "$t": "option_field_pack_size" }
+                  },
+                  {
+                    "value": "Specification",
+                    "label": { "$t": "option_field_specification" }
+                  },
+                  {
+                    "value": "Currency",
+                    "label": { "$t": "option_field_currency" }
+                  },
+                  {
+                    "value": "Taxes",
+                    "label": { "$t": "option_field_taxes" }
+                  },
+                  {
+                    "value": "Delivery terms",
+                    "label": { "$t": "option_field_delivery_terms" }
+                  },
+                  {
+                    "value": "Billing entity",
+                    "label": { "$t": "option_field_billing_entity" }
+                  },
+                  {
+                    "value": "Payment terms",
+                    "label": { "$t": "option_field_payment_terms" }
+                  },
+                  {
+                    "value": "Quote validity",
+                    "label": { "$t": "option_field_quote_validity" }
+                  }
+                ]
+              },
+              {
+                "name": "matches",
+                "type": "checkbox",
+                "defaultValue": false,
+                "label": { "$t": "collections_commercial_customer_pos_checks_0_matches_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_customer_pos_checks_0_matches_description" }
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "po",
+                "type": "text",
+                "label": { "$t": "collections_commercial_customer_pos_checks_1_po_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_customer_pos_checks_1_po_description" },
+                  "placeholder": { "$t": "collections_commercial_customer_pos_checks_1_po_placeholder" }
+                }
+              },
+              {
+                "name": "quote",
+                "type": "text",
+                "label": { "$t": "collections_commercial_customer_pos_checks_1_quote_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_customer_pos_checks_1_quote_description" },
+                  "placeholder": { "$t": "collections_commercial_customer_pos_checks_1_quote_placeholder" }
+                }
+              }
+            ]
+          },
+          {
+            "name": "resolution",
+            "type": "text",
+            "localized": true,
+            "label": { "$t": "collections_commercial_customer_pos_checks_resolution_label" },
+            "admin": {
+              "description": { "$t": "collections_commercial_customer_pos_checks_resolution_description" },
+              "placeholder": { "$t": "collections_commercial_customer_pos_checks_resolution_placeholder" }
+            },
+            "custom": {
+              "about": { "$t": "collections_commercial_customer_pos_checks_resolution_custom_about" }
+            }
+          },
+          {
+            "name": "evidence",
+            "type": "upload",
+            "relationTo": "media",
+            "label": { "$t": "collections_commercial_customer_pos_checks_3" },
+            "admin": {
+              "description": { "$t": "collections_commercial_customer_pos_checks_3_hint" }
+            }
+          }
+        ]
+      },
+      {
+        "name": "unawarded",
+        "type": "array",
+        "label": { "$t": "collections_commercial_customer_pos_unawarded_label" },
+        "labels": {
+          "singular": { "$t": "collections_commercial_customer_pos_unawarded_labels_singular" },
+          "plural": { "$t": "collections_commercial_customer_pos_unawarded_labels_plural" }
+        },
+        "admin": {
+          "description": { "$t": "collections_commercial_customer_pos_unawarded_description" }
+        },
+        "fields": [
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "lineNo",
+                "type": "number",
+                "min": 1,
+                "required": true,
+                "label": { "$t": "collections_commercial_customer_pos_unawarded_line_no_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_customer_pos_unawarded_line_no_description" },
+                  "placeholder": { "$t": "collections_commercial_customer_pos_unawarded_line_no_placeholder" }
+                }
+              },
+              {
+                "name": "outcome",
+                "type": "select",
+                "options": [
+                  {
+                    "value": "Open — revision to follow",
+                    "label": { "$t": "option_outcome_open_revision_to_follow" }
+                  },
+                  {
+                    "value": "Closed",
+                    "label": { "$t": "option_outcome_closed" }
+                  }
+                ],
+                "required": true,
+                "label": { "$t": "collections_commercial_customer_pos_unawarded_outcome_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_customer_pos_unawarded_outcome_description" },
+                  "placeholder": { "$t": "collections_commercial_customer_pos_unawarded_outcome_placeholder" }
+                }
+              },
+              {
+                "name": "reason",
+                "type": "text",
+                "localized": true,
+                "label": { "$t": "collections_commercial_customer_pos_unawarded_reason_label" },
+                "admin": {
+                  "description": { "$t": "collections_commercial_customer_pos_unawarded_reason_description" },
+                  "placeholder": { "$t": "collections_commercial_customer_pos_unawarded_reason_placeholder" }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "label": { "$t": "collections_commercial_customer_pos_status_label" },
+        "admin": {
+          "position": "sidebar",
+          "readOnly": true,
+          "description": { "$t": "collections_commercial_customer_pos_status_description" }
+        }
+      },
+      {
+        "name": "openMismatches",
+        "type": "number",
+        "label": { "$t": "collections_commercial_customer_pos_open_mismatches_label" },
+        "admin": {
+          "position": "sidebar",
+          "readOnly": true,
+          "description": { "$t": "collections_commercial_customer_pos_open_mismatches_description" }
+        }
+      }
+    ]
+  }
+}

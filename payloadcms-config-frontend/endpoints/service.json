@@ -1,0 +1,10 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "serviceEndpoints": [
+    {
+      "path": "/usage",
+      "method": "get",
+      "handler": "#frontend.endpoints.service.serviceUsage"
+    }
+  ]
+}

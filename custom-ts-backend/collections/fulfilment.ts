@@ -1,11 +1,4 @@
-import * as link from "../../payloadcms-config-frontend/links.ts";
-import {
-  PAYABLE_STAGES,
-  type Doc,
-  APPROVAL_STATUS_AR,
-  QC_AR,
-  BILL_STATUS_AR,
-} from "../../payloadcms-config-backend/collections/fulfilment.ts";
+import * as link from "../../lib/links.ts";
 import {
   DAY,
   TODAY,
@@ -21,6 +14,14 @@ import {
 } from "../../lib/collections.ts";
 import type { CollectionConfig, PayloadRequest, TextFieldSingleValidation } from "payload";
 import type { At } from "saastemlycrm-design-system/contracts";
+import collectionsFulfilmentJson from "../../payloadcms-config-backend/collections/fulfilment.json";
+import { type Doc } from "../../validators/shared.ts";
+import { value } from "../../lib/values.ts";
+
+const PAYABLE_STAGES = collectionsFulfilmentJson.PAYABLE_STAGES;
+const APPROVAL_STATUS_AR = value("payloadcms-config-backend/collections/fulfilment.json", "APPROVAL_STATUS_AR");
+const QC_AR = value("payloadcms-config-backend/collections/fulfilment.json", "QC_AR");
+const BILL_STATUS_AR = value("payloadcms-config-backend/collections/fulfilment.json", "BILL_STATUS_AR");
 
 export const arabic = (req: PayloadRequest | null | undefined) => req?.locale === "ar";
 

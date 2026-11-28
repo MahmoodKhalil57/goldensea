@@ -1,0 +1,91 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "language": {
+    "path": "/integrations/language",
+    "method": "post",
+    "handler": "#backend.endpoints.platform.languageHandler"
+  },
+  "platformEndpoints": [
+    {
+      "path": "/case-overview/:id",
+      "method": "get",
+      "handler": "#backend.endpoints.platform.caseOverviewGet"
+    },
+    {
+      "path": "/case-overview/:id/handover",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.handoverHandler"
+    },
+    {
+      "path": "/case-overview/:id/reassign",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.reassign"
+    },
+    {
+      "path": "/automations",
+      "method": "get",
+      "handler": "#backend.endpoints.platform.automationsHandler"
+    },
+    {
+      "path": "/automations/retry/:id",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.retryHandler"
+    },
+    {
+      "path": "/automations/review/:id",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.reviewed"
+    },
+    {
+      "path": "/automations/rule",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.ruleSwitch"
+    },
+    {
+      "path": "/roles",
+      "method": "get",
+      "handler": "#backend.endpoints.platform.rolesHandler"
+    },
+    {
+      "path": "/on-call/route",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.route"
+    },
+    {
+      "path": "/on-call/route",
+      "method": "get",
+      "handler": "#backend.endpoints.platform.routeAt"
+    },
+    {
+      "path": "/roles/permission",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.permissionHandler"
+    },
+    {
+      "path": "/roles/roster",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.rosterSave"
+    },
+    {
+      "path": "/integrations/status",
+      "method": "get",
+      "handler": "#backend.endpoints.platform.integrationsHandler"
+    },
+    {
+      "path": "/integrations/reconnect",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.reconnect"
+    },
+    {
+      "path": "/integrations/staging",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.stagingHandler"
+    },
+    { "$ref": "payloadcms-config-backend/endpoints/platform.json#/language" },
+    {
+      "path": "/project",
+      "method": "get",
+      "handler": "#backend.endpoints.platform.projectHandler"
+    }
+  ]
+}

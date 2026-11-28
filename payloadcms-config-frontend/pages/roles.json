@@ -1,0 +1,120 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "rolesPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "params": {
+          "at": "2026-11-17T19:40:00.000Z"
+        },
+        "header": {
+          "eyebrow": { "$m": "page_roles_eyebrow" },
+          "heading": { "$m": "page_roles_heading" },
+          "subtitle": { "$m": "page_roles_subtitle" },
+          "actions": [
+            {
+              "label": { "$m": "page_roles_people" },
+              "href": "/collections/users"
+            },
+            {
+              "label": { "$m": "page_approvals_rules" },
+              "href": "/globals/approval-rules"
+            }
+          ]
+        },
+        "widgets": [
+          {
+            "title": { "$m": "page_roles_matrix" },
+            "subhead": { "$m": "page_roles_matrix_subhead" },
+            "size": "l",
+            "records": {
+              "global": "settings",
+              "field": "permissions",
+              "columns": [
+                "role",
+                "people",
+                "clientInfo",
+                "supplierCosts",
+                "margins",
+                "approveQuotes",
+                "approvePOs",
+                "approvePayments",
+                "sendExternal",
+                "accounting"
+              ],
+              "supporting": {
+                "role": "note"
+              },
+              "labels": {
+                "role": "Role"
+              }
+            }
+          },
+          {
+            "$use": "#lib.ds.text",
+            "with": [
+              {
+                "title": { "$m": "page_roles_routing" },
+                "size": "m",
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/roles.json#/routing" },
+                "format": { "$fn": "#transformers.views.roles.routingSimulator" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": { "$m": "page_roles_enforced" },
+                "size": "s",
+                "skeleton": "list",
+                "data": { "$ref": "payloadcms-config-frontend/queries/roles.json#/roles" },
+                "format": { "$fn": "#transformers.views.roles.permissionChecks" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.steps",
+            "with": [
+              {
+                "title": { "$m": "page_roles_alerted" },
+                "size": "m",
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/roles.json#/routing" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.roles.notRouted" },
+                  "heading": { "$m": "page_roles_no_alert" },
+                  "description": { "$m": "page_roles_no_alert_description" }
+                },
+                "format": { "$fn": "#transformers.views.roles.escalation" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.details",
+            "with": [
+              {
+                "title": { "$m": "page_roles_where" },
+                "size": "s",
+                "skeleton": "card",
+                "data": { "$ref": "payloadcms-config-frontend/queries/roles.json#/roles" },
+                "format": { "$fn": "#transformers.views.roles.whereEnforced" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_roles_roster" },
+            "subhead": { "$m": "page_roles_roster_subhead" },
+            "size": "l",
+            "records": {
+              "global": "on-call-roster",
+              "field": "shifts",
+              "columns": ["shift", "user", "backup"]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

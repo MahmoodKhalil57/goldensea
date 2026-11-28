@@ -1,4 +1,4 @@
-import * as link from "../../payloadcms-config-frontend/links.ts";
+import * as link from "../../lib/links.ts";
 import {
   formatNumber,
   view,

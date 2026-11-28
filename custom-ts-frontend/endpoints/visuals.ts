@@ -1,10 +1,9 @@
-import * as link from "../../payloadcms-config-frontend/links.ts";
+import * as link from "../../lib/links.ts";
 import type { ViewEndpoint, ViewRequest } from "saastemlycrm-design-system/payload";
 import type { Doc, At } from "saastemlycrm-design-system/contracts";
 import { history as H } from "./history.ts";
 import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 import { m } from "#i18n/messages.js";
-import { MONEY_ROLES } from "../../payloadcms-config-backend/endpoints/insights-shared.ts";
 import {
   DAY,
   NOW,
@@ -19,6 +18,9 @@ import {
   str,
   unauthorized,
 } from "./insights-shared.ts";
+import insightsSharedJson from "../../payloadcms-config-backend/endpoints/insights-shared.json";
+
+const MONEY_ROLES = insightsSharedJson.MONEY_ROLES;
 
 export interface Visuals {
   today: string;

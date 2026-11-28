@@ -7,7 +7,7 @@ import {
   type Row,
 } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
-import { checkAction, profitActions } from "../../payloadcms-config-frontend/actions/case-profit.ts";
+import { checkAction, profitActions } from "../../custom-ts-frontend/actions/case-profit.ts";
 import type { CaseProfit, LineState } from "../../custom-ts-backend/endpoints/profit.ts";
 import { m } from "#i18n/messages.js";
 import { caseProfit } from "../../validators/profit.ts";

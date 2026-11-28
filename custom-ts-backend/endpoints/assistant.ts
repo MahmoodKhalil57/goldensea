@@ -1,10 +1,9 @@
-import * as link from "../../payloadcms-config-frontend/links.ts";
+import * as link from "../../lib/links.ts";
 import type { Endpoint, PayloadRequest } from "payload";
 import type { Doc, At } from "saastemlycrm-design-system/contracts";
 import { m } from "#i18n/messages.js";
 import { history as H, historyLabel } from "../../custom-ts-frontend/endpoints/history.ts";
 import { caseProfit } from "./profit.ts";
-import { MONEY_ROLES, type Source, type Tone } from "../../payloadcms-config-backend/endpoints/insights-shared.ts";
 import {
   DAY,
   NOW,
@@ -30,12 +29,15 @@ import {
   unauthorized,
 } from "../../custom-ts-frontend/endpoints/insights-shared.ts";
 import { logAiCall } from "../../lib/collections.ts";
-import { pendingApproval } from "../../payloadcms-config-frontend/queries/aside.ts";
 import { IS_MOCK, NotConnectedError } from "saastemlycrm-design-system/env";
-import {
-  OUTSTANDING_RFQ_STATUSES,
-  UNANSWERED_RFQ_STATUSES,
-} from "../../payloadcms-config-backend/collections/shared.ts";
+import insightsSharedJson from "../../payloadcms-config-backend/endpoints/insights-shared.json";
+import collectionsSharedJson from "../../payloadcms-config-backend/collections/shared.json";
+import { type Source, type Tone } from "../../validators/shared.ts";
+import { pendingApproval } from "../../custom-ts-frontend/rules.ts";
+
+const MONEY_ROLES = insightsSharedJson.MONEY_ROLES;
+const OUTSTANDING_RFQ_STATUSES = collectionsSharedJson.OUTSTANDING_RFQ_STATUSES;
+const UNANSWERED_RFQ_STATUSES = collectionsSharedJson.UNANSWERED_RFQ_STATUSES;
 
 export interface BriefingItem {
   tone: Tone;

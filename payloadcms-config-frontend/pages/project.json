@@ -1,0 +1,185 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "projectPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "eyebrow": { "$m": "page_project_eyebrow" },
+          "heading": { "$m": "page_project_heading" },
+          "subtitle": { "$m": "page_project_subtitle" },
+          "actions": [
+            {
+              "label": { "$m": "page_project_start" },
+              "href": "/inbox",
+              "main": true
+            },
+            {
+              "label": { "$m": "page_project_follow" },
+              "href": "/collections/cases/gs-rfq-0142/overview"
+            }
+          ]
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.gantt",
+            "with": [
+              {
+                "title": { "$m": "page_project_roadmap" },
+                "size": "l",
+                "skeleton": "table",
+                "data": { "$ref": "payloadcms-config-frontend/queries/project.json#/plan" },
+                "format": { "$fn": "#transformers.views.project.roadmap" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": { "$m": "page_project_monthly" },
+                "size": "s",
+                "skeleton": "list",
+                "data": { "$ref": "payloadcms-config-frontend/queries/project.json#/plan" },
+                "format": { "$fn": "#transformers.views.project.monthlyPlan" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.steps",
+            "with": [
+              {
+                "title": { "$m": "page_project_weeks" },
+                "size": "m",
+                "rows": 3,
+                "data": { "$ref": "payloadcms-config-frontend/queries/project.json#/plan" },
+                "format": { "$fn": "#transformers.views.project.milestoneWeeks" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.tiles",
+            "with": [
+              {
+                "title": { "$m": "page_project_milestones" },
+                "size": "m",
+                "data": { "$ref": "payloadcms-config-frontend/queries/project.json#/plan" },
+                "format": { "$fn": "#transformers.views.project.milestones" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list.each",
+            "with": [
+              {
+                "size": "s",
+                "skeleton": "list",
+                "data": { "$ref": "payloadcms-config-frontend/queries/project.json#/plan" },
+                "tiles": 4,
+                "empty": {
+                  "heading": { "$m": "page_project_no_phase" }
+                },
+                "items": { "$fn": "#frontend.pages.project.phases" },
+                "key": { "$fn": "#frontend.pages.project.phaseKey" },
+                "title": { "$fn": "#frontend.pages.project.phaseName" },
+                "format": { "$fn": "#transformers.views.project.phase" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.tiles",
+            "with": [
+              {
+                "title": { "$m": "page_project_every_phase" },
+                "size": "m",
+                "data": { "$ref": "payloadcms-config-frontend/queries/project.json#/plan" },
+                "format": { "$fn": "#transformers.views.project.platformWork" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.tiles",
+            "with": [
+              {
+                "title": { "$m": "page_project_problems" },
+                "size": "m",
+                "data": { "$ref": "payloadcms-config-frontend/queries/project.json#/plan" },
+                "format": { "$fn": "#transformers.views.project.problems" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.tiles",
+            "with": [
+              {
+                "title": { "$m": "page_project_trust" },
+                "size": "m",
+                "data": { "$ref": "payloadcms-config-frontend/queries/project.json#/plan" },
+                "format": { "$fn": "#transformers.views.project.trust" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.tiles",
+            "with": [
+              {
+                "title": { "$m": "page_project_payment" },
+                "size": "m",
+                "data": { "$ref": "payloadcms-config-frontend/queries/project.json#/plan" },
+                "format": { "$fn": "#transformers.views.project.payment" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": { "$m": "page_project_brief" },
+                "size": "l",
+                "skeleton": "table",
+                "data": { "$ref": "payloadcms-config-frontend/queries/project.json#/plan" },
+                "format": { "$fn": "#transformers.views.project.brief" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.gauges",
+            "with": [
+              {
+                "title": { "$m": "page_project_passing" },
+                "size": "s",
+                "rows": 3,
+                "data": { "$ref": "payloadcms-config-frontend/queries/project.json#/plan" },
+                "format": { "$fn": "#transformers.views.project.acceptancePassing" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": { "$m": "page_project_acceptance" },
+                "size": "l",
+                "skeleton": "table",
+                "data": { "$ref": "payloadcms-config-frontend/queries/project.json#/plan" },
+                "format": { "$fn": "#transformers.views.project.acceptance" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_project_calendar" },
+            "size": "m",
+            "rows": 10,
+            "minRows": 8,
+            "collection": {
+              "collection": "deliveries",
+              "key": "calendar",
+              "layout": "calendar",
+              "hide": ["export", "columns", "select", "around", "search", "filters", "create"]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

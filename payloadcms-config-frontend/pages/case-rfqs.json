@@ -1,0 +1,206 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "caseRfqs": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "params": {
+          "send": "split"
+        },
+        "widgets": [
+          {
+            "size": "s",
+            "metrics": {
+              "collection": "supplier-rfqs",
+              "items": [
+                {
+                  "label": { "$m": "page_rfqs_supplier_rfqs" },
+                  "where": { "$ref": "payloadcms-config-frontend/queries/sourcing.json#/caseSupplierRfqs" },
+                  "note": { "$m": "page_rfqs_from_one" },
+                  "main": true
+                },
+                {
+                  "label": { "$m": "page_rfqs_replied" },
+                  "where": { "$ref": "payloadcms-config-frontend/queries/sourcing.json#/repliedRfqs" },
+                  "note": { "$m": "page_rfqs_replied_note" },
+                  "tone": "success"
+                },
+                {
+                  "label": { "$m": "page_rfqs_waiting" },
+                  "where": { "$ref": "payloadcms-config-frontend/queries/sourcing.json#/waitingRfqs" },
+                  "note": { "$m": "page_rfqs_waiting_note" },
+                  "tone": {
+                    "some": "warning",
+                    "none": "success"
+                  }
+                },
+                {
+                  "label": { "$m": "page_rfqs_closed" },
+                  "where": { "$ref": "payloadcms-config-frontend/queries/sourcing.json#/closedRfqs" },
+                  "note": { "$m": "page_rfqs_closed_note" }
+                }
+              ]
+            }
+          },
+          {
+            "title": { "$m": "page_rfqs_matched_title" },
+            "subhead": { "$m": "page_rfqs_matched_subhead" },
+            "size": "s",
+            "collection": {
+              "collection": "intake-messages",
+              "key": "replies-matched",
+              "layout": "list",
+              "where": { "$ref": "payloadcms-config-frontend/queries/sourcing.json#/repliesOnCase" },
+              "sort": "-receivedAt",
+              "hide": ["export", "columns", "select", "around", "search", "filters", "create"]
+            }
+          },
+          {
+            "title": { "$m": "page_rfqs_review_title" },
+            "subhead": { "$m": "page_rfqs_review_subhead" },
+            "size": "s",
+            "head": { "$fn": "#frontend.pages.case-rfqs.reviewHead" },
+            "records": {
+              "collection": "intake-messages",
+              "where": { "$ref": "payloadcms-config-frontend/queries/sourcing.json#/repliesToReview" },
+              "sort": "-receivedAt",
+              "layout": "entries",
+              "columns": ["subject", "fromName", "receivedAt"],
+              "tags": ["match.confidencePct"],
+              "notes": "match.basis",
+              "notice": "uncertain",
+              "empty": "Nothing waiting for a person."
+            }
+          },
+          {
+            "$use": "#lib.ds.list.each",
+            "with": [
+              {
+                "data": { "$ref": "payloadcms-config-frontend/queries/sourcing.json#/rfqs" },
+                "size": "s",
+                "skeleton": "list",
+                "tiles": 1,
+                "empty": {
+                  "heading": { "$m": "page_rfqs_no_new_suppliers" }
+                },
+                "items": { "$fn": "#frontend.pages.case-rfqs.newSuppliers" },
+                "key": { "$fn": "#frontend.pages.case-rfqs.newSupplierKey" },
+                "title": { "$fn": "#frontend.pages.case-rfqs.newSupplierTitle" },
+                "format": { "$fn": "#transformers.views.sourcing.newSupplier" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_rfqs_supplier_rfqs" },
+            "subhead": { "$m": "page_rfqs_list_subhead" },
+            "size": "l",
+            "head": { "$fn": "#frontend.pages.case-rfqs.replyHead" },
+            "records": {
+              "collection": "supplier-rfqs",
+              "where": { "$ref": "payloadcms-config-frontend/queries/sourcing.json#/caseSupplierRfqs" },
+              "sort": "reference",
+              "limit": 50,
+              "columns": ["reference", "supplier", "lineNos", "sentAt", "status", "reminderState", "lastEvent"],
+              "supporting": {
+                "supplier": "category",
+                "sentAt": "dueAt"
+              },
+              "labels": {
+                "lineNos": "Lines",
+                "sentAt": "Sent · due"
+              },
+              "empty": "No supplier RFQs yet — draft them below."
+            }
+          },
+          {
+            "$use": "#lib.ds.timeline",
+            "with": [
+              {
+                "title": { "$m": "page_rfqs_arrivals_title" },
+                "size": "m",
+                "data": { "$ref": "payloadcms-config-frontend/queries/sourcing.json#/rfqs" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.case-rfqs.noArrivals" },
+                  "heading": { "$m": "page_rfqs_no_replies" }
+                },
+                "format": { "$fn": "#transformers.views.sourcing.replyArrivals" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.text",
+            "with": [
+              {
+                "title": { "$m": "page_rfqs_reminders_title" },
+                "size": "m",
+                "data": { "$ref": "payloadcms-config-frontend/queries/sourcing.json#/rfqs" },
+                "format": { "$fn": "#transformers.views.sourcing.reminderRule" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.steps.each",
+            "with": [
+              {
+                "data": { "$ref": "payloadcms-config-frontend/queries/sourcing.json#/rfqs" },
+                "size": "m",
+                "tiles": 1,
+                "empty": {
+                  "heading": { "$m": "page_rfqs_none_chased" }
+                },
+                "items": { "$fn": "#frontend.pages.case-rfqs.chasedRfqs" },
+                "key": { "$fn": "#frontend.pages.case-rfqs.reminderKey" },
+                "title": { "$fn": "#frontend.pages.case-rfqs.reminderTitle" },
+                "format": { "$fn": "#transformers.views.sourcing.reminderSchedule" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": { "$m": "page_rfqs_draft_title" },
+                "size": "m",
+                "data": { "$ref": "payloadcms-config-frontend/queries/sourcing.json#/rfqs" },
+                "format": { "$fn": "#transformers.views.sourcing.rfqLines" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": { "$m": "page_rfqs_drafted_title" },
+                "size": "l",
+                "data": { "$ref": "payloadcms-config-frontend/queries/sourcing.json#/rfqs" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.case-rfqs.noDrafts" },
+                  "heading": { "$m": "page_rfqs_no_drafts" },
+                  "description": { "$m": "page_rfqs_no_drafts_description" }
+                },
+                "format": { "$fn": "#transformers.views.sourcing.rfqDrafts" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.message.each",
+            "with": [
+              {
+                "data": { "$ref": "payloadcms-config-frontend/queries/sourcing.json#/rfqs" },
+                "size": "l",
+                "tiles": 1,
+                "empty": {
+                  "heading": { "$m": "page_rfqs_no_previews" }
+                },
+                "items": { "$fn": "#frontend.pages.case-rfqs.drafts" },
+                "key": { "$fn": "#frontend.pages.case-rfqs.draftKey" },
+                "title": { "$fn": "#frontend.pages.case-rfqs.draftTitle" },
+                "format": { "$fn": "#transformers.views.sourcing.rfqDraftEmail" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

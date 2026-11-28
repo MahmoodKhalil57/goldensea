@@ -1,0 +1,186 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "casePricing": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "widgets": [
+          {
+            "$use": "#lib.ds.actions",
+            "with": [
+              {
+                "title": { "$m": "page_pricing_hidden" },
+                "size": "s",
+                "skeleton": "text",
+                "visible": {
+                  "$use": "#frontend.widgets.visibility.forRoles",
+                  "with": ["sales"]
+                },
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/latestQuotation" },
+                "format": { "$fn": "#transformers.views.commercial.pricingForSales" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.figures",
+            "with": [
+              {
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/pricing" },
+                "labels": [
+                  "Landed cost (priced lines)",
+                  "Selling total (excl. VAT)",
+                  "Expected gross profit",
+                  "Recoverable input VAT",
+                  "Lines priced"
+                ],
+                "name": { "$fn": "#transformers.views.commercial.pricingFigureName" },
+                "format": { "$fn": "#transformers.views.commercial.pricingFigures" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.figures",
+            "with": [
+              {
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/pricing" },
+                "labels": ["Margin = profit ÷ selling price", "Markup = profit ÷ landed cost"],
+                "name": { "$fn": "#transformers.views.commercial.marginFigureName" },
+                "format": { "$fn": "#transformers.views.commercial.marginVsMarkup" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": { "$m": "page_pricing_policy_checks" },
+                "size": "s",
+                "skeleton": "list",
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/pricing" },
+                "format": { "$fn": "#transformers.views.commercial.policyChecks" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.actions",
+            "with": [
+              {
+                "title": { "$m": "page_pricing_approval" },
+                "size": "s",
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/pricing" },
+                "format": { "$fn": "#transformers.views.commercial.pricingApproval" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.dial",
+            "with": [
+              {
+                "title": { "$m": "page_pricing_margin_vs_policy" },
+                "size": "s",
+                "rows": 4,
+                "maxRows": 5,
+                "skeleton": "stats",
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/pricing" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.case-pricing.notPriced" },
+                  "heading": { "$m": "page_pricing_not_priced" },
+                  "description": { "$m": "page_pricing_not_priced_description" }
+                },
+                "format": { "$fn": "#transformers.views.visuals.marginDial" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.waterfall",
+            "with": [
+              {
+                "title": { "$m": "visuals_price_built" },
+                "size": "m",
+                "rows": 5,
+                "maxRows": 7,
+                "skeleton": "chart",
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/pricing" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.case-pricing.notPriced" },
+                  "heading": { "$m": "page_pricing_not_priced" },
+                  "description": { "$m": "page_pricing_not_priced_description" }
+                },
+                "format": { "$fn": "#transformers.views.visuals.priceBuildUp" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.whatif",
+            "with": [
+              {
+                "title": { "$m": "visuals_what_if" },
+                "size": "m",
+                "rows": 8,
+                "maxRows": 9,
+                "skeleton": "card",
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/pricing" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.case-pricing.notPriced" },
+                  "heading": { "$m": "page_pricing_not_priced" },
+                  "description": { "$m": "page_pricing_not_priced_description" }
+                },
+                "format": { "$fn": "#transformers.views.visuals.pricingWhatIf" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.form",
+            "with": [
+              {
+                "title": { "$m": "page_pricing_levers" },
+                "size": "l",
+                "skeleton": "card",
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/pricing" },
+                "format": { "$fn": "#transformers.views.commercial.pricingLevers" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": { "$m": "page_pricing_lines" },
+                "size": "l",
+                "skeleton": "table",
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/pricing" },
+                "format": { "$fn": "#transformers.views.commercial.linePricing" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.chart",
+            "with": [
+              {
+                "title": { "$m": "page_pricing_build_up" },
+                "subhead": { "$m": "page_pricing_build_up_subhead" },
+                "size": "m",
+                "skeleton": "chart",
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/pricing" },
+                "format": { "$fn": "#transformers.views.commercial.priceBuildUp" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": { "$m": "visuals_shared_charges" },
+                "size": "l",
+                "skeleton": "table",
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/pricing" },
+                "format": { "$fn": "#transformers.views.commercial.sharedCharges" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

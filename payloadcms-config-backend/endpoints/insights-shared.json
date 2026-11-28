@@ -1,0 +1,5 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "MONEY_ROLES": ["management", "finance-director", "operations"],
+  "FINANCE_ROLES": ["management", "finance-director", "operations"]
+}

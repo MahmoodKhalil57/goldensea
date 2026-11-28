@@ -1,4 +1,4 @@
-import * as link from "../../payloadcms-config-frontend/links.ts";
+import * as link from "../../lib/links.ts";
 import { view, type KindData } from "saastemlycrm-design-system/contracts";
 import { IS_MOCK, IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 import { z } from "zod";

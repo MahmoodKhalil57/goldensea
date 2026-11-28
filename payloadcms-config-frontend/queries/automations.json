@@ -1,0 +1,16 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "automations": {
+    "endpoint": "/automations"
+  },
+  "openExceptions": {
+    "status": {
+      "equals": "Open"
+    }
+  },
+  "autoResolvedExceptions": {
+    "status": {
+      "equals": "Auto-resolved"
+    }
+  }
+}

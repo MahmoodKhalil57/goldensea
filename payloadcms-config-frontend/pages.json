@@ -1,0 +1,85 @@
+{
+  "$schema": "../node_modules/.cache/test-runner/config.schema.json",
+  "sourcingPipeline": {
+    "Component": {
+      "$use": "#lib.ds.widgets",
+      "with": [
+        {
+          "header": {
+            "eyebrow": { "$m": "page_sourcing_eyebrow" },
+            "heading": { "$m": "page_sourcing_heading" },
+            "subtitle": { "$m": "page_sourcing_subtitle" }
+          },
+          "widgets": [
+            {
+              "title": { "$m": "page_sourcing_messages_title" },
+              "subhead": { "$m": "page_sourcing_messages_subhead" },
+              "size": "full",
+              "rows": 10,
+              "collection": {
+                "collection": "intake-messages",
+                "key": "messages",
+                "layout": "list",
+                "where": {
+                  "status": {
+                    "in": ["New", "Needs review"]
+                  }
+                },
+                "columns": ["subject", "fromName", "channel", "classification", "receivedAt"],
+                "sort": "-receivedAt",
+                "hide": ["export", "around", "select"]
+              }
+            },
+            {
+              "title": { "$m": "page_sourcing_rfqs_title" },
+              "size": "m",
+              "rows": 8,
+              "minRows": 6,
+              "collection": {
+                "collection": "supplier-rfqs",
+                "key": "rfqs",
+                "layout": "list",
+                "where": {
+                  "status": {
+                    "in": { "$ref": "payloadcms-config-backend/collections/shared.json#/WAITING_RFQ_STATUSES" }
+                  }
+                },
+                "columns": ["reference", "case", "supplier", "dueAt", "reminders"],
+                "sort": "dueAt",
+                "hide": ["export", "around", "select", "create"]
+              }
+            },
+            {
+              "title": { "$m": "page_sourcing_offers_title" },
+              "subhead": { "$m": "page_sourcing_offers_subhead" },
+              "size": "m",
+              "rows": 8,
+              "minRows": 6,
+              "collection": {
+                "collection": "offers",
+                "key": "offers",
+                "layout": "cards",
+                "where": {
+                  "compliance": {
+                    "equals": "Pending"
+                  }
+                },
+                "columns": ["label", "case", "supplier", "price", "currency", "leadDays"],
+                "hide": ["export", "around", "select", "create", "filters"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "path": "/sourcing-pipeline",
+    "meta": {
+      "title": { "$m": "page_sourcing_heading" },
+      "description": { "$m": "page_sourcing_description" }
+    },
+    "nav": {
+      "group": "Sourcing desk",
+      "label": { "$m": "page_sourcing_nav" }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "LIVE": {
+    "stage": {
+      "not_in": ["Lost", "Expired", "Closed — settled"]
+    }
+  },
+  "BY_RISK": "riskRank,-urgent,deadline"
+}

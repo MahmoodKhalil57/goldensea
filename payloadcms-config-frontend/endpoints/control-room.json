@@ -1,0 +1,10 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "controlRoomEndpoints": [
+    {
+      "path": "/control-room",
+      "method": "get",
+      "handler": "#frontend.endpoints.control-room.controlRoomControlRoom"
+    }
+  ]
+}

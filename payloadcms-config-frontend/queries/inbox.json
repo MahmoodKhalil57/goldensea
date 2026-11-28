@@ -1,0 +1,44 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "inbox": {
+    "endpoint": "/inbox"
+  },
+  "message": {
+    "all": {
+      "d": {
+        "endpoint": "/inbox/message",
+        "query": {
+          "id": "$param.message"
+        }
+      },
+      "users": {
+        "find": "users",
+        "sort": "name",
+        "limit": 0,
+        "depth": 0,
+        "select": {
+          "name": true
+        }
+      }
+    }
+  },
+  "liveMessages": {
+    "source": {
+      "not_equals": "History import"
+    }
+  },
+  "messagesToReview": {
+    "source": {
+      "not_equals": "History import"
+    },
+    "status": {
+      "equals": "Needs review"
+    }
+  },
+  "openMessage": {
+    "id": {
+      "equals": "$param.message"
+    }
+  },
+  "RFQ_KINDS": ["New RFQ", "Service request"]
+}

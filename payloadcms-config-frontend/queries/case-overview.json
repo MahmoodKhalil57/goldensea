@@ -1,0 +1,6 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "caseOverview": {
+    "endpoint": "/case-overview/$doc.id"
+  }
+}

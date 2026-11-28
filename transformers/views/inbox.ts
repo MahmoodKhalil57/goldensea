@@ -1,4 +1,4 @@
-import * as link from "../../payloadcms-config-frontend/links.ts";
+import * as link from "../../lib/links.ts";
 import {
   type Action,
   type AssistsData,
@@ -13,7 +13,7 @@ import {
   viewWith,
 } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
-import { createAction, notRelated, path } from "../../payloadcms-config-frontend/actions/inbox.ts";
+import { createAction, notRelated, path } from "../../custom-ts-frontend/actions/inbox.ts";
 import type { InboxDetail, InboxMessage } from "../../custom-ts-backend/endpoints/sourcing.ts";
 import { m as t } from "#i18n/messages.js";
 import { inboxDetail, inboxMessage, inboxPayload, open, openWithPeople } from "../../validators/inbox.ts";

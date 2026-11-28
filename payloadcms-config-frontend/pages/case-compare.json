@@ -1,0 +1,123 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "caseCompare": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "params": {
+          "by": "unit"
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.actions",
+            "with": [
+              {
+                "size": "full",
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/compare" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.case-compare.noLines" },
+                  "heading": { "$m": "page_compare_no_lines" }
+                },
+                "format": { "$fn": "#transformers.views.commercial.compareBy" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table.each",
+            "with": [
+              {
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/compare" },
+                "size": "l",
+                "tiles": 6,
+                "empty": {
+                  "heading": { "$m": "page_compare_no_more_lines" }
+                },
+                "skeleton": "table",
+                "items": { "$fn": "#frontend.pages.case-compare.lines" },
+                "key": { "$fn": "#frontend.pages.case-compare.lineKey" },
+                "title": { "$fn": "#frontend.pages.case-compare.lineTitle" },
+                "format": { "$fn": "#transformers.views.commercial.lineOffers" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.custom.each",
+            "with": [
+              {
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/compare" },
+                "size": "s",
+                "tiles": 4,
+                "empty": {
+                  "heading": { "$m": "page_compare_no_more_checks" }
+                },
+                "items": { "$fn": "#frontend.pages.case-compare.offeredLines" },
+                "key": { "$fn": "#frontend.pages.case-compare.checkKey" },
+                "title": { "$fn": "#frontend.pages.case-compare.checkTitle" },
+                "format": { "$fn": "#transformers.views.commercial.offerCheck" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list.each",
+            "with": [
+              {
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/compare" },
+                "size": "s",
+                "tiles": 1,
+                "empty": {
+                  "heading": { "$m": "page_compare_no_waiting" }
+                },
+                "items": { "$fn": "#frontend.pages.case-compare.waitingLines" },
+                "key": { "$fn": "#frontend.pages.case-compare.othersKey" },
+                "title": { "$fn": "#frontend.pages.case-compare.othersTitle" },
+                "format": { "$fn": "#transformers.views.commercial.askedNoOffer" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.message.each",
+            "with": [
+              {
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/compare" },
+                "size": "m",
+                "tiles": 1,
+                "empty": {
+                  "heading": { "$m": "page_compare_no_corrections" }
+                },
+                "items": { "$fn": "#transformers.views.commercial.corrections" },
+                "key": { "$fn": "#frontend.pages.case-compare.correctionKey" },
+                "title": { "$fn": "#frontend.pages.case-compare.correctionTitle" },
+                "format": { "$fn": "#transformers.views.commercial.correctionRequest" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.actions",
+            "with": [
+              {
+                "title": { "$m": "page_inbox_next_step" },
+                "size": "s",
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/compare" },
+                "format": { "$fn": "#transformers.views.commercial.toPricing" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.text",
+            "with": [
+              {
+                "title": { "$m": "page_compare_how_title" },
+                "size": "s",
+                "skeleton": "text",
+                "denied": "Costs and margins are hidden for your role. Supplier offers carry supplier costs, so Sales sees the selling prices on the quotation instead. Supply chain, finance and management compare offers.",
+                "data": { "$ref": "payloadcms-config-frontend/queries/commercial.json#/compare" },
+                "format": { "$fn": "#transformers.views.commercial.howCompared" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,4 +1,3 @@
-import type { ROLES } from "../payloadcms-config-backend/collections/shared.ts";
 import type { FieldHook, Access, CollectionConfig, PayloadRequest } from "payload";
 import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastemlycrm-design-system/env";
 import {
@@ -13,6 +12,7 @@ import {
   type Words,
 } from "saastemlycrm-design-system/payload";
 import type { At } from "saastemlycrm-design-system/contracts";
+import type shared from "../payloadcms-config-backend/collections/shared.json";
 
 export { anyone, asText, idOf, inLanguage, loggedIn, ruleError, scalar, words, type Words };
 
@@ -22,7 +22,9 @@ export const choices = (values: readonly string[], ar: Record<string, string>) =
     return { value, label: { en: value, ar: ar[value] } };
   });
 
-export type Role = (typeof ROLES)[number]["value"];
+export const labelled = (ar: Record<string, string>) => choices(Object.keys(ar), ar);
+
+export type Role = (typeof shared)["ROLES"]["with"][1][number];
 
 type User = { id?: string; role?: string } | null | undefined;
 

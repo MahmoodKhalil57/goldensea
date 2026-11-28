@@ -1,9 +1,13 @@
 import { relativeDue } from "../../custom-ts-frontend/collections/cases.ts";
-import { bucketOf, STAGE_AR, type LineBucket } from "../../payloadcms-config-backend/collections/cases.ts";
 import { rowHook, computedHook, autoNumber, inLanguage, idOf, logActivity, scalar } from "../../lib/collections.ts";
 import { t } from "../../lib/i18n.ts";
 import type { CollectionConfig, PayloadRequest } from "payload";
 import type { At } from "saastemlycrm-design-system/contracts";
+import { bucketOf } from "../../custom-ts-frontend/rules.ts";
+import { value } from "../../lib/values.ts";
+import { type LineBucket } from "../../validators/shared.ts";
+
+const STAGE_AR = value("payloadcms-config-backend/collections/cases.json", "STAGE_AR");
 
 export function lineCounts(c: Record<string, unknown>) {
   const items = (c.items as { status?: string }[] | undefined) ?? [];

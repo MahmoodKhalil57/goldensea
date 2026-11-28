@@ -1,0 +1,149 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "caseDelivery": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "widgets": [
+          {
+            "$use": "#lib.ds.alert",
+            "with": [
+              {
+                "size": "full",
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/caseOps" },
+                "format": { "$fn": "#transformers.views.order-to-cash.replanNotice" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.details",
+            "with": [
+              {
+                "title": { "$m": "page_delivery_plan_title" },
+                "size": "s",
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/caseOps" },
+                "format": { "$fn": "#transformers.views.order-to-cash.deliveryPlan" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.entries",
+            "with": [
+              {
+                "title": { "$m": "page_delivery_drops_title" },
+                "size": "m",
+                "subhead": { "$m": "page_delivery_drops_subhead" },
+                "skeleton": "entries",
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/caseOps" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.case-delivery.noDrops" },
+                  "heading": { "$m": "page_delivery_no_drops" }
+                },
+                "format": { "$fn": "#transformers.views.order-to-cash.dropEntries" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.actions",
+            "with": [
+              {
+                "title": { "$m": "page_delivery_check_title" },
+                "subhead": { "$m": "page_delivery_check_subhead" },
+                "size": "s",
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/caseOps" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.case-delivery.noDispatch" },
+                  "heading": { "$m": "page_delivery_no_dispatch" }
+                },
+                "format": { "$fn": "#transformers.views.order-to-cash.preDispatchChecks" }
+              }
+            ]
+          },
+          {
+            "size": "s",
+            "empty": {
+              "when": { "$fn": "#frontend.pages.case-delivery.noInvoices" },
+              "heading": { "$m": "page_delivery_no_invoices" }
+            },
+            "metrics": {
+              "collection": "invoices",
+              "items": [
+                {
+                  "label": { "$m": "page_delivery_invoiced" },
+                  "sum": "amount",
+                  "where": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/ofCase" },
+                  "note": { "$m": "page_delivery_invoiced_note" }
+                },
+                {
+                  "label": { "$m": "page_delivery_received" },
+                  "sum": "paid",
+                  "where": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/ofCase" },
+                  "note": { "$m": "page_delivery_received_note" }
+                },
+                {
+                  "label": { "$m": "page_delivery_balance" },
+                  "sum": "balance",
+                  "where": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/caseOpenInvoices" },
+                  "tone": {
+                    "some": "warning",
+                    "none": "success"
+                  },
+                  "note": { "$m": "page_delivery_balance_note" }
+                }
+              ]
+            }
+          },
+          {
+            "title": { "$m": "page_delivery_backorders_title" },
+            "subhead": { "$m": "page_delivery_backorders_subhead" },
+            "size": "l",
+            "records": {
+              "collection": "receipts",
+              "where": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/caseShortfalls" },
+              "sort": "lineNo",
+              "limit": 50,
+              "columns": [
+                "item",
+                "shortfall",
+                "from",
+                "backorderDate",
+                "backorder.followsIn",
+                "backorder.owner",
+                "backorder.risk"
+              ],
+              "labels": {
+                "shortfall": "Short"
+              },
+              "empty": "No backorders on this case."
+            }
+          },
+          {
+            "title": { "$m": "page_delivery_invoices_title" },
+            "subhead": { "$m": "page_delivery_invoices_subhead" },
+            "size": "l",
+            "records": {
+              "collection": "invoices",
+              "where": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/ofCase" },
+              "sort": "number",
+              "limit": 20,
+              "columns": ["number", "linesSummary", "amount", "eInvoice.status", "paid", "status"],
+              "supporting": {
+                "number": "basisNote",
+                "amount": "vatTreatment",
+                "eInvoice.status": "eInvoiceNote",
+                "paid": "paymentsNote"
+              },
+              "labels": {
+                "number": "Invoice",
+                "amount": "Amount · VAT",
+                "paid": "Paid · balance"
+              },
+              "empty": "No invoice yet. The first one is created from a delivery confirmed with a signed note."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

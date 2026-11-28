@@ -1,0 +1,66 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "workflowsPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "heading": { "$m": "page_workflows_heading" },
+          "subtitle": { "$m": "page_workflows_subtitle" }
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.machine",
+            "with": [
+              {
+                "title": { "$m": "page_workflows_cases" },
+                "size": "full",
+                "format": { "$fn": "#frontend.pages.workflows.caseMachine" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.machine",
+            "with": [
+              {
+                "title": { "$m": "page_workflows_approvals" },
+                "size": "full",
+                "format": { "$fn": "#frontend.pages.workflows.approvalMachine" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.machine",
+            "with": [
+              {
+                "title": { "$m": "page_workflows_supplier_rfqs" },
+                "size": "full",
+                "format": { "$fn": "#frontend.pages.workflows.supplierRfqMachine" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.machine",
+            "with": [
+              {
+                "title": { "$m": "page_workflows_purchase_orders" },
+                "size": "full",
+                "format": { "$fn": "#frontend.pages.workflows.purchaseOrderMachine" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.machine",
+            "with": [
+              {
+                "title": { "$m": "page_aside_bills" },
+                "size": "full",
+                "format": { "$fn": "#frontend.pages.workflows.supplierBillMachine" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

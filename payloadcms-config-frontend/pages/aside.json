@@ -1,0 +1,347 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "aside": [
+    {
+      "title": { "$m": "page_aside_your_desk" },
+      "visible": {
+        "$use": "#frontend.widgets.visibility.forRoles",
+        "with": ["management"]
+      },
+      "size": "full",
+      "rows": 6,
+      "skeleton": "list",
+      "counts": {
+        "collection": "approvals",
+        "layout": "list",
+        "items": [
+          {
+            "label": { "$m": "page_aside_my_decisions" },
+            "collection": "approvals",
+            "where": {
+              "and": [
+                { "$ref": "payloadcms-config-frontend/queries/aside.json#/PENDING" },
+                {
+                  "approvers": {
+                    "in": ["$user.id"]
+                  }
+                },
+                {
+                  "decisions.user": {
+                    "not_equals": "$user.id"
+                  }
+                }
+              ]
+            },
+            "tone": "warning"
+          },
+          {
+            "label": { "$m": "page_home_exceptions" },
+            "collection": "integration-exceptions",
+            "where": {
+              "status": {
+                "in": ["Open", "Waiting for review"]
+              }
+            },
+            "tone": "warning"
+          },
+          {
+            "label": { "$m": "page_room_live_cases" },
+            "collection": "cases",
+            "where": { "$ref": "payloadcms-config-frontend/queries/cases.json#/LIVE" }
+          },
+          {
+            "label": { "$m": "page_aside_held" },
+            "collection": "cases",
+            "where": {
+              "wait": {
+                "equals": "Awaiting internal approval"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": { "$m": "page_aside_your_desk" },
+      "visible": {
+        "$use": "#frontend.widgets.visibility.forRoles",
+        "with": ["finance-director"]
+      },
+      "size": "full",
+      "rows": 6,
+      "skeleton": "list",
+      "counts": {
+        "collection": "approvals",
+        "layout": "list",
+        "items": [
+          {
+            "label": { "$m": "page_aside_my_decisions" },
+            "collection": "approvals",
+            "where": {
+              "and": [
+                { "$ref": "payloadcms-config-frontend/queries/aside.json#/PENDING" },
+                {
+                  "approvers": {
+                    "in": ["$user.id"]
+                  }
+                },
+                {
+                  "decisions.user": {
+                    "not_equals": "$user.id"
+                  }
+                }
+              ]
+            },
+            "tone": "warning"
+          },
+          {
+            "label": { "$m": "page_aside_overdue" },
+            "collection": "invoices",
+            "where": { "$ref": "payloadcms-config-frontend/queries/cash.json#/overdueInvoices" },
+            "tone": "warning"
+          },
+          {
+            "label": { "$m": "page_home_to_collect" },
+            "collection": "invoices",
+            "where": {
+              "status": {
+                "in": ["Open", "Partially paid", "Overdue"]
+              }
+            }
+          },
+          {
+            "label": { "$m": "page_aside_bills" },
+            "collection": "supplier-bills",
+            "where": {}
+          }
+        ]
+      }
+    },
+    {
+      "title": { "$m": "page_aside_your_desk" },
+      "visible": {
+        "$use": "#frontend.widgets.visibility.forRoles",
+        "with": ["operations"]
+      },
+      "size": "full",
+      "rows": 6,
+      "skeleton": "list",
+      "counts": {
+        "collection": "supplier-bills",
+        "layout": "list",
+        "items": [
+          {
+            "label": { "$m": "page_aside_bills_on_hold" },
+            "collection": "supplier-bills",
+            "where": {
+              "status": {
+                "equals": "On hold"
+              }
+            },
+            "tone": "warning"
+          },
+          {
+            "label": { "$m": "page_home_exceptions" },
+            "collection": "integration-exceptions",
+            "where": {
+              "status": {
+                "in": ["Open", "Waiting for review"]
+              }
+            },
+            "tone": "warning"
+          },
+          {
+            "label": { "$m": "page_aside_deliveries" },
+            "collection": "deliveries",
+            "where": {
+              "status": {
+                "not_equals": "Delivered"
+              }
+            }
+          },
+          {
+            "label": { "$m": "page_home_to_collect" },
+            "collection": "invoices",
+            "where": {
+              "status": {
+                "in": ["Open", "Partially paid", "Overdue"]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": { "$m": "page_aside_your_desk" },
+      "visible": {
+        "$use": "#frontend.widgets.visibility.forRoles",
+        "with": ["sales"]
+      },
+      "size": "full",
+      "rows": 6,
+      "skeleton": "list",
+      "counts": {
+        "collection": "cases",
+        "layout": "list",
+        "items": [
+          {
+            "label": { "$m": "page_aside_awaiting_customer" },
+            "collection": "cases",
+            "where": {
+              "and": [
+                {
+                  "owner": {
+                    "equals": "$user.id"
+                  }
+                },
+                {
+                  "wait": {
+                    "equals": "Awaiting customer decision"
+                  }
+                }
+              ]
+            },
+            "tone": "warning"
+          },
+          {
+            "label": { "$m": "page_aside_draft_quotes" },
+            "collection": "quotations",
+            "where": {
+              "status": {
+                "equals": "Draft"
+              }
+            }
+          },
+          {
+            "label": { "$m": "page_home_my_live_cases" },
+            "collection": "cases",
+            "where": {
+              "and": [
+                {
+                  "owner": {
+                    "equals": "$user.id"
+                  }
+                },
+                { "$ref": "payloadcms-config-frontend/queries/cases.json#/LIVE" }
+              ]
+            }
+          },
+          {
+            "label": { "$m": "page_aside_pipeline" },
+            "collection": "opportunities",
+            "where": {
+              "owner": {
+                "equals": "$user.id"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": { "$m": "page_aside_your_desk" },
+      "visible": {
+        "$use": "#frontend.widgets.visibility.forRoles",
+        "with": ["office-admin"]
+      },
+      "size": "full",
+      "rows": 6,
+      "skeleton": "list",
+      "counts": {
+        "collection": "intake-messages",
+        "layout": "list",
+        "items": [
+          {
+            "label": { "$m": "page_aside_inbox" },
+            "collection": "intake-messages",
+            "where": { "$ref": "payloadcms-config-frontend/queries/work.json#/toTriage" },
+            "tone": "warning"
+          },
+          {
+            "label": { "$m": "page_home_exceptions" },
+            "collection": "integration-exceptions",
+            "where": {
+              "status": {
+                "in": ["Open", "Waiting for review"]
+              }
+            },
+            "tone": "warning"
+          },
+          {
+            "label": { "$m": "page_aside_follow_ups" },
+            "collection": "tasks",
+            "where": { "$ref": "payloadcms-config-frontend/queries/work.json#/openTasks" }
+          },
+          {
+            "label": { "$m": "page_room_live_cases" },
+            "collection": "cases",
+            "where": { "$ref": "payloadcms-config-frontend/queries/cases.json#/LIVE" }
+          }
+        ]
+      }
+    },
+    {
+      "title": { "$m": "page_aside_your_desk" },
+      "visible": {
+        "$use": "#frontend.widgets.visibility.forRoles",
+        "with": ["desk"]
+      },
+      "size": "full",
+      "rows": 6,
+      "skeleton": "list",
+      "counts": {
+        "collection": "supplier-rfqs",
+        "layout": "list",
+        "items": [
+          {
+            "label": { "$m": "page_aside_rfqs_waiting" },
+            "collection": "supplier-rfqs",
+            "where": {
+              "status": {
+                "in": { "$ref": "payloadcms-config-backend/collections/shared.json#/AWAITING_REPLY_STATUSES" }
+              }
+            },
+            "tone": "warning"
+          },
+          {
+            "label": { "$m": "page_aside_my_tasks" },
+            "collection": "tasks",
+            "where": {
+              "and": [
+                {
+                  "owner": {
+                    "equals": "$user.id"
+                  }
+                },
+                { "$ref": "payloadcms-config-frontend/queries/work.json#/openTasks" }
+              ]
+            }
+          },
+          {
+            "label": { "$m": "page_home_my_live_cases" },
+            "collection": "cases",
+            "where": {
+              "and": [
+                {
+                  "owner": {
+                    "equals": "$user.id"
+                  }
+                },
+                { "$ref": "payloadcms-config-frontend/queries/cases.json#/LIVE" }
+              ]
+            }
+          },
+          {
+            "label": { "$m": "page_aside_awaiting_supplier" },
+            "collection": "cases",
+            "where": {
+              "wait": {
+                "equals": "Awaiting supplier"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

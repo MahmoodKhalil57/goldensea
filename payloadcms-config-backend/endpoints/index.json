@@ -1,0 +1,471 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "endpoints": [
+    {
+      "path": "/inbox",
+      "method": "get",
+      "handler": "#backend.endpoints.sourcing.sourcingInbox"
+    },
+    {
+      "path": "/inbox/simulate",
+      "method": "post",
+      "handler": "#backend.endpoints.sourcing.sourcingInboxSimulate"
+    },
+    {
+      "path": "/inbox/message",
+      "method": "get",
+      "handler": "#backend.endpoints.sourcing.sourcingInboxMessage"
+    },
+    {
+      "path": "/inbox/:id/extract",
+      "method": "post",
+      "handler": "#backend.endpoints.sourcing.sourcingInboxIdExtract"
+    },
+    {
+      "path": "/inbox/:id/match",
+      "method": "post",
+      "handler": "#backend.endpoints.sourcing.sourcingInboxIdMatch"
+    },
+    {
+      "path": "/inbox/:id/create-case",
+      "method": "post",
+      "handler": "#backend.endpoints.sourcing.sourcingInboxIdCreateCase"
+    },
+    {
+      "path": "/inbox/:id/review",
+      "method": "post",
+      "handler": "#backend.endpoints.sourcing.sourcingInboxIdReview"
+    },
+    {
+      "path": "/inbox/:id/reopen",
+      "method": "post",
+      "handler": "#backend.endpoints.sourcing.sourcingInboxIdReopen"
+    },
+    {
+      "path": "/inbox-history",
+      "method": "get",
+      "handler": "#backend.endpoints.sourcing.sourcingInboxHistory"
+    },
+    {
+      "path": "/inbox-history/organise",
+      "method": "post",
+      "handler": "#backend.endpoints.sourcing.sourcingInboxHistoryOrganise"
+    },
+    {
+      "path": "/inbox-history/review/:id",
+      "method": "post",
+      "handler": "#backend.endpoints.sourcing.sourcingInboxHistoryReviewId"
+    },
+    {
+      "path": "/inbox-history/approve",
+      "method": "post",
+      "handler": "#backend.endpoints.sourcing.sourcingInboxHistoryApprove"
+    },
+    {
+      "path": "/sourcing/cases/:id",
+      "method": "get",
+      "handler": "#backend.endpoints.sourcing.sourcingCasesId"
+    },
+    {
+      "path": "/sourcing/cases/:id/plan",
+      "method": "post",
+      "handler": "#backend.endpoints.sourcing.sourcingCasesIdPlan"
+    },
+    {
+      "path": "/sourcing/cases/:id/plan/remove",
+      "method": "post",
+      "handler": "#backend.endpoints.sourcing.sourcingCasesIdPlanRemove"
+    },
+    {
+      "path": "/sourcing/cases/:id/plan/restore",
+      "method": "post",
+      "handler": "#backend.endpoints.sourcing.sourcingCasesIdPlanRestore"
+    },
+    {
+      "path": "/sourcing/cases/:id/plan/discard",
+      "method": "post",
+      "handler": "#backend.endpoints.sourcing.sourcingCasesIdPlanDiscard"
+    },
+    {
+      "path": "/sourcing/cases/:id/send",
+      "method": "post",
+      "handler": "#backend.endpoints.sourcing.sourcingCasesIdSend"
+    },
+    {
+      "path": "/sourcing/cases/:id/simulate-replies",
+      "method": "post",
+      "handler": "#backend.endpoints.sourcing.sourcingCasesIdSimulateReplies"
+    },
+    {
+      "path": "/case-rfqs/:id/simulate-replies",
+      "method": "post",
+      "handler": "#backend.endpoints.sourcing.sourcingCaseRfqsIdSimulateReplies"
+    },
+    {
+      "path": "/sourcing/rfqs/:id/remind",
+      "method": "post",
+      "handler": "#backend.endpoints.sourcing.sourcingRfqsIdRemind"
+    },
+    {
+      "path": "/commercial/cases/:id/compare",
+      "method": "get",
+      "handler": "#backend.endpoints.commercial.commercialCasesIdCompare"
+    },
+    {
+      "path": "/commercial/cases/:id/split",
+      "method": "post",
+      "handler": "#backend.endpoints.commercial.commercialCasesIdSplit"
+    },
+    {
+      "path": "/commercial/cases/:id/select",
+      "method": "post",
+      "handler": "#backend.endpoints.commercial.commercialCasesIdSelect"
+    },
+    {
+      "path": "/commercial/cases/:id/select-undo",
+      "method": "post",
+      "handler": "#backend.endpoints.commercial.commercialCasesIdSelectUndo"
+    },
+    {
+      "path": "/commercial/cases/:id/accept",
+      "method": "post",
+      "handler": "#backend.endpoints.commercial.commercialCasesIdAccept"
+    },
+    {
+      "path": "/commercial/cases/:id/correction",
+      "method": "post",
+      "handler": "#backend.endpoints.commercial.commercialCasesIdCorrection"
+    },
+    {
+      "path": "/commercial/cases/:id/pricing",
+      "method": "get",
+      "handler": "#backend.endpoints.commercial.commercialCasesIdPricing"
+    },
+    {
+      "path": "/commercial/cases/:id/pricing",
+      "method": "post",
+      "handler": "#backend.endpoints.commercial.commercialCommercialCasesIdPricingHandler"
+    },
+    {
+      "path": "/commercial/cases/:id/request-approval",
+      "method": "post",
+      "handler": "#backend.endpoints.commercial.commercialCasesIdRequestApproval"
+    },
+    {
+      "path": "/commercial/quotations/:id",
+      "method": "get",
+      "handler": "#backend.endpoints.commercial.commercialQuotationsId"
+    },
+    {
+      "path": "/commercial/quotations/:id/:action",
+      "method": "post",
+      "handler": "#backend.endpoints.commercial.commercialQuotationsIdAction"
+    },
+    {
+      "path": "/commercial/approvals/:id/decide",
+      "method": "post",
+      "handler": "#backend.endpoints.commercial.commercialApprovalsIdDecide"
+    },
+    {
+      "path": "/commercial/approvals/:id/withdraw",
+      "method": "post",
+      "handler": "#backend.endpoints.commercial.commercialApprovalsIdWithdraw"
+    },
+    {
+      "path": "/quote-preview/:id/send",
+      "method": "post",
+      "handler": "#backend.endpoints.quotations.quotationQuotePreviewIdSend"
+    },
+    {
+      "path": "/quote-preview/:id/decision",
+      "method": "post",
+      "handler": "#backend.endpoints.quotations.quotationQuotePreviewIdDecision"
+    },
+    {
+      "path": "/quote-preview/:id/revise",
+      "method": "post",
+      "handler": "#backend.endpoints.quotations.quotationQuotePreviewIdRevise"
+    },
+    {
+      "path": "/operations/case/:id",
+      "method": "get",
+      "handler": "#backend.endpoints.operations.caseOps"
+    },
+    {
+      "path": "/operations/po-check",
+      "method": "post",
+      "handler": "#backend.endpoints.operations.poCheck"
+    },
+    {
+      "path": "/operations/po-amend",
+      "method": "post",
+      "handler": "#backend.endpoints.operations.poAmend"
+    },
+    {
+      "path": "/operations/po-award",
+      "method": "post",
+      "handler": "#backend.endpoints.operations.poAward"
+    },
+    {
+      "path": "/operations/po-award-undo",
+      "method": "post",
+      "handler": "#backend.endpoints.operations.poAwardUndo"
+    },
+    {
+      "path": "/operations/confirm-order",
+      "method": "post",
+      "handler": "#backend.endpoints.operations.confirmOrder"
+    },
+    {
+      "path": "/operations/po-recheck",
+      "method": "post",
+      "handler": "#backend.endpoints.operations.poRecheck"
+    },
+    {
+      "path": "/operations/po-confirm",
+      "method": "post",
+      "handler": "#backend.endpoints.operations.poConfirm"
+    },
+    {
+      "path": "/operations/eta-change",
+      "method": "post",
+      "handler": "#backend.endpoints.operations.etaChange"
+    },
+    {
+      "path": "/operations/confirm-delivery",
+      "method": "post",
+      "handler": "#backend.endpoints.operations.confirmDelivery"
+    },
+    {
+      "path": "/operations/invoice-delivery",
+      "method": "post",
+      "handler": "#backend.endpoints.operations.invoiceDelivery"
+    },
+    {
+      "path": "/operations/einvoice",
+      "method": "post",
+      "handler": "#backend.endpoints.operations.eInvoice"
+    },
+    {
+      "path": "/operations/cash",
+      "method": "get",
+      "handler": "#backend.endpoints.operations.cash"
+    },
+    {
+      "path": "/operations/collection-draft",
+      "method": "post",
+      "handler": "#backend.endpoints.operations.collectionDraft"
+    },
+    {
+      "path": "/case-order/:id/po-check",
+      "method": "post",
+      "handler": "#backend.endpoints.order-to-cash.orderToCashCaseOrderIdPoCheck"
+    },
+    {
+      "path": "/case-order/:id/confirm-order",
+      "method": "post",
+      "handler": "#backend.endpoints.order-to-cash.orderToCashCaseOrderIdConfirmOrder"
+    },
+    {
+      "path": "/case-order/:id/ask-approval",
+      "method": "post",
+      "handler": "#backend.endpoints.order-to-cash.orderToCashCaseOrderIdAskApproval"
+    },
+    {
+      "path": "/case-order/book-bill",
+      "method": "post",
+      "handler": "#backend.endpoints.order-to-cash.orderToCashCaseOrderBookBill"
+    },
+    {
+      "path": "/case-delivery/:id/eta",
+      "method": "post",
+      "handler": "#backend.endpoints.order-to-cash.orderToCashCaseDeliveryIdEta"
+    },
+    {
+      "path": "/case-delivery/:id/invoice",
+      "method": "post",
+      "handler": "#backend.endpoints.order-to-cash.orderToCashCaseDeliveryIdInvoice"
+    },
+    {
+      "path": "/cash/payables",
+      "method": "get",
+      "handler": "#backend.endpoints.cash.cashPayables"
+    },
+    {
+      "path": "/cash/reminder",
+      "method": "post",
+      "handler": "#backend.endpoints.cash.cashReminder"
+    },
+    {
+      "path": "/cash/decide",
+      "method": "post",
+      "handler": "#backend.endpoints.cash.cashDecide"
+    },
+    {
+      "path": "/cash/apply-bank",
+      "method": "post",
+      "handler": "#backend.endpoints.cash.cashApplyBank"
+    },
+    {
+      "path": "/cash/record-payment",
+      "method": "post",
+      "handler": "#backend.endpoints.cash.cashRecordPayment"
+    },
+    {
+      "path": "/cash/request-approval",
+      "method": "post",
+      "handler": "#backend.endpoints.cash.cashRequestApproval"
+    },
+    {
+      "path": "/cash/match",
+      "method": "post",
+      "handler": "#backend.endpoints.cash.cashMatch"
+    },
+    {
+      "path": "/cash/einvoice",
+      "method": "post",
+      "handler": "#backend.endpoints.cash.cashEinvoice"
+    },
+    {
+      "path": "/cash/payment",
+      "method": "post",
+      "handler": "#backend.endpoints.cash.cashPayment"
+    },
+    {
+      "path": "/case-profit/:id",
+      "method": "get",
+      "handler": "#backend.endpoints.profit.profitCaseProfitId"
+    },
+    {
+      "path": "/case-profit/:id/actuals",
+      "method": "post",
+      "handler": "#backend.endpoints.profit.profitCaseProfitIdActuals"
+    },
+    {
+      "path": "/case-profit/:id/receipt",
+      "method": "post",
+      "handler": "#backend.endpoints.profit.profitCaseProfitIdReceipt"
+    },
+    {
+      "path": "/case-profit/:id/claims/:ref",
+      "method": "post",
+      "handler": "#backend.endpoints.profit.profitCaseProfitIdClaimsRef"
+    },
+    {
+      "path": "/case-profit/:id/close",
+      "method": "post",
+      "handler": "#backend.endpoints.profit.profitCaseProfitIdClose"
+    },
+    {
+      "path": "/briefing",
+      "method": "get",
+      "handler": "#backend.endpoints.assistant.assistantBriefing"
+    },
+    {
+      "path": "/briefing/refresh",
+      "method": "post",
+      "handler": "#backend.endpoints.assistant.assistantBriefingRefresh"
+    },
+    {
+      "path": "/ask",
+      "method": "post",
+      "handler": "#backend.endpoints.assistant.assistantAsk"
+    },
+    {
+      "path": "/ask/suggestions",
+      "method": "get",
+      "handler": "#backend.endpoints.assistant.assistantAskSuggestions"
+    },
+    {
+      "path": "/growth",
+      "method": "get",
+      "handler": "#backend.endpoints.growth-crm.growthGrowth"
+    },
+    {
+      "path": "/growth/:id/outcome",
+      "method": "post",
+      "handler": "#backend.endpoints.growth-crm.growthIdOutcome"
+    },
+    {
+      "path": "/case-overview/:id",
+      "method": "get",
+      "handler": "#backend.endpoints.platform.caseOverviewGet"
+    },
+    {
+      "path": "/case-overview/:id/handover",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.handoverHandler"
+    },
+    {
+      "path": "/case-overview/:id/reassign",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.reassign"
+    },
+    {
+      "path": "/automations",
+      "method": "get",
+      "handler": "#backend.endpoints.platform.automationsHandler"
+    },
+    {
+      "path": "/automations/retry/:id",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.retryHandler"
+    },
+    {
+      "path": "/automations/review/:id",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.reviewed"
+    },
+    {
+      "path": "/automations/rule",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.ruleSwitch"
+    },
+    {
+      "path": "/roles",
+      "method": "get",
+      "handler": "#backend.endpoints.platform.rolesHandler"
+    },
+    {
+      "path": "/on-call/route",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.route"
+    },
+    {
+      "path": "/on-call/route",
+      "method": "get",
+      "handler": "#backend.endpoints.platform.routeAt"
+    },
+    {
+      "path": "/roles/permission",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.permissionHandler"
+    },
+    {
+      "path": "/roles/roster",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.rosterSave"
+    },
+    {
+      "path": "/integrations/status",
+      "method": "get",
+      "handler": "#backend.endpoints.platform.integrationsHandler"
+    },
+    {
+      "path": "/integrations/reconnect",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.reconnect"
+    },
+    {
+      "path": "/integrations/staging",
+      "method": "post",
+      "handler": "#backend.endpoints.platform.stagingHandler"
+    },
+    { "$ref": "payloadcms-config-backend/endpoints/platform.json#/language" },
+    {
+      "path": "/project",
+      "method": "get",
+      "handler": "#backend.endpoints.platform.projectHandler"
+    }
+  ]
+}

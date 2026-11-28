@@ -10,7 +10,7 @@ import type {
   Period,
   Unit,
 } from "../custom-ts-frontend/endpoints/control-room.ts";
-import type { Source } from "../payloadcms-config-backend/endpoints/insights-shared.ts";
+import { type Source } from "./shared.ts";
 
 const source = z.object({ label: z.string(), href: z.string() }) satisfies z.ZodType<Source>;
 

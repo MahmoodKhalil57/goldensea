@@ -1,11 +1,19 @@
 import * as fields from "../../validators/fields.ts";
+import { value } from "../../lib/values.ts";
 import type { FieldHook, CollectionConfig, PayloadRequest } from "payload";
-import { REMINDERS } from "../../payloadcms-config-backend/collections/sourcing.ts";
 import { computedHook, inLanguage, idOf, logActivity, scalar } from "../../lib/collections.ts";
 import { t } from "../../lib/i18n.ts";
 import { field } from "saastemlycrm-design-system/payload";
-import { SUPPLIER_RFQ_STATUS_OPTIONS, OPEN_RFQ_STATUSES } from "../../payloadcms-config-backend/collections/shared.ts";
 import type { At } from "saastemlycrm-design-system/contracts";
+import collectionsSourcingJson from "../../payloadcms-config-backend/collections/sourcing.json";
+import collectionsSharedJson from "../../payloadcms-config-backend/collections/shared.json";
+
+const REMINDERS = collectionsSourcingJson.REMINDERS;
+const SUPPLIER_RFQ_STATUS_OPTIONS = value(
+  "payloadcms-config-backend/collections/shared.json",
+  "SUPPLIER_RFQ_STATUS_OPTIONS",
+);
+const OPEN_RFQ_STATUSES = collectionsSharedJson.OPEN_RFQ_STATUSES;
 
 const AT = { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" } as const;
 

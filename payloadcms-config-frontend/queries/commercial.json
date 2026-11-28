@@ -1,0 +1,23 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "compare": {
+    "endpoint": "/commercial/cases/$doc.id/compare"
+  },
+  "pricing": {
+    "endpoint": "/commercial/cases/$doc.id/pricing"
+  },
+  "quotation": {
+    "endpoint": "/commercial/quotations/$doc.id"
+  },
+  "latestQuotation": {
+    "find": "quotations",
+    "where": {
+      "case": {
+        "equals": "$doc.id"
+      }
+    },
+    "sort": "-version",
+    "limit": 1,
+    "depth": 0
+  }
+}

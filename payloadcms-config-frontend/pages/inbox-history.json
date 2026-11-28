@@ -1,0 +1,193 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "inboxHistoryPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "$use": "#lib.ds.header",
+          "with": [
+            {
+              "data": { "$ref": "payloadcms-config-frontend/queries/inbox-history.json#/history" },
+              "format": { "$fn": "#transformers.views.inbox-history.historyHeader" }
+            }
+          ]
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.steps",
+            "with": [
+              {
+                "title": { "$m": "page_history_progress" },
+                "size": "m",
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox-history.json#/history" },
+                "format": { "$fn": "#transformers.views.inbox-history.importProgress" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.chart",
+            "with": [
+              {
+                "title": { "$m": "page_history_per_year" },
+                "size": "m",
+                "skeleton": "chart",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox-history.json#/history" },
+                "format": { "$fn": "#transformers.views.inbox-history.messagesPerYear" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.gauges",
+            "with": [
+              {
+                "title": { "$m": "page_history_dedup" },
+                "size": "s",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox-history.json#/history" },
+                "format": { "$fn": "#transformers.views.inbox-history.dedup" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.figures",
+            "with": [
+              {
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox-history.json#/history" },
+                "labels": ["Business messages kept"],
+                "name": { "$fn": "#transformers.views.inbox-history.keptFigureName" },
+                "format": { "$fn": "#transformers.views.inbox-history.kept" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.text",
+            "with": [
+              {
+                "title": { "$m": "page_history_organise_approve" },
+                "size": "s",
+                "rows": 4,
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox-history.json#/history" },
+                "format": { "$fn": "#transformers.views.inbox-history.importNext" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_history_uncertain_title" },
+            "subhead": { "$m": "page_history_uncertain_subhead" },
+            "size": "s",
+            "rows": 12,
+            "records": {
+              "collection": "intake-messages",
+              "where": {
+                "source": {
+                  "equals": "History import"
+                }
+              },
+              "sort": "receivedAt",
+              "limit": 20,
+              "layout": "entries",
+              "columns": ["subject", "mailbox", "receivedAt", "fromName"],
+              "text": "history.question",
+              "facts": ["history.proposal", "match.reviewedBy"],
+              "tags": ["history.kind", "history.confidencePct", "history.decision"],
+              "empty": "Nothing to review yet. What the organiser isn't sure of comes here after Organise."
+            }
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": { "$m": "page_history_mailboxes" },
+                "size": "l",
+                "skeleton": "table",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox-history.json#/history" },
+                "format": { "$fn": "#transformers.views.inbox-history.mailboxes" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.figures",
+            "with": [
+              {
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox-history.json#/history" },
+                "labels": ["Customers", "Vessels", "Suppliers", "Dated prices"],
+                "name": { "$fn": "#transformers.views.inbox-history.foundFigureName" },
+                "format": { "$fn": "#transformers.views.inbox-history.foundTotals" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": { "$m": "page_history_customers" },
+                "size": "l",
+                "skeleton": "table",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox-history.json#/history" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.inbox-history.notOrganised" },
+                  "heading": { "$m": "page_history_no_customers" },
+                  "description": { "$m": "page_history_not_organised" }
+                },
+                "format": { "$fn": "#transformers.views.inbox-history.foundCustomers" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": { "$m": "page_history_vessels" },
+                "size": "l",
+                "skeleton": "table",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox-history.json#/history" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.inbox-history.notOrganised" },
+                  "heading": { "$m": "page_history_no_vessels" },
+                  "description": { "$m": "page_history_not_organised" }
+                },
+                "format": { "$fn": "#transformers.views.inbox-history.foundVessels" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": { "$m": "page_history_suppliers" },
+                "size": "l",
+                "skeleton": "table",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox-history.json#/history" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.inbox-history.notOrganised" },
+                  "heading": { "$m": "page_history_no_suppliers" },
+                  "description": { "$m": "page_history_not_organised" }
+                },
+                "format": { "$fn": "#transformers.views.inbox-history.foundSuppliers" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": { "$m": "page_history_prices" },
+                "size": "l",
+                "skeleton": "table",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox-history.json#/history" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.inbox-history.notOrganised" },
+                  "heading": { "$m": "page_history_no_prices" },
+                  "description": { "$m": "page_history_not_organised" }
+                },
+                "format": { "$fn": "#transformers.views.inbox-history.foundPrices" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

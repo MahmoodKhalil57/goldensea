@@ -7,8 +7,8 @@ import {
   type Row,
 } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
-import { caseDeliveryPath, etaAction } from "../../payloadcms-config-frontend/actions/case-delivery.ts";
-import { caseOrderPath, readPo } from "../../payloadcms-config-frontend/actions/case-order.ts";
+import { caseDeliveryPath, etaAction } from "../../custom-ts-frontend/actions/case-delivery.ts";
+import { caseOrderPath, readPo } from "../../custom-ts-frontend/actions/case-order.ts";
 import type { Check } from "../../custom-ts-backend/endpoints/operations.ts";
 import type { CaseOps, OpsDelivery, OpsPO } from "../../custom-ts-backend/endpoints/order-to-cash.ts";
 import { IS_MOCK } from "saastemlycrm-design-system/env";

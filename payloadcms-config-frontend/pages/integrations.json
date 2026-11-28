@@ -1,0 +1,141 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "integrationsPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "params": {
+          "lang": "en"
+        },
+        "header": {
+          "eyebrow": { "$m": "page_integrations_eyebrow" },
+          "heading": { "$m": "page_integrations_heading" },
+          "subtitle": { "$m": "page_integrations_subtitle" },
+          "actions": [
+            {
+              "label": { "$m": "page_automations_queue_title" },
+              "href": "/automations"
+            },
+            {
+              "label": { "$m": "page_integrations_edit" },
+              "href": "/globals/integrations"
+            }
+          ]
+        },
+        "widgets": [
+          {
+            "title": { "$m": "page_integrations_mailboxes" },
+            "subhead": { "$m": "page_integrations_mailboxes_subhead" },
+            "size": "l",
+            "records": {
+              "global": "integrations",
+              "field": "mailboxes",
+              "columns": ["account", "status", "lastSyncAt", "received", "tokenExpiresAt"],
+              "supporting": {
+                "account": "kind",
+                "status": "notes",
+                "lastSyncAt": "poll",
+                "tokenExpiresAt": "expiresInDays"
+              },
+              "labels": {
+                "account": "Mailbox",
+                "received": "Emails imported",
+                "tokenExpiresAt": "Token expires"
+              }
+            }
+          },
+          {
+            "$use": "#lib.ds.details",
+            "with": [
+              {
+                "title": { "$m": "page_integrations_history" },
+                "subhead": { "$m": "page_integrations_history_subhead" },
+                "size": "s",
+                "skeleton": "card",
+                "data": { "$ref": "payloadcms-config-frontend/queries/integrations.json#/integrationsGlobal" },
+                "format": { "$fn": "#transformers.views.integrations.emailImport" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_integrations_channels" },
+            "subhead": { "$m": "page_integrations_channels_subhead" },
+            "size": "l",
+            "rows": 14,
+            "records": {
+              "global": "integrations",
+              "field": "channels",
+              "layout": "entries",
+              "columns": ["title", "status", "account", "lastSyncAt"],
+              "text": "about",
+              "facts": ["received", "tokenExpiresAt", "modules"],
+              "notes": "notes"
+            }
+          },
+          {
+            "$use": "#lib.ds.details",
+            "with": [
+              {
+                "title": { "$m": "page_integrations_backups" },
+                "size": "s",
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/integrations.json#/integrationsGlobal" },
+                "format": { "$fn": "#transformers.views.integrations.backups" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_integrations_odoo_title" },
+            "subhead": { "$m": "page_integrations_odoo_subhead" },
+            "size": "l",
+            "records": {
+              "global": "integrations",
+              "field": "migration",
+              "columns": ["part", "inOdoo", "moved", "checked", "status"],
+              "supporting": {
+                "part": "odooModel",
+                "status": "note"
+              }
+            }
+          },
+          {
+            "$use": "#lib.ds.gauges",
+            "with": [
+              {
+                "title": { "$m": "page_integrations_migration" },
+                "size": "s",
+                "rows": 4,
+                "data": { "$ref": "payloadcms-config-frontend/queries/integrations.json#/integrationsGlobal" },
+                "format": { "$fn": "#transformers.views.integrations.migration" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.message",
+            "with": [
+              {
+                "title": { "$m": "page_integrations_ack" },
+                "size": "l",
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/integrations.json#/integrations" },
+                "format": { "$fn": "#transformers.views.integrations.acknowledgement" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.settings",
+            "with": [
+              {
+                "title": { "$m": "page_integrations_language" },
+                "size": "l",
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/integrations.json#/integrations" },
+                "format": { "$fn": "#transformers.views.integrations.languages" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

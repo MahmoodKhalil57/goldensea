@@ -1,0 +1,27 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "caseOps": {
+    "endpoint": "/operations/case/$doc.id"
+  },
+  "ofCase": {
+    "case": {
+      "equals": "$doc.id"
+    }
+  },
+  "caseShortfalls": {
+    "case": {
+      "equals": "$doc.id"
+    },
+    "shortfall": {
+      "greater_than": 0
+    }
+  },
+  "caseOpenInvoices": {
+    "case": {
+      "equals": "$doc.id"
+    },
+    "balance": {
+      "greater_than": 0
+    }
+  }
+}

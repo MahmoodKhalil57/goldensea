@@ -1,0 +1,175 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "caseOverview": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "widgets": [
+          {
+            "$use": "#lib.ds.steps",
+            "with": [
+              {
+                "title": { "$m": "page_overview_lifecycle_title" },
+                "subhead": { "$m": "page_overview_lifecycle_subhead" },
+                "size": "full",
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-overview.json#/caseOverview" },
+                "format": { "$fn": "#transformers.views.case-overview.lifecycle" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_overview_next_action" },
+            "size": "s",
+            "fields": {
+              "fields": ["nextAction", "blocker", "deadline", "due", "vesselPort", "eta", "customerRef", "value"],
+              "layout": "inline",
+              "actions": false
+            }
+          },
+          {
+            "title": { "$m": "page_overview_line_progress" },
+            "subhead": { "$m": "page_overview_line_progress_subhead" },
+            "size": "s",
+            "empty": {
+              "when": { "$fn": "#frontend.pages.case-overview.noLines" },
+              "heading": { "$m": "page_overview_no_lines" }
+            },
+            "fields": {
+              "fields": [
+                "lineCount.readyPct",
+                "lineCount.ready",
+                "lineCount.waiting",
+                "lineCount.blocked",
+                "lineCount.noOffer"
+              ],
+              "actions": false
+            }
+          },
+          {
+            "title": { "$m": "page_overview_owner_backup" },
+            "size": "s",
+            "fields": {
+              "fields": ["owner", "backup"]
+            }
+          },
+          {
+            "title": { "$m": "page_overview_handover_title" },
+            "size": "s",
+            "empty": {
+              "when": { "$fn": "#frontend.pages.case-overview.noHandover" },
+              "heading": { "$m": "page_overview_no_handover" }
+            },
+            "fields": {
+              "fields": ["handoverNote"],
+              "actions": false
+            }
+          },
+          {
+            "title": { "$m": "page_home_open_tasks" },
+            "size": "s",
+            "collection": {
+              "collection": "tasks",
+              "key": "open-tasks",
+              "layout": "list",
+              "where": {
+                "case": {
+                  "equals": "$doc.id"
+                },
+                "status": {
+                  "equals": "Open"
+                }
+              },
+              "sort": "due",
+              "hide": ["export", "columns", "select", "around", "search", "filters", "create"]
+            }
+          },
+          {
+            "title": { "$m": "page_overview_line_status" },
+            "size": "l",
+            "records": {
+              "doc": true,
+              "field": "items",
+              "columns": ["lineNo", "description", "status", "aiRead"],
+              "labels": {
+                "lineNo": "#",
+                "description": { "$m": "page_overview_line" }
+              },
+              "empty": "No lines on this case yet."
+            }
+          },
+          {
+            "$use": "#lib.ds.gauges",
+            "with": [
+              {
+                "title": { "$m": "page_overview_after_order" },
+                "size": "s",
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-overview.json#/caseOverview" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.case-overview.nothingOrdered" },
+                  "heading": { "$m": "page_overview_nothing_ordered" }
+                },
+                "format": { "$fn": "#transformers.views.case-overview.fulfilment" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_overview_contact_rule" },
+            "size": "s",
+            "fields": {
+              "fields": ["customer", "customer.contactRule", "customer.contactNote"],
+              "actions": false
+            }
+          },
+          {
+            "title": { "$m": "page_overview_clarifications_title" },
+            "subhead": { "$m": "page_overview_clarifications_subhead" },
+            "size": "l",
+            "records": {
+              "doc": true,
+              "field": "clarifications",
+              "columns": ["lineNo", "to", "question", "reply"],
+              "supporting": {
+                "to": "via",
+                "question": "askedBy",
+                "reply": "answeredAt"
+              },
+              "labels": {
+                "lineNo": "Line",
+                "to": "To · via"
+              },
+              "empty": "No clarifications on this case."
+            }
+          },
+          {
+            "title": { "$m": "page_overview_timeline_title" },
+            "subhead": { "$m": "page_overview_timeline_subhead" },
+            "size": "m",
+            "collection": {
+              "collection": "activities",
+              "key": "activity-timeline-audit-",
+              "layout": "timeline",
+              "where": {
+                "case": {
+                  "equals": "$doc.id"
+                }
+              },
+              "sort": "-at",
+              "hide": ["export", "columns", "select", "around", "search", "filters", "create"]
+            }
+          },
+          {
+            "$use": "#lib.ds.custom",
+            "with": [
+              {
+                "title": { "$m": "page_overview_summary" },
+                "size": "s",
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-overview.json#/caseOverview" },
+                "format": { "$fn": "#transformers.views.case-overview.timelineSummary" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "roles": {
+    "endpoint": "/roles"
+  },
+  "routing": {
+    "endpoint": "/on-call/route",
+    "query": {
+      "at": "$param.at"
+    }
+  }
+}

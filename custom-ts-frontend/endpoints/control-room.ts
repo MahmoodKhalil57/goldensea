@@ -1,11 +1,14 @@
-import * as link from "../../payloadcms-config-frontend/links.ts";
+import * as link from "../../lib/links.ts";
 import type { ViewEndpoint } from "saastemlycrm-design-system/payload";
 import type { Doc, At } from "saastemlycrm-design-system/contracts";
 import { m } from "#i18n/messages.js";
 import { history as H, historyLabel, inquiriesDaily } from "./history.ts";
-import { MONEY_ROLES } from "../../payloadcms-config-backend/endpoints/insights-shared.ts";
 import { type Lang, NOW, all, langOf, meOf, num, str, unauthorized } from "./insights-shared.ts";
-import { OUTSTANDING_RFQ_STATUSES } from "../../payloadcms-config-backend/collections/shared.ts";
+import insightsSharedJson from "../../payloadcms-config-backend/endpoints/insights-shared.json";
+import collectionsSharedJson from "../../payloadcms-config-backend/collections/shared.json";
+
+const MONEY_ROLES = insightsSharedJson.MONEY_ROLES;
+const OUTSTANDING_RFQ_STATUSES = collectionsSharedJson.OUTSTANDING_RFQ_STATUSES;
 
 export type Unit = "count" | "days" | "minutes" | "usd-k" | "egp-k" | "pct";
 

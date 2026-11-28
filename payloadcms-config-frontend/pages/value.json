@@ -1,0 +1,43 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "valuePage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "eyebrow": { "$m": "page_value_eyebrow" },
+          "heading": { "$m": "page_value_heading" },
+          "subtitle": { "$m": "page_value_subtitle" },
+          "actions": [
+            {
+              "label": { "$m": "page_value_usage" },
+              "href": "/usage"
+            },
+            {
+              "label": { "$m": "page_value_plan" },
+              "href": "/project"
+            }
+          ]
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.whatif",
+            "with": [
+              {
+                "title": { "$m": "page_value_payback" },
+                "size": "l",
+                "rows": 9,
+                "data": { "$ref": "payloadcms-config-frontend/queries/service.json#/usage" },
+                "format": { "$fn": "#transformers.views.service.payback" }
+              }
+            ]
+          },
+          {
+            "$use": "#frontend.widgets.usage.measured",
+            "with": []
+          }
+        ]
+      }
+    ]
+  }
+}

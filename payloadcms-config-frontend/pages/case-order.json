@@ -1,0 +1,175 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "caseOrder": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "widgets": [
+          {
+            "$use": "#lib.ds.figures",
+            "with": [
+              {
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/caseOps" },
+                "labels": { "$fn": "#frontend.pages.case-order.orderFigureLabels" },
+                "name": { "$fn": "#transformers.views.order-to-cash.orderFigureName" },
+                "format": { "$fn": "#transformers.views.order-to-cash.orderFigures" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": { "$m": "page_order_partial_title" },
+                "size": "s",
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/caseOps" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.case-order.allOrdered" },
+                  "heading": { "$m": "page_order_no_partial" }
+                },
+                "format": { "$fn": "#transformers.views.order-to-cash.partialAward" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": { "$m": "page_order_po_check_title" },
+                "subhead": { "$m": "page_order_po_check_subhead" },
+                "size": "l",
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/caseOps" },
+                "format": { "$fn": "#transformers.views.order-to-cash.customerPoCheck" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.attach.each",
+            "with": [
+              {
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/caseOps" },
+                "size": "s",
+                "tiles": 3,
+                "empty": {
+                  "heading": { "$m": "page_order_no_mismatch" }
+                },
+                "items": { "$fn": "#transformers.views.order-to-cash.openMismatches" },
+                "key": { "$fn": "#frontend.pages.case-order.amendmentKey" },
+                "title": { "$fn": "#frontend.pages.case-order.amendmentTitle" },
+                "format": { "$fn": "#transformers.views.order-to-cash.customerAmendment" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.custom",
+            "with": [
+              {
+                "title": { "$m": "page_order_ai_check_title" },
+                "size": "s",
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/caseOps" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.case-order.noCustomerPo" },
+                  "heading": { "$m": "page_order_no_po" }
+                },
+                "format": { "$fn": "#transformers.views.order-to-cash.customerPoAiCheck" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_order_pos_title" },
+            "subhead": { "$m": "page_order_pos_subhead" },
+            "size": "l",
+            "records": {
+              "collection": "purchase-orders",
+              "where": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/ofCase" },
+              "sort": "number",
+              "limit": 20,
+              "columns": ["number", "linesSummary", "deliverTo", "total", "deposit.text", "status"],
+              "supporting": {
+                "number": "supplier",
+                "deposit.text": "deposit.note",
+                "status": "statusNote"
+              },
+              "labels": {
+                "number": "PO",
+                "total": "Amount"
+              },
+              "empty": "No supplier PO yet. They are prepared once the customer's PO is validated and the sales order is confirmed."
+            }
+          },
+          {
+            "$use": "#lib.ds.table.each",
+            "with": [
+              {
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/caseOps" },
+                "size": "m",
+                "skeleton": "table",
+                "visible": {
+                  "$use": "#frontend.widgets.visibility.exceptRoles",
+                  "with": ["sales"]
+                },
+                "tiles": 3,
+                "empty": {
+                  "heading": { "$m": "page_order_no_confirm" }
+                },
+                "items": { "$fn": "#transformers.views.order-to-cash.purchaseOrdersToConfirm" },
+                "key": { "$fn": "#frontend.pages.case-order.purchaseOrderKey" },
+                "title": { "$fn": "#transformers.views.order-to-cash.recheckTitle" },
+                "format": { "$fn": "#transformers.views.order-to-cash.recheck" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_order_bills_title" },
+            "subhead": { "$m": "page_order_bills_subhead" },
+            "size": "l",
+            "visible": {
+              "$use": "#frontend.widgets.visibility.exceptRoles",
+              "with": ["sales"]
+            },
+            "records": {
+              "collection": "supplier-bills",
+              "where": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/ofCase" },
+              "sort": "billNumber",
+              "limit": 20,
+              "columns": ["billNumber", "purchaseOrder", "matchLines", "amount", "dueDate", "status"],
+              "supporting": {
+                "billNumber": "supplier",
+                "status": "holdReason"
+              },
+              "labels": {
+                "billNumber": "Bill",
+                "dueDate": "Due"
+              },
+              "empty": "No supplier bills on this case yet."
+            }
+          },
+          {
+            "title": { "$m": "page_order_receipts_title" },
+            "subhead": { "$m": "page_order_receipts_subhead" },
+            "size": "l",
+            "records": {
+              "collection": "receipts",
+              "where": { "$ref": "payloadcms-config-frontend/queries/case-ops.json#/ofCase" },
+              "sort": "lineNo",
+              "limit": 50,
+              "columns": ["item", "quantity", "warehouse", "lot", "qc", "shortfall"],
+              "supporting": {
+                "item": "from",
+                "warehouse": "receivedAt",
+                "lot": "expiry",
+                "qc": "claim",
+                "shortfall": "backorderDate"
+              },
+              "labels": {
+                "lot": "Lot · expiry",
+                "shortfall": "Backorder"
+              },
+              "empty": "No receipts on this case yet."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

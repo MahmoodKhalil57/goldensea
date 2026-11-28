@@ -3,7 +3,6 @@ import type { Endpoint, PayloadRequest } from "payload";
 import type { Doc, At } from "saastemlycrm-design-system/contracts";
 import { activeRate, type FxRate, logActivity } from "../../lib/collections.ts";
 import { IS_MOCK, NotConnectedError } from "saastemlycrm-design-system/env";
-import { FINANCE_ROLES, type Source } from "../../payloadcms-config-backend/endpoints/insights-shared.ts";
 import {
   all,
   body,
@@ -23,6 +22,10 @@ import {
   unauthorized,
 } from "../../custom-ts-frontend/endpoints/insights-shared.ts";
 import { m } from "#i18n/messages.js";
+import insightsSharedJson from "../../payloadcms-config-backend/endpoints/insights-shared.json";
+import { type Source } from "../../validators/shared.ts";
+
+const FINANCE_ROLES = insightsSharedJson.FINANCE_ROLES;
 
 interface Text {
   en: string;

@@ -1,13 +1,16 @@
 import type { ViewEndpoint, ViewRequest } from "saastemlycrm-design-system/payload";
 import type { Doc, At } from "saastemlycrm-design-system/contracts";
-import { WAITS } from "../../payloadcms-config-backend/collections/cases.ts";
 import { relativeDue } from "../collections/cases.ts";
 import { TODAY } from "../../lib/collections.ts";
 import { m } from "#i18n/messages.js";
 import { history as H, historyLabel } from "./history.ts";
 import { intlLocale, langOf, optionLabel, quoteDue, relativeArrival } from "./insights-shared.ts";
-import { pendingApproval } from "../../payloadcms-config-frontend/queries/aside.ts";
-import { AWAITING_REPLY_STATUSES } from "../../payloadcms-config-backend/collections/shared.ts";
+import collectionsCasesJson from "../../payloadcms-config-backend/collections/cases.json";
+import collectionsSharedJson from "../../payloadcms-config-backend/collections/shared.json";
+import { pendingApproval } from "../rules.ts";
+
+const WAITS = collectionsCasesJson.WAITS;
+const AWAITING_REPLY_STATUSES = collectionsSharedJson.AWAITING_REPLY_STATUSES;
 
 export const DEMO_NOW = TODAY;
 

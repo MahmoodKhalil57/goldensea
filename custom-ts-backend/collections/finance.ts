@@ -1,4 +1,3 @@
-import { AGE_BUCKETS, BASIS_AR, VAT_AR } from "../../payloadcms-config-backend/collections/finance.ts";
 import {
   computedHook,
   autoNumber,
@@ -15,6 +14,12 @@ import type { CollectionConfig, PayloadRequest } from "payload";
 import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastemlycrm-design-system/env";
 import { arabic, dayText, findAll, moneyText, once } from "./fulfilment.ts";
 import type { At } from "saastemlycrm-design-system/contracts";
+import collectionsFinanceJson from "../../payloadcms-config-backend/collections/finance.json";
+import { value } from "../../lib/values.ts";
+
+const AGE_BUCKETS = collectionsFinanceJson.AGE_BUCKETS;
+const BASIS_AR = value("payloadcms-config-backend/collections/finance.json", "BASIS_AR");
+const VAT_AR = value("payloadcms-config-backend/collections/finance.json", "VAT_AR");
 
 export const customerPayments = (req: PayloadRequest) =>
   once(req, "payments-in", () => findAll(req, "payments", { direction: { equals: "in" } }));

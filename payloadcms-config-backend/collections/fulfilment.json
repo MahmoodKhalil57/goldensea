@@ -1,0 +1,1955 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "APPROVAL_STATUS_AR": {
+    "$use": "#lib.i18n.arabicOf",
+    "with": ["approval_status", ["Pending", "Approved 1 of 2", "Approved", "Rejected"]]
+  },
+  "FINANCE_ROLES": ["management", "finance-director", "operations"],
+  "PO_STATUS_AR": {
+    "$use": "#lib.i18n.arabicOf",
+    "with": [
+      "po_status",
+      [
+        "Draft",
+        "Awaiting approval",
+        "Confirmed",
+        "Acknowledged",
+        "Deposit paid",
+        "Partially received",
+        "Received",
+        "Billed",
+        "Closed",
+        "Cancelled"
+      ]
+    ]
+  },
+  "QC_AR": {
+    "$use": "#lib.i18n.arabicOf",
+    "with": ["qc", ["OK", "Short", "Damaged", "Wrong item", "Shelf life too short", "Certificate missing"]]
+  },
+  "CASE_PLACEHOLDER": { "$t": "collections_fulfilment_case_placeholder" },
+  "BILL_STATUS_AR": {
+    "$use": "#lib.i18n.arabicOf",
+    "with": [
+      "bill_status",
+      ["Received", "Matched", "On hold", "Approved for payment", "Paid", "Credit note", "Cancelled"]
+    ]
+  },
+  "PAYABLE_STAGES": [
+    "Deposit to pay",
+    "Balance due",
+    "Bill matched",
+    "Balance on delivery",
+    "Awaiting bill",
+    "Bill on hold"
+  ],
+  "PurchaseOrders": {
+    "slug": "purchase-orders",
+    "labels": {
+      "singular": { "$t": "collections_fulfilment_purchase_orders_labels_singular" },
+      "plural": { "$t": "collections_fulfilment_purchase_orders_labels_plural" }
+    },
+    "custom": {
+      "actions": [
+        {
+          "label": { "$t": "collections_fulfilment_purchase_orders_custom_actions_label" },
+          "when": {
+            "payable.requestable": {
+              "equals": true
+            }
+          },
+          "roles": { "$ref": "payloadcms-config-backend/collections/fulfilment.json#/FINANCE_ROLES" },
+          "call": {
+            "path": "/cash/request-approval",
+            "body": {
+              "payable": "$row.id"
+            }
+          },
+          "confirm": {
+            "heading": { "$t": "collections_fulfilment_purchase_orders_custom_actions_confirm_heading" },
+            "text": { "$t": "collections_fulfilment_purchase_orders_custom_actions_confirm_text" },
+            "label": { "$t": "collections_fulfilment_purchase_orders_custom_actions_confirm_label" }
+          },
+          "done": { "$t": "collections_fulfilment_purchase_orders_custom_actions_done" }
+        }
+      ]
+    },
+    "admin": {
+      "useAsTitle": "number",
+      "defaultColumns": ["number", "case", "supplier", "total", "currency", "status"],
+      "group": { "$t": "collections_fulfilment_purchase_orders_group" }
+    },
+    "access": {
+      "read": "#backend.collections.fulfilment.purchaseOrdersAccessRead",
+      "create": "#backend.collections.fulfilment.purchaseOrdersAccessCreate",
+      "update": "#backend.collections.fulfilment.purchaseOrdersAccessUpdate",
+      "delete": "#lib.collections.management"
+    },
+    "hooks": {
+      "beforeValidate": ["#backend.collections.fulfilment.purchaseOrdersBeforeValidate"],
+      "beforeChange": [
+        "#backend.collections.fulfilment.purchaseOrdersBeforeChange",
+        "#backend.machines.purchaseOrderStatusMove"
+      ]
+    },
+    "fields": [
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "number",
+            "type": "text",
+            "unique": true,
+            "label": { "$t": "collections_fulfilment_purchase_orders_0_number_label" },
+            "admin": {
+              "readOnly": true,
+              "description": { "$t": "collections_fulfilment_purchase_orders_0_number_description" }
+            }
+          },
+          {
+            "name": "case",
+            "type": "relationship",
+            "label": { "$t": "collections_shared_case_ref_label" },
+            "relationTo": "cases",
+            "required": true,
+            "index": true,
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_0_1_hint" },
+              "placeholder": { "$ref": "payloadcms-config-backend/collections/fulfilment.json#/CASE_PLACEHOLDER" }
+            }
+          },
+          {
+            "name": "supplier",
+            "type": "relationship",
+            "relationTo": "suppliers",
+            "required": true,
+            "label": { "$t": "collections_fulfilment_purchase_orders_0_supplier_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_0_supplier_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_0_supplier_placeholder" }
+            }
+          }
+        ]
+      },
+      {
+        "name": "lines",
+        "type": "array",
+        "minRows": 1,
+        "label": { "$t": "collections_fulfilment_purchase_orders_lines_label" },
+        "admin": {
+          "description": { "$t": "collections_fulfilment_purchase_orders_lines_description" }
+        },
+        "fields": [
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "lineNo",
+                "type": "number",
+                "min": 1,
+                "required": true,
+                "label": { "$t": "collections_fulfilment_purchase_orders_lines_0_line_no_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_purchase_orders_lines_0_line_no_description" },
+                  "placeholder": { "$t": "collections_fulfilment_purchase_orders_lines_0_line_no_placeholder" }
+                }
+              },
+              {
+                "name": "offer",
+                "type": "relationship",
+                "relationTo": "offers",
+                "label": { "$t": "collections_fulfilment_purchase_orders_lines_0_offer_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_purchase_orders_lines_0_offer_description" },
+                  "placeholder": { "$t": "collections_fulfilment_purchase_orders_lines_0_offer_placeholder" }
+                }
+              },
+              {
+                "name": "description",
+                "type": "text",
+                "required": true,
+                "localized": true,
+                "label": { "$t": "collections_fulfilment_purchase_orders_lines_0_description_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_purchase_orders_lines_0_description_description" },
+                  "placeholder": { "$t": "collections_fulfilment_purchase_orders_lines_0_description_placeholder" }
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "qty",
+                "type": "number",
+                "min": 0,
+                "required": true,
+                "label": { "$t": "collections_fulfilment_purchase_orders_lines_1_qty_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_purchase_orders_lines_1_qty_description" },
+                  "placeholder": { "$t": "collections_fulfilment_purchase_orders_lines_1_qty_placeholder" }
+                }
+              },
+              {
+                "name": "unitPrice",
+                "type": "number",
+                "min": 0,
+                "required": true,
+                "access": {
+                  "read": "#lib.collections.costVisible"
+                },
+                "label": { "$t": "collections_fulfilment_purchase_orders_lines_1_unit_price_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_purchase_orders_lines_1_unit_price_description" },
+                  "placeholder": { "$t": "collections_fulfilment_purchase_orders_lines_1_unit_price_placeholder" }
+                }
+              },
+              {
+                "name": "scheduledFor",
+                "type": "date",
+                "label": { "$t": "collections_fulfilment_purchase_orders_lines_1_scheduled_for_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_purchase_orders_lines_1_scheduled_for_description" }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "select",
+            "options": { "$ref": "payloadcms-config-backend/collections/shared.json#/CURRENCIES" },
+            "required": true,
+            "defaultValue": "EGP",
+            "label": { "$t": "collections_fulfilment_purchase_orders_2_currency_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_2_currency_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_2_currency_placeholder" }
+            }
+          },
+          {
+            "name": "total",
+            "type": "number",
+            "min": 0,
+            "access": {
+              "read": "#lib.collections.costVisible"
+            },
+            "label": { "$t": "collections_fulfilment_purchase_orders_2_total_label" },
+            "admin": {
+              "readOnly": true,
+              "description": { "$t": "collections_fulfilment_purchase_orders_2_total_description" }
+            },
+            "custom": {
+              "number": {
+                "unit": "money",
+                "currencyField": "currency"
+              }
+            }
+          },
+          {
+            "name": "deliverTo",
+            "type": "select",
+            "label": { "$t": "collections_fulfilment_purchase_orders_2_deliver_to_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_2_deliver_to_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_2_deliver_to_placeholder" }
+            },
+            "options": [
+              {
+                "label": {
+                  "$use": "#lib.i18n.tEach",
+                  "with": [
+                    "collections_fulfilment_warehouse_option",
+                    {
+                      "warehouse": { "$t": "option_warehouse_cairo_6th_october" }
+                    }
+                  ]
+                },
+                "value": "Cairo (6th October)"
+              },
+              {
+                "label": {
+                  "$use": "#lib.i18n.tEach",
+                  "with": [
+                    "collections_fulfilment_warehouse_option",
+                    {
+                      "warehouse": { "$t": "option_port_alexandria" }
+                    }
+                  ]
+                },
+                "value": "Alexandria"
+              },
+              {
+                "label": {
+                  "$t": "collections_fulfilment_purchase_orders_2_deliver_to_options_direct_to_vessel_dropship_label"
+                },
+                "value": "Direct to vessel (dropship)"
+              }
+            ],
+            "custom": {
+              "tones": {
+                "Cairo (6th October)": "neutral",
+                "Alexandria": "neutral",
+                "Direct to vessel (dropship)": "info"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "linesSummary",
+        "type": "text",
+        "label": { "$t": "collections_fulfilment_purchase_orders_3_label" },
+        "admin": {
+          "readOnly": true,
+          "description": { "$t": "collections_fulfilment_purchase_orders_3_description" }
+        },
+        "virtual": true,
+        "hooks": {
+          "afterRead": ["#backend.collections.fulfilment.purchaseOrdersLinesSummary"]
+        }
+      },
+      {
+        "name": "recheck",
+        "type": "array",
+        "label": { "$t": "collections_fulfilment_purchase_orders_recheck_label" },
+        "labels": {
+          "singular": { "$t": "collections_fulfilment_purchase_orders_recheck_labels_singular" },
+          "plural": { "$t": "collections_fulfilment_purchase_orders_recheck_labels_plural" }
+        },
+        "admin": {
+          "description": { "$t": "collections_fulfilment_purchase_orders_recheck_description" }
+        },
+        "fields": [
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "item",
+                "type": "text",
+                "required": true,
+                "localized": true,
+                "label": { "$t": "collections_fulfilment_purchase_orders_recheck_item_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_purchase_orders_recheck_item_description" },
+                  "placeholder": { "$t": "collections_fulfilment_purchase_orders_recheck_item_placeholder" }
+                }
+              },
+              {
+                "name": "atQuotation",
+                "type": "text",
+                "label": { "$t": "collections_fulfilment_purchase_orders_recheck_at_quotation_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_purchase_orders_recheck_at_quotation_description" },
+                  "placeholder": { "$t": "collections_fulfilment_purchase_orders_recheck_at_quotation_placeholder" }
+                }
+              },
+              {
+                "name": "now",
+                "type": "text",
+                "label": { "$t": "collections_fulfilment_purchase_orders_recheck_now_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_purchase_orders_recheck_now_description" },
+                  "placeholder": { "$t": "collections_fulfilment_purchase_orders_recheck_now_placeholder" }
+                }
+              },
+              {
+                "name": "ok",
+                "type": "checkbox",
+                "defaultValue": true,
+                "label": { "$t": "collections_fulfilment_purchase_orders_recheck_ok_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_purchase_orders_recheck_ok_description" }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "recheckDone",
+        "type": "checkbox",
+        "label": { "$t": "collections_fulfilment_purchase_orders_recheck_done_label" },
+        "defaultValue": false,
+        "admin": {
+          "description": { "$t": "collections_fulfilment_purchase_orders_recheck_done_description" }
+        }
+      },
+      {
+        "name": "supplierSide",
+        "type": "group",
+        "label": { "$t": "collections_fulfilment_purchase_orders_supplier_side_label" },
+        "admin": {
+          "description": { "$t": "collections_fulfilment_purchase_orders_supplier_side_description" }
+        },
+        "fields": [
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "acknowledgedAt",
+                "type": "date",
+                "label": { "$t": "collections_fulfilment_purchase_orders_supplier_side_0_acknowledged_at_label" },
+                "admin": {
+                  "description": {
+                    "$t": "collections_fulfilment_purchase_orders_supplier_side_0_acknowledged_at_description"
+                  }
+                }
+              },
+              {
+                "name": "proforma",
+                "type": "text",
+                "label": { "$t": "collections_fulfilment_purchase_orders_supplier_side_0_proforma_label" },
+                "admin": {
+                  "description": {
+                    "$t": "collections_fulfilment_purchase_orders_supplier_side_0_proforma_description"
+                  },
+                  "placeholder": { "$t": "collections_fulfilment_purchase_orders_supplier_side_0_proforma_placeholder" }
+                }
+              },
+              {
+                "name": "proformaFile",
+                "type": "upload",
+                "relationTo": "media",
+                "label": { "$t": "collections_fulfilment_purchase_orders_supplier_side_0_2" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_purchase_orders_supplier_side_0_2_hint" }
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "depositPct",
+                "type": "number",
+                "min": 0,
+                "max": 100,
+                "label": { "$t": "collections_fulfilment_purchase_orders_supplier_side_1_deposit_pct_label" },
+                "admin": {
+                  "description": {
+                    "$t": "collections_fulfilment_purchase_orders_supplier_side_1_deposit_pct_description"
+                  },
+                  "placeholder": {
+                    "$t": "collections_fulfilment_purchase_orders_supplier_side_1_deposit_pct_placeholder"
+                  }
+                }
+              },
+              {
+                "name": "depositPayment",
+                "type": "relationship",
+                "relationTo": "payments",
+                "label": { "$t": "collections_fulfilment_purchase_orders_supplier_side_1_deposit_payment_label" },
+                "admin": {
+                  "description": {
+                    "$t": "collections_fulfilment_purchase_orders_supplier_side_1_deposit_payment_description"
+                  },
+                  "placeholder": {
+                    "$t": "collections_fulfilment_purchase_orders_supplier_side_1_deposit_payment_placeholder"
+                  }
+                }
+              },
+              {
+                "name": "balanceDue",
+                "type": "date",
+                "label": { "$t": "collections_fulfilment_purchase_orders_supplier_side_1_balance_due_label" },
+                "admin": {
+                  "description": {
+                    "$t": "collections_fulfilment_purchase_orders_supplier_side_1_balance_due_description"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "required": true,
+        "defaultValue": "Draft",
+        "label": { "$t": "collections_fulfilment_purchase_orders_status_label" },
+        "options": [
+          {
+            "value": "Draft",
+            "label": { "$t": "option_status_draft" }
+          },
+          {
+            "value": "Awaiting approval",
+            "label": { "$t": "option_po_status_awaiting_approval" }
+          },
+          {
+            "value": "Confirmed",
+            "label": { "$t": "option_po_status_confirmed" }
+          },
+          {
+            "value": "Acknowledged",
+            "label": { "$t": "option_po_status_acknowledged" }
+          },
+          {
+            "value": "Deposit paid",
+            "label": { "$t": "option_po_status_deposit_paid" }
+          },
+          {
+            "value": "Partially received",
+            "label": { "$t": "option_po_status_partially_received" }
+          },
+          {
+            "value": "Received",
+            "label": { "$t": "option_po_status_received" }
+          },
+          {
+            "value": "Billed",
+            "label": { "$t": "option_po_status_billed" }
+          },
+          {
+            "value": "Closed",
+            "label": { "$t": "option_outcome_closed" }
+          },
+          {
+            "value": "Cancelled",
+            "label": { "$t": "option_status_2_cancelled" }
+          }
+        ],
+        "custom": {
+          "tones": {
+            "Draft": "neutral",
+            "Awaiting approval": "warning",
+            "Confirmed": "info",
+            "Acknowledged": "info",
+            "Deposit paid": "info",
+            "Partially received": "warning",
+            "Received": "success",
+            "Billed": "success",
+            "Closed": "neutral",
+            "Cancelled": "neutral"
+          }
+        },
+        "admin": {
+          "position": "sidebar",
+          "description": { "$t": "collections_fulfilment_purchase_orders_status_description" },
+          "placeholder": { "$t": "collections_fulfilment_purchase_orders_status_placeholder" }
+        }
+      },
+      {
+        "name": "statusNote",
+        "type": "text",
+        "label": { "$t": "collections_fulfilment_purchase_orders_8_label" },
+        "admin": {
+          "readOnly": true,
+          "description": { "$t": "collections_fulfilment_purchase_orders_8_description" }
+        },
+        "custom": {
+          "toneWhen": [
+            {
+              "when": {
+                "recheckDone": {
+                  "equals": true
+                },
+                "recheck.ok": {
+                  "equals": false
+                }
+              },
+              "tone": "warning"
+            }
+          ]
+        },
+        "virtual": true,
+        "hooks": {
+          "afterRead": ["#backend.collections.fulfilment.purchaseOrdersStatusNote"]
+        }
+      },
+      {
+        "name": "deposit",
+        "type": "group",
+        "label": { "$t": "collections_fulfilment_purchase_orders_9_label" },
+        "admin": {
+          "readOnly": true,
+          "condition": "#frontend.collections.fulfilment.purchaseOrders9Condition",
+          "description": { "$t": "collections_fulfilment_purchase_orders_9_description" }
+        },
+        "fields": [
+          {
+            "name": "text",
+            "type": "text",
+            "label": { "$t": "collections_fulfilment_purchase_orders_9_text_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_9_text_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_9_text_placeholder" }
+            },
+            "custom": {
+              "href": "$row.deposit.href"
+            }
+          },
+          {
+            "name": "note",
+            "type": "text",
+            "label": { "$t": "collections_fulfilment_purchase_orders_9_note_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_9_note_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_9_note_placeholder" }
+            },
+            "custom": {
+              "toneWhen": [
+                {
+                  "when": {
+                    "deposit.state": {
+                      "in": ["Paid", "Approved"]
+                    }
+                  },
+                  "tone": "success"
+                },
+                {
+                  "when": {
+                    "deposit.state": {
+                      "equals": "Rejected"
+                    }
+                  },
+                  "tone": "error"
+                },
+                {
+                  "when": {
+                    "deposit.state": {
+                      "in": ["In approval", "Needs approval"]
+                    }
+                  },
+                  "tone": "warning"
+                }
+              ]
+            }
+          },
+          {
+            "name": "state",
+            "type": "select",
+            "label": { "$t": "collections_fulfilment_purchase_orders_9_state_label" },
+            "options": [
+              {
+                "value": "Paid",
+                "label": { "$t": "option_state_paid" }
+              },
+              {
+                "value": "Approved",
+                "label": { "$t": "option_state_approved" }
+              },
+              {
+                "value": "Rejected",
+                "label": { "$t": "option_state_rejected" }
+              },
+              {
+                "value": "In approval",
+                "label": { "$t": "option_state_in_approval" }
+              },
+              {
+                "value": "Needs approval",
+                "label": { "$t": "option_state_needs_approval" }
+              }
+            ],
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_9_state_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_9_state_placeholder" }
+            }
+          },
+          {
+            "name": "href",
+            "type": "text",
+            "label": { "$t": "collections_fulfilment_purchase_orders_9_href_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_9_href_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_9_href_placeholder" }
+            }
+          }
+        ],
+        "virtual": true,
+        "hooks": {
+          "afterRead": ["#backend.collections.fulfilment.purchaseOrdersDeposit"]
+        }
+      },
+      {
+        "name": "payable",
+        "type": "group",
+        "label": { "$t": "collections_fulfilment_purchase_orders_10_label" },
+        "admin": {
+          "readOnly": true,
+          "condition": "#frontend.collections.fulfilment.purchaseOrdersCondition",
+          "description": { "$t": "collections_fulfilment_purchase_orders_10_description" }
+        },
+        "fields": [
+          {
+            "name": "stage",
+            "type": "select",
+            "label": { "$t": "collections_fulfilment_purchase_orders_10_stage_label" },
+            "options": [
+              {
+                "value": "Deposit to pay",
+                "label": { "$t": "option_stage_deposit_to_pay" }
+              },
+              {
+                "value": "Balance due",
+                "label": { "$t": "option_stage_balance_due" }
+              },
+              {
+                "value": "Bill matched",
+                "label": { "$t": "option_stage_bill_matched" }
+              },
+              {
+                "value": "Balance on delivery",
+                "label": { "$t": "option_stage_balance_on_delivery" }
+              },
+              {
+                "value": "Awaiting bill",
+                "label": { "$t": "option_stage_awaiting_bill" }
+              },
+              {
+                "value": "Bill on hold",
+                "label": { "$t": "option_stage_bill_on_hold" }
+              }
+            ],
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_10_stage_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_10_stage_placeholder" }
+            },
+            "custom": {
+              "tones": {
+                "Deposit to pay": "warning",
+                "Balance due": "warning",
+                "Bill matched": "neutral",
+                "Balance on delivery": "neutral",
+                "Awaiting bill": "neutral",
+                "Bill on hold": "error"
+              }
+            }
+          },
+          {
+            "name": "currency",
+            "type": "text",
+            "label": { "$t": "collections_fulfilment_purchase_orders_10_currency_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_10_currency_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_10_currency_placeholder" }
+            }
+          },
+          {
+            "name": "total",
+            "type": "number",
+            "label": { "$t": "collections_fulfilment_purchase_orders_10_total_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_10_total_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_10_total_placeholder" }
+            },
+            "custom": {
+              "number": {
+                "unit": "money",
+                "currencyField": "currency"
+              }
+            }
+          },
+          {
+            "name": "paid",
+            "type": "number",
+            "label": { "$t": "collections_fulfilment_purchase_orders_10_paid_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_10_paid_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_10_paid_placeholder" }
+            },
+            "custom": {
+              "number": {
+                "unit": "money",
+                "currencyField": "currency"
+              }
+            }
+          },
+          {
+            "name": "balance",
+            "type": "number",
+            "label": { "$t": "collections_fulfilment_purchase_orders_10_balance_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_10_balance_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_10_balance_placeholder" }
+            },
+            "custom": {
+              "number": {
+                "unit": "money",
+                "currencyField": "currency"
+              }
+            }
+          },
+          {
+            "name": "balanceEgp",
+            "type": "number",
+            "label": { "$t": "collections_fulfilment_purchase_orders_10_balance_egp_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_10_balance_egp_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_10_balance_egp_placeholder" }
+            },
+            "custom": {
+              "number": {
+                "unit": "money",
+                "currency": "EGP"
+              }
+            }
+          },
+          {
+            "name": "due",
+            "type": "date",
+            "virtual": true,
+            "label": { "$t": "collections_fulfilment_purchase_orders_10_due_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_10_due_description" }
+            }
+          },
+          {
+            "name": "supplier",
+            "type": "text",
+            "label": { "$t": "collections_fulfilment_purchase_orders_10_supplier_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_10_supplier_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_10_supplier_placeholder" }
+            },
+            "custom": {
+              "href": "/collections/cases/$row.case/order"
+            }
+          },
+          {
+            "name": "ref",
+            "type": "text",
+            "label": { "$t": "collections_fulfilment_purchase_orders_10_ref_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_10_ref_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_10_ref_placeholder" }
+            }
+          },
+          {
+            "name": "note",
+            "type": "text",
+            "label": { "$t": "collections_fulfilment_purchase_orders_10_note_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_10_note_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_10_note_placeholder" }
+            },
+            "custom": {
+              "toneWhen": [
+                {
+                  "when": {
+                    "payable.stage": {
+                      "equals": "Bill on hold"
+                    }
+                  },
+                  "tone": "error"
+                }
+              ]
+            }
+          },
+          {
+            "name": "next",
+            "type": "text",
+            "label": { "$t": "collections_fulfilment_purchase_orders_10_next_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_10_next_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_10_next_placeholder" }
+            }
+          },
+          {
+            "name": "requestable",
+            "type": "checkbox",
+            "label": { "$t": "collections_fulfilment_purchase_orders_10_requestable_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_10_requestable_description" }
+            }
+          },
+          {
+            "name": "summary",
+            "type": "text",
+            "label": { "$t": "collections_fulfilment_purchase_orders_10_summary_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_purchase_orders_10_summary_description" },
+              "placeholder": { "$t": "collections_fulfilment_purchase_orders_10_summary_placeholder" }
+            }
+          }
+        ],
+        "virtual": true,
+        "hooks": {
+          "afterRead": ["#backend.collections.fulfilment.purchaseOrdersPayable"]
+        }
+      }
+    ]
+  },
+  "SupplierBills": {
+    "slug": "supplier-bills",
+    "labels": {
+      "singular": { "$t": "collections_fulfilment_supplier_bills_labels_singular" },
+      "plural": { "$t": "collections_fulfilment_supplier_bills_labels_plural" }
+    },
+    "custom": {
+      "actions": [
+        {
+          "label": { "$t": "collections_fulfilment_supplier_bills_custom_actions_label" },
+          "when": {
+            "status": {
+              "not_in": ["Paid", "Cancelled", "Credit note"]
+            }
+          },
+          "roles": { "$ref": "payloadcms-config-backend/collections/fulfilment.json#/FINANCE_ROLES" },
+          "call": {
+            "path": "/case-order/book-bill",
+            "body": {
+              "bill": "$row.id"
+            }
+          },
+          "confirm": {
+            "heading": { "$t": "collections_fulfilment_supplier_bills_custom_actions_confirm_heading" },
+            "text": { "$t": "collections_fulfilment_supplier_bills_custom_actions_confirm_text" },
+            "label": { "$t": "collections_fulfilment_supplier_bills_custom_actions_confirm_label" }
+          },
+          "done": { "$t": "collections_fulfilment_supplier_bills_custom_actions_done" }
+        }
+      ]
+    },
+    "admin": {
+      "useAsTitle": "billNumber",
+      "defaultColumns": ["billNumber", "supplier", "purchaseOrder", "amount", "status", "dueDate"],
+      "group": { "$t": "collections_fulfilment_supplier_bills_group" }
+    },
+    "access": { "$ref": "payloadcms-config-backend/collections/shared.json#/financeAccess" },
+    "hooks": {
+      "beforeChange": [
+        "#backend.collections.fulfilment.supplierBillsBeforeChange",
+        "#backend.collections.fulfilment.supplierBillsBeforeChange2",
+        "#backend.machines.supplierBillStatusMove"
+      ]
+    },
+    "fields": [
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "billNumber",
+            "type": "text",
+            "required": true,
+            "validate": "#backend.collections.fulfilment.uniqueBillNumber",
+            "label": { "$t": "collections_fulfilment_supplier_bills_0_bill_number_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_supplier_bills_0_bill_number_description" },
+              "placeholder": { "$t": "collections_fulfilment_supplier_bills_0_bill_number_placeholder" }
+            }
+          },
+          {
+            "name": "supplier",
+            "type": "relationship",
+            "relationTo": "suppliers",
+            "required": true,
+            "label": { "$t": "collections_fulfilment_supplier_bills_0_supplier_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_supplier_bills_0_supplier_description" },
+              "placeholder": { "$t": "collections_fulfilment_supplier_bills_0_supplier_placeholder" }
+            }
+          },
+          {
+            "name": "purchaseOrder",
+            "type": "relationship",
+            "relationTo": "purchase-orders",
+            "label": { "$t": "collections_fulfilment_supplier_bills_0_purchase_order_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_supplier_bills_0_purchase_order_description" },
+              "placeholder": { "$t": "collections_fulfilment_supplier_bills_0_purchase_order_placeholder" }
+            }
+          },
+          {
+            "name": "case",
+            "type": "relationship",
+            "relationTo": "cases",
+            "index": true,
+            "label": { "$t": "collections_fulfilment_supplier_bills_0_case_label" },
+            "admin": {
+              "readOnly": true,
+              "description": { "$t": "collections_fulfilment_supplier_bills_0_case_description" }
+            }
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "amount",
+            "type": "number",
+            "min": 0,
+            "required": true,
+            "access": {
+              "read": "#lib.collections.costVisible"
+            },
+            "label": { "$t": "collections_fulfilment_supplier_bills_1_amount_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_supplier_bills_1_amount_description" },
+              "placeholder": { "$t": "collections_fulfilment_supplier_bills_1_amount_placeholder" }
+            },
+            "custom": {
+              "number": {
+                "unit": "money",
+                "currencyField": "currency"
+              }
+            }
+          },
+          {
+            "name": "currency",
+            "type": "select",
+            "options": { "$ref": "payloadcms-config-backend/collections/shared.json#/CURRENCIES" },
+            "defaultValue": "EGP",
+            "label": { "$t": "collections_fulfilment_supplier_bills_1_currency_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_supplier_bills_1_currency_description" },
+              "placeholder": { "$t": "collections_fulfilment_supplier_bills_1_currency_placeholder" }
+            }
+          },
+          {
+            "name": "vatAmount",
+            "type": "number",
+            "min": 0,
+            "label": { "$t": "collections_fulfilment_supplier_bills_1_vat_amount_label" },
+            "access": {
+              "read": "#lib.collections.costVisible"
+            },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_supplier_bills_1_vat_amount_description" },
+              "placeholder": { "$t": "collections_fulfilment_supplier_bills_1_vat_amount_placeholder" }
+            }
+          },
+          {
+            "name": "dueDate",
+            "type": "date",
+            "label": { "$t": "collections_fulfilment_supplier_bills_1_due_date_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_supplier_bills_1_due_date_description" }
+            }
+          }
+        ]
+      },
+      {
+        "name": "match",
+        "type": "array",
+        "label": { "$t": "collections_fulfilment_supplier_bills_match_label" },
+        "labels": {
+          "singular": { "$t": "collections_fulfilment_supplier_bills_match_labels_singular" },
+          "plural": { "$t": "collections_fulfilment_supplier_bills_match_labels_plural" }
+        },
+        "admin": {
+          "description": { "$t": "collections_fulfilment_supplier_bills_match_description" }
+        },
+        "custom": {
+          "about": { "$t": "collections_fulfilment_supplier_bills_match_custom_about" }
+        },
+        "fields": [
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "lineNo",
+                "type": "number",
+                "min": 1,
+                "label": { "$t": "collections_fulfilment_supplier_bills_match_line_no_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_supplier_bills_match_line_no_description" },
+                  "placeholder": { "$t": "collections_fulfilment_supplier_bills_match_line_no_placeholder" }
+                }
+              },
+              {
+                "name": "ordered",
+                "type": "number",
+                "min": 0,
+                "label": { "$t": "collections_fulfilment_supplier_bills_match_ordered_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_supplier_bills_match_ordered_description" },
+                  "placeholder": { "$t": "collections_fulfilment_supplier_bills_match_ordered_placeholder" }
+                }
+              },
+              {
+                "name": "received",
+                "type": "number",
+                "min": 0,
+                "label": { "$t": "collections_fulfilment_supplier_bills_match_received_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_supplier_bills_match_received_description" },
+                  "placeholder": { "$t": "collections_fulfilment_supplier_bills_match_received_placeholder" }
+                }
+              },
+              {
+                "name": "billed",
+                "type": "number",
+                "min": 0,
+                "label": { "$t": "collections_fulfilment_supplier_bills_match_billed_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_supplier_bills_match_billed_description" },
+                  "placeholder": { "$t": "collections_fulfilment_supplier_bills_match_billed_placeholder" }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "matchLines",
+        "type": "text",
+        "label": { "$t": "collections_fulfilment_supplier_bills_3_label" },
+        "admin": {
+          "readOnly": true,
+          "description": { "$t": "collections_fulfilment_supplier_bills_3_description" }
+        },
+        "custom": {
+          "toneWhen": [
+            {
+              "when": {
+                "status": {
+                  "equals": "On hold"
+                }
+              },
+              "tone": "error"
+            }
+          ]
+        },
+        "virtual": true,
+        "hooks": {
+          "afterRead": ["#backend.collections.fulfilment.supplierBillsMatchLines"]
+        }
+      },
+      {
+        "name": "summary",
+        "type": "text",
+        "label": { "$t": "collections_fulfilment_supplier_bills_4_label" },
+        "admin": {
+          "readOnly": true,
+          "condition": "#frontend.collections.fulfilment.supplierBillsCondition",
+          "description": { "$t": "collections_fulfilment_supplier_bills_4_description" }
+        },
+        "virtual": true,
+        "hooks": {
+          "afterRead": ["#backend.collections.fulfilment.supplierBillsSummary"]
+        }
+      },
+      {
+        "name": "creditNote",
+        "type": "text",
+        "label": { "$t": "collections_fulfilment_supplier_bills_credit_note_label" },
+        "admin": {
+          "description": { "$t": "collections_fulfilment_supplier_bills_credit_note_description" },
+          "placeholder": { "$t": "collections_fulfilment_supplier_bills_credit_note_placeholder" }
+        }
+      },
+      {
+        "name": "file",
+        "type": "upload",
+        "relationTo": "media",
+        "label": { "$t": "collections_fulfilment_supplier_bills_6" },
+        "admin": {
+          "description": { "$t": "collections_fulfilment_supplier_bills_6_hint" }
+        }
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "defaultValue": "Received",
+        "label": { "$t": "collections_fulfilment_supplier_bills_status_label" },
+        "options": [
+          {
+            "value": "Received",
+            "label": { "$t": "option_bill_status_received" }
+          },
+          {
+            "value": "Matched",
+            "label": { "$t": "option_bill_status_matched" }
+          },
+          {
+            "value": "On hold",
+            "label": { "$t": "option_bill_status_on_hold" }
+          },
+          {
+            "value": "Approved for payment",
+            "label": { "$t": "option_bill_status_approved_for_payment" }
+          },
+          {
+            "value": "Paid",
+            "label": { "$t": "option_status_paid" }
+          },
+          {
+            "value": "Credit note",
+            "label": { "$t": "option_bill_status_credit_note" }
+          },
+          {
+            "value": "Cancelled",
+            "label": { "$t": "option_status_cancelled" }
+          }
+        ],
+        "custom": {
+          "tones": {
+            "Received": "info",
+            "Matched": "success",
+            "On hold": "error",
+            "Approved for payment": "success",
+            "Paid": "success",
+            "Credit note": "neutral",
+            "Cancelled": "neutral"
+          }
+        },
+        "admin": {
+          "position": "sidebar",
+          "description": { "$t": "collections_fulfilment_supplier_bills_status_description" },
+          "placeholder": { "$t": "collections_fulfilment_supplier_bills_status_placeholder" }
+        }
+      },
+      {
+        "name": "holdReason",
+        "type": "text",
+        "label": { "$t": "collections_fulfilment_supplier_bills_hold_reason_label" },
+        "admin": {
+          "position": "sidebar",
+          "readOnly": true,
+          "description": { "$t": "collections_fulfilment_supplier_bills_hold_reason_description" }
+        },
+        "custom": {
+          "toneWhen": [
+            {
+              "when": {
+                "status": {
+                  "equals": "On hold"
+                }
+              },
+              "tone": "error"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "Receipts": {
+    "slug": "receipts",
+    "labels": {
+      "singular": { "$t": "collections_fulfilment_receipts_labels_singular" },
+      "plural": { "$t": "collections_fulfilment_receipts_labels_plural" }
+    },
+    "admin": {
+      "useAsTitle": "label",
+      "defaultColumns": ["label", "purchaseOrder", "received", "ordered", "qc"],
+      "group": { "$t": "collections_fulfilment_receipts_group" }
+    },
+    "access": { "$ref": "payloadcms-config-backend/collections/shared.json#/deskAccess" },
+    "hooks": {
+      "beforeChange": ["#backend.collections.fulfilment.receiptsBeforeChange"],
+      "afterChange": ["#backend.collections.fulfilment.receiptsAfterChange"]
+    },
+    "fields": [
+      {
+        "name": "label",
+        "type": "text",
+        "label": { "$t": "collections_fulfilment_receipts_label_label" },
+        "admin": {
+          "hidden": true
+        }
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "case",
+            "type": "relationship",
+            "label": { "$t": "collections_shared_case_ref_label" },
+            "relationTo": "cases",
+            "required": true,
+            "index": true,
+            "admin": {
+              "description": { "$t": "collections_fulfilment_receipts_1_0_hint" },
+              "placeholder": { "$ref": "payloadcms-config-backend/collections/fulfilment.json#/CASE_PLACEHOLDER" }
+            }
+          },
+          {
+            "name": "purchaseOrder",
+            "type": "relationship",
+            "relationTo": "purchase-orders",
+            "required": true,
+            "label": { "$t": "collections_fulfilment_receipts_1_purchase_order_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_receipts_1_purchase_order_description" },
+              "placeholder": { "$t": "collections_fulfilment_receipts_1_purchase_order_placeholder" }
+            }
+          },
+          {
+            "name": "lineNo",
+            "type": "number",
+            "min": 1,
+            "required": true,
+            "label": { "$t": "collections_fulfilment_receipts_1_line_no_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_receipts_1_line_no_description" },
+              "placeholder": { "$t": "collections_fulfilment_receipts_1_line_no_placeholder" }
+            }
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "ordered",
+            "type": "number",
+            "min": 0,
+            "required": true,
+            "label": { "$t": "collections_fulfilment_receipts_2_ordered_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_receipts_2_ordered_description" },
+              "placeholder": { "$t": "collections_fulfilment_receipts_2_ordered_placeholder" }
+            }
+          },
+          {
+            "name": "received",
+            "type": "number",
+            "min": 0,
+            "required": true,
+            "label": { "$t": "collections_fulfilment_receipts_2_received_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_receipts_2_received_description" },
+              "placeholder": { "$t": "collections_fulfilment_receipts_2_received_placeholder" }
+            }
+          },
+          {
+            "name": "shortfall",
+            "type": "number",
+            "min": 0,
+            "label": { "$t": "collections_fulfilment_receipts_2_shortfall_label" },
+            "admin": {
+              "readOnly": true,
+              "description": { "$t": "collections_fulfilment_receipts_2_shortfall_description" }
+            },
+            "custom": {
+              "toneWhen": [
+                {
+                  "when": {
+                    "shortfall": {
+                      "greater_than": 0
+                    }
+                  },
+                  "tone": "warning"
+                }
+              ]
+            }
+          },
+          {
+            "name": "receivedAt",
+            "type": "date",
+            "label": { "$t": "collections_fulfilment_receipts_2_received_at_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_receipts_2_received_at_description" }
+            }
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "warehouse",
+            "type": "select",
+            "label": { "$t": "collections_fulfilment_receipts_3_warehouse_label" },
+            "options": [
+              {
+                "value": "Cairo (6th October)",
+                "label": { "$t": "option_warehouse_cairo_6th_october" }
+              },
+              {
+                "value": "Alexandria",
+                "label": { "$t": "option_port_alexandria" }
+              },
+              {
+                "value": "Direct to vessel",
+                "label": { "$t": "collections_fulfilment_receipts_3_warehouse_options_direct_to_vessel_label" }
+              }
+            ],
+            "admin": {
+              "description": { "$t": "collections_fulfilment_receipts_3_warehouse_description" },
+              "placeholder": { "$t": "collections_fulfilment_receipts_3_warehouse_placeholder" }
+            }
+          },
+          {
+            "name": "lot",
+            "type": "text",
+            "label": { "$t": "collections_fulfilment_receipts_3_lot_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_receipts_3_lot_description" },
+              "placeholder": { "$t": "collections_fulfilment_receipts_3_lot_placeholder" }
+            }
+          },
+          {
+            "name": "expiry",
+            "type": "date",
+            "label": { "$t": "collections_fulfilment_receipts_3_expiry_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_receipts_3_expiry_description" }
+            }
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "qc",
+            "type": "select",
+            "label": { "$t": "collections_fulfilment_receipts_4_qc_label" },
+            "options": [
+              {
+                "value": "OK",
+                "label": { "$t": "option_qc_ok" }
+              },
+              {
+                "value": "Short",
+                "label": { "$t": "option_qc_short" }
+              },
+              {
+                "value": "Damaged",
+                "label": { "$t": "option_qc_damaged" }
+              },
+              {
+                "value": "Wrong item",
+                "label": { "$t": "option_qc_wrong_item" }
+              },
+              {
+                "value": "Shelf life too short",
+                "label": { "$t": "option_qc_shelf_life_too_short" }
+              },
+              {
+                "value": "Certificate missing",
+                "label": { "$t": "option_qc_certificate_missing" }
+              }
+            ],
+            "defaultValue": "OK",
+            "admin": {
+              "description": { "$t": "collections_fulfilment_receipts_4_qc_description" },
+              "placeholder": { "$t": "collections_fulfilment_receipts_4_qc_placeholder" }
+            },
+            "custom": {
+              "tones": {
+                "OK": "success",
+                "Short": "error",
+                "Damaged": "error",
+                "Wrong item": "error",
+                "Shelf life too short": "warning",
+                "Certificate missing": "error"
+              }
+            }
+          },
+          {
+            "name": "claim",
+            "type": "text",
+            "localized": true,
+            "label": { "$t": "collections_fulfilment_receipts_4_claim_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_receipts_4_claim_description" },
+              "placeholder": { "$t": "collections_fulfilment_receipts_4_claim_placeholder" }
+            }
+          },
+          {
+            "name": "backorderDate",
+            "type": "date",
+            "label": { "$t": "collections_fulfilment_receipts_4_backorder_date_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_receipts_4_backorder_date_description" }
+            }
+          }
+        ]
+      },
+      {
+        "name": "certificates",
+        "type": "upload",
+        "relationTo": "media",
+        "hasMany": true,
+        "label": { "$t": "collections_fulfilment_receipts_certificates_label" },
+        "admin": {
+          "description": { "$t": "collections_fulfilment_receipts_certificates_description" }
+        }
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "item",
+            "type": "text",
+            "label": { "$t": "collections_fulfilment_receipts_6_0_label" },
+            "admin": {
+              "readOnly": true,
+              "description": { "$t": "collections_fulfilment_receipts_6_0_description" }
+            },
+            "virtual": true,
+            "hooks": {
+              "afterRead": ["#backend.collections.fulfilment.receiptsItem"]
+            }
+          },
+          {
+            "name": "from",
+            "type": "text",
+            "label": { "$t": "collections_fulfilment_receipts_6_1_label" },
+            "admin": {
+              "readOnly": true,
+              "description": { "$t": "collections_fulfilment_receipts_6_1_description" }
+            },
+            "virtual": true,
+            "hooks": {
+              "afterRead": ["#backend.collections.fulfilment.receiptsFrom"]
+            }
+          },
+          {
+            "name": "quantity",
+            "type": "text",
+            "label": { "$t": "collections_fulfilment_receipts_6_2_label" },
+            "admin": {
+              "readOnly": true,
+              "description": { "$t": "collections_fulfilment_receipts_6_2_description" }
+            },
+            "custom": {
+              "toneWhen": [
+                {
+                  "when": {
+                    "shortfall": {
+                      "greater_than": 0
+                    }
+                  },
+                  "tone": "warning"
+                }
+              ]
+            },
+            "virtual": true,
+            "hooks": {
+              "afterRead": ["#backend.collections.fulfilment.receiptsQuantity"]
+            }
+          }
+        ]
+      },
+      {
+        "name": "backorder",
+        "type": "group",
+        "label": { "$t": "collections_fulfilment_receipts_7_label" },
+        "admin": {
+          "readOnly": true,
+          "condition": "#frontend.collections.fulfilment.receiptsCondition",
+          "description": { "$t": "collections_fulfilment_receipts_7_description" }
+        },
+        "fields": [
+          {
+            "name": "followsIn",
+            "type": "text",
+            "label": { "$t": "collections_fulfilment_receipts_7_follows_in_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_receipts_7_follows_in_description" },
+              "placeholder": { "$t": "collections_fulfilment_receipts_7_follows_in_placeholder" }
+            }
+          },
+          {
+            "name": "owner",
+            "type": "text",
+            "label": { "$t": "collections_fulfilment_receipts_7_owner_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_receipts_7_owner_description" },
+              "placeholder": { "$t": "collections_fulfilment_receipts_7_owner_placeholder" }
+            }
+          },
+          {
+            "name": "risk",
+            "type": "select",
+            "label": { "$t": "collections_fulfilment_receipts_7_risk_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_receipts_7_risk_description" },
+              "placeholder": { "$t": "collections_fulfilment_receipts_7_risk_placeholder" }
+            },
+            "options": [
+              {
+                "value": "Arrives after the drop is packed",
+                "label": { "$t": "option_risk_arrives_after_the_drop_is_packed" }
+              },
+              {
+                "value": "In time for the drop",
+                "label": { "$t": "option_risk_in_time_for_the_drop" }
+              }
+            ],
+            "custom": {
+              "tones": {
+                "Arrives after the drop is packed": "error",
+                "In time for the drop": "success"
+              }
+            }
+          }
+        ],
+        "virtual": true,
+        "hooks": {
+          "afterRead": ["#backend.collections.fulfilment.receiptsBackorder"]
+        }
+      }
+    ]
+  },
+  "Deliveries": {
+    "slug": "deliveries",
+    "labels": {
+      "singular": { "$t": "collections_fulfilment_deliveries_labels_singular" },
+      "plural": { "$t": "collections_fulfilment_deliveries_labels_plural" }
+    },
+    "admin": {
+      "useAsTitle": "number",
+      "defaultColumns": ["number", "case", "plannedAt", "status"],
+      "group": { "$t": "collections_fulfilment_deliveries_group" }
+    },
+    "access": { "$ref": "payloadcms-config-backend/collections/shared.json#/deskAccess" },
+    "hooks": {
+      "beforeValidate": ["#backend.collections.fulfilment.deliveriesBeforeValidate"],
+      "beforeChange": ["#backend.collections.fulfilment.deliveriesBeforeChange"]
+    },
+    "fields": [
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "number",
+            "type": "text",
+            "unique": true,
+            "label": { "$t": "collections_fulfilment_deliveries_0_number_label" },
+            "admin": {
+              "readOnly": true,
+              "description": { "$t": "collections_fulfilment_deliveries_0_number_description" }
+            }
+          },
+          {
+            "name": "case",
+            "type": "relationship",
+            "label": { "$t": "collections_shared_case_ref_label" },
+            "relationTo": "cases",
+            "required": true,
+            "index": true,
+            "admin": {
+              "description": { "$t": "collections_fulfilment_deliveries_0_1_hint" },
+              "placeholder": { "$ref": "payloadcms-config-backend/collections/fulfilment.json#/CASE_PLACEHOLDER" }
+            }
+          },
+          {
+            "name": "consolidatedWith",
+            "type": "relationship",
+            "relationTo": "cases",
+            "hasMany": true,
+            "label": { "$t": "collections_fulfilment_deliveries_0_consolidated_with_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_deliveries_0_consolidated_with_description" },
+              "placeholder": { "$t": "collections_fulfilment_deliveries_0_consolidated_with_placeholder" }
+            }
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "plannedAt",
+            "type": "date",
+            "required": true,
+            "label": { "$t": "collections_fulfilment_deliveries_1_planned_at_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_deliveries_1_planned_at_description" },
+              "date": {
+                "pickerAppearance": "dayAndTime"
+              }
+            }
+          },
+          {
+            "name": "place",
+            "type": "text",
+            "required": true,
+            "localized": true,
+            "label": { "$t": "collections_fulfilment_deliveries_1_place_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_deliveries_1_place_description" },
+              "placeholder": { "$t": "collections_fulfilment_deliveries_1_place_placeholder" }
+            }
+          }
+        ]
+      },
+      {
+        "name": "plan",
+        "type": "group",
+        "label": { "$t": "collections_fulfilment_deliveries_plan_label" },
+        "admin": {
+          "description": { "$t": "collections_fulfilment_deliveries_plan_description" }
+        },
+        "fields": [
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "vehicle",
+                "type": "text",
+                "localized": true,
+                "label": { "$t": "collections_fulfilment_deliveries_plan_0_vehicle_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_deliveries_plan_0_vehicle_description" },
+                  "placeholder": { "$t": "collections_fulfilment_deliveries_plan_0_vehicle_placeholder" }
+                }
+              },
+              {
+                "name": "boardingStaff",
+                "type": "text",
+                "label": { "$t": "collections_fulfilment_deliveries_plan_0_boarding_staff_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_deliveries_plan_0_boarding_staff_description" },
+                  "placeholder": { "$t": "collections_fulfilment_deliveries_plan_0_boarding_staff_placeholder" }
+                }
+              },
+              {
+                "name": "launch",
+                "type": "text",
+                "localized": true,
+                "label": { "$t": "collections_fulfilment_deliveries_plan_0_launch_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_deliveries_plan_0_launch_description" },
+                  "placeholder": { "$t": "collections_fulfilment_deliveries_plan_0_launch_placeholder" }
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "readyAt",
+                "type": "date",
+                "label": { "$t": "collections_fulfilment_deliveries_plan_1_ready_at_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_deliveries_plan_1_ready_at_description" }
+                }
+              },
+              {
+                "name": "clearance",
+                "type": "text",
+                "localized": true,
+                "label": { "$t": "collections_fulfilment_deliveries_plan_1_clearance_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_deliveries_plan_1_clearance_description" },
+                  "placeholder": { "$t": "collections_fulfilment_deliveries_plan_1_clearance_placeholder" }
+                }
+              },
+              {
+                "name": "coldChain",
+                "type": "checkbox",
+                "label": { "$t": "collections_fulfilment_deliveries_plan_1_cold_chain_label" },
+                "defaultValue": false,
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_deliveries_plan_1_cold_chain_description" }
+                }
+              }
+            ]
+          },
+          {
+            "name": "temperatureLog",
+            "type": "array",
+            "label": { "$t": "collections_fulfilment_deliveries_plan_temperature_log_label" },
+            "admin": {
+              "condition": "#frontend.collections.fulfilment.deliveriesPlanTemperatureLogCondition",
+              "description": { "$t": "collections_fulfilment_deliveries_plan_temperature_log_description" }
+            },
+            "fields": [
+              {
+                "type": "row",
+                "fields": [
+                  {
+                    "name": "at",
+                    "type": "date",
+                    "label": { "$t": "collections_fulfilment_deliveries_plan_temperature_log_at_label" },
+                    "admin": {
+                      "description": { "$t": "collections_fulfilment_deliveries_plan_temperature_log_at_description" }
+                    }
+                  },
+                  {
+                    "name": "point",
+                    "type": "select",
+                    "label": { "$t": "collections_fulfilment_deliveries_plan_temperature_log_point_label" },
+                    "options": [
+                      {
+                        "value": "Loading",
+                        "label": { "$t": "option_point_loading" }
+                      },
+                      {
+                        "value": "Base",
+                        "label": { "$t": "option_point_base" }
+                      },
+                      {
+                        "value": "Boat transfer",
+                        "label": { "$t": "option_point_boat_transfer" }
+                      },
+                      {
+                        "value": "On board",
+                        "label": { "$t": "option_point_on_board" }
+                      }
+                    ],
+                    "admin": {
+                      "description": {
+                        "$t": "collections_fulfilment_deliveries_plan_temperature_log_point_description"
+                      },
+                      "placeholder": {
+                        "$t": "collections_fulfilment_deliveries_plan_temperature_log_point_placeholder"
+                      }
+                    }
+                  },
+                  {
+                    "name": "celsius",
+                    "type": "number",
+                    "label": { "$t": "collections_fulfilment_deliveries_plan_temperature_log_celsius_label" },
+                    "admin": {
+                      "description": {
+                        "$t": "collections_fulfilment_deliveries_plan_temperature_log_celsius_description"
+                      },
+                      "placeholder": {
+                        "$t": "collections_fulfilment_deliveries_plan_temperature_log_celsius_placeholder"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "lines",
+        "type": "array",
+        "label": { "$t": "collections_fulfilment_deliveries_lines_label" },
+        "admin": {
+          "description": { "$t": "collections_fulfilment_deliveries_lines_description" }
+        },
+        "fields": [
+          {
+            "type": "row",
+            "fields": [
+              {
+                "name": "lineNo",
+                "type": "number",
+                "min": 1,
+                "required": true,
+                "label": { "$t": "collections_fulfilment_deliveries_lines_line_no_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_deliveries_lines_line_no_description" },
+                  "placeholder": { "$t": "collections_fulfilment_deliveries_lines_line_no_placeholder" }
+                }
+              },
+              {
+                "name": "qty",
+                "type": "number",
+                "min": 0,
+                "required": true,
+                "label": { "$t": "collections_fulfilment_deliveries_lines_qty_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_deliveries_lines_qty_description" },
+                  "placeholder": { "$t": "collections_fulfilment_deliveries_lines_qty_placeholder" }
+                }
+              },
+              {
+                "name": "lot",
+                "type": "text",
+                "label": { "$t": "collections_fulfilment_deliveries_lines_lot_label" },
+                "admin": {
+                  "description": { "$t": "collections_fulfilment_deliveries_lines_lot_description" },
+                  "placeholder": { "$t": "collections_fulfilment_deliveries_lines_lot_placeholder" }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "fields": [
+          {
+            "name": "dispatchedAt",
+            "type": "date",
+            "label": { "$t": "collections_fulfilment_deliveries_4_dispatched_at_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_deliveries_4_dispatched_at_description" }
+            }
+          },
+          {
+            "name": "confirmedAt",
+            "type": "date",
+            "label": { "$t": "collections_fulfilment_deliveries_4_confirmed_at_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_deliveries_4_confirmed_at_description" }
+            }
+          },
+          {
+            "name": "confirmedBy",
+            "type": "text",
+            "label": { "$t": "collections_fulfilment_deliveries_4_confirmed_by_label" },
+            "admin": {
+              "description": { "$t": "collections_fulfilment_deliveries_4_confirmed_by_description" },
+              "placeholder": { "$t": "collections_fulfilment_deliveries_4_confirmed_by_placeholder" }
+            }
+          }
+        ]
+      },
+      {
+        "name": "proof",
+        "type": "upload",
+        "relationTo": "media",
+        "label": { "$t": "collections_fulfilment_deliveries_5" },
+        "admin": {
+          "description": { "$t": "collections_fulfilment_deliveries_5_hint" }
+        }
+      },
+      {
+        "name": "shortages",
+        "type": "textarea",
+        "localized": true,
+        "label": { "$t": "collections_fulfilment_deliveries_shortages_label" },
+        "admin": {
+          "description": { "$t": "collections_fulfilment_deliveries_shortages_description" },
+          "placeholder": { "$t": "collections_fulfilment_deliveries_shortages_placeholder" }
+        }
+      },
+      {
+        "name": "status",
+        "type": "select",
+        "required": true,
+        "defaultValue": "Planned",
+        "label": { "$t": "collections_fulfilment_deliveries_status_label" },
+        "options": [
+          {
+            "value": "Planned",
+            "label": { "$t": "option_status_planned" }
+          },
+          {
+            "value": "Ready",
+            "label": { "$t": "option_status_2_ready" }
+          },
+          {
+            "value": "Dispatched",
+            "label": { "$t": "option_status_2_dispatched" }
+          },
+          {
+            "value": "Delivered — confirmed",
+            "label": { "$t": "option_status_2_delivered_confirmed" }
+          },
+          {
+            "value": "Partially delivered",
+            "label": { "$t": "option_status_2_partially_delivered" }
+          },
+          {
+            "value": "Rescheduled",
+            "label": { "$t": "option_status_2_rescheduled" }
+          },
+          {
+            "value": "Cancelled",
+            "label": { "$t": "option_status_2_cancelled" }
+          }
+        ],
+        "admin": {
+          "position": "sidebar",
+          "description": { "$t": "collections_fulfilment_deliveries_status_description" },
+          "placeholder": { "$t": "collections_fulfilment_deliveries_status_placeholder" }
+        }
+      }
+    ]
+  }
+}

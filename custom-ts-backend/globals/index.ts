@@ -1,9 +1,13 @@
 import type { FieldHook, PayloadRequest, GlobalConfig } from "payload";
-import { MAILBOXES, type Row } from "../../payloadcms-config-backend/globals/index.ts";
 import { rowHook, DAY, TODAY, anyone, inLanguage, loggedIn } from "../../lib/collections.ts";
 import { t } from "../../lib/i18n.ts";
-import { CURRENCIES } from "../../payloadcms-config-backend/collections/shared.ts";
 import type { At } from "saastemlycrm-design-system/contracts";
+import globalsIndexJson from "../../payloadcms-config-backend/globals/index.json";
+import collectionsSharedJson from "../../payloadcms-config-backend/collections/shared.json";
+import { type Row } from "../../validators/shared.ts";
+
+const MAILBOXES = globalsIndexJson.MAILBOXES;
+const CURRENCIES = collectionsSharedJson.CURRENCIES;
 
 export const KIND_AR: Record<string, string> = {
   "Outlook mailbox": "صندوق بريد Outlook",

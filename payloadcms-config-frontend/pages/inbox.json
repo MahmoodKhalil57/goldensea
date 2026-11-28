@@ -1,0 +1,308 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "inboxPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "params": {
+          "show": "New,Needs review,Linked,Case created,Ignored",
+          "order": "-receivedAt",
+          "message": ""
+        },
+        "header": {
+          "eyebrow": { "$m": "page_inbox_eyebrow" },
+          "heading": { "$m": "page_inbox_heading" },
+          "subtitle": { "$m": "page_inbox_subtitle" },
+          "actions": [
+            {
+              "label": { "$m": "action_inbox_simulate_email" },
+              "icon": "mail",
+              "main": true,
+              "call": {
+                "path": "/inbox/simulate",
+                "body": {
+                  "kind": "rfq"
+                }
+              },
+              "done": "New email: “RFQ · MV Aurora Crest · Alexandria · ETA Fri”",
+              "reply": true
+            },
+            {
+              "label": { "$m": "action_inbox_simulate_forward" },
+              "main": false,
+              "call": {
+                "path": "/inbox/simulate",
+                "body": {
+                  "kind": "forward"
+                }
+              },
+              "done": "New email: “FW: RFQ · MV Aurora Crest · Alexandria · ETA Fri”",
+              "reply": true
+            },
+            {
+              "label": { "$m": "action_inbox_simulate_reply" },
+              "main": false,
+              "call": {
+                "path": "/inbox/simulate",
+                "body": {
+                  "kind": "reply"
+                }
+              },
+              "done": "New supplier reply: “electrodes – our best price”",
+              "reply": true
+            }
+          ]
+        },
+        "widgets": [
+          {
+            "$use": "#lib.ds.actions",
+            "with": [
+              {
+                "size": "s",
+                "rows": 2,
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox.json#/inbox" },
+                "format": { "$fn": "#transformers.views.inbox.messageFilters" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_inbox_messages" },
+            "rows": 13,
+            "size": "s",
+            "records": {
+              "collection": "intake-messages",
+              "where": {
+                "source": {
+                  "not_equals": "History import"
+                },
+                "status": {
+                  "in": "$param.show"
+                }
+              },
+              "sort": "$param.order",
+              "limit": 50,
+              "columns": ["subject", "fromName", "receivedAt"],
+              "tags": ["status", "via", "fileCount", "urgencyTag"],
+              "layout": "list",
+              "select": {
+                "param": "message"
+              },
+              "actions": false,
+              "empty": "No messages match this filter."
+            }
+          },
+          {
+            "$use": "#lib.ds.message",
+            "with": [
+              {
+                "title": { "$m": "page_inbox_original" },
+                "subhead": { "$m": "page_inbox_original_subhead" },
+                "rows": 15,
+                "size": "m",
+                "skeleton": "card",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox.json#/message" },
+                "format": { "$fn": "#transformers.views.inbox.originalMessage" }
+              }
+            ]
+          },
+          {
+            "$use": "#frontend.widgets.messages.messageAssists",
+            "with": [
+              "What this message is",
+              { "$fn": "#transformers.views.inbox.kindAssists" },
+              {
+                "needs": "body",
+                "heading": { "$m": "page_inbox_no_text" }
+              }
+            ]
+          },
+          {
+            "$use": "#frontend.widgets.messages.messageAssists",
+            "with": [
+              "Warnings in this message",
+              { "$fn": "#transformers.views.inbox.flagAssists" },
+              {
+                "needs": "body",
+                "heading": { "$m": "page_inbox_no_warnings_text" }
+              }
+            ]
+          },
+          {
+            "$use": "#frontend.widgets.messages.messageAssists",
+            "with": [
+              "Offer details and replies",
+              { "$fn": "#transformers.views.inbox.offerAssists" },
+              {
+                "needs": "message",
+                "heading": { "$m": "page_inbox_no_message" },
+                "description": { "$m": "inbox_pick_message" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_inbox_review_title" },
+            "subhead": { "$m": "page_inbox_review_subhead" },
+            "rows": 5,
+            "size": "s",
+            "head": { "$fn": "#frontend.pages.inbox.reviewHead" },
+            "records": {
+              "collection": "intake-messages",
+              "where": { "$ref": "payloadcms-config-frontend/queries/inbox.json#/messagesToReview" },
+              "sort": "-receivedAt",
+              "columns": ["subject", "fromName", "match.confidencePct"],
+              "layout": "list",
+              "dot": "status",
+              "select": {
+                "param": "message"
+              },
+              "actions": false,
+              "empty": "Nothing waiting for review. Every reply is matched."
+            }
+          },
+          {
+            "$use": "#lib.ds.text",
+            "with": [
+              {
+                "title": { "$m": "page_inbox_channels" },
+                "size": "s",
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox.json#/inbox" },
+                "format": { "$fn": "#transformers.views.inbox.connectedChannels" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.text",
+            "with": [
+              {
+                "title": { "$m": "page_inbox_next_step" },
+                "size": "m",
+                "rows": 3,
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox.json#/message" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.inbox.noNextStep" },
+                  "heading": { "$m": "page_inbox_no_next_step" }
+                },
+                "format": { "$fn": "#transformers.views.inbox.nextStep" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_inbox_match_title" },
+            "subhead": { "$m": "page_inbox_match_subhead" },
+            "size": "m",
+            "records": {
+              "collection": "intake-messages",
+              "where": {
+                "id": {
+                  "equals": "$param.message"
+                },
+                "source": {
+                  "not_equals": "History import"
+                },
+                "classification": {
+                  "not_in": { "$ref": "payloadcms-config-frontend/queries/inbox.json#/RFQ_KINDS" }
+                },
+                "status": {
+                  "in": ["Needs review", "Linked"]
+                }
+              },
+              "layout": "entries",
+              "columns": ["subject", "status", "fromName", "match.case", "match.reference", "match.reviewedBy"],
+              "tags": ["match.confidencePct"],
+              "notes": "match.basis",
+              "notice": "uncertain",
+              "empty": "No match to show. A new request is read into a draft case, and a new reply is matched first."
+            }
+          },
+          {
+            "$use": "#lib.ds.tiles",
+            "with": [
+              {
+                "title": { "$m": "page_inbox_draft_case" },
+                "size": "m",
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox.json#/message" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.inbox.noDraft" },
+                  "heading": { "$m": "page_inbox_no_draft" },
+                  "description": { "$m": "page_inbox_no_draft_description" }
+                },
+                "format": { "$fn": "#transformers.views.inbox.draftHeader" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.details",
+            "with": [
+              {
+                "title": { "$m": "page_inbox_assignment" },
+                "size": "s",
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox.json#/message" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.inbox.noDraft" },
+                  "heading": { "$m": "page_inbox_no_owner" },
+                  "description": { "$m": "page_inbox_no_owner_description" }
+                },
+                "format": { "$fn": "#transformers.views.inbox.draftAssignment" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": { "$m": "page_inbox_draft_lines" },
+                "size": "l",
+                "skeleton": "table",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox.json#/message" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.inbox.noDraftLines" },
+                  "heading": { "$m": "page_inbox_no_draft_lines" }
+                },
+                "format": { "$fn": "#transformers.views.inbox.draftLines" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.message",
+            "with": [
+              {
+                "title": { "$m": "page_inbox_missing" },
+                "size": "l",
+                "rows": 4,
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox.json#/message" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.inbox.nothingMissing" },
+                  "heading": { "$m": "page_inbox_nothing_clarify" }
+                },
+                "format": { "$fn": "#transformers.views.inbox.clarification" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.message",
+            "with": [
+              {
+                "title": { "$m": "page_inbox_ack" },
+                "size": "l",
+                "skeleton": "text",
+                "data": { "$ref": "payloadcms-config-frontend/queries/inbox.json#/message" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.inbox.noDraft" },
+                  "heading": { "$m": "page_inbox_no_ack" },
+                  "description": { "$m": "page_inbox_no_ack_description" }
+                },
+                "format": { "$fn": "#transformers.views.inbox.acknowledgement" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

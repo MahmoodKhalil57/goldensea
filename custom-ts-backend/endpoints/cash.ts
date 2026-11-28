@@ -1,4 +1,4 @@
-import * as link from "../../payloadcms-config-frontend/links.ts";
+import * as link from "../../lib/links.ts";
 import type { Endpoint, PayloadRequest } from "payload";
 import { payableOf } from "../collections/fulfilment.ts";
 import { idOf, related } from "../../lib/collections.ts";

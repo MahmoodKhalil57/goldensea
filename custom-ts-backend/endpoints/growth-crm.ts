@@ -1,9 +1,7 @@
 import type { Endpoint, PayloadRequest } from "payload";
 import type { Doc, At } from "saastemlycrm-design-system/contracts";
-import { GROWTH_STAGES, SALES_RESULTS } from "../../payloadcms-config-backend/collections/growth.ts";
 import { logActivity } from "../../lib/collections.ts";
 import { m } from "#i18n/messages.js";
-import type { Tone } from "../../payloadcms-config-backend/endpoints/insights-shared.ts";
 import {
   all,
   body,
@@ -19,6 +17,11 @@ import {
   str,
   unauthorized,
 } from "../../custom-ts-frontend/endpoints/insights-shared.ts";
+import collectionsGrowthJson from "../../payloadcms-config-backend/collections/growth.json";
+import { type Tone } from "../../validators/shared.ts";
+
+const GROWTH_STAGES = collectionsGrowthJson.GROWTH_STAGES;
+const SALES_RESULTS = collectionsGrowthJson.SALES_RESULTS;
 
 export interface FleetVessel {
   name: string;

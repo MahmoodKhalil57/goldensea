@@ -1,0 +1,21 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "openTasks": {
+    "status": {
+      "equals": "Open"
+    }
+  },
+  "dueToday": {
+    "status": {
+      "equals": "Open"
+    },
+    "due": {
+      "less_than": "$today+1d"
+    }
+  },
+  "toTriage": {
+    "status": {
+      "in": ["New", "Needs review"]
+    }
+  }
+}

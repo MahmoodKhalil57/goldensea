@@ -1,0 +1,21 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "openApprovals": {
+    "status": {
+      "not_in": { "$ref": "payloadcms-config-backend/collections/commercial.json#/FINAL_APPROVAL" }
+    }
+  },
+  "decidedApprovals": {
+    "status": {
+      "in": { "$ref": "payloadcms-config-backend/collections/commercial.json#/FINAL_APPROVAL" }
+    }
+  },
+  "paymentApprovals": {
+    "type": {
+      "in": { "$ref": "payloadcms-config-backend/collections/commercial.json#/PAYMENT_APPROVALS" }
+    },
+    "status": {
+      "not_equals": "Rejected"
+    }
+  }
+}

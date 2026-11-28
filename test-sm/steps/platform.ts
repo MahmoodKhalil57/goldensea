@@ -19,9 +19,11 @@ import { backups, languages } from "../../transformers/views/integrations.ts";
 import { acceptance, acceptancePassing } from "../../transformers/views/project.ts";
 import { escalation, permissionChecks, routingSimulator } from "../../transformers/views/roles.ts";
 import { calendar, deadlines } from "../../transformers/views/visuals.ts";
-import { PERMISSIONS } from "../../payloadcms-config-backend/globals/index.ts";
-import { ROLES } from "../../payloadcms-config-backend/collections/shared.ts";
-import { myDecisions } from "../../payloadcms-config-frontend/queries/aside.ts";
+import { value } from "../../lib/values.ts";
+
+const PERMISSIONS = value("payloadcms-config-backend/globals/index.json", "PERMISSIONS");
+const ROLES = value("payloadcms-config-backend/collections/shared.json", "ROLES");
+const myDecisions = value("payloadcms-config-frontend/queries/aside.json", "myDecisions");
 
 type Row = Record<string, unknown>;
 

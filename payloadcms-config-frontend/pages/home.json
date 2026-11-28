@@ -1,0 +1,552 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "homePage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "$use": "#lib.ds.header",
+          "with": [
+            {
+              "rows": 3,
+              "data": {
+                "all": {
+                  "home": { "$ref": "payloadcms-config-frontend/queries/home.json#/home" },
+                  "unread": { "$ref": "payloadcms-config-frontend/queries/home.json#/unread" }
+                }
+              },
+              "format": { "$fn": "#transformers.views.home.homeHeader" }
+            }
+          ]
+        },
+        "widgets": [
+          {
+            "$use": "#frontend.widgets.queues.counts",
+            "with": [
+              {
+                "$use": "#frontend.widgets.visibility.forRoles",
+                "with": ["finance-director"]
+              },
+              "approvals",
+              [
+                {
+                  "label": { "$m": "page_home_decisions_waiting" },
+                  "where": {
+                    "and": [
+                      { "$ref": "payloadcms-config-frontend/queries/aside.json#/PENDING" },
+                      {
+                        "approvers": {
+                          "in": ["$user.id"]
+                        }
+                      },
+                      {
+                        "decisions.user": {
+                          "not_equals": "$user.id"
+                        }
+                      }
+                    ]
+                  },
+                  "note": { "$m": "page_home_decisions_note" },
+                  "main": true
+                }
+              ]
+            ]
+          },
+          {
+            "$use": "#frontend.widgets.queues.counts",
+            "with": [
+              {
+                "$use": "#frontend.widgets.visibility.forRoles",
+                "with": ["sales", "desk"]
+              },
+              "cases",
+              [
+                {
+                  "label": { "$m": "page_home_my_live_cases" },
+                  "where": {
+                    "and": [
+                      {
+                        "owner": {
+                          "equals": "$user.id"
+                        }
+                      },
+                      { "$ref": "payloadcms-config-frontend/queries/cases.json#/LIVE" }
+                    ]
+                  },
+                  "note": { "$m": "page_home_my_live_cases_note" },
+                  "main": true
+                }
+              ]
+            ]
+          },
+          {
+            "$use": "#frontend.widgets.queues.counts",
+            "with": [
+              {
+                "$use": "#frontend.widgets.visibility.forRoles",
+                "with": ["office-admin"]
+              },
+              "intake-messages",
+              [
+                {
+                  "label": { "$m": "page_aside_inbox" },
+                  "where": { "$ref": "payloadcms-config-frontend/queries/work.json#/toTriage" },
+                  "note": { "$m": "page_home_inbox_note" },
+                  "main": true
+                },
+                {
+                  "label": { "$m": "page_home_due_today" },
+                  "collection": "tasks",
+                  "where": { "$ref": "payloadcms-config-frontend/queries/work.json#/dueToday" },
+                  "note": { "$m": "page_home_due_today_note" }
+                }
+              ]
+            ]
+          },
+          {
+            "$use": "#lib.ds.figures",
+            "with": [
+              {
+                "width": 5,
+                "data": { "$ref": "payloadcms-config-frontend/queries/home.json#/home" },
+                "labels": { "$fn": "#transformers.views.home.homeFigureLabels" },
+                "name": { "$fn": "#transformers.views.home.homeFigureName" },
+                "format": { "$fn": "#transformers.views.home.homeFigures" }
+              }
+            ]
+          },
+          {
+            "$use": "#frontend.widgets.queues.counts",
+            "with": [
+              {
+                "$use": "#frontend.widgets.visibility.forRoles",
+                "with": ["operations"]
+              },
+              "supplier-bills",
+              [
+                {
+                  "label": { "$m": "page_home_bills_match" },
+                  "where": {
+                    "status": {
+                      "not_equals": "Paid"
+                    }
+                  },
+                  "note": { "$m": "page_home_bills_match_note" }
+                },
+                {
+                  "label": { "$m": "page_home_to_collect" },
+                  "collection": "invoices",
+                  "where": {
+                    "status": {
+                      "in": ["Open", "Partially paid", "Overdue"]
+                    }
+                  },
+                  "note": { "$m": "page_home_to_collect_note" }
+                },
+                {
+                  "label": { "$m": "page_home_exceptions" },
+                  "collection": "integration-exceptions",
+                  "where": {
+                    "status": {
+                      "equals": "Open"
+                    }
+                  },
+                  "note": { "$m": "page_home_exceptions_note" },
+                  "tone": {
+                    "some": "warning",
+                    "none": "success"
+                  }
+                }
+              ]
+            ]
+          },
+          {
+            "$use": "#lib.ds.chart.each",
+            "with": [
+              {
+                "$use": "#frontend.pages.home.chartRow",
+                "with": [0, 1]
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": { "$m": "api_home_next_up" },
+                "subhead": { "$m": "page_home_this_week" },
+                "size": "s",
+                "emphasis": "inverse",
+                "skeleton": "list",
+                "data": { "$ref": "payloadcms-config-frontend/queries/home.json#/home" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.home.noAgenda" },
+                  "heading": { "$m": "api_home_nothing_due_week" }
+                },
+                "format": { "$fn": "#transformers.views.home.agenda" }
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_home_your_decision" },
+            "subhead": { "$m": "page_home_your_decision_subhead" },
+            "size": "s",
+            "emphasis": "tinted",
+            "visible": {
+              "$use": "#frontend.widgets.visibility.forRoles",
+              "with": ["management", "finance-director"]
+            },
+            "collection": {
+              "collection": "approvals",
+              "key": "waiting-for-your-decisio",
+              "layout": "list",
+              "where": {
+                "and": [
+                  { "$ref": "payloadcms-config-frontend/queries/aside.json#/PENDING" },
+                  {
+                    "approvers": {
+                      "in": ["$user.id"]
+                    }
+                  },
+                  {
+                    "decisions.user": {
+                      "not_equals": "$user.id"
+                    }
+                  }
+                ]
+              },
+              "sort": "-createdAt",
+              "hide": ["export", "columns", "select", "around", "search", "filters", "create"]
+            }
+          },
+          {
+            "$use": "#frontend.widgets.queues.followUps",
+            "with": [
+              {
+                "$use": "#frontend.widgets.visibility.forRoles",
+                "with": ["operations", "desk"]
+              },
+              {
+                "and": [
+                  {
+                    "owner": {
+                      "equals": "$user.id"
+                    }
+                  },
+                  { "$ref": "payloadcms-config-frontend/queries/work.json#/dueToday" }
+                ]
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_home_pipeline" },
+            "subhead": { "$m": "page_home_pipeline_subhead" },
+            "size": "s",
+            "visible": {
+              "$use": "#frontend.widgets.visibility.forRoles",
+              "with": ["sales"]
+            },
+            "collection": {
+              "collection": "opportunities",
+              "key": "pipeline-next-steps",
+              "layout": "list",
+              "where": {
+                "owner": {
+                  "equals": "$user.id"
+                }
+              },
+              "sort": "nextStepDue",
+              "hide": ["export", "columns", "select", "around", "search", "filters", "create"]
+            }
+          },
+          {
+            "title": { "$m": "page_aside_inbox" },
+            "subhead": { "$m": "page_home_inbox_subhead" },
+            "size": "s",
+            "visible": {
+              "$use": "#frontend.widgets.visibility.forRoles",
+              "with": ["office-admin"]
+            },
+            "collection": {
+              "collection": "intake-messages",
+              "key": "inbox-to-triage",
+              "layout": "list",
+              "where": { "$ref": "payloadcms-config-frontend/queries/work.json#/toTriage" },
+              "sort": "-receivedAt",
+              "hide": ["export", "columns", "select", "around", "search", "filters", "create"]
+            }
+          },
+          {
+            "$use": "#frontend.widgets.queues.queue",
+            "with": [
+              {
+                "$use": "#frontend.widgets.visibility.forRoles",
+                "with": ["management"]
+              },
+              "All live cases",
+              "Sorted by risk, then deadline · every case has an owner and a next action",
+              { "$ref": "payloadcms-config-frontend/queries/cases.json#/LIVE" },
+              {
+                "owner": true,
+                "value": true
+              }
+            ]
+          },
+          {
+            "$use": "#frontend.widgets.queues.queue",
+            "with": [
+              {
+                "$use": "#frontend.widgets.visibility.forRoles",
+                "with": ["finance-director"]
+              },
+              "All live cases",
+              "Sorted by risk, then deadline",
+              { "$ref": "payloadcms-config-frontend/queries/cases.json#/LIVE" },
+              {
+                "owner": true,
+                "value": true
+              }
+            ]
+          },
+          {
+            "$use": "#frontend.widgets.queues.queue",
+            "with": [
+              {
+                "$use": "#frontend.widgets.visibility.forRoles",
+                "with": ["office-admin"]
+              },
+              "Desk cases",
+              "Every live case, its owner and next step",
+              { "$ref": "payloadcms-config-frontend/queries/cases.json#/LIVE" },
+              {
+                "owner": true
+              }
+            ]
+          },
+          {
+            "$use": "#frontend.widgets.queues.queue",
+            "with": [
+              {
+                "$use": "#frontend.widgets.visibility.forRoles",
+                "with": ["operations"]
+              },
+              "My queue",
+              "Cases I own, sorted by risk, then deadline",
+              {
+                "and": [
+                  {
+                    "owner": {
+                      "equals": "$user.id"
+                    }
+                  },
+                  { "$ref": "payloadcms-config-frontend/queries/cases.json#/LIVE" }
+                ]
+              },
+              {
+                "value": true
+              }
+            ]
+          },
+          {
+            "$use": "#frontend.widgets.queues.queue",
+            "with": [
+              {
+                "$use": "#frontend.widgets.visibility.forRoles",
+                "with": ["sales"]
+              },
+              "My queue",
+              "Cases I own, sorted by risk, then deadline",
+              {
+                "and": [
+                  {
+                    "owner": {
+                      "equals": "$user.id"
+                    }
+                  },
+                  { "$ref": "payloadcms-config-frontend/queries/cases.json#/LIVE" }
+                ]
+              },
+              {}
+            ]
+          },
+          {
+            "$use": "#frontend.widgets.queues.queue",
+            "with": [
+              {
+                "$use": "#frontend.widgets.visibility.forRoles",
+                "with": ["desk"]
+              },
+              "My queue",
+              "Sorted by risk, then deadline · every case has an owner, deadline and next action",
+              {
+                "and": [
+                  {
+                    "owner": {
+                      "equals": "$user.id"
+                    }
+                  },
+                  { "$ref": "payloadcms-config-frontend/queries/cases.json#/LIVE" }
+                ]
+              },
+              {
+                "value": true
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": { "$m": "page_home_briefing" },
+                "subhead": { "$m": "page_home_this_morning" },
+                "size": "s",
+                "skeleton": "list",
+                "data": { "$ref": "payloadcms-config-frontend/queries/home.json#/home" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.home.noBriefing" },
+                  "heading": { "$m": "page_home_nothing_morning" }
+                },
+                "format": { "$fn": "#transformers.views.home.briefing" }
+              }
+            ]
+          },
+          {
+            "$use": "#frontend.widgets.queues.followUps",
+            "with": [
+              {
+                "$use": "#frontend.widgets.visibility.forRoles",
+                "with": ["office-admin"]
+              },
+              { "$ref": "payloadcms-config-frontend/queries/work.json#/dueToday" }
+            ]
+          },
+          {
+            "$use": "#lib.ds.countdown",
+            "with": [
+              {
+                "title": { "$m": "page_home_deadlines" },
+                "subhead": { "$m": "page_home_deadlines_subhead" },
+                "size": "s",
+                "rows": 8,
+                "maxRows": 9,
+                "skeleton": "list",
+                "data": { "$ref": "payloadcms-config-frontend/queries/visuals.json#/visuals" },
+                "format": { "$fn": "#transformers.views.visuals.deadlines" }
+              }
+            ]
+          },
+          {
+            "$use": "#frontend.widgets.visuals.calendar",
+            "with": ["This month"]
+          },
+          {
+            "$use": "#frontend.widgets.visuals.targets",
+            "with": [
+              {
+                "$use": "#frontend.widgets.visibility.forRoles",
+                "with": ["management", "finance-director"]
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.waffle",
+            "with": [
+              {
+                "title": { "$m": "visuals_win_rate" },
+                "size": "s",
+                "rows": 3,
+                "maxRows": 4,
+                "skeleton": "stats",
+                "visible": {
+                  "$use": "#frontend.widgets.visibility.forRoles",
+                  "with": ["sales", "management"]
+                },
+                "data": { "$ref": "payloadcms-config-frontend/queries/visuals.json#/visuals" },
+                "format": { "$fn": "#transformers.views.visuals.winWaffle" }
+              }
+            ]
+          },
+          {
+            "$use": "#frontend.widgets.visuals.turnaround",
+            "with": [
+              {
+                "$use": "#frontend.widgets.visibility.forRoles",
+                "with": ["desk", "sales", "operations"]
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.chart.each",
+            "with": [
+              {
+                "$use": "#frontend.pages.home.chartRow",
+                "with": [1]
+              }
+            ]
+          },
+          {
+            "title": { "$m": "page_home_my_deadlines" },
+            "subhead": { "$m": "page_home_my_deadlines_subhead" },
+            "size": "m",
+            "rows": 7,
+            "minRows": 6,
+            "visible": {
+              "$use": "#frontend.widgets.visibility.forRoles",
+              "with": ["desk"]
+            },
+            "collection": {
+              "collection": "cases",
+              "key": "mydeadlines",
+              "layout": "chart",
+              "where": {
+                "owner": {
+                  "equals": "$user.id"
+                },
+                "deadline": {
+                  "greater_than_equal": "$today",
+                  "less_than": "$today+7d"
+                }
+              },
+              "chart": {
+                "by": "deadline",
+                "bucket": "day",
+                "days": 7
+              },
+              "hide": ["export", "columns", "select", "around", "search", "filters", "create"]
+            }
+          },
+          {
+            "title": { "$m": "page_home_open_tasks" },
+            "size": "m",
+            "rows": 8,
+            "minRows": 5,
+            "collection": {
+              "collection": "tasks",
+              "key": "mytasks",
+              "layout": "list",
+              "where": {
+                "status": {
+                  "equals": "Open"
+                }
+              },
+              "sort": "due",
+              "hide": ["export", "columns", "select", "around", "search", "filters", "create"]
+            }
+          },
+          {
+            "title": { "$m": "page_home_quote_deadlines" },
+            "size": "m",
+            "rows": 10,
+            "minRows": 8,
+            "collection": {
+              "collection": "cases",
+              "key": "deadlines",
+              "layout": "calendar",
+              "hide": ["export", "columns", "select", "around", "search", "filters", "create"]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

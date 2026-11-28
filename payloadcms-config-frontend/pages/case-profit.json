@@ -1,0 +1,122 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "caseProfit": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "widgets": [
+          {
+            "$use": "#lib.ds.alert",
+            "with": [
+              {
+                "size": "full",
+                "skeleton": "text",
+                "denied": "Profit, costs and margins are not visible to Sales.",
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-profit.json#/caseProfit" },
+                "format": { "$fn": "#transformers.views.profit.profitStatus" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.figures",
+            "with": [
+              {
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-profit.json#/caseProfit" },
+                "labels": ["Expected gross profit", "Actual gross profit", "Difference", "FX difference"],
+                "name": { "$fn": "#transformers.views.profit.profitFigureName" },
+                "format": { "$fn": "#transformers.views.profit.profitFigures" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.gauges",
+            "with": [
+              {
+                "title": { "$m": "page_profit_close_progress" },
+                "size": "s",
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-profit.json#/caseProfit" },
+                "format": { "$fn": "#transformers.views.profit.closeProgress" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": { "$m": "page_profit_close_checklist" },
+                "size": "s",
+                "skeleton": "list",
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-profit.json#/caseProfit" },
+                "format": { "$fn": "#transformers.views.profit.closeChecklist" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.list",
+            "with": [
+              {
+                "title": { "$m": "page_profit_claims" },
+                "size": "s",
+                "skeleton": "list",
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-profit.json#/caseProfit" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.case-profit.notCosted" },
+                  "heading": { "$m": "page_profit_no_claims" }
+                },
+                "format": { "$fn": "#transformers.views.profit.claims" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.custom",
+            "with": [
+              {
+                "title": { "$m": "page_profit_damage" },
+                "size": "s",
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-profit.json#/caseProfit" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.case-profit.notCosted" },
+                  "heading": { "$m": "page_profit_no_delivery" }
+                },
+                "format": { "$fn": "#transformers.views.profit.damageReader" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": { "$m": "page_profit_cost_title" },
+                "size": "l",
+                "skeleton": "table",
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-profit.json#/caseProfit" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.case-profit.notCosted" },
+                  "heading": { "$m": "page_profit_no_cost_sheet" },
+                  "description": { "$m": "page_profit_no_cost_sheet_description" }
+                },
+                "format": { "$fn": "#transformers.views.profit.costLines" }
+              }
+            ]
+          },
+          {
+            "$use": "#lib.ds.table",
+            "with": [
+              {
+                "title": { "$m": "page_profit_fx" },
+                "size": "l",
+                "skeleton": "table",
+                "data": { "$ref": "payloadcms-config-frontend/queries/case-profit.json#/caseProfit" },
+                "empty": {
+                  "when": { "$fn": "#frontend.pages.case-profit.notCosted" },
+                  "heading": { "$m": "page_profit_no_receipts" }
+                },
+                "format": { "$fn": "#transformers.views.profit.fxReceipts" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

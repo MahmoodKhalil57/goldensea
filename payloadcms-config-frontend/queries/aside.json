@@ -1,0 +1,77 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "PENDING": {
+    "status": {
+      "not_in": { "$ref": "payloadcms-config-backend/collections/commercial.json#/FINAL_APPROVAL" }
+    }
+  },
+  "myDecisions": {
+    "label": { "$m": "page_aside_my_decisions" },
+    "collection": "approvals",
+    "where": {
+      "and": [
+        { "$ref": "payloadcms-config-frontend/queries/aside.json#/PENDING" },
+        {
+          "approvers": {
+            "in": ["$user.id"]
+          }
+        },
+        {
+          "decisions.user": {
+            "not_equals": "$user.id"
+          }
+        }
+      ]
+    },
+    "note": { "$m": "page_aside_my_decisions_note" },
+    "tone": "warning"
+  },
+  "exceptions": {
+    "label": { "$m": "page_home_exceptions" },
+    "collection": "integration-exceptions",
+    "where": {
+      "status": {
+        "in": ["Open", "Waiting for review"]
+      }
+    },
+    "note": { "$m": "page_aside_exceptions_note" },
+    "tone": "warning"
+  },
+  "toCollect": {
+    "label": { "$m": "page_home_to_collect" },
+    "collection": "invoices",
+    "where": {
+      "status": {
+        "in": ["Open", "Partially paid", "Overdue"]
+      }
+    },
+    "note": { "$m": "page_aside_to_collect_note" }
+  },
+  "bills": {
+    "label": { "$m": "page_aside_bills" },
+    "collection": "supplier-bills",
+    "where": {},
+    "note": { "$m": "page_aside_bills_note" }
+  },
+  "liveCases": {
+    "label": { "$m": "page_room_live_cases" },
+    "collection": "cases",
+    "where": { "$ref": "payloadcms-config-frontend/queries/cases.json#/LIVE" },
+    "note": { "$m": "page_aside_live_cases_note" }
+  },
+  "myLiveCases": {
+    "label": { "$m": "page_home_my_live_cases" },
+    "collection": "cases",
+    "where": {
+      "and": [
+        {
+          "owner": {
+            "equals": "$user.id"
+          }
+        },
+        { "$ref": "payloadcms-config-frontend/queries/cases.json#/LIVE" }
+      ]
+    },
+    "note": { "$m": "page_aside_my_live_cases_note" }
+  }
+}

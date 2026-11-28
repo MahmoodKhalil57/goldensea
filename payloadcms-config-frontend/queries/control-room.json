@@ -1,0 +1,12 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "room": {
+    "endpoint": "/control-room",
+    "query": {
+      "period": "$param.period"
+    }
+  },
+  "briefing": {
+    "endpoint": "/briefing"
+  }
+}

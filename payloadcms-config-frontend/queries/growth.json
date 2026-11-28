@@ -1,0 +1,93 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "growth": {
+    "endpoint": "/growth"
+  },
+  "BOARD_STAGES": [
+    "Prospect",
+    "Introduced",
+    "Registration submitted",
+    "Approved vendor",
+    "First RFQ",
+    "Active account"
+  ],
+  "openOpportunities": {
+    "stage": {
+      "not_equals": "Closed"
+    }
+  },
+  "nextSteps": {
+    "and": [
+      { "$ref": "payloadcms-config-frontend/queries/growth.json#/openOpportunities" },
+      {
+        "or": [
+          {
+            "stage": {
+              "not_equals": "Active account"
+            }
+          },
+          {
+            "nextStep": {
+              "exists": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "registrationsInProgress": {
+    "status": {
+      "not_in": ["Approved", "Rejected"]
+    }
+  },
+  "funnelStages": [
+    {
+      "label": { "$m": "page_growth_stage_prospect" },
+      "where": {
+        "stage": {
+          "in": ["Prospect", "Introduced", "Registration submitted", "Approved vendor", "First RFQ", "Active account"]
+        }
+      }
+    },
+    {
+      "label": { "$m": "page_growth_stage_introduced" },
+      "where": {
+        "stage": {
+          "in": ["Introduced", "Registration submitted", "Approved vendor", "First RFQ", "Active account"]
+        }
+      }
+    },
+    {
+      "label": { "$m": "page_growth_stage_registration" },
+      "where": {
+        "stage": {
+          "in": ["Registration submitted", "Approved vendor", "First RFQ", "Active account"]
+        }
+      }
+    },
+    {
+      "label": { "$m": "page_growth_stage_approved" },
+      "where": {
+        "stage": {
+          "in": ["Approved vendor", "First RFQ", "Active account"]
+        }
+      }
+    },
+    {
+      "label": { "$m": "page_growth_stage_first_rfq" },
+      "where": {
+        "stage": {
+          "in": ["First RFQ", "Active account"]
+        }
+      }
+    },
+    {
+      "label": { "$m": "page_growth_stage_active" },
+      "where": {
+        "stage": {
+          "in": ["Active account"]
+        }
+      }
+    }
+  ]
+}

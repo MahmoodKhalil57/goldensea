@@ -3,8 +3,10 @@ import { computedHook, inLanguage, idOf, logActivity } from "../../lib/collectio
 import { t } from "../../lib/i18n.ts";
 import { field } from "saastemlycrm-design-system/payload";
 import type { CollectionConfig, PayloadRequest } from "payload";
-import { OUTSTANDING_RFQ_STATUSES } from "../../payloadcms-config-backend/collections/shared.ts";
 import type { At } from "saastemlycrm-design-system/contracts";
+import collectionsSharedJson from "../../payloadcms-config-backend/collections/shared.json";
+
+const OUTSTANDING_RFQ_STATUSES = collectionsSharedJson.OUTSTANDING_RFQ_STATUSES;
 
 export async function openRfqs(req: PayloadRequest): Promise<Record<string, unknown>[]> {
   const ctx = (req.context ??= {}) as { openRfqs?: Promise<Record<string, unknown>[]> };

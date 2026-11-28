@@ -1,0 +1,159 @@
+{
+  "$schema": "../../node_modules/.cache/test-runner/config.schema.json",
+  "approvalsPage": {
+    "$use": "#lib.ds.widgets",
+    "with": [
+      {
+        "header": {
+          "eyebrow": { "$m": "page_approvals_eyebrow" },
+          "heading": { "$m": "page_approvals_heading" },
+          "subtitle": { "$m": "page_approvals_subtitle" },
+          "actions": [
+            {
+              "label": { "$m": "page_approvals_rules" },
+              "href": "/globals/approval-rules"
+            }
+          ]
+        },
+        "widgets": [
+          {
+            "title": { "$m": "page_approvals_by_kind" },
+            "size": "m",
+            "rows": 4,
+            "maxRows": 5,
+            "breakdown": {
+              "collection": "approvals",
+              "by": "type",
+              "as": "share"
+            }
+          },
+          {
+            "size": "m",
+            "metrics": {
+              "collection": "approvals",
+              "items": [
+                {
+                  "label": { "$m": "page_approvals_waiting_for_you" },
+                  "where": { "$ref": "payloadcms-config-frontend/queries/approvals.json#/openApprovals" },
+                  "keep": {
+                    "canDecide": {
+                      "equals": true
+                    }
+                  },
+                  "note": { "$m": "page_approvals_listed_approver" },
+                  "tone": {
+                    "some": "warning",
+                    "none": "success"
+                  },
+                  "main": true
+                },
+                {
+                  "label": { "$m": "page_approvals_waiting_for_others" },
+                  "where": { "$ref": "payloadcms-config-frontend/queries/approvals.json#/openApprovals" },
+                  "keep": {
+                    "canDecide": {
+                      "equals": false
+                    }
+                  },
+                  "note": { "$m": "page_approvals_see_not_decide" }
+                },
+                {
+                  "label": { "$m": "page_approvals_two_person" },
+                  "where": {
+                    "status": {
+                      "not_in": { "$ref": "payloadcms-config-backend/collections/commercial.json#/FINAL_APPROVAL" }
+                    },
+                    "twoPerson": {
+                      "equals": true
+                    }
+                  },
+                  "note": { "$m": "page_approvals_finance_ceo" }
+                },
+                {
+                  "label": { "$m": "page_approvals_decided" },
+                  "where": { "$ref": "payloadcms-config-frontend/queries/approvals.json#/decidedApprovals" },
+                  "note": { "$m": "page_approvals_kept_for_audit" }
+                }
+              ]
+            }
+          },
+          {
+            "title": { "$m": "page_approvals_waiting_for_you" },
+            "subhead": { "$m": "page_approvals_yours_subhead" },
+            "size": "m",
+            "records": {
+              "collection": "approvals",
+              "where": { "$ref": "payloadcms-config-frontend/queries/approvals.json#/openApprovals" },
+              "keep": {
+                "canDecide": {
+                  "equals": true
+                }
+              },
+              "sort": "-createdAt",
+              "limit": 50,
+              "layout": "entries",
+              "columns": ["status", "case", "requestedBy", "createdAt"],
+              "tags": ["type", "rule"],
+              "facts": ["progress", "whoDecides"],
+              "notes": "evidence",
+              "empty": "Nothing needs your decision right now."
+            }
+          },
+          {
+            "title": { "$m": "page_approvals_waiting_for_others" },
+            "subhead": { "$m": "page_approvals_others_subhead" },
+            "size": "m",
+            "records": {
+              "collection": "approvals",
+              "where": { "$ref": "payloadcms-config-frontend/queries/approvals.json#/openApprovals" },
+              "keep": {
+                "canDecide": {
+                  "equals": false
+                }
+              },
+              "sort": "-createdAt",
+              "limit": 50,
+              "layout": "entries",
+              "columns": ["status", "case", "requestedBy", "createdAt"],
+              "tags": ["type", "rule"],
+              "facts": ["progress", "whoDecides"],
+              "notes": "evidence",
+              "notice": "why",
+              "empty": "No other open requests."
+            }
+          },
+          {
+            "title": { "$m": "page_approvals_recent_title" },
+            "subhead": { "$m": "page_approvals_recent_subhead" },
+            "size": "m",
+            "records": {
+              "collection": "approvals",
+              "where": { "$ref": "payloadcms-config-frontend/queries/approvals.json#/decidedApprovals" },
+              "sort": "-createdAt",
+              "limit": 50,
+              "layout": "entries",
+              "columns": ["status", "case", "requestedBy", "createdAt"],
+              "tags": ["type", "rule"],
+              "facts": ["progress", "whoDecides"],
+              "notes": "evidence",
+              "empty": "No decisions yet."
+            }
+          },
+          {
+            "title": { "$m": "page_approvals_all" },
+            "size": "full",
+            "rows": 10,
+            "minRows": 6,
+            "collection": {
+              "collection": "approvals",
+              "key": "all",
+              "layout": "list",
+              "sort": "status",
+              "hide": ["export", "columns", "select", "around", "search", "filters", "create"]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
