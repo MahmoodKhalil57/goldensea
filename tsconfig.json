@@ -6,10 +6,12 @@
     }
   },
   "include": [
-    "payloadcms-config",
+    "custom-ts-frontend",
+    "custom-ts-backend",
+    "payloadcms-config-frontend",
+    "payloadcms-config-backend",
     "state-machines",
     "lib",
-    "custom-ts",
     "validators",
     "transformers",
     "test-features",

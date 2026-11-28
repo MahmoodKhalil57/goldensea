@@ -9,7 +9,7 @@ import type {
   HomeTone,
   HomeUnit,
   HomeWidget,
-} from "../custom-ts/endpoints/home.ts";
+} from "../custom-ts-frontend/endpoints/home.ts";
 
 export const homeTone = z.enum(["error", "warning", "info", "success", "neutral"]) satisfies z.ZodType<HomeTone>;
 

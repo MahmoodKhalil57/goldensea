@@ -2,7 +2,7 @@ import { formatNumber, view, type KindData, type WidgetScope } from "saastemlycr
 import { z } from "zod";
 import { m } from "#i18n/messages.js";
 import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
-import * as link from "../../payloadcms-config/links.ts";
+import * as link from "../../payloadcms-config-frontend/links.ts";
 import { pricing, visuals } from "../../validators/visuals.ts";
 import { count, money, numberFormat } from "../intl.ts";
 

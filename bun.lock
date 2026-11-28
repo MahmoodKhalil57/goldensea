@@ -5,9 +5,9 @@
     "": {
       "name": "golden-sea-payload-config",
       "dependencies": {
-        "cf-runner": "git+https://github.com/MahmoodKhalil57/cf-runner.git#v1.3.5",
-        "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.3.5",
-        "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.9.0",
+        "cf-runner": "git+https://github.com/MahmoodKhalil57/cf-runner.git#v1.4.0",
+        "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.4.0",
+        "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.10.0",
         "zod": "4.6.7",
       },
       "devDependencies": {
@@ -17,7 +17,7 @@
         "@vitest/coverage-v8": "5.1.0",
         "payload": "3.94.0",
         "playwright": "^1.65.1",
-        "test-runner": "git+https://github.com/MahmoodKhalil57/test-runner.git#v1.7.0",
+        "test-runner": "git+https://github.com/MahmoodKhalil57/test-runner.git#v1.8.0",
         "typescript": "~7.0.2",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
         "vite-plus": "1.7.0",
@@ -642,7 +642,7 @@
 
     "call-bind-apply-helpers": ["call-bind-apply-helpers@1.0.2", "", { "dependencies": { "es-errors": "^1.3.0", "function-bind": "^1.1.2" } }, "sha512-Sp1ablJ0ivDkSzjcaJdxEunN5/XvksFJ2sMBFfq6x0ryhQV/2b/KwFe21cMpmHtPOSij8K99/wSfoEuTObmuMQ=="],
 
-    "cf-runner": ["cf-runner@github:MahmoodKhalil57/cf-runner#e0c218e", { "dependencies": { "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.3.5" }, "peerDependencies": { "payload": "3.94.0", "vite-plus": "1.7.0" }, "hasInstallScript": true }, "MahmoodKhalil57-cf-runner-e0c218e", "sha512-WutuCv4TWCssHqU73LKX5stUqfOh9Ry6+RDts6bQpQFuE+po7nS34lTlGAWxf9ZRYMjon3Xs7DT4G0sS4N4KPQ=="],
+    "cf-runner": ["cf-runner@github:MahmoodKhalil57/cf-runner#d8ff65d", { "dependencies": { "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.4.0", "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.10.0" }, "peerDependencies": { "payload": "3.94.0", "vite-plus": "1.7.0" }, "hasInstallScript": true }, "MahmoodKhalil57-cf-runner-d8ff65d", "sha512-Mr8j7Dn8UHExESrVWaJSw7r3YKMgOvuI7rdZvg0d+Jm64uGFG4I1bfnuqFRMe8RS03lBcse9aKfgdH+YxYcw6A=="],
 
     "chai": ["chai@6.3.0", "", {}, "sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg=="],
 
@@ -870,7 +870,7 @@
 
     "mlly": ["mlly@1.8.2", "", { "dependencies": { "acorn": "^8.16.0", "pathe": "^2.0.3", "pkg-types": "^1.3.1", "ufo": "^1.6.3" } }, "sha512-d+ObxMQFmbt10sretNDytwt85VrbkhhUA/JBGm1MPaWJ65Cl4wOgLaB1NYvJSZ0Ef03MMEU/0xpPMXUIQ29UfA=="],
 
-    "mock-runner": ["mock-runner@github:MahmoodKhalil57/mock-runner#b815c00", { "dependencies": { "qs-esm": "^8.0.2", "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.9.0" }, "peerDependencies": { "payload": "3.94.0", "playwright": "^1.65.1", "vite-plus": "1.7.0" }, "optionalPeers": ["playwright"], "hasInstallScript": true }, "MahmoodKhalil57-mock-runner-b815c00", "sha512-x+HPtkBh/PTpFx/QjV6ae8C4FVNpQWr+5afNXj8yvV4tSV3+p2u4is0i+sjN5NiBxgrtRA1S/JESKsy3cpLW5w=="],
+    "mock-runner": ["mock-runner@github:MahmoodKhalil57/mock-runner#bb6e355", { "dependencies": { "qs-esm": "^8.0.2", "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.10.0" }, "peerDependencies": { "payload": "3.94.0", "playwright": "^1.65.1", "vite-plus": "1.7.0" }, "optionalPeers": ["playwright"], "hasInstallScript": true }, "MahmoodKhalil57-mock-runner-bb6e355", "sha512-d8jiOH/JW8UsEZLF9MGRVcfSgxgXV2RblL9w4qlDghJUtMQhlASFXcLnwajwgxDDATILOM5cZNqjaolDP+TG+w=="],
 
     "moo": ["moo@0.5.3", "", {}, "sha512-m2fmM2dDm7GZQsY7KK2cme8agi+AAljILjQnof7p1ZMDe6dQ4bdnSMx0cPppudoeNv5hEFQirN6u+O4fDE0IWA=="],
 
@@ -960,7 +960,7 @@
 
     "resolve-pkg-maps": ["resolve-pkg-maps@1.0.0", "", {}, "sha512-seS2Tj26TBVOC2NIc2rOe2y2ZO7efxITtLZcGSOnHHNOQ7CkiUBfw0Iw2ck6xkIhPwLhKNLS8BO+hEpngQlqzw=="],
 
-    "saastemlycrm-design-system": ["saastemlycrm-design-system@github:MahmoodKhalil57/saastemlycrm-design-system#f7c472f", { "dependencies": { "@faker-js/faker": "10.6.0", "@floating-ui/dom": "^1.8.0", "@iconify-json/devicon": "^1.2.82", "@iconify-json/line-md": "^1.2.16", "@iconify-json/logos": "^1.2.20", "@inlang/paraglide-js": "^3.2.2", "@lit/context": "^1.1.6", "@tailwindcss/vite": "^4.3.5", "class-variance-authority": "^0.7.1", "daisyui": "^5.8.1", "lit": "^3.3.3", "postcss": "^8.5.33", "qs-esm": "^8.0.2", "tailwindcss": "^4.3.5", "unplugin-icons": "^24.0.0", "xstate": "5.33.4", "zod": "4.6.7" }, "peerDependencies": { "payload": "3.94.0" }, "hasInstallScript": true }, "MahmoodKhalil57-saastemlycrm-design-system-f7c472f", "sha512-4VzRf7hE5CzlZTxhRYCj2j9r8fKeaPRKSzOzovX9TViaylamdU7LL0teLcl+KUwYsO7fV5RNAbNY3eDM0LqAqA=="],
+    "saastemlycrm-design-system": ["saastemlycrm-design-system@github:MahmoodKhalil57/saastemlycrm-design-system#8a47fe6", { "dependencies": { "@faker-js/faker": "10.6.0", "@floating-ui/dom": "^1.8.0", "@iconify-json/devicon": "^1.2.82", "@iconify-json/line-md": "^1.2.16", "@iconify-json/logos": "^1.2.20", "@inlang/paraglide-js": "^3.2.2", "@lit/context": "^1.1.6", "@tailwindcss/vite": "^4.3.5", "class-variance-authority": "^0.7.1", "daisyui": "^5.8.1", "lit": "^3.3.3", "postcss": "^8.5.33", "qs-esm": "^8.0.2", "tailwindcss": "^4.3.5", "unplugin-icons": "^24.0.0", "xstate": "5.33.4", "zod": "4.6.7" }, "peerDependencies": { "payload": "3.94.0" }, "hasInstallScript": true }, "MahmoodKhalil57-saastemlycrm-design-system-8a47fe6", "sha512-R6vc+IwGyJLw8SP5Hl5lma1ou/EdLSs55fTZaISfSUovuWuTE8IZQmhvbEKPCblxwzQNeBsYUjQZJNE/AQrv8w=="],
 
     "safe-stable-stringify": ["safe-stable-stringify@2.5.0", "", {}, "sha512-b3rppTKm9T+PsVCBEOUR46GWI7fdOs00VKZ1+9c1EWDaDMvjQc6tUwuFyIprgGgTcWoVHSKrU8H31ZHA2e0RHA=="],
 
@@ -998,7 +998,7 @@
 
     "tapable": ["tapable@2.3.4", "", {}, "sha512-NHFiWnAbMJxNNpBwiO7jJVGDuqMxT9/oV8v57RR+fgBQShkJil5inGD8/xWy0hjLyHQyX1tu27QANhlz3KBqCg=="],
 
-    "test-runner": ["test-runner@github:MahmoodKhalil57/test-runner#673ad50", { "dependencies": { "@cucumber/gherkin": "32.2.0", "@cucumber/messages": "27.2.0", "axe-core": "4.14.1", "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.3.5", "quickpickle": "1.11.2", "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.9.0" }, "peerDependencies": { "payload": "3.94.0", "vite-plus": "1.7.0" }, "hasInstallScript": true }, "MahmoodKhalil57-test-runner-673ad50", "sha512-7YzckCsJKn8pXta0VwNuXFKxi0SSN5v+PO2T4TlB/JlrfzROGm4nCOC5Pmrwl6Q8XO7L4ZjxkSwowfcR4wgo/g=="],
+    "test-runner": ["test-runner@github:MahmoodKhalil57/test-runner#7b08177", { "dependencies": { "@cucumber/gherkin": "32.2.0", "@cucumber/messages": "27.2.0", "axe-core": "4.14.1", "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.4.0", "quickpickle": "1.11.2", "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.10.0" }, "peerDependencies": { "payload": "3.94.0", "vite-plus": "1.7.0" }, "hasInstallScript": true }, "MahmoodKhalil57-test-runner-7b08177", "sha512-yrwIc+vNIb6B1H6/e8QTjnTdO+LdFrBcAwpbDMUcV/HURpo9y+19jxQhKQTq5fsPM6E4im10HJhwFhVN/L77XA=="],
 
     "thread-stream": ["thread-stream@3.2.0", "", { "dependencies": { "real-require": "^0.2.0" } }, "sha512-zLBvqpwr4Esa0kRjcrzGU6zL25lePWaCLMx0RQFrmteozIfeNdaMLpG5U7PeHzvlFkAWaRKA9/KVW4F60iB+qw=="],
 

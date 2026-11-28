@@ -1,0 +1,21 @@
+import type { Endpoint } from "payload";
+import type { Config } from "../../lib/config.ts";
+import { cashEndpoints } from "./cash.ts";
+import { commercialEndpoints } from "./commercial.ts";
+import { insightsEndpoints } from "./insights.ts";
+import { operationsEndpoints } from "./operations.ts";
+import { orderToCashEndpoints } from "./order-to-cash.ts";
+import { platformEndpoints } from "./platform.ts";
+import { quotationEndpoints } from "./quotations.ts";
+import { sourcingEndpoints } from "./sourcing.ts";
+
+export const endpoints: Config<Endpoint>[] = [
+  ...sourcingEndpoints,
+  ...commercialEndpoints,
+  ...quotationEndpoints,
+  ...operationsEndpoints,
+  ...orderToCashEndpoints,
+  ...cashEndpoints,
+  ...insightsEndpoints,
+  ...platformEndpoints,
+];

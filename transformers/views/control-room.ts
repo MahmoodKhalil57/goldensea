@@ -1,4 +1,4 @@
-import * as link from "../../payloadcms-config/links.ts";
+import * as link from "../../payloadcms-config-frontend/links.ts";
 import {
   formatNumber,
   view,
@@ -9,7 +9,7 @@ import {
   type WidgetScope,
 } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
-import type { CrWidget, Unit } from "../../custom-ts/endpoints/control-room.ts";
+import type { CrWidget, Unit } from "../../custom-ts-frontend/endpoints/control-room.ts";
 import { m } from "#i18n/messages.js";
 import { briefing as briefingSchema, controlRoom, crChart, crRanked } from "../../validators/control-room.ts";
 import { dateFormat } from "../intl.ts";

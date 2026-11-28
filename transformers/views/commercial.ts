@@ -1,4 +1,4 @@
-import * as link from "../../payloadcms-config/links.ts";
+import * as link from "../../payloadcms-config-frontend/links.ts";
 import {
   formatNumber,
   type Action,
@@ -21,7 +21,7 @@ import type {
   CompareWithDrafts,
   CorrectionDraft,
   QuoteView,
-} from "../../custom-ts/endpoints/commercial.ts";
+} from "../../custom-ts-backend/endpoints/commercial.ts";
 import { m } from "#i18n/messages.js";
 import {
   cmpLine,

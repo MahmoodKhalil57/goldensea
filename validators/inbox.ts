@@ -1,6 +1,11 @@
 import { z } from "zod";
-import type { ExtractionResult, InboxDetail, InboxMessage, InboxPayload } from "../custom-ts/endpoints/sourcing.ts";
-import type { ExtractedField, ExtractedLine } from "../payloadcms-config/endpoints/sourcing-data.ts";
+import type {
+  ExtractionResult,
+  InboxDetail,
+  InboxMessage,
+  InboxPayload,
+} from "../custom-ts-backend/endpoints/sourcing.ts";
+import type { ExtractedField, ExtractedLine } from "../payloadcms-config-backend/endpoints/sourcing-data.ts";
 
 const caseRef = z.object({ id: z.string(), caseId: z.string() });
 

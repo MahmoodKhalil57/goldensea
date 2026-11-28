@@ -1,8 +1,8 @@
 import { collectionNamed, Given, personNamed, Then, When, type BusinessWorld } from "test-runner/steps";
 import { expect } from "vite-plus/test";
-import type { Answer, Briefing } from "../../custom-ts/endpoints/assistant.ts";
-import type { ControlRoom } from "../../custom-ts/endpoints/control-room.ts";
-import type { Home } from "../../custom-ts/endpoints/home.ts";
+import type { Answer, Briefing } from "../../custom-ts-backend/endpoints/assistant.ts";
+import type { ControlRoom } from "../../custom-ts-frontend/endpoints/control-room.ts";
+import type { Home } from "../../custom-ts-frontend/endpoints/home.ts";
 import type {
   AutomationsView,
   CaseOverview,
@@ -10,8 +10,8 @@ import type {
   ProjectView,
   RolesView,
   Routing,
-} from "../../custom-ts/endpoints/platform.ts";
-import type { Visuals } from "../../custom-ts/endpoints/visuals.ts";
+} from "../../custom-ts-backend/endpoints/platform.ts";
+import type { Visuals } from "../../custom-ts-frontend/endpoints/visuals.ts";
 import { automationFigures, reviewQueue } from "../../transformers/views/automations.ts";
 import { briefing as roomBriefing, roomFigures, roomHeader } from "../../transformers/views/control-room.ts";
 import { agenda, briefing as homeBriefing, homeFigures, homeHeader } from "../../transformers/views/home.ts";
@@ -19,9 +19,9 @@ import { backups, languages } from "../../transformers/views/integrations.ts";
 import { acceptance, acceptancePassing } from "../../transformers/views/project.ts";
 import { escalation, permissionChecks, routingSimulator } from "../../transformers/views/roles.ts";
 import { calendar, deadlines } from "../../transformers/views/visuals.ts";
-import { PERMISSIONS } from "../../payloadcms-config/globals/index.ts";
-import { ROLES } from "../../payloadcms-config/collections/shared.ts";
-import { myDecisions } from "../../payloadcms-config/queries/aside.ts";
+import { PERMISSIONS } from "../../payloadcms-config-backend/globals/index.ts";
+import { ROLES } from "../../payloadcms-config-backend/collections/shared.ts";
+import { myDecisions } from "../../payloadcms-config-frontend/queries/aside.ts";
 
 type Row = Record<string, unknown>;
 

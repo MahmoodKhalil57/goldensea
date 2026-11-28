@@ -1,6 +1,6 @@
 import { view, type Action, type KindData, type Tone } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
-import type { ProjectView } from "../../custom-ts/endpoints/platform.ts";
+import type { ProjectView } from "../../custom-ts-backend/endpoints/platform.ts";
 import { m } from "#i18n/messages.js";
 import { phase as phaseSchema, projectView } from "../../validators/project.ts";
 import { formatDate } from "../intl.ts";

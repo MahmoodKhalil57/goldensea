@@ -14,7 +14,7 @@ import type {
   HomeItem,
   HomeUnit,
   HomeWidget,
-} from "../../custom-ts/endpoints/home.ts";
+} from "../../custom-ts-frontend/endpoints/home.ts";
 import { m } from "#i18n/messages.js";
 import { home, homeChart as homeChartData, unread } from "../../validators/home.ts";
 

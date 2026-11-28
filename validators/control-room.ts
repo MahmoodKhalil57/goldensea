@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Briefing, BriefingItem } from "../custom-ts/endpoints/assistant.ts";
+import type { Briefing, BriefingItem } from "../custom-ts-backend/endpoints/assistant.ts";
 import type {
   ControlRoom,
   CrChart,
@@ -9,8 +9,8 @@ import type {
   CrWidget,
   Period,
   Unit,
-} from "../custom-ts/endpoints/control-room.ts";
-import type { Source } from "../payloadcms-config/endpoints/insights-shared.ts";
+} from "../custom-ts-frontend/endpoints/control-room.ts";
+import type { Source } from "../payloadcms-config-backend/endpoints/insights-shared.ts";
 
 const source = z.object({ label: z.string(), href: z.string() }) satisfies z.ZodType<Source>;
 

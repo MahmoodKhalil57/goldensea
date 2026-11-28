@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { IntegrationsView } from "../custom-ts/endpoints/platform.ts";
+import type { IntegrationsView } from "../custom-ts-backend/endpoints/platform.ts";
 import type { IntegrationsGlobal, MigrationPart } from "../transformers/views/integrations.ts";
 
 const message = z.object({ subject: z.string(), body: z.string() });

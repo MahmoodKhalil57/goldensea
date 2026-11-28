@@ -1,6 +1,6 @@
 import { z } from "zod";
-import type { BookLine, Check } from "../custom-ts/endpoints/operations.ts";
-import type { CaseOps, OpsDelivery, OpsPO } from "../custom-ts/endpoints/order-to-cash.ts";
+import type { BookLine, Check } from "../custom-ts-backend/endpoints/operations.ts";
+import type { CaseOps, OpsDelivery, OpsPO } from "../custom-ts-backend/endpoints/order-to-cash.ts";
 
 export const bookLine = z.object({
   lineNo: z.number(),

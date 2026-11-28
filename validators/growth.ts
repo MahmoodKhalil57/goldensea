@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Fleet, FleetVessel, Growth } from "../custom-ts/endpoints/growth-crm.ts";
+import type { Fleet, FleetVessel, Growth } from "../custom-ts-backend/endpoints/growth-crm.ts";
 
 export const fleetVessel = z.object({
   name: z.string(),

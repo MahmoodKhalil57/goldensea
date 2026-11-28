@@ -1,7 +1,7 @@
 import { view } from "saastemlycrm-design-system/contracts";
 import type { Cell, Figure, KindData, ViewHeader } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
-import { organise } from "../../payloadcms-config/actions/inbox-history.ts";
+import { organise } from "../../payloadcms-config-frontend/actions/inbox-history.ts";
 import { m } from "#i18n/messages.js";
 import { historyPayload } from "../../validators/inbox-history.ts";
 import { count, dateFormat, numberLocale } from "../intl.ts";

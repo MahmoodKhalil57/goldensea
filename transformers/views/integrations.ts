@@ -9,7 +9,7 @@ import {
 import { z } from "zod";
 import { IS_TEMP_MOCK, TempMockError } from "saastemlycrm-design-system/env";
 import { m } from "#i18n/messages.js";
-import * as link from "../../payloadcms-config/links.ts";
+import * as link from "../../payloadcms-config-frontend/links.ts";
 import { integrationsGlobal, integrationsView } from "../../validators/integrations.ts";
 import { count, formatDate } from "../intl.ts";
 

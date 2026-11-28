@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Source } from "../payloadcms-config/endpoints/insights-shared.ts";
+import type { Source } from "../payloadcms-config-backend/endpoints/insights-shared.ts";
 import type {
   CaseProfit,
   CloseCheck,
@@ -7,7 +7,7 @@ import type {
   ProfitClaim,
   ProfitFx,
   ProfitLine,
-} from "../custom-ts/endpoints/profit.ts";
+} from "../custom-ts-backend/endpoints/profit.ts";
 
 const source = z.object({ label: z.string(), href: z.string() }) satisfies z.ZodType<Source>;
 

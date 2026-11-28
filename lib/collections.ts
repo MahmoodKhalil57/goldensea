@@ -1,4 +1,4 @@
-import type { ROLES } from "../payloadcms-config/collections/shared.ts";
+import type { ROLES } from "../payloadcms-config-backend/collections/shared.ts";
 import type { FieldHook, Access, CollectionConfig, PayloadRequest } from "payload";
 import { IS_MOCK, IS_TEMP_MOCK, NotConnectedError, TempMockError } from "saastemlycrm-design-system/env";
 import {

@@ -1,4 +1,4 @@
-import * as link from "../../payloadcms-config/links.ts";
+import * as link from "../../payloadcms-config-frontend/links.ts";
 import {
   view,
   viewWith,
@@ -10,7 +10,7 @@ import {
   type WidgetScope,
 } from "saastemlycrm-design-system/contracts";
 import { z } from "zod";
-import type { CaseLine, CaseRfqRow, CaseRfqsPayload, ReplyEvent } from "../../custom-ts/endpoints/sourcing.ts";
+import type { CaseLine, CaseRfqRow, CaseRfqsPayload, ReplyEvent } from "../../custom-ts-backend/endpoints/sourcing.ts";
 import { email } from "./commercial.ts";
 import { m } from "#i18n/messages.js";
 import { caseRfqRow, caseRfqsPayload, newSupplier as newSupplierSchema, rfqDraft } from "../../validators/sourcing.ts";

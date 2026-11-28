@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { AcceptanceTest, Plan, ProjectView } from "../custom-ts/endpoints/platform.ts";
+import type { AcceptanceTest, Plan, ProjectView } from "../custom-ts-backend/endpoints/platform.ts";
 
 export const workPackage = z.object({
   name: z.string(),

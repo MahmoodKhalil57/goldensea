@@ -1,6 +1,6 @@
 import { z } from "zod";
-import type { Flag, Pricing, PricingRow } from "../custom-ts/endpoints/commercial.ts";
-import type { Visuals } from "../custom-ts/endpoints/visuals.ts";
+import type { Flag, Pricing, PricingRow } from "../custom-ts-backend/endpoints/commercial.ts";
+import type { Visuals } from "../custom-ts-frontend/endpoints/visuals.ts";
 
 const tone = z.enum(["error", "warning", "info", "success", "neutral"]);
 
