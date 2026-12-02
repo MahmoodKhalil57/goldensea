@@ -59,6 +59,9 @@ a PR that fixes it.
   .claude/issue-agent/issue.sh merge-ready       # merge automerge PRs that are clean and answered
   ```
 
+  The squash commit on `main` is titled `<PR title> (#<pr>)`, keeps every commit's Why/What/Checked
+  body and trailers, and ends with `Closes #<issue>` (`Fixes #<issue>` for `type:fix`), so the
+  commit itself links and closes the issue, like the PR's `Fixes #<issue>` does.
   Review threads (line comments under "Files changed") are the merge gate: the worker replies in
   each, resolves the ones it fixed, and leaves questions open for the reviewer; `approve` and
   `merge-ready` won't merge while any is unresolved. (Turn on "Require conversation resolution
