@@ -1,0 +1,22 @@
+# Sections for GitHub's automatically generated release notes, from the type:* labels that
+# .claude/issue-agent/pr.sh puts on every worker PR (the commit types of conventional commits).
+changelog:
+  exclude:
+    labels: [skip-changelog]
+  categories:
+    - title: Features
+      labels: [type:feat]
+    - title: Fixes
+      labels: [type:fix]
+    - title: Performance
+      labels: [type:perf]
+    - title: Refactoring and style
+      labels: [type:refactor, type:style]
+    - title: Tests
+      labels: [type:test]
+    - title: Docs
+      labels: [type:docs]
+    - title: Build, CI and chores
+      labels: [type:build, type:ci, type:chore]
+    - title: Other changes
+      labels: ["*"]
