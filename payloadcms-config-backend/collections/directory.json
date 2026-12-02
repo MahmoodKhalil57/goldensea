@@ -598,6 +598,18 @@
               "description": { "$t": "collections_directory_vessels_1_flag_description" },
               "placeholder": { "$t": "collections_directory_vessels_1_flag_placeholder" }
             }
+          },
+          {
+            "name": "crewOnBoard",
+            "type": "number",
+            "label": { "$t": "collections_directory_vessels_1_crew_on_board_label" },
+            "min": 0,
+            "max": 500,
+            "admin": {
+              "step": 1,
+              "description": { "$t": "collections_directory_vessels_1_crew_on_board_description" },
+              "placeholder": { "$t": "collections_directory_vessels_1_crew_on_board_placeholder" }
+            }
           }
         ]
       },

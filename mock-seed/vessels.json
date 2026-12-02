@@ -4,6 +4,7 @@
     "name": "MV Aurora Crest",
     "imo": "9734512",
     "vesselType": "Bulk carrier",
+    "crewOnBoard": 22,
     "customer": "nordvik",
     "manager": "Nordvik Limassol"
   },
@@ -12,6 +13,7 @@
     "name": "MV Nordic Tern",
     "imo": "9690011",
     "vesselType": "Bulk carrier",
+    "crewOnBoard": 21,
     "customer": "nordvik"
   },
   {
@@ -19,6 +21,7 @@
     "name": "MV Helios Star",
     "imo": "9811204",
     "vesselType": "Bulk carrier",
+    "crewOnBoard": 20,
     "customer": "helios"
   },
   {
@@ -33,6 +36,7 @@
     "name": "MT Atlas Pearl",
     "imo": "9755001",
     "vesselType": "Tanker",
+    "crewOnBoard": 24,
     "customer": "atlas"
   },
   {
@@ -47,6 +51,7 @@
     "name": "DOS Falcon (rig support)",
     "imo": "9600777",
     "vesselType": "Offshore supply",
+    "crewOnBoard": 16,
     "customer": "delta-offshore"
   }
 ]
