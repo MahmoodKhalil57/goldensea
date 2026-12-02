@@ -1,6 +1,11 @@
-# Deploys this branch as it is to GitHub Pages, in one job: no build, no Jekyll.
-# The files here are already built (shippy's publish.ts, and .claude/issue-agent/preview.sh for
-# previews/), and both keep this .github/ folder when they push.
+# GitHub Pages deploy for the mock-build branch, in one job: no build, no Jekyll.
+#
+# The source of truth is .github/pages-deploy.yml on main, where it never runs (it isn't under
+# workflows/). shippy's publish.ts copies it into each build as .github/workflows/pages.yml on
+# mock-build, because GitHub runs a branch's workflows from that branch's own files. PR previews
+# (.claude/issue-agent/preview.sh) write it from main too. Edit it on main.
+# A push from preview.sh ("preview of #<pr> at <sha>") also records a preview-pr-<pr> deployment
+# on the PR's head commit, so the PR's Deployments box links the live preview (same job, seconds).
 # Needs Settings > Pages > Source: "GitHub Actions".
 name: Pages
 on:
@@ -11,6 +16,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  deployments: write
 concurrency:
   group: pages
   cancel-in-progress: false # let a deploy finish; GitHub keeps only the newest queued run
@@ -29,3 +35,19 @@ jobs:
           path: . # .git and .github are left out
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: Link a PR preview from its PR
+        if: startsWith(github.event.head_commit.message, 'preview of #')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+          SITE: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          pr=$(sed -n '1s/^preview of #\([0-9]*\) at .*/\1/p' <<<"$MESSAGE")
+          sha=$(jq -r .sha "previews/pr-$pr/preview.json")
+          id=$(jq -n --arg ref "$sha" --arg env "preview-pr-$pr" --arg d "Live preview of PR #$pr" \
+            '{ref: $ref, environment: $env, description: $d, auto_merge: false, required_contexts: [],
+              transient_environment: true, production_environment: false}' \
+            | gh api "repos/$GITHUB_REPOSITORY/deployments" --input - --jq .id)
+          gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" -f state=success \
+            -f environment_url="${SITE%/}/previews/pr-$pr/index.html" \
+            -f log_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --silent
