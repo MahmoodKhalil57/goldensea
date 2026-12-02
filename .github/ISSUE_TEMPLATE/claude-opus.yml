@@ -1,0 +1,22 @@
+name: Claude task (opus-5.5)
+description: "Bigger or riskier changes: features, refactors, anything spanning several files. A Claude cloud session on opus-5.5 picks it up."
+title: "[claude] "
+labels: ["claude", "model:opus-5.5"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Created with `.claude/issue-agent/issue.sh`, a Claude cloud session on **opus-5.5** claims this issue and opens a PR.
+        Created here in the web UI, nothing starts it automatically: run `.claude/issue-agent/issue.sh spawn <number>`.
+  - type: textarea
+    id: task
+    attributes:
+      label: Task
+      description: What should change, and why. Be specific; the agent only sees this issue.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: How to tell the change is finished (checks to run, files to touch, expected behaviour).
