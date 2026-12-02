@@ -1,5 +1,13 @@
 Hello
 
+## Getting started
+
+Run the demo locally with the mock backend:
+
+1. Install dependencies: `bun install`
+2. Start the mock dev server: `bun run mock:dev`
+3. Open the URL it prints, then sign in with **Continue** and any 6-digit code.
+
 ## Scripts
 
 Run these from the repository root with `bun run <script>`:
