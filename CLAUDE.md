@@ -23,6 +23,18 @@ a PR that fixes it.
   `(#<number>)`.
 - The CLI labels the issue `claude` and `model:<model>-5.5`, then starts the worker.
 
+Canned haiku jobs need no title or body (`--body` adds optional notes):
+
+```bash
+.claude/issue-agent/issue.sh new --task format                           # bun run format, then a PR
+.claude/issue-agent/issue.sh new --task test-scoped --filters "src/orders" # check + test:scoped <filters>
+.claude/issue-agent/issue.sh new --task test-fast                        # check + test:full-fast
+.claude/issue-agent/issue.sh new --task test-full                        # check + test:full-complete
+```
+
+The test tasks open no PR: the worker posts a pass/fail report on the issue and assigns it to
+you (the issue's author). They run at `--base`, so push first or pass `--base`.
+
 **If the CLI prints a line starting with `CLAUDE_SPAWN `** (it does inside a Claude Code cloud
 session, where a script can't start sessions), start the worker yourself: call the
 `create_session` tool (claude-code-remote) with the `prompt`, `model`, `title`, `source_url`,

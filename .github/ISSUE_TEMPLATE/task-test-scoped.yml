@@ -1,0 +1,29 @@
+name: "Task: check + scoped tests (haiku)"
+description: "Runs `bun run check` and `bun run test:scoped <filters>`, reports the results here and assigns the issue to its author. No PR."
+title: "[test-scoped] "
+labels: ["claude", "model:haiku-5.5", "task:test-scoped"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Runs `bun run check` and `bun run test:scoped <filters>`, reports the results here and assigns the issue to its author. No PR. A Claude cloud session on **haiku-5.5** picks it up.
+        Created here in the web UI, nothing starts it automatically: run `.claude/issue-agent/issue.sh spawn <number>`.
+  - type: input
+    id: filters
+    attributes:
+      label: Filters
+      description: "Passed to `bun run test:scoped`. Letters, digits, spaces and . / _ - * : @ only."
+      placeholder: e.g. src/collections/orders
+    validations:
+      required: true
+  - type: input
+    id: base
+    attributes:
+      label: Base commit
+      description: Commit, branch or tag to run on. Leave empty for the latest main.
+      placeholder: e.g. 3ad1cea or main
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional context for the run.

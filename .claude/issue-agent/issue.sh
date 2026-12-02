@@ -4,6 +4,9 @@
 #   issue.sh new --model haiku|opus --title "..." [--body "..." | --body-file FILE | stdin]
 #                [--base REF|none]   commit the issue is about and the worker branches from
 #                                    (default: your checked-out HEAD; none = latest main)
+#   issue.sh new --task format|test-scoped|test-fast|test-full [--filters "..."] [--base REF|none]
+#                [--body "notes"]    canned haiku task (see .github/ISSUE_TEMPLATE/task-*.yml);
+#                                    --filters is required for test-scoped
 #   issue.sh spawn <issue-number>     (start a worker for an existing issue, e.g. one made in the web UI)
 #
 # Side effect after `new` (and all of `spawn`), chosen by where this runs:
@@ -67,7 +70,7 @@ spawn() {
 cmd=${1:-}; shift || true
 case $cmd in
   new)
-    model= title= body= base=HEAD
+    model= title= body= base=HEAD task= filters=
     while [ $# -gt 0 ]; do
       case $1 in
         --model) model=$2; shift 2;;
@@ -75,13 +78,35 @@ case $cmd in
         --body) body=$2; shift 2;;
         --body-file) body=$(cat "$2"); shift 2;;
         --base) base=$2; shift 2;;
+        --task) task=$2; shift 2;;
+        --filters) filters=$2; shift 2;;
         *) die "unknown option $1";;
       esac
     done
-    model_id "$model" >/dev/null || die "--model must be haiku or opus"
-    [ -n "$title" ] || die "--title is required"
-    [ -n "$body" ] || [ -t 0 ] || body=$(cat)
-    [ -n "$body" ] || die "give the task with --body, --body-file or stdin"
+    if [ -n "$task" ]; then
+      # Canned tasks always run on haiku; the title and body come from the task.
+      [ -z "$model" ] || [ "$model" = haiku ] || die "--task runs on haiku only"
+      model=haiku
+      case $task in
+        format) title=${title:-"[format] bun run format"}; desc="Run \`bun run format\` and open a PR with the result.";;
+        test-scoped)
+          [[ $filters =~ ^[A-Za-z0-9_./*:@\ -]+$ ]] || die "--filters is required: letters, digits, spaces and . / _ - * : @"
+          title=${title:-"[test-scoped] $filters"}
+          desc="Run \`bun run check\` and \`bun run test:scoped $filters\`, report here and assign this issue to its author. No PR.";;
+        test-fast) title=${title:-"[test-fast] bun run check + test:full-fast"}; desc="Run \`bun run check\` and \`bun run test:full-fast\`, report here and assign this issue to its author. No PR.";;
+        test-full) title=${title:-"[test-full] bun run check + test:full-complete"}; desc="Run \`bun run check\` and \`bun run test:full-complete\`, report here and assign this issue to its author. No PR.";;
+        *) die "--task must be format, test-scoped, test-fast or test-full";;
+      esac
+      notes=$body; body=$desc
+      [ "$task" != test-scoped ] || body+=$'\n\n### Filters\n\n'"$filters"
+      [ -z "$notes" ] || body+=$'\n\n### Notes\n\n'"$notes"
+    else
+      [ -z "$filters" ] || die "--filters only goes with --task test-scoped"
+      model_id "$model" >/dev/null || die "--model must be haiku or opus"
+      [ -n "$title" ] || die "--title is required"
+      [ -n "$body" ] || [ -t 0 ] || body=$(cat)
+      [ -n "$body" ] || die "give the task with --body, --body-file or stdin"
+    fi
     if [ "$base" != none ]; then
       sha=$(resolve_base "$base")
       if [ "$base" = HEAD ]; then
@@ -96,9 +121,10 @@ case $cmd in
       fi
     fi
     n=$(gh api "repos/$R/issues" -f title="$title" -f body="$body" \
-          -f 'labels[]=claude' -f "labels[]=$(label_of "$model")" --jq .number)
+          -f 'labels[]=claude' -f "labels[]=$(label_of "$model")" \
+          ${task:+-f "labels[]=task:$task"} --jq .number)
     echo "created https://github.com/$R/issues/$n"
     spawn "$n";;
   spawn) [ $# -eq 1 ] || die "usage: issue.sh spawn <issue-number>"; spawn "$1";;
-  *) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 2;;
+  *) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 2;;
 esac

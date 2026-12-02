@@ -1,0 +1,21 @@
+name: "Task: check + fast full regression (haiku)"
+description: "Runs `bun run check` and `bun run test:full-fast`, reports the results here and assigns the issue to its author. No PR."
+title: "[test-fast] bun run check + test:full-fast"
+labels: ["claude", "model:haiku-5.5", "task:test-fast"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Runs `bun run check` and `bun run test:full-fast`, reports the results here and assigns the issue to its author. No PR. A Claude cloud session on **haiku-5.5** picks it up.
+        Created here in the web UI, nothing starts it automatically: run `.claude/issue-agent/issue.sh spawn <number>`.
+  - type: input
+    id: base
+    attributes:
+      label: Base commit
+      description: Commit, branch or tag to run on. Leave empty for the latest main.
+      placeholder: e.g. 3ad1cea or main
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional context for the run.
