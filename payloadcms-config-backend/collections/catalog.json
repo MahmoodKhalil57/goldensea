@@ -320,6 +320,26 @@
                     "admin": {
                       "description": { "$t": "collections_catalog_products_0_2_2_licensed_description" }
                     }
+                  },
+                  {
+                    "name": "dangerousGoods",
+                    "type": "checkbox",
+                    "label": { "$t": "collections_catalog_products_0_2_2_dangerous_goods_label" },
+                    "defaultValue": false,
+                    "admin": {
+                      "description": { "$t": "collections_catalog_products_0_2_2_dangerous_goods_description" }
+                    }
+                  },
+                  {
+                    "name": "unNumber",
+                    "type": "text",
+                    "label": { "$t": "collections_catalog_products_0_2_2_un_number_label" },
+                    "admin": {
+                      "condition": "#frontend.collections.catalog.productsUnNumberCondition",
+                      "description": { "$t": "collections_catalog_products_0_2_2_un_number_description" },
+                      "placeholder": { "$t": "collections_catalog_products_0_2_2_un_number_placeholder" }
+                    },
+                    "validate": "#backend.collections.catalog.productsUnNumberValidate"
                   }
                 ]
               }

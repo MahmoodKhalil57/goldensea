@@ -1,4 +1,5 @@
 {
   "validators_fields_imo": "أرقام IMO مكوّنة من 7 أرقام.",
+  "validators_fields_un_number": "أرقام UN تتكوّن من UN يليها 4 أرقام، مثال: UN1950.",
   "validators_fields_client_hidden": "طلبات العروض المرسلة للموردين لا تحمل هوية العميل أبدًا."
 }

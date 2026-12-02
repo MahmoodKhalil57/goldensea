@@ -1,3 +1,5 @@
+import * as fields from "../../validators/fields.ts";
+import { field } from "saastemlycrm-design-system/payload";
 import type { CollectionConfig } from "payload";
 import type { At } from "saastemlycrm-design-system/contracts";
 
@@ -35,3 +37,21 @@ export const stockBeforeChange: At<CollectionConfig, ["hooks", "beforeChange", n
   data.label = `${(p as { name?: string } | null)?.name ?? "Item"} · ${data.warehouse ?? ""}`;
   return data;
 };
+
+export const productsUnNumberValidate: At<
+  CollectionConfig,
+  [
+    "fields",
+    number,
+    { type: "tabs" },
+    "tabs",
+    number,
+    "fields",
+    number,
+    { type: "row" },
+    "fields",
+    number,
+    { type: "text" },
+    "validate",
+  ]
+> = field(fields.unNumber);

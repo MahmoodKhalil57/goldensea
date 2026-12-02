@@ -33,6 +33,7 @@ import * as frontend_actions_inbox_history from "../custom-ts-frontend/actions/i
 import * as frontend_actions_inbox from "../custom-ts-frontend/actions/inbox.ts";
 import * as frontend_actions_sourcing from "../custom-ts-frontend/actions/sourcing.ts";
 import * as frontend_collections_cases from "../custom-ts-frontend/collections/cases.ts";
+import * as frontend_collections_catalog from "../custom-ts-frontend/collections/catalog.ts";
 import * as frontend_collections_commercial from "../custom-ts-frontend/collections/commercial.ts";
 import * as frontend_collections_finance from "../custom-ts-frontend/collections/finance.ts";
 import * as frontend_collections_fulfilment from "../custom-ts-frontend/collections/fulfilment.ts";
@@ -133,6 +134,7 @@ export const code = registry({
   "frontend.actions.inbox": frontend_actions_inbox,
   "frontend.actions.sourcing": frontend_actions_sourcing,
   "frontend.collections.cases": frontend_collections_cases,
+  "frontend.collections.catalog": frontend_collections_catalog,
   "frontend.collections.commercial": frontend_collections_commercial,
   "frontend.collections.finance": frontend_collections_finance,
   "frontend.collections.fulfilment": frontend_collections_fulfilment,
