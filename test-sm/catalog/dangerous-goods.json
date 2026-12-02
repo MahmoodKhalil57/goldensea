@@ -1,0 +1,234 @@
+{
+  "id": "catalog/dangerous-goods",
+  "initial": "start",
+  "description": "Dangerous goods on products",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Dangerous goods on products",
+      "description": "Aerosols, solvents and gas cylinders ship as dangerous goods: a chandler declares them, with their UN number, when booking a delivery to a vessel.\nA UN number is \"UN\" followed by exactly 4 digits."
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the product \"P1\" has UN number \"UN1950\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "And ",
+            "text": "the product \"P1\" has UN number \"UN1950\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the product \"P3\" has dangerous goods \"yes\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "And ",
+            "text": "the product \"P3\" has dangerous goods \"yes\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the product \"P3\" has UN number \"UN1950\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "And ",
+            "text": "the product \"P3\" has UN number \"UN1950\""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the product \"P2\" has dangerous goods \"no\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the product \"P2\" has dangerous goods \"no\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The demo's aerosol sprays are dangerous goods with their UN number": {
+          "target": "The demo's aerosol sprays are dangerous goods with their UN number",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I mark the product \"P2\" as dangerous goods with UN number \"UN1950\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "When ",
+            "text": "I mark the product \"P2\" as dangerous goods with UN number \"UN1950\""
+          }
+        },
+        "When I mark the product \"P2\" as dangerous goods with UN number \"<number>\"": {
+          "target": "9",
+          "meta": {
+            "keyword": "When ",
+            "text": "I mark the product \"P2\" as dangerous goods with UN number \"<number>\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the product \"P2\" has UN number \"UN1950\"": {
+          "target": "8",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the product \"P2\" has UN number \"UN1950\""
+          }
+        }
+      }
+    },
+    "8": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A product with a valid UN number is saved": {
+          "target": "A product with a valid UN number is saved",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "9": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the UN number is refused with \"UN numbers are UN followed by 4 digits, e.g. UN1950.\"": {
+          "target": "10",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the UN number is refused with \"UN numbers are UN followed by 4 digits, e.g. UN1950.\""
+          }
+        }
+      }
+    },
+    "10": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the product \"P2\" has dangerous goods \"no\"": {
+          "target": "11",
+          "meta": {
+            "keyword": "And ",
+            "text": "the product \"P2\" has dangerous goods \"no\""
+          }
+        }
+      }
+    },
+    "11": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A UN number that isn't UN and 4 digits is refused": {
+          "target": "A UN number that isn't UN and 4 digits is refused",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the product \"P1\" has dangerous goods \"yes\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the product \"P1\" has dangerous goods \"yes\""
+          }
+        },
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "6",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\""
+          }
+        }
+      }
+    },
+    "The demo's aerosol sprays are dangerous goods with their UN number": {
+      "type": "final",
+      "meta": {
+        "label": "The demo's aerosol sprays are dangerous goods with their UN number",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The demo's aerosol sprays are dangerous goods with their UN number"
+        }
+      }
+    },
+    "A product with a valid UN number is saved": {
+      "type": "final",
+      "meta": {
+        "label": "A product with a valid UN number is saved",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "A product with a valid UN number is saved"
+        }
+      }
+    },
+    "A UN number that isn't UN and 4 digits is refused": {
+      "type": "final",
+      "meta": {
+        "label": "A UN number that isn't UN and 4 digits is refused",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "A UN number that isn't UN and 4 digits is refused",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["number"],
+              "rows": [["1950"], ["UN195"], ["UN19500"], ["un1950"]]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
