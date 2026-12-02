@@ -8,6 +8,7 @@ body:
       value: |
         Created with `.claude/issue-agent/issue.sh`, a Claude cloud session on **haiku-5.5** claims this issue and opens a PR.
         Created here in the web UI, nothing starts it automatically: run `.claude/issue-agent/issue.sh spawn <number>`.
+        Use **Relationships** on the right for a parent issue or "blocked by"; a worker waits for its blockers to close.
   - type: textarea
     id: task
     attributes:
@@ -15,11 +16,38 @@ body:
       description: What should change, and why. Be specific; the agent only sees this issue.
     validations:
       required: true
-  - type: textarea
-    id: done
+  - type: dropdown
+    id: type
     attributes:
-      label: Done when
-      description: How to tell the change is finished (checks to run, files to touch, expected behaviour).
+      label: Type
+      description: Conventional commit type for the worker's commits and PR title.
+      options: [feat, fix, docs, style, refactor, perf, test, build, ci, chore]
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: Scope
+      description: "Optional area, used as the commit scope: lowercase letters, digits and . _ / - (e.g. orders, readme)."
+  - type: textarea
+    id: accept
+    attributes:
+      label: Acceptance criteria
+      description: How to tell it is done, one checkbox per line. The worker ticks them in its PR.
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Test plan
+      description: Commands or steps that show it works (e.g. bun run test:scoped orders).
+  - type: textarea
+    id: out
+    attributes:
+      label: Out of scope
+      description: What the worker must not change.
   - type: input
     id: base
     attributes:

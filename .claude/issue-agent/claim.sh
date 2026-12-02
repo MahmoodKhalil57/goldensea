@@ -13,6 +13,9 @@ pre=$(gh api "repos/$R/issues/$N" --jq '"\(.state) \([.labels[].name] | index("c
 [ "$pre" = "open false" ] || { echo "skip #$N: $pre"; exit 1; }
 [ "$(gh api "repos/$R/pulls?state=open&head=$OWNER:claude/issue-$N" --jq length)" = 0 ] \
   || { echo "skip #$N: PR already open"; exit 1; }
+blockers=$(gh api "repos/$R/issues/$N/dependencies/blocked_by?per_page=100" \
+  --jq '[.[] | select(.state == "open") | "#\(.number)"] | join(" ")')
+[ -z "$blockers" ] || { echo "skip #$N: blocked by $blockers"; exit 1; }
 
 # 2. Post the claim, wait so concurrent claims become visible, then lowest comment id wins.
 gh api "repos/$R/issues/$N/comments" -f body="🔒 Claimed by Claude session: $URL
@@ -28,16 +31,15 @@ winner=$(gh api "repos/$R/issues/$N/comments?per_page=100" --jq '
 
 if [ "$winner" = "$ME" ]; then
   gh api "repos/$R/issues/$N/labels" -f 'labels[]=claude-working' >/dev/null
-  # Every commit in this clone carries the issue id: append " (#N)" to a subject line that lacks it.
+  # Commit rules for this clone: the hook reads the issue's details from claude-issue.env.
+  base=$(gh api "repos/$R/issues/$N" --jq '.body // "" | capture("claude-base:(?<s>[0-9a-f]{40})").s // ""')
+  printf 'ISSUE=%s\nBASE=%s\nSESSION_URL=%s\n' "$N" "${base:0:12}" "$URL" \
+    >"$(git rev-parse --git-path claude-issue.env)"
   hook="$(git rev-parse --git-path hooks)/commit-msg"
-  if [ ! -e "$hook" ]; then
-    mkdir -p "$(dirname "$hook")"
-    printf '%s\n' '#!/bin/sh' \
-      "head -n1 \"\$1\" | grep -q '#$N\\b' || sed -i '1s/[[:space:]]*\$/ (#$N)/' \"\$1\"" > "$hook"
-    chmod +x "$hook"
-  else
-    echo "note: $hook already exists; put (#$N) in commit messages yourself"
-  fi
+  mkdir -p "$(dirname "$hook")"
+  [ ! -e "$hook" ] || cmp -s "$hook" "$(dirname "$0")/commit-msg" \
+    || echo "note: replacing existing $hook with the issue agent's commit-msg hook"
+  cp "$(dirname "$0")/commit-msg" "$hook" && chmod +x "$hook"
   echo "claimed #$N"; exit 0
 fi
 # Lost the race: withdraw our claim so the thread stays clean.

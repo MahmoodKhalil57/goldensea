@@ -1,13 +1,24 @@
 #!/usr/bin/env bash
 # Claude issue CLI: create a task issue and start a cloud worker session that takes it on.
 #
-#   issue.sh new --model haiku|opus --title "..." [--body "..." | --body-file FILE | stdin]
+#   issue.sh new --model haiku|opus --title "..." --type TYPE --accept "criterion" [--accept ...]
+#                [--scope AREA] [--test-plan "..."] [--out-of-scope "..."]
+#                [--body "..." | --body-file FILE | stdin]   context: what and why
 #                [--base REF|none]   commit the issue is about and the worker branches from
 #                                    (default: your checked-out HEAD; none = latest main)
+#                [--parent N]        make it a sub-issue of #N (e.g. an epic)
+#                [--blocked-by N]    repeatable; the worker starts only once #N is closed
 #   issue.sh new --task format|test-scoped|test-fast|test-full [--filters "..."] [--base REF|none]
-#                [--body "notes"]    canned haiku task (see .github/ISSUE_TEMPLATE/task-*.yml);
+#                [--parent N] [--blocked-by N] [--body "notes"]
+#                                    canned haiku task (see .github/ISSUE_TEMPLATE/task-*.yml);
 #                                    --filters is required for test-scoped
-#   issue.sh spawn <issue-number>     (start a worker for an existing issue, e.g. one made in the web UI)
+#   issue.sh epic --title "..." [--body "..."]   parent issue for sub-issues; no worker
+#   issue.sh spawn <issue-number>    start a worker for an existing issue (e.g. from a template)
+#   issue.sh spawn-ready             start workers for every open `claude` issue that is
+#                                    unblocked, unassigned and not already being worked on
+#
+# TYPE is one of feat fix docs style refactor perf test build ci chore; it becomes a type:TYPE
+# label and the type of the worker's commits and PR title.
 #
 # Side effect after `new` (and all of `spawn`), chosen by where this runs:
 #   - inside a Claude Code cloud session ($CLAUDE_CODE_REMOTE=true): print one line
@@ -38,8 +49,20 @@ resolve_base() {
 json_str() { local s=${1//\\/\\\\}; s=${s//\"/\\\"}; s=${s//$'\t'/\\t}; printf '%s' "$s"; }
 label_of() { case $1 in opus|opus-5.5) echo model:opus-5.5;; haiku|haiku-5.5) echo model:haiku-5.5;; esac; }
 
+TYPES="feat fix docs style refactor perf test build ci chore"
+issue_id() { gh api "repos/$R/issues/$1" --jq .id || die "no issue #$1"; }
+open_blockers() {
+  gh api "repos/$R/issues/$1/dependencies/blocked_by?per_page=100" \
+    --jq '[.[] | select(.state == "open") | "#\(.number)"] | join(" ")'
+}
+
 spawn() {
-  local n=$1 state model title prompt mode
+  local n=$1 state model title prompt mode blockers
+  blockers=$(open_blockers "$n")
+  if [ -n "$blockers" ]; then
+    echo "#$n waits on $blockers: run \`issue.sh spawn-ready\` once they are closed"
+    return 0
+  fi
   # One call, fields split on tabs; gh's built-in --jq, so no separate jq install is needed.
   IFS=$'\t' read -r state model title < <(gh api "repos/$R/issues/$n" --jq \
     '[.state, ([.labels[].name | select(startswith("model:")) | ltrimstr("model:")][0] // "haiku-5.5"), .title] | @tsv') \
@@ -70,7 +93,8 @@ spawn() {
 cmd=${1:-}; shift || true
 case $cmd in
   new)
-    model= title= body= base=HEAD task= filters=
+    model= title= body= base=HEAD task= filters= type= scope= plan= out= parent=
+    accept=() blocked=()
     while [ $# -gt 0 ]; do
       case $1 in
         --model) model=$2; shift 2;;
@@ -80,6 +104,13 @@ case $cmd in
         --base) base=$2; shift 2;;
         --task) task=$2; shift 2;;
         --filters) filters=$2; shift 2;;
+        --type) type=$2; shift 2;;
+        --scope) scope=$2; shift 2;;
+        --accept) accept+=("$2"); shift 2;;
+        --test-plan) plan=$2; shift 2;;
+        --out-of-scope) out=$2; shift 2;;
+        --parent) parent=$2; shift 2;;
+        --blocked-by) blocked+=("$2"); shift 2;;
         *) die "unknown option $1";;
       esac
     done
@@ -98,6 +129,8 @@ case $cmd in
         *) die "--task must be format, test-scoped, test-fast or test-full";;
       esac
       notes=$body; body=$desc
+      [ -z "$type" ] || die "--type is set by --task"
+      case $task in format) type=style;; *) type=test;; esac
       [ "$task" != test-scoped ] || body+=$'\n\n### Filters\n\n'"$filters"
       [ -z "$notes" ] || body+=$'\n\n### Notes\n\n'"$notes"
     else
@@ -105,8 +138,20 @@ case $cmd in
       model_id "$model" >/dev/null || die "--model must be haiku or opus"
       [ -n "$title" ] || die "--title is required"
       [ -n "$body" ] || [ -t 0 ] || body=$(cat)
-      [ -n "$body" ] || die "give the task with --body, --body-file or stdin"
+      [ -n "$body" ] || die "give the context with --body, --body-file or stdin"
+      [[ " $TYPES " == *" $type "* ]] || die "--type is required: one of $TYPES"
+      [[ -z $scope || $scope =~ ^[a-z0-9._/-]+$ ]] || die "--scope: lowercase letters, digits and . _ / - only"
+      [ ${#accept[@]} -gt 0 ] || die "give at least one --accept criterion: how to tell it is done"
+      body+=$'\n\n### Type\n\n'"$type"
+      [ -z "$scope" ] || body+=$'\n\n### Scope\n\n'"$scope"
+      body+=$'\n\n### Acceptance criteria\n'
+      for a in "${accept[@]}"; do body+=$'\n'"- [ ] $a"; done
+      [ -z "$plan" ] || body+=$'\n\n### Test plan\n\n'"$plan"
+      [ -z "$out" ] || body+=$'\n\n### Out of scope\n\n'"$out"
     fi
+    for b in ${parent:+"$parent"} "${blocked[@]}"; do
+      [[ $b =~ ^[0-9]+$ ]] || die "--parent and --blocked-by take issue numbers"
+    done
     if [ "$base" != none ]; then
       sha=$(resolve_base "$base")
       if [ "$base" = HEAD ]; then
@@ -122,9 +167,39 @@ case $cmd in
     fi
     n=$(gh api "repos/$R/issues" -f title="$title" -f body="$body" \
           -f 'labels[]=claude' -f "labels[]=$(label_of "$model")" \
-          ${task:+-f "labels[]=task:$task"} --jq .number)
+          -f "labels[]=type:$type" ${task:+-f "labels[]=task:$task"} --jq .number)
     echo "created https://github.com/$R/issues/$n"
+    if [ -n "$parent" ]; then
+      gh api "repos/$R/issues/$parent/sub_issues" -F sub_issue_id="$(issue_id "$n")" --silent \
+        && echo "  sub-issue of #$parent" || echo "issue.sh: could not make #$n a sub-issue of #$parent" >&2
+    fi
+    for b in "${blocked[@]}"; do
+      gh api "repos/$R/issues/$n/dependencies/blocked_by" -F issue_id="$(issue_id "$b")" --silent \
+        && echo "  blocked by #$b" || echo "issue.sh: could not mark #$n blocked by #$b" >&2
+    done
     spawn "$n";;
+  epic)
+    title= body=
+    while [ $# -gt 0 ]; do
+      case $1 in
+        --title) title=$2; shift 2;;
+        --body) body=$2; shift 2;;
+        --body-file) body=$(cat "$2"); shift 2;;
+        *) die "unknown option $1";;
+      esac
+    done
+    [ -n "$title" ] || die "--title is required"
+    n=$(gh api "repos/$R/issues" -f title="$title" -f body="${body:-Tracks its sub-issues.}" \
+          -f 'labels[]=epic' --jq .number)
+    echo "created epic https://github.com/$R/issues/$n (add sub-issues with --parent $n)";;
+  spawn-ready)
+    # Open `claude` issues nobody is on: not claude-working, unassigned (test reports and
+    # "nothing to do" results assign the author), and not blocked.
+    for n in $(gh api "repos/$R/issues?labels=claude&state=open&assignee=none&per_page=100" \
+                 --jq '.[] | select(.pull_request | not)
+                       | select([.labels[].name] | index("claude-working") | not) | .number'); do
+      spawn "$n"
+    done;;
   spawn) [ $# -eq 1 ] || die "usage: issue.sh spawn <issue-number>"; spawn "$1";;
-  *) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 2;;
+  *) awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; exit 2;;
 esac

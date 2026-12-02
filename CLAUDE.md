@@ -8,20 +8,43 @@ starts a worker that claims it (with a lock, so only one worker ever works on an
 a PR that fixes it.
 
 ```bash
-.claude/issue-agent/issue.sh new --model haiku --title "Add a Getting started section to the README" --body-file task.md
+.claude/issue-agent/issue.sh new --model haiku --type docs --scope readme \
+  --title "Add a Getting started section to the README" \
+  --body "New contributors don't know how to run the demo." \
+  --accept "README.md has a Getting started section with bun install and bun run mock:dev" \
+  --accept "No other file changes" \
+  --test-plan "bun run check" --out-of-scope "Other README sections"
 ```
 
 - `--model haiku` for small, well-defined changes (docs, copy, config, one-file fixes);
   `--model opus` for features, refactors and anything spanning several files.
-- The issue body is all the worker sees: say what to change, why, and how to tell it is done.
-  One issue per independent change; workers run in parallel and can't see each other.
+- The issue is all the worker sees. `--body` gives the context (what and why), `--type` (`feat fix
+  docs style refactor perf test build ci chore`) and at least one `--accept` criterion are
+  required; `--scope`, `--test-plan` and `--out-of-scope` keep the worker on target. The worker
+  ticks the criteria in its PR. One issue per independent change; workers run in parallel and
+  can't see each other.
+- For a larger piece of work, create an epic and make each issue a sub-issue of it; order them
+  with `--blocked-by` (a worker starts only once its blockers are closed):
+
+  ```bash
+  .claude/issue-agent/issue.sh epic --title "Supplier late replies" --body "..."   # prints its number, e.g. 12
+  .claude/issue-agent/issue.sh new --parent 12 ... --title "Keep totals on late replies"            # 13
+  .claude/issue-agent/issue.sh new --parent 12 --blocked-by 13 ... --title "Show late replies in the inbox"
+  ```
+
+  After merging a PR that closes a blocker, run `.claude/issue-agent/issue.sh spawn-ready` to start
+  the workers it was holding back.
+
 - `--base <commit|branch|tag>` is the commit the issue is about **and** the one the worker
   branches from. It defaults to your checked-out `HEAD` (which must be pushed); pass it when you
   are checked out on unrelated code. `--base none` leaves it out, and the worker uses the latest
   `main`. A base on a branch other than `main` makes the worker's PR target that branch.
-- The worker always works on branch `claude/issue-<number>`, and every commit message carries
-  `(#<number>)`.
-- The CLI labels the issue `claude` and `model:<model>-5.5`, then starts the worker.
+- The worker always works on branch `claude/issue-<number>`. Its commits read
+  `<type>(<scope>): <summary> (#<number>)` with `Why:`, `What:` and `Checked:` lines and `Refs`,
+  `Base` and `Claude-Session` trailers (a `commit-msg` hook enforces this), and its PR fills in
+  `.github/pull_request_template.md`.
+- The CLI labels the issue `claude`, `model:<model>-5.5` and `type:<type>`, then starts the
+  worker.
 
 Canned haiku jobs need no title or body (`--body` adds optional notes):
 
