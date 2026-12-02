@@ -2,6 +2,7 @@
 # Claude issue CLI: create a task issue and start a cloud worker session that takes it on.
 #
 #   issue.sh new --model haiku|opus --title "..." --type TYPE --accept "criterion" [--accept ...]
+#                --evidence KIND --evidence-of "what to show" [--evidence-of ...]
 #                [--scope AREA] [--test-plan "..."] [--out-of-scope "..."]
 #                [--body "..." | --body-file FILE | stdin]   context: what and why
 #                [--base REF|none]   commit the issue is about and the worker branches from
@@ -19,6 +20,15 @@
 #
 # TYPE is one of feat fix docs style refactor perf test build ci chore; it becomes a type:TYPE
 # label and the type of the worker's commits and PR title.
+#
+# KIND is the proof the worker attaches to its PR, before (base commit) and after (its branch):
+#   screenshots  the same screens, same size, before and after (UI, layout, copy, RTL)
+#   video        a recording of the flow before and after, when stills can't show it
+#                (interaction, animation, several steps); also posted as a GIF
+#   tests        readable tests, one or more per criterion, that fail before and pass after
+#                (logic, hooks, APIs, data with nothing to look at)
+#   output       command, API or log output before and after (scripts, config, CLI, docs)
+# Each --evidence-of names one thing the reviewer should see, e.g. "supplier edit form, en and ar".
 #
 # Side effect after `new` (and all of `spawn`), chosen by where this runs:
 #   - inside a Claude Code cloud session ($CLAUDE_CODE_REMOTE=true): print one line
@@ -93,8 +103,8 @@ spawn() {
 cmd=${1:-}; shift || true
 case $cmd in
   new)
-    model= title= body= base=HEAD task= filters= type= scope= plan= out= parent=
-    accept=() blocked=()
+    model= title= body= base=HEAD task= filters= type= scope= plan= out= parent= evidence=
+    accept=() blocked=() shows=()
     while [ $# -gt 0 ]; do
       case $1 in
         --model) model=$2; shift 2;;
@@ -107,6 +117,8 @@ case $cmd in
         --type) type=$2; shift 2;;
         --scope) scope=$2; shift 2;;
         --accept) accept+=("$2"); shift 2;;
+        --evidence) evidence=$2; shift 2;;
+        --evidence-of) shows+=("$2"); shift 2;;
         --test-plan) plan=$2; shift 2;;
         --out-of-scope) out=$2; shift 2;;
         --parent) parent=$2; shift 2;;
@@ -130,6 +142,7 @@ case $cmd in
       esac
       notes=$body; body=$desc
       [ -z "$type" ] || die "--type is set by --task"
+      [ -z "$evidence" ] && [ ${#shows[@]} -eq 0 ] || die "--evidence is set by --task"
       case $task in format) type=style;; *) type=test;; esac
       [ "$task" != test-scoped ] || body+=$'\n\n### Filters\n\n'"$filters"
       [ -z "$notes" ] || body+=$'\n\n### Notes\n\n'"$notes"
@@ -142,10 +155,20 @@ case $cmd in
       [[ " $TYPES " == *" $type "* ]] || die "--type is required: one of $TYPES"
       [[ -z $scope || $scope =~ ^[a-z0-9._/-]+$ ]] || die "--scope: lowercase letters, digits and . _ / - only"
       [ ${#accept[@]} -gt 0 ] || die "give at least one --accept criterion: how to tell it is done"
+      case $evidence in
+        screenshots) proof="Screenshots of the same screens at the same size, at the base commit (before) and on the branch (after).";;
+        video) proof="A recording of the flow at the base commit (before) and on the branch (after), each also as a GIF.";;
+        tests) proof="Readable tests, at least one per acceptance criterion, that fail at the base commit and pass on the branch.";;
+        output) proof="The output of the same commands or requests at the base commit (before) and on the branch (after).";;
+        *) die "--evidence is required: screenshots, video, tests or output (see issue.sh help)";;
+      esac
+      [ ${#shows[@]} -gt 0 ] || die "give at least one --evidence-of: what the reviewer should see"
       body+=$'\n\n### Type\n\n'"$type"
       [ -z "$scope" ] || body+=$'\n\n### Scope\n\n'"$scope"
       body+=$'\n\n### Acceptance criteria\n'
       for a in "${accept[@]}"; do body+=$'\n'"- [ ] $a"; done
+      body+=$'\n\n### Evidence\n\n'"**$evidence**: $proof"$'\n'
+      for e in "${shows[@]}"; do body+=$'\n'"- [ ] $e"; done
       [ -z "$plan" ] || body+=$'\n\n### Test plan\n\n'"$plan"
       [ -z "$out" ] || body+=$'\n\n### Out of scope\n\n'"$out"
     fi
@@ -167,7 +190,8 @@ case $cmd in
     fi
     n=$(gh api "repos/$R/issues" -f title="$title" -f body="$body" \
           -f 'labels[]=claude' -f "labels[]=$(label_of "$model")" \
-          -f "labels[]=type:$type" ${task:+-f "labels[]=task:$task"} --jq .number)
+          -f "labels[]=type:$type" ${task:+-f "labels[]=task:$task"} \
+          ${evidence:+-f "labels[]=evidence:$evidence"} --jq .number)
     echo "created https://github.com/$R/issues/$n"
     if [ -n "$parent" ]; then
       gh api "repos/$R/issues/$parent/sub_issues" -F sub_issue_id="$(issue_id "$n")" --silent \

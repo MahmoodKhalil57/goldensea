@@ -13,6 +13,7 @@ a PR that fixes it.
   --body "New contributors don't know how to run the demo." \
   --accept "README.md has a Getting started section with bun install and bun run mock:dev" \
   --accept "No other file changes" \
+  --evidence output --evidence-of "The README's new section, before and after" \
   --test-plan "bun run check" --out-of-scope "Other README sections"
 ```
 
@@ -23,6 +24,21 @@ a PR that fixes it.
   required; `--scope`, `--test-plan` and `--out-of-scope` keep the worker on target. The worker
   ticks the criteria in its PR. One issue per independent change; workers run in parallel and
   can't see each other.
+- Every issue asks for **evidence**, which the worker captures at the base commit (before) and
+  on its branch (after) and puts in its PR: `--evidence <kind>` plus one `--evidence-of` per
+  thing the reviewer should see (each becomes a checkbox in the issue). Pick the kind that makes
+  the change easiest to verify:
+  - `screenshots`: UI, layout, copy or RTL changes, e.g.
+    `--evidence-of "Supplier edit form, en and ar"`.
+  - `video`: interaction, animation or flows with several steps that stills can't show (posted as
+    a GIF too).
+  - `tests`: logic, hooks, APIs or data with nothing to look at: readable tests, at least one per
+    acceptance criterion, that fail before and pass after.
+  - `output`: scripts, config, CLI or docs: the same command's output before and after.
+
+  Screenshots and videos go to the `claude/evidence` branch (`.claude/issue-agent/evidence.sh`,
+  never merged), taken with `.claude/issue-agent/shoot.ts` against `bun run mock:dev`.
+
 - For a larger piece of work, create an epic and make each issue a sub-issue of it; order them
   with `--blocked-by` (a worker starts only once its blockers are closed):
 
