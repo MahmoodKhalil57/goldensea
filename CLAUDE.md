@@ -45,6 +45,24 @@ a PR that fixes it.
   link: the live app's service worker owns the rest of `/goldensea/`). Previews live in
   `previews/` on the `mock-build` branch; closed PRs' previews are dropped on the next one. For a
   PR not made by a worker, run `.claude/issue-agent/preview.sh <pr>` from its head commit.
+- **Review a worker's PR** with these commands. The worker that opened it does the follow-up
+  work and replies on the PR. Merging is always yours, never the worker's:
+
+  ```bash
+  .claude/issue-agent/issue.sh approve 11        # approve and squash-merge it if clean, then spawn-ready;
+                                                 # if it conflicts: label automerge and ask for an update
+  .claude/issue-agent/issue.sh update 11 --automerge   # rebase onto the latest target, resolve conflicts
+  .claude/issue-agent/issue.sh comment 11 "Show certifications in the suppliers list too"
+  .claude/issue-agent/issue.sh merge-ready       # merge automerge PRs that are clean and answered
+  ```
+
+  `update` and `comment` post a request comment on the PR. **If the CLI prints a line starting
+  with `CLAUDE_SEND `**, call the `send_message` tool (claude-code-remote) with its `session_id`
+  and `message`, exactly as given. That wakes the same session that worked on the PR, and it
+  messages you back when done; then run `issue.sh merge-ready` for `automerge` PRs. If that
+  session is gone (`send_message` fails), rerun the command with `--new-session` and start the
+  printed `CLAUDE_SPAWN` worker on the PR's branch.
+
 - For a larger piece of work, create an epic and make each issue a sub-issue of it; order them
   with `--blocked-by` (a worker starts only once its blockers are closed):
 

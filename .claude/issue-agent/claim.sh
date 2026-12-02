@@ -1,12 +1,29 @@
 #!/usr/bin/env bash
 # Claim lock for the Claude issue agent (see PROMPT.md next to this file).
 # Usage: claim.sh <issue-number>   exit 0 = this session owns the issue, 1 = skip it
+#        claim.sh --hook-only <issue-number>   only install the commit rules (follow-up sessions
+#                                              on an issue's existing PR; no lock)
 # Repo comes from $REPO (owner/name) or this checkout's origin remote.
 set -u
 R=${REPO:-$(git -C "$(dirname "$0")" remote get-url origin | sed -E 's#^.*github\.com[:/]##; s#\.git$##')}
+HOOK_ONLY=; [ "${1:-}" != --hook-only ] || { HOOK_ONLY=1; shift; }
 OWNER=${R%%/*}; N=$1
 ME=${CLAUDE_CODE_REMOTE_SESSION_ID:-local-$$}
 URL="https://claude.ai/code/${ME/cse_/session_}"
+
+install_hook() {
+  # Commit rules for this clone: the hook reads the issue's details from claude-issue.env.
+  local base hook
+  base=$(gh api "repos/$R/issues/$N" --jq '.body // "" | capture("claude-base:(?<s>[0-9a-f]{40})").s // ""')
+  printf 'ISSUE=%s\nBASE=%s\nSESSION_URL=%s\n' "$N" "${base:0:12}" "$URL" \
+    >"$(git rev-parse --git-path claude-issue.env)"
+  hook="$(git rev-parse --git-path hooks)/commit-msg"
+  mkdir -p "$(dirname "$hook")"
+  [ ! -e "$hook" ] || cmp -s "$hook" "$(dirname "$0")/commit-msg" \
+    || echo "note: replacing existing $hook with the issue agent's commit-msg hook"
+  cp "$(dirname "$0")/commit-msg" "$hook" && chmod +x "$hook"
+}
+[ -z "$HOOK_ONLY" ] || { install_hook && echo "commit rules installed for #$N"; exit; }
 
 # 1. Cheap pre-check: closed, already labeled claude-working, or PR already open -> skip.
 pre=$(gh api "repos/$R/issues/$N" --jq '"\(.state) \([.labels[].name] | index("claude-working") != null)"')
@@ -31,15 +48,7 @@ winner=$(gh api "repos/$R/issues/$N/comments?per_page=100" --jq '
 
 if [ "$winner" = "$ME" ]; then
   gh api "repos/$R/issues/$N/labels" -f 'labels[]=claude-working' >/dev/null
-  # Commit rules for this clone: the hook reads the issue's details from claude-issue.env.
-  base=$(gh api "repos/$R/issues/$N" --jq '.body // "" | capture("claude-base:(?<s>[0-9a-f]{40})").s // ""')
-  printf 'ISSUE=%s\nBASE=%s\nSESSION_URL=%s\n' "$N" "${base:0:12}" "$URL" \
-    >"$(git rev-parse --git-path claude-issue.env)"
-  hook="$(git rev-parse --git-path hooks)/commit-msg"
-  mkdir -p "$(dirname "$hook")"
-  [ ! -e "$hook" ] || cmp -s "$hook" "$(dirname "$0")/commit-msg" \
-    || echo "note: replacing existing $hook with the issue agent's commit-msg hook"
-  cp "$(dirname "$0")/commit-msg" "$hook" && chmod +x "$hook"
+  install_hook
   echo "claimed #$N"; exit 0
 fi
 # Lost the race: withdraw our claim so the thread stays clean.
