@@ -1,9 +1,12 @@
-// Screenshots of the mock app for PR evidence. Start the app first (`bun run mock:dev`), then:
+// Screenshots of the mock app for PR evidence, from a deployed preview or a local `bun run mock:dev`:
 //
-//   node .claude/issue-agent/shoot.ts --url http://localhost:5173 --out /tmp/evidence/after \
+//   node .claude/issue-agent/shoot.ts --url https://<owner>.github.io/<repo>/previews/pr-24/ \
+//     --out /tmp/evidence/after \
 //     [--lang en|ar] [--width 1280] [--height 800] [--video] \
-//     [--mark "Next port" --mark "ETA" ...] [--zoom] name=/path [name=/path ...]
+//     [--click "Commercial" ...] [--mark "Next port" --mark "ETA" ...] [--zoom] name=/path [name=/path ...]
 //
+// Paths are relative to --url, so a preview's sub-path is kept. It first loads index.html and waits
+// for the app's service worker, which serves deep links in a preview (Pages itself 404s them).
 // Logs in as the demo user, then saves <out>/<name>.png (full page, 2x) for each path. With --video
 // it also records the whole visit as <out>/session.webm. For a flow (clicks, typing), import
 // `open`, `login` and `highlight` from this file in your own script instead.
@@ -11,7 +14,8 @@
 // --mark draws a numbered outline around each thing a reviewer should look at: the field (label
 // and input) whose text matches, or a Playwright selector (css=..., text=..., role=...). Marks
 // that aren't on the page are skipped with a warning, so before and after can share a command.
-// --zoom also saves <out>/<name>-zoom.png, a close-up of the marked area.
+// --zoom also saves <out>/<name>-zoom.png, a close-up of the marked area. --click opens a tab or
+// presses a button by its visible name (or a Playwright selector) on each page before marking.
 import { mkdirSync, readdirSync, renameSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
@@ -31,9 +35,30 @@ export async function open(
   return context.newPage();
 }
 
+/** `path` under the app at `url`, keeping its sub-path (e.g. /goldensea/previews/pr-24/). */
+export function at(url: string, path: string): string {
+  return new URL(path.replace(/^\//, ""), url.endsWith("/") ? url : `${url}/`).href;
+}
+
+/** Load the app once and wait (up to 10 s) for its service worker to take over the page. */
+export async function warmUp(page: Page, url: string): Promise<void> {
+  await page.goto(at(url, "index.html"), { waitUntil: "networkidle" });
+  // Poll from here: the app may reload itself (a language switch, the worker taking over), and
+  // a reload would cut a wait inside the page short.
+  for (let i = 0; i < 40; i++) {
+    const ready = await page
+      .evaluate(() => !("serviceWorker" in navigator) || !!navigator.serviceWorker.controller)
+      .catch(() => false);
+    if (ready) break;
+    await page.waitForTimeout(250);
+  }
+  await page.waitForLoadState("networkidle");
+}
+
 /** Sign in as the prefilled demo user; the demo accepts any 6-digit code. */
 export async function login(page: Page, url: string): Promise<void> {
-  await page.goto(new URL("/login", url).href, { waitUntil: "networkidle" });
+  await warmUp(page, url);
+  await page.goto(at(url, "login"), { waitUntil: "networkidle" });
   await page.getByRole("button", { name: /continue|متابعة/i }).click();
   await page.waitForTimeout(500);
   await page.keyboard.type("123456");
@@ -132,10 +157,13 @@ if (import.meta.main ?? process.argv[1]?.endsWith("shoot.ts")) {
       video: { type: "boolean", default: false },
       mark: { type: "string", multiple: true, default: [] },
       zoom: { type: "boolean", default: false },
+      click: { type: "string", multiple: true, default: [] },
     },
   });
   if (!values.out || positionals.length === 0) {
-    console.error("usage: shoot.ts --url URL --out DIR [--lang ar] [--video] name=/path ...");
+    console.error(
+      "usage: shoot.ts --url URL --out DIR [--lang ar] [--video] [--click TAB] [--mark TEXT] [--zoom] name=/path ...",
+    );
     process.exit(2);
   }
   const out = values.out;
@@ -151,8 +179,19 @@ if (import.meta.main ?? process.argv[1]?.endsWith("shoot.ts")) {
   for (const shot of positionals) {
     const [name, path] = shot.split("=", 2);
     if (!name || !path) throw new Error(`expected name=/path, got ${shot}`);
-    await page.goto(new URL(path, values.url).href, { waitUntil: "networkidle" });
+    await page.goto(at(values.url, path), { waitUntil: "networkidle" });
     await page.waitForTimeout(800); // let lit components settle
+    for (const target of values.click) {
+      // A tab or button by its visible name, or a Playwright selector.
+      const locator = /^(css|text|role|xpath)=/.test(target)
+        ? page.locator(target).first()
+        : page
+            .getByRole("tab", { name: target })
+            .or(page.getByRole("button", { name: target }))
+            .first();
+      await locator.click({ timeout: 5000 });
+      await page.waitForTimeout(600);
+    }
     const area = values.mark.length ? await highlight(page, values.mark) : undefined;
     await page.screenshot({ path: join(out, `${name}.png`), fullPage: true });
     console.log(join(out, `${name}.png`));

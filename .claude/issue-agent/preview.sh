@@ -2,6 +2,8 @@
 # Publish a live preview of a PR's mock app on GitHub Pages and link it from the PR.
 #
 #   preview.sh <pr-number> [--force]
+#   preview.sh --base           the checked-out commit as previews/base-<sha12>/, for "before"
+#                               evidence: built once per commit and shared by every PR on it
 #
 # Run from the repository checked out at the PR's head commit, with dependencies installed. It
 # builds the mock app (`bun run mock:build`) with PREVIEW_BASE=/<repo>/previews/pr-<n>/, puts the
@@ -10,6 +12,8 @@
 # serves the new build (pushing a fresh deploy if GitHub's run fails), and writes the link into the
 # PR body's Preview section. Prints the link; exits non-zero, leaving the PR alone, if it never goes live.
 # A PR that only changes *.md, .github/ or .claude/ files gets no preview, unless --force.
+# --base skips the build if that commit's preview is already live, and touches no PR; base
+# previews no open PR is based on are dropped like closed PRs' previews.
 # It also writes main's .github/pages-deploy.yml to mock-build as .github/workflows/pages.yml
 # (PAGES_WORKFLOW_REF=<ref> reads another ref), so the deploy workflow follows main.
 #
@@ -22,20 +26,26 @@ ORIGIN=$(git -C "$DIR" remote get-url origin)
 R=${REPO:-$(sed -E 's#^.*github\.com[:/]##; s#\.git$##' <<<"$ORIGIN")}
 BRANCH=${PAGES_BRANCH:-mock-build}
 die() { echo "preview.sh: $*" >&2; exit 1; }
-[[ ${1:-} =~ ^[0-9]+$ ]] || { echo "usage: preview.sh <pr-number> [--force]" >&2; exit 2; }
-n=$1 force=${2:-}
-
-owner=${R%%/*} name=${R#*/}
-prefix="/$name/previews/pr-$n/"
-url="https://$(tr '[:upper:]' '[:lower:]' <<<"$owner").github.io${prefix}index.html"
 root=$(git rev-parse --show-toplevel)
 cd "$root"
 head=$(git rev-parse HEAD)
-[ "$(gh api "repos/$R/pulls/$n" --jq .head.sha)" = "$head" ] \
+owner=${R%%/*} name=${R#*/}
+if [ "${1:-}" = --base ]; then
+  n= force=--force dir="base-${head:0:12}"
+else
+  [[ ${1:-} =~ ^[0-9]+$ ]] || { echo "usage: preview.sh <pr-number> [--force] | preview.sh --base" >&2; exit 2; }
+  n=$1 force=${2:-} dir="pr-$1"
+fi
+prefix="/$name/previews/$dir/"
+url="https://$(tr '[:upper:]' '[:lower:]' <<<"$owner").github.io${prefix}index.html"
+if [ -z "$n" ] && curl -fsL "${url%index.html}preview.json?t=$RANDOM" 2>/dev/null | grep -q "$head"; then
+  echo "$url"; exit 0 # this commit's base preview is already live
+fi
+[ -z "$n" ] || [ "$(gh api "repos/$R/pulls/$n" --jq .head.sha)" = "$head" ] \
   || echo "preview.sh: note: HEAD ${head:0:12} is not PR #$n's head commit; previewing HEAD" >&2
 git diff --quiet HEAD || die "commit your changes first: the preview is built from HEAD"
 
-if [ "$force" != --force ]; then
+if [ -n "$n" ] && [ "$force" != --force ]; then
   app=$(gh api "repos/$R/pulls/$n/files?per_page=100" --jq '.[].filename' \
     | grep -Ev '\.md$|^\.github/|^\.claude/' || true)
   [ -n "$app" ] || { echo "PR #$n changes no app files: no preview (pass --force to build one)"; exit 0; }
@@ -58,7 +68,7 @@ fi
 echo "building the mock app for $prefix (about 2 minutes)…"
 PREVIEW_BASE=$prefix bun run mock:build >"$work/build.log" 2>&1 || { tail -40 "$work/build.log" >&2; die "mock:build failed"; }
 grep -q "$prefix" mock/index.html || die "the build ignored PREVIEW_BASE"
-printf '{"pr":%s,"sha":"%s"}\n' "$n" "$head" >mock/preview.json
+printf '{"pr":%s,"sha":"%s"}\n' "${n:-null}" "$head" >mock/preview.json
 # The same guard as shippy's publish.ts: never publish an OpenAI key.
 ! grep -rlE 'name="openai-api-key"[[:space:]]+content="[^"]+"|\bsk-[A-Za-z0-9_-]{20,}' mock \
   --include='*.html' --include='*.js' --include='*.mjs' --include='*.json' --include='*.css' \
@@ -77,20 +87,29 @@ wf_blob=
 if wf=$(git -C "$root" show "$wf_ref:.github/pages-deploy.yml" 2>/dev/null); then
   wf_blob=$(printf '%s\n' "$wf" | git -C "$work/repo" hash-object -w --stdin)
 fi
+# "preview of #<n>" lets the deploy workflow record a PR's deployment.
+if [ -n "$n" ]; then msg="preview of #$n at ${head:0:12}"; else msg="base preview at ${head:0:12}"; fi
 for try in 1 2 3 4 5; do
   git -C "$work/repo" fetch -q --depth 1 origin "$BRANCH" || die "can't fetch $BRANCH"
   parent=$(git -C "$work/repo" rev-parse FETCH_HEAD)
   g read-tree "$parent"
-  g rm -r -q --cached --ignore-unmatch "previews/pr-$n"
+  g rm -r -q --cached --ignore-unmatch "previews/$dir"
   for old in $(git -C "$work/repo" ls-tree --name-only "$parent" previews/ | sed -n 's#^previews/pr-\([0-9]*\)$#\1#p'); do
     [ "$old" != "$n" ] && [ "$(gh api "repos/$R/pulls/$old" --jq .state 2>/dev/null)" = closed ] \
       && g rm -r -q --cached "previews/pr-$old" && echo "removed the preview of closed PR #$old"
   done
-  g read-tree --prefix="previews/pr-$n/" "$build"
+  # Base previews stay while an open PR is based on their commit.
+  bases=$(gh api "repos/$R/pulls?state=open&per_page=100" --jq '[.[].body // "" | scan("claude-base:([0-9a-f]{12})")[0]] | join(" ")' 2>/dev/null) \
+    || bases=all
+  for old in $(git -C "$work/repo" ls-tree --name-only "$parent" previews/ | sed -n 's#^previews/base-\([0-9a-f]*\)$#\1#p'); do
+    [ "$bases" = all ] || [ "previews/base-$old" = "previews/$dir" ] || [[ " $bases " == *" $old "* ]] \
+      || { g rm -r -q --cached "previews/base-$old" && echo "removed the unused base preview $old"; }
+  done
+  g read-tree --prefix="previews/$dir/" "$build"
   [ -z "$wf_blob" ] || g update-index --add --cacheinfo "100644,$wf_blob,.github/workflows/pages.yml"
   commit=$(git -C "$work/repo" -c user.name="${GIT_AUTHOR_NAME:-Claude}" \
     -c user.email="${GIT_AUTHOR_EMAIL:-noreply@anthropic.com}" \
-    commit-tree "$(g write-tree)" -p "$parent" -m "preview of #$n at ${head:0:12}")
+    commit-tree "$(g write-tree)" -p "$parent" -m "$msg")
   git -C "$work/repo" push -q origin "$commit:refs/heads/$BRANCH" && break
   [ "$try" = 5 ] && die "could not push to $BRANCH"
   sleep $((try * 3)) # someone published at the same time: redo on top of theirs
@@ -113,13 +132,14 @@ for _ in $(seq 72); do
     tip=$(git -C "$work/repo" rev-parse FETCH_HEAD)
     commit=$(git -C "$work/repo" -c user.name="${GIT_AUTHOR_NAME:-Claude}" \
       -c user.email="${GIT_AUTHOR_EMAIL:-noreply@anthropic.com}" \
-      commit-tree "$tip^{tree}" -p "$tip" -m "preview of #$n at ${head:0:12}" -m "Redeploy: the Pages run failed.")
+      commit-tree "$tip^{tree}" -p "$tip" -m "$msg" -m "Redeploy: the Pages run failed.")
     git -C "$work/repo" push -q origin "$commit:refs/heads/$BRANCH" || die "could not push a redeploy to $BRANCH"
   fi
   sleep 10
 done
 # Never link a preview that isn't live: the PR would point at a 404.
 [ -n "$live" ] || die "Pages hasn't served the preview after 12 minutes; the PR's Preview section is unchanged"
+[ -n "$n" ] || { echo "$url"; exit 0; } # a base preview: no PR to update
 
 # Fill the PR's Preview section (between the markers from .github/pull_request_template.md).
 block="<!-- preview:start -->

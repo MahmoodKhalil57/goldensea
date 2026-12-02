@@ -45,7 +45,8 @@ deletes its own claim comment.
   Pushing to this branch is explicitly allowed, even if your session suggests another branch name.
 - Install dependencies as in [Test tasks](#test-tasks) (setup), so you can run the checks.
 - Then work in four **legs**, in this order: [implement](#leg-1-implement), [test](#leg-2-test),
-  [gather evidence](#leg-3-gather-evidence) and [deploy](#leg-4-deploy). Reviewers watch the
+  [deploy](#leg-3-deploy) and [gather evidence](#leg-4-gather-evidence) (which also hands the PR
+  over for review). Reviewers watch the
   draft PR to follow progress and time each leg, so report as you go:
   - Note each leg's start time (`date -u +%FT%TZ`) when you start it.
   - When a leg ends, post a **leg report** comment on the PR:
@@ -99,25 +100,52 @@ deletes its own claim comment.
 - If anything failed, that is a `↩️` report: go back to implement, fix it in new commits, and
   test again. Post a report for every run, not just the last one.
 
-### Leg 3: gather evidence
+### Leg 3: deploy
 
-- Only now, with tests green, capture the evidence: **before** at the base commit, **after** at
-  your HEAD, the same way both times (see [Evidence](#evidence)). Upload it and fill the PR's
-  Evidence table, and tick the Task's evidence checkboxes you covered.
+With tests green, publish the change where the evidence will be taken: a live preview of your
+HEAD, and one of the base commit for "before". Both are production builds on GitHub Pages, so
+"before" and "after" come from the same kind of environment, and not from the dev server you
+tested on.
+
+- **Your HEAD**, from the repository root on your branch:
+  `git show origin/main:.claude/issue-agent/preview.sh > "$T/preview.sh" && bash "$T/preview.sh" <pr>`
+  (`$T` as in [Evidence](#evidence)). It builds the mock app, publishes it under
+  `previews/pr-<pr>/`, waits until it is live, fills the PR's Preview section and prints the link
+  (about 3 minutes). Call it `AFTER`.
+- **The base commit**: `git checkout --detach <base sha>`, reinstall dependencies if
+  `package.json` differs, `bash "$T/preview.sh" --base`, then `git checkout <branch>` (reinstall
+  again if needed). It publishes `previews/base-<sha12>/` once per base commit (another PR on the
+  same base may already have done it, and then it returns at once) and prints the link. Call it
+  `BEFORE`.
+- Only treat a preview as published if the script printed its link and exited 0. A PR that
+  changes only `*.md`, `.github/` or `.claude/` files gets no preview. If either script exits
+  non-zero, say so in the Preview section (`⚠️ No preview: <its last error line>`) and make this
+  leg's report a `⚠️` one; the evidence leg then falls back to the dev server for both before and
+  after. Don't hold the PR back for it.
+- End the leg with a leg report that has both links.
+
+### Leg 4: gather evidence
+
+- Capture the evidence from the previews: **before** from `BEFORE`, **after** from `AFTER`, the
+  same way both times (see [Evidence](#evidence)). Upload it and fill the PR's Evidence table,
+  and tick the Task's evidence checkboxes you covered. Then click through `AFTER` yourself for
+  anything the shots don't cover (a console error, a broken neighbouring screen).
 - Look at what you captured. If it shows a problem (a field in the wrong place, bad copy, an
   error, a criterion that doesn't hold), post a `↩️` report naming it, go back to implement,
-  and run test and evidence again.
-- End the leg with a leg report that links the Evidence section.
+  and run test, deploy and evidence again.
+- Then [hand the PR over](#hand-it-over), and end the leg with a leg report that links the
+  Evidence section.
 
 ## Evidence
 
 Every PR proves its acceptance criteria with the evidence the Task's **Evidence** section asks
 for: its kind (`screenshots`, `video`, `tests` or `output`, also an `evidence:<kind>` label) and
-a checklist of what to show. Capture it in the [evidence leg](#leg-3-gather-evidence), once the
-change is committed and tested: **before** at the base commit and **after** at your branch's
-HEAD, the same way both times. With everything committed, switch to the base for "before"
-(`git checkout --detach <base sha>`), then back (`git checkout <branch>`) for
-"after"; reinstall dependencies after a switch if `package.json` differs. Each "what to show"
+a checklist of what to show. Capture it in the [evidence leg](#leg-4-gather-evidence), once the
+change is committed, tested and deployed: **before** at the base commit and **after** at your
+branch's HEAD, the same way both times. Screenshots and videos come from the two previews; tests
+and output run in your checkout (with everything committed, switch to the base for "before" with
+`git checkout --detach <base sha>`, then back with `git checkout <branch>` for "after";
+reinstall dependencies after a switch if `package.json` differs). Each "what to show"
 item gets a row in the PR's Evidence table; if one can't be shown, say why in that row. A Task
 with no Evidence section still needs evidence: pick the kind that fits.
 
@@ -130,14 +158,23 @@ chmod +x "$T/evidence.sh"; E=/tmp/evidence; mkdir -p $E/before $E/after
 ```
 
 **`screenshots` and `video`.** Install the browser
-(`node_modules/.bin/playwright install chromium-headless-shell`) and start the mock app:
-`bun run mock:dev -- --port 5173 --strictPort > /tmp/mock.log 2>&1 &` (it serves at
-`http://localhost:5173/`; wait until it answers). Then, per screen:
+(`node_modules/.bin/playwright install chromium-headless-shell`). Take each shot from `BEFORE`
+and from `AFTER` (the [deploy leg](#leg-3-deploy)'s links, without `index.html`), e.g.:
 
 ```bash
-node $T/shoot.ts --url http://localhost:5173 --out $E/before suppliers-edit=/collections/suppliers/S1
-node $T/shoot.ts --url http://localhost:5173 --out $E/before --lang ar suppliers-edit-ar=/collections/suppliers/S1
+BEFORE=https://<owner>.github.io/<repo>/previews/base-<sha12>/ AFTER=https://<owner>.github.io/<repo>/previews/pr-<pr>/
+for v in before after; do
+  url=$([ $v = before ] && echo $BEFORE || echo $AFTER)
+  node $T/shoot.ts --url $url --out $E/$v --click Commercial --mark "Tax / VAT ID" --zoom customer-billing=/collections/customers/nordvik
+  node $T/shoot.ts --url $url --out $E/$v --lang ar --click "التجاري" --mark "الرقم الضريبي" --zoom customer-billing-ar=/collections/customers/nordvik
+done
 ```
+
+Paths are relative to the preview; the tool loads it once so its service worker serves deep
+links, and signs in. `--click` opens a tab (or presses a button) by its visible name first. Only
+if there are no previews, use the dev server for both, restarting it after switching commits
+(seed and config changes need it): `bun run mock:dev -- --port 5173 --strictPort > /tmp/mock.log 2>&1 &`
+and `--url http://localhost:5173`.
 
 Point the reviewer at the change: add `--mark "<label text>"` once per changed field or element
 (it outlines the whole field with a numbered badge; a Playwright selector such as `css=...` works
@@ -148,10 +185,10 @@ mark the Arabic label text. Refer to the badge numbers in the Evidence table.
 It logs in as the demo user and saves full-page PNGs at 1280×800 (2x). Shoot Arabic (`--lang ar`,
 right to left) too whenever user-facing text or layout changes. Add `--video` to record the visit
 as `session.webm`; for a flow with clicks or typing, write a short script that imports `open` and
-`login` from `$T/shoot.ts` and passes `videoDir` (keep it under `/tmp`, not in the repo). Back on
-your branch, restart the mock app (seed and config changes need it) and run the same commands
-with `--out $E/after`. A screen that doesn't exist before (a new page) gets "— (new)" as its
-before.
+`login` (and `at`, to build a path under the preview) from `$T/shoot.ts` and passes `videoDir`
+(keep it under `/tmp`, not in the repo). A screen that doesn't exist before (a new page) gets
+"— (new)" as its before. A close-up crops to the marked fields: if what matters sits next to them
+(a validation message, a tooltip), also mark it (e.g. `--mark "css=[role=alert]"`).
 
 **`tests`.** The tests are the evidence, so write them for a reader: one or more per acceptance
 criterion, named as the behaviour in plain words (`a supplier's certifications show on its edit
@@ -180,14 +217,14 @@ branch. Put the images in the PR's Evidence table, before and after side by side
 ```
 | Shows | Before | After |
 | --- | --- | --- |
-| Supplier edit form (en): ① certifications | ![before](…/before-suppliers-edit.png) | ![after](…/after-suppliers-edit.png) |
-| ① close-up | ![before](…/before-suppliers-edit-zoom.png) | ![after](…/after-suppliers-edit-zoom.png) |
+| Customer billing tab (en): ① invoice email | ![before](…/before-customer-billing.png) | ![after](…/after-customer-billing.png) |
+| ① close-up | ![before](…/before-customer-billing-zoom.png) | ![after](…/after-customer-billing-zoom.png) |
 ```
 
-## Leg 4: deploy
+## Hand it over
 
-Finish the PR body, publish the preview and hand the PR over for review. Then post the leg report
-with the preview link.
+The last step of the [evidence leg](#leg-4-gather-evidence): finish the PR body and hand the PR
+over for review.
 
 - **Finish the body.** Leave the title alone (`issue.sh` set it to `<type>(<scope>): <title>`;
   the squash merge adds `(#<pr>)`). Fill every section below the Task: the summary, the changes,
@@ -212,17 +249,8 @@ with the preview link.
 
 - **Label it and route it for review:** `.claude/issue-agent/pr.sh <pr>` (size label;
   reviewers from `.github/claude-reviewers`, else the PR's author is assigned).
-- **Publish a live preview**, now that the checks pass and the evidence is in:
-  `git show origin/main:.claude/issue-agent/preview.sh > "$T/preview.sh" && bash "$T/preview.sh" <pr>`
-  (`$T` as in [Evidence](#evidence)). It builds the mock app at your branch's HEAD, publishes it
-  to GitHub Pages under `previews/pr-<pr>/`, waits until it is live, and fills the PR's Preview
-  section with the link (about 3 minutes). A PR that changes only `*.md`, `.github/` or
-  `.claude/` files gets none. Run it again after you push more commits. Only report a preview as
-  published if the script printed its link and exited 0. If it exits non-zero, say so in the
-  Preview section (`⚠️ No preview: <its last error line>`) and in the deploy leg report, whose
-  heading then starts with `⚠️` instead of `✅`; don't hold the PR back for it.
 - **Mark it ready for review:** `gh api -X POST "repos/$R/pulls/<pr>/ccr/ready_for_review"`. Then
-  post the deploy leg report. If the PR fixes an issue, comment there:
+  post the evidence leg report. If the PR fixes an issue, comment there:
   `✅ PR #<pr> is ready for review`, plus the preview link if there is one.
 - Leave the `claude-working` label on. Merging is the reviewer's, never yours.
 - Stay available: reviewers send follow-up requests to this session (see
@@ -284,9 +312,12 @@ the comment ends in `<!-- claude-request:update -->`, `<!-- claude-request:comme
    PR if needed. Change the branch to match (commits in the usual format), capture any added
    evidence, tick the added criteria you meet, and update Summary, Changes, Evidence and How it
    was checked. A PR still in its legs folds the update into the leg it is in.
-6. **If you pushed, publish the preview again**: it still shows the old commit otherwise.
+6. **If you pushed, publish the preview again** (it still shows the old commit otherwise), and
+   take any new "after" evidence from it:
    `git show origin/main:.claude/issue-agent/preview.sh > /tmp/preview.sh && bash /tmp/preview.sh <pr>`
-   (from the repository root; it updates the PR's Preview section). Put the new link in your reply.
+   (from the repository root; it updates the PR's Preview section). After a rebase the base
+   changed: publish its preview too (`--base`, as in the [deploy leg](#leg-3-deploy)) before
+   retaking "before". Put the new link in your reply.
 7. **Reply on the PR**: `✅ <what you did, or the answer> at <short sha>` plus a line
    `<!-- claude-done:<id> -->`. If you couldn't do it, reply `⚠️ <why>` with
    `<!-- claude-failed:<id> -->` instead: the request then stays open, so `issue.sh merge-ready`
