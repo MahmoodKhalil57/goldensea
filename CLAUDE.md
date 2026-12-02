@@ -43,7 +43,9 @@ a PR that fixes it.
   Pages and links it in the PR's Preview section:
   `https://mahmoodkhalil57.github.io/goldensea/previews/pr-<pr>/index.html` (open that exact
   link: the live app's service worker owns the rest of `/goldensea/`). Previews live in
-  `previews/` on the `mock-build` branch; closed PRs' previews are dropped on the next one. For a
+  `previews/` on the `mock-build` branch; closed PRs' previews are dropped on the next one.
+  `mock-build` is deployed by a one-job workflow whose source is `.github/pages-deploy.yml` here;
+  shippy's `publish.ts` copies it into each build (edit it here, never on `mock-build`). For a
   PR not made by a worker, run `.claude/issue-agent/preview.sh <pr>` from its head commit.
 - **Review a worker's PR** with these commands. The worker that opened it does the follow-up
   work and replies on the PR. Merging is always yours, never the worker's:
