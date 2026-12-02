@@ -221,7 +221,9 @@ are unresolved. You get a message (or a PR event) naming a PR comment id; the co
    affect (Changes, Acceptance criteria, How it was checked, Evidence; capture new "after"
    evidence if what it shows changed).
 
-5. If you pushed, publish the preview again (`preview.sh <pr number>`, as in section 3).
+5. **If you pushed, publish the preview again**: it still shows the old commit otherwise.
+   `git show origin/main:.claude/issue-agent/preview.sh > /tmp/preview.sh && bash /tmp/preview.sh <pr number>`
+   (from the repository root; it updates the PR's Preview section). Put the new link in your reply.
 6. **Reply on the PR**: `✅ <what you did, or the answer> at <short sha>` plus a line
    `<!-- claude-done:<id> -->`. If you couldn't do it, reply `⚠️ <why>` with
    `<!-- claude-failed:<id> -->` instead: the request then stays open, so `issue.sh merge-ready`
