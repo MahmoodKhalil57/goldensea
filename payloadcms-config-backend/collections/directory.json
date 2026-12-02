@@ -283,6 +283,26 @@
                       "description": { "$t": "collections_directory_customers_0_1_0_tax_id_description" },
                       "placeholder": { "$t": "collections_directory_customers_0_1_0_tax_id_placeholder" }
                     }
+                  },
+                  {
+                    "name": "documentLanguage",
+                    "type": "select",
+                    "label": { "$t": "collections_directory_customers_0_1_0_document_language_label" },
+                    "options": [
+                      {
+                        "value": "en",
+                        "label": { "$t": "collections_directory_customers_0_1_0_document_language_options_en_label" }
+                      },
+                      {
+                        "value": "ar",
+                        "label": { "$t": "collections_directory_customers_0_1_0_document_language_options_ar_label" }
+                      }
+                    ],
+                    "defaultValue": "en",
+                    "admin": {
+                      "description": { "$t": "collections_directory_customers_0_1_0_document_language_description" },
+                      "placeholder": { "$t": "collections_directory_customers_0_1_0_document_language_placeholder" }
+                    }
                   }
                 ]
               },
