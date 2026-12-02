@@ -43,6 +43,12 @@ Fixes #<!-- issue number -->
 
 <!-- What this PR deliberately leaves alone, and any follow-up issues. -->
 
+## Preview
+
+<!-- preview:start -->
+<!-- .claude/issue-agent/preview.sh <pr number> replaces this with a live GitHub Pages link. -->
+<!-- preview:end -->
+
 ## Review guide
 
 <!-- For the reviewer: what to focus on for this change, and where in the diff. The author

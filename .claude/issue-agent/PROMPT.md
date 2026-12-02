@@ -159,7 +159,14 @@ branch. Put the images in the PR's Evidence table, before and after side by side
 - Label the PR and route it for review: `.claude/issue-agent/pr.sh <issue number> <pr number>`
   (type, size, model and task labels; reviewers from `.github/claude-reviewers` or the issue's
   author).
-- Comment on the issue: `✅ PR opened: <pr url>`.
+- **Publish a live preview**, now that the checks pass and the evidence is in:
+  `git show origin/main:.claude/issue-agent/preview.sh > "$T/preview.sh" && bash "$T/preview.sh" <pr number>`
+  (`$T` as in [Evidence](#evidence)). It builds the mock app at your branch's HEAD, publishes it
+  to GitHub Pages under `previews/pr-<pr number>/`, waits until it is live, and fills the PR's
+  Preview section with the link (about 3 minutes). A PR that changes only `*.md`, `.github/` or
+  `.claude/` files gets none. Run it again after you push more commits. If it fails, say so
+  in the Preview section; don't hold the PR back for it.
+- Comment on the issue: `✅ PR opened: <pr url>`, plus the preview link if there is one.
 - Leave the `claude-working` label on. Merging the PR closes the issue.
 
 ## Task issues

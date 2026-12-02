@@ -7,7 +7,8 @@ import { playwright } from "vite-plus/test/browser-playwright";
 
 export default defineProject({
   root: import.meta.dirname,
-  base: "/goldensea/",
+  // PREVIEW_BASE builds a PR preview into a subfolder (.claude/issue-agent/preview.sh).
+  base: process.env.PREVIEW_BASE || "/goldensea/",
   properNouns: ["Golden Sea"],
   apps: { "cf.local": "dist", "cf.remote": "dist" },
   backend: ({ mode, banner }) => (mode.startsWith("cf.") ? [cfBackend()] : mockBackend({ banner })),

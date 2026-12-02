@@ -39,6 +39,12 @@ a PR that fixes it.
   Screenshots and videos go to the `claude/evidence` branch (`.claude/issue-agent/evidence.sh`,
   never merged), taken with `.claude/issue-agent/shoot.ts` against `bun run mock:dev`.
 
+- After its checks pass, the worker publishes a **live preview** of the PR's mock app on GitHub
+  Pages and links it in the PR's Preview section:
+  `https://mahmoodkhalil57.github.io/goldensea/previews/pr-<pr>/index.html` (open that exact
+  link: the live app's service worker owns the rest of `/goldensea/`). Previews live in
+  `previews/` on the `mock-build` branch; closed PRs' previews are dropped on the next one. For a
+  PR not made by a worker, run `.claude/issue-agent/preview.sh <pr>` from its head commit.
 - For a larger piece of work, create an epic and make each issue a sub-issue of it; order them
   with `--blocked-by` (a worker starts only once its blockers are closed):
 
