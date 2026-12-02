@@ -59,7 +59,7 @@
 #   - inside a Claude Code cloud session ($CLAUDE_CODE_REMOTE=true): print one line
 #       CLAUDE_SPAWN {"prompt":...,"model":...,"title":...,"source_url":...,"source_revision":"main",
 #                     "outcome_branch":"claude/issue-<n>"}
-#     and the agent passes those fields to its create_session tool (see CLAUDE.md);
+#     and the agent passes those fields to its create_session tool (see ORCHESTRATOR.md);
 #   - elsewhere, with the claude CLI signed in to claude.ai and a terminal: run `claude --cloud`;
 #   - set CLAUDE_ISSUE_SPAWN=print to always print, =none to only create the issue.
 # The worker claims the issue with claim.sh, so starting two workers for one issue is harmless.
@@ -68,7 +68,7 @@
 # answers each with <!-- claude-done:<comment id> -->. To reach the worker, inside a cloud session
 # the CLI prints one line
 #   CLAUDE_SEND {"session_id":"session_...","message":...}
-# and the agent passes both fields to its send_message tool (see CLAUDE.md). The worker is the
+# and the agent passes both fields to its send_message tool (see ORCHESTRATOR.md). The worker is the
 # session in the PR's latest Claude-Session commit trailer. If it is gone, rerun the command with
 # --new-session to start a fresh worker on the PR's branch instead (a CLAUDE_SPAWN line).
 set -euo pipefail
