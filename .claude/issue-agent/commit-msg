@@ -1,0 +1,63 @@
+#!/bin/sh
+# commit-msg hook for Claude issue workers; claim.sh installs it with the issue's details in
+# $(git rev-parse --git-path claude-issue.env). Every commit on an issue must read:
+#
+#   <type>(<scope>): <summary> (#<issue>)
+#
+#   Why: <the problem, in terms of the issue>
+#   What: <what changed>
+#   Checked: <commands run, and their result>
+#
+# The hook appends " (#<issue>)" to the subject if missing, rejects anything else that doesn't
+# match, and adds the Refs, Base and Claude-Session trailers.
+msg=$1
+state=$(git rev-parse --git-path claude-issue.env)
+[ -f "$state" ] || exit 0
+. "$state" # ISSUE, BASE, SESSION_URL
+[ -n "${ISSUE:-}" ] || exit 0
+
+subject=$(sed -n 1p "$msg")
+case $subject in Merge\ * | Revert\ * | fixup!* | squash!* | amend!*) exit 0 ;; esac
+
+fail() {
+  cat >&2 <<EOF
+commit-msg: $1
+
+Expected:
+  <type>(<scope>): <summary> (#$ISSUE)
+
+  Why: <the problem, in terms of issue #$ISSUE>
+  What: <what changed>
+  Checked: <commands run, and their result>
+
+<type> is one of feat fix docs style refactor perf test build ci chore; (<scope>) is optional.
+EOF
+  exit 1
+}
+
+# 1. Subject: "(#N)" at the end, conventional type, a real summary, at most 100 characters.
+printf '%s\n' "$subject" | grep -q "(#$ISSUE)\$" || sed -i "1s/[[:space:]]*\$/ (#$ISSUE)/" "$msg"
+subject=$(sed -n 1p "$msg")
+types='feat|fix|docs|style|refactor|perf|test|build|ci|chore'
+printf '%s\n' "$subject" | grep -Eq "^($types)(\([a-z0-9._/-]+\))?!?: [^ ].{2,} \(#$ISSUE\)\$" ||
+  fail "subject \"$subject\" is not \"<type>(<scope>): <summary> (#$ISSUE)\"."
+[ "${#subject}" -le 100 ] || fail "subject is ${#subject} characters; keep it to 100."
+[ -z "$(sed -n 2p "$msg")" ] || fail "leave a blank line after the subject."
+
+# 2. Body: Why, What and Checked lines, each with content.
+body=$(sed '1d; /^#/d' "$msg")
+for key in Why What Checked; do
+  printf '%s\n' "$body" | grep -Eq "^$key: *[^ ]" || fail "the body has no \"$key:\" line."
+done
+
+# 3. Trailers, added once. Git reads "Key: value" lines as trailers, so if the message ends with
+#    the Why/What/Checked block, start a separate trailer paragraph after it.
+last=$(sed '/^#/d' "$msg" | awk 'NF { p = p $0 "\n" } !NF { p = "" } END { printf "%s", p }')
+if printf '%b' "$last" | grep -Eq '^(Why|What|Checked):'; then
+  sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$msg" # drop trailing blank lines
+  printf '\nRefs: #%s\n' "$ISSUE" >>"$msg"
+fi
+set -- --trailer "Refs: #$ISSUE"
+[ -z "${BASE:-}" ] || set -- "$@" --trailer "Base: $BASE"
+[ -z "${SESSION_URL:-}" ] || set -- "$@" --trailer "Claude-Session: $SESSION_URL"
+git -c trailer.ifexists=addIfDifferent interpret-trailers --in-place "$@" "$msg"
