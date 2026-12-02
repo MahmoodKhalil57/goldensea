@@ -793,6 +793,23 @@
                       "description": { "$t": "collections_directory_suppliers_0_0_2_terms_description" },
                       "placeholder": { "$t": "collections_directory_suppliers_0_0_2_terms_placeholder" }
                     }
+                  },
+                  {
+                    "name": "minOrder",
+                    "type": "number",
+                    "min": 0,
+                    "label": { "$t": "collections_directory_suppliers_0_0_2_min_order_label" },
+                    "admin": {
+                      "description": { "$t": "collections_directory_suppliers_0_0_2_min_order_description" },
+                      "placeholder": { "$t": "collections_directory_suppliers_0_0_2_min_order_placeholder" }
+                    },
+                    "custom": {
+                      "number": {
+                        "unit": "money",
+                        "currencyField": "currency",
+                        "decimals": 2
+                      }
+                    }
                   }
                 ]
               },

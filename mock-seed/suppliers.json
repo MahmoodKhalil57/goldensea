@@ -8,6 +8,7 @@
     "replyHrs": 6,
     "onTime": 94,
     "terms": "30 days",
+    "minOrder": 5000,
     "contact": "Hany S. · +20 10 0000 1101",
     "kind": "local"
   },
@@ -20,6 +21,7 @@
     "replyHrs": 14,
     "onTime": 88,
     "terms": "15 days",
+    "minOrder": 3000,
     "contact": "Mona A. · +20 10 0000 1102",
     "kind": "local"
   },
@@ -44,6 +46,7 @@
     "replyHrs": 9,
     "onTime": 97,
     "terms": "30 days",
+    "minOrder": 10000,
     "contact": "Rania F. · +20 10 0000 1104",
     "kind": "local"
   },
@@ -71,6 +74,7 @@
     "onTime": 91,
     "compliance": 100,
     "terms": "45 days",
+    "minOrder": 1500,
     "currency": "EUR"
   },
   {
@@ -92,6 +96,7 @@
     "replyHrs": 8,
     "onTime": 91,
     "terms": "30 days",
+    "minOrder": 7500,
     "contact": "Amr N. · sales@nile-lube.example",
     "emailDomain": "nile-lube.example",
     "kind": "local",
