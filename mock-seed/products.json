@@ -38,7 +38,9 @@
       }
     ],
     "certificates": ["SDS"],
-    "shelfLifeMonths": 36
+    "shelfLifeMonths": 36,
+    "dangerousGoods": true,
+    "unNumber": "UN1950"
   },
   {
     "id": "P2",
@@ -108,7 +110,9 @@
     "certificates": ["SDS"],
     "shelfLifeMonths": 36,
     "minShelfLifeMonths": 6,
-    "agency": "S10"
+    "agency": "S10",
+    "dangerousGoods": true,
+    "unNumber": "UN1950"
   },
   {
     "id": "P4",
