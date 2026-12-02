@@ -13,6 +13,6 @@ When(
 
 Then("the UN number is refused with {string}", (world: BusinessWorld, message: string) => {
   expect(world.reply?.status).toBe(400);
-  const fields = (world.reply?.body as FieldErrors).errors?.[0]?.data?.errors ?? [];
+  const fields = (world.reply?.body as FieldErrors | undefined)?.errors?.[0]?.data?.errors ?? [];
   expect(fields.find((f) => f.path === "unNumber")?.message).toBe(message);
 });
