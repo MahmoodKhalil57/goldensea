@@ -9,6 +9,8 @@
 # keeps previews/ when it publishes main), drops the previews of closed PRs, waits until Pages
 # serves the new build, and writes the link into the PR body's Preview section. Prints the link.
 # A PR that only changes *.md, .github/ or .claude/ files gets no preview, unless --force.
+# It also writes main's .github/pages-deploy.yml to mock-build as .github/workflows/pages.yml
+# (PAGES_WORKFLOW_REF=<ref> reads another ref), so the deploy workflow follows main.
 #
 # The link ends in index.html on purpose: the live app's service worker owns /<repo>/ and answers
 # other paths under it with the live app. Once the preview has loaded, its own service worker
@@ -67,6 +69,13 @@ git init -q "$work/repo"
 git -C "$work/repo" remote add origin "$ORIGIN"
 build=$(GIT_INDEX_FILE="$work/build.index" git -C "$work/repo" --work-tree="$root/mock" add -A -f . \
   && GIT_INDEX_FILE="$work/build.index" git -C "$work/repo" write-tree)
+# The deploy workflow comes from main (see the header).
+wf_ref=${PAGES_WORKFLOW_REF:-origin/main}
+[ "$wf_ref" != origin/main ] || git -C "$root" fetch -q origin main 2>/dev/null || true
+wf_blob=
+if wf=$(git -C "$root" show "$wf_ref:.github/pages-deploy.yml" 2>/dev/null); then
+  wf_blob=$(printf '%s\n' "$wf" | git -C "$work/repo" hash-object -w --stdin)
+fi
 for try in 1 2 3 4 5; do
   git -C "$work/repo" fetch -q --depth 1 origin "$BRANCH" || die "can't fetch $BRANCH"
   parent=$(git -C "$work/repo" rev-parse FETCH_HEAD)
@@ -77,6 +86,7 @@ for try in 1 2 3 4 5; do
       && g rm -r -q --cached "previews/pr-$old" && echo "removed the preview of closed PR #$old"
   done
   g read-tree --prefix="previews/pr-$n/" "$build"
+  [ -z "$wf_blob" ] || g update-index --add --cacheinfo "100644,$wf_blob,.github/workflows/pages.yml"
   commit=$(git -C "$work/repo" -c user.name="${GIT_AUTHOR_NAME:-Claude}" \
     -c user.email="${GIT_AUTHOR_EMAIL:-noreply@anthropic.com}" \
     commit-tree "$(g write-tree)" -p "$parent" -m "preview of #$n at ${head:0:12}")

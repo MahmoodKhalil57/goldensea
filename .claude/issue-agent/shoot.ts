@@ -1,11 +1,17 @@
 // Screenshots of the mock app for PR evidence. Start the app first (`bun run mock:dev`), then:
 //
 //   node .claude/issue-agent/shoot.ts --url http://localhost:5173 --out /tmp/evidence/after \
-//     [--lang en|ar] [--width 1280] [--height 800] [--video] name=/path [name=/path ...]
+//     [--lang en|ar] [--width 1280] [--height 800] [--video] \
+//     [--mark "Next port" --mark "ETA" ...] [--zoom] name=/path [name=/path ...]
 //
-// Logs in as the demo user, then saves <out>/<name>.png (full page) for each path. With --video
+// Logs in as the demo user, then saves <out>/<name>.png (full page, 2x) for each path. With --video
 // it also records the whole visit as <out>/session.webm. For a flow (clicks, typing), import
-// `open` and `login` from this file in your own script instead.
+// `open`, `login` and `highlight` from this file in your own script instead.
+//
+// --mark draws a numbered outline around each thing a reviewer should look at: the field (label
+// and input) whose text matches, or a Playwright selector (css=..., text=..., role=...). Marks
+// that aren't on the page are skipped with a warning, so before and after can share a command.
+// --zoom also saves <out>/<name>-zoom.png, a close-up of the marked area.
 import { mkdirSync, readdirSync, renameSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
@@ -17,6 +23,7 @@ export async function open(
 ): Promise<Page> {
   const context = await browser.newContext({
     viewport: { width: options.width ?? 1280, height: options.height ?? 800 },
+    deviceScaleFactor: 2, // crisp text, also in zoomed close-ups
     timezoneId: "Etc/UTC",
     ...(options.videoDir ? { recordVideo: { dir: options.videoDir } } : {}),
   });
@@ -38,6 +45,72 @@ export async function login(page: Page, url: string): Promise<void> {
   await page.waitForLoadState("networkidle");
 }
 
+type Box = { x: number; y: number; width: number; height: number };
+
+/**
+ * Outline each mark on the page with a numbered badge, and return the area they cover (for a
+ * close-up), or undefined when none was found. A mark is text (the field around it is outlined)
+ * or a Playwright selector (css=, text=, role=, xpath=).
+ */
+export async function highlight(page: Page, marks: string[], color = "#ff2d55"): Promise<Box | undefined> {
+  const found = [];
+  for (const mark of marks) {
+    const locator = /^(css|text|role|xpath)=/.test(mark)
+      ? page.locator(mark).first()
+      : page.getByText(mark, { exact: false }).first();
+    if ((await locator.count()) === 0) console.warn(`shoot.ts: mark not on this page: ${mark}`);
+    else found.push(locator);
+  }
+  if (found.length === 0) return undefined;
+  await found[0]!.scrollIntoViewIfNeeded().catch(() => {});
+  await page.waitForTimeout(300);
+  const boxes: Box[] = [];
+  for (const locator of found)
+    boxes.push(
+      await locator.evaluate((el) => {
+        // Grow from the matched text to its field: the nearest ancestor holding a control,
+        // through shadow roots, without growing past a field-sized box.
+        const controls = "input,select,textarea,[role=combobox],[role=listbox],[role=switch],[contenteditable]";
+        const up = (n: Element) => n.parentElement ?? ((n.getRootNode() as ShadowRoot).host || null);
+        const hasControl = (n: Element) => !!(n.querySelector(controls) ?? n.shadowRoot?.querySelector(controls));
+        let best: Element = el;
+        for (let n: Element | null = el, i = 0; n && i < 8; n = up(n), i++) {
+          const r = n.getBoundingClientRect();
+          if (r.width > innerWidth * 0.7 || r.height > innerHeight * 0.5) break;
+          best = n;
+          if (hasControl(n)) break;
+        }
+        const r = best.getBoundingClientRect();
+        return { x: r.x, y: r.y, width: r.width, height: r.height };
+      }),
+    );
+  await page.evaluate(
+    ({ boxes, color }) => {
+      const layer = document.createElement("div");
+      layer.id = "shoot-marks";
+      layer.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:2147483647";
+      boxes.forEach((b, i) => {
+        const pad = 6;
+        const ring = document.createElement("div");
+        ring.style.cssText = `position:fixed;left:${b.x - pad}px;top:${b.y - pad}px;width:${b.width + 2 * pad}px;height:${b.height + 2 * pad}px;border:3px solid ${color};border-radius:10px;box-shadow:0 0 0 4px ${color}33`;
+        const badge = document.createElement("div");
+        badge.textContent = String(i + 1);
+        badge.style.cssText = `position:fixed;left:${b.x - pad - 12}px;top:${b.y - pad - 12}px;width:24px;height:24px;border-radius:50%;background:${color};color:#fff;font:700 14px/24px system-ui,sans-serif;text-align:center;box-shadow:0 1px 3px #0006`;
+        layer.append(ring, badge);
+      });
+      document.body.append(layer);
+    },
+    { boxes, color },
+  );
+  const viewport = page.viewportSize() ?? { width: 1280, height: 800 };
+  const pad = 48;
+  const x = Math.max(0, Math.min(...boxes.map((b) => b.x)) - pad);
+  const y = Math.max(0, Math.min(...boxes.map((b) => b.y)) - pad);
+  const right = Math.min(viewport.width, Math.max(...boxes.map((b) => b.x + b.width)) + pad);
+  const bottom = Math.min(viewport.height, Math.max(...boxes.map((b) => b.y + b.height)) + pad);
+  return { x, y, width: right - x, height: bottom - y };
+}
+
 if (import.meta.main ?? process.argv[1]?.endsWith("shoot.ts")) {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
@@ -48,6 +121,8 @@ if (import.meta.main ?? process.argv[1]?.endsWith("shoot.ts")) {
       width: { type: "string" },
       height: { type: "string" },
       video: { type: "boolean", default: false },
+      mark: { type: "string", multiple: true, default: [] },
+      zoom: { type: "boolean", default: false },
     },
   });
   if (!values.out || positionals.length === 0) {
@@ -69,8 +144,13 @@ if (import.meta.main ?? process.argv[1]?.endsWith("shoot.ts")) {
     if (!name || !path) throw new Error(`expected name=/path, got ${shot}`);
     await page.goto(new URL(path, values.url).href, { waitUntil: "networkidle" });
     await page.waitForTimeout(800); // let lit components settle
+    const area = values.mark.length ? await highlight(page, values.mark) : undefined;
     await page.screenshot({ path: join(out, `${name}.png`), fullPage: true });
     console.log(join(out, `${name}.png`));
+    if (values.zoom && area) {
+      await page.screenshot({ path: join(out, `${name}-zoom.png`), clip: area });
+      console.log(join(out, `${name}-zoom.png`));
+    }
   }
   await page.context().close();
   await browser.close();
