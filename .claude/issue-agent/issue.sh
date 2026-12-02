@@ -136,10 +136,21 @@ pending_requests() { # request comment ids with no done reply
        | select(. as $id | $b | map(test("<!-- claude-done:\($id) -->")) | any | not)] | join(" ")'
 }
 merge_pr() { # <pr> <method>
-  local pr=$1 method=$2 title msg
-  title=$(pr_field "$pr" .title)
+  local pr=$1 method=$2 title msg ref issue word
+  # GitHub's squash style: the PR title plus (#<pr>), so the commit on main links its PR.
+  title="$(pr_field "$pr" .title) (#$pr)"
   # The squash commit keeps each commit's Why/What/Checked body and trailers.
   msg=$(gh api "repos/$R/pulls/$pr/commits?per_page=100" --jq '.[].commit.message | split("\n")[1:] | join("\n")')
+  # ...and says which issue it closes, so main's history closes and links the issue on its own
+  # (a cherry-pick, or a squash outside the PR), not only through the PR's "Fixes #n".
+  ref=$(pr_field "$pr" .head.ref)
+  if [[ $ref =~ ^claude/issue-([0-9]+)$ ]]; then issue=${BASH_REMATCH[1]}
+  else issue=$(pr_field "$pr" '.body // "" | capture("(?i)\\b(fix(es|ed)?|close[sd]?|resolve[sd]?) #(?<n>[0-9]+)").n // ""'); fi
+  if [ -n "$issue" ]; then
+    word=Closes
+    [ -z "$(pr_field "$pr" '[.labels[].name | select(. == "type:fix")][0] // ""')" ] || word=Fixes
+    msg+=$'\n\n'"$word #$issue"
+  fi
   gh api -X PUT "repos/$R/pulls/$pr/merge" -f merge_method="$method" -f commit_title="$title" \
     -f commit_message="$msg" --jq '"merged #'"$pr"' as \(.sha[0:12])"' || return 1
   gh api -X DELETE "repos/$R/issues/$pr/labels/automerge" --silent 2>/dev/null || true

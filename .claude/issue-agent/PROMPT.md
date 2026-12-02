@@ -94,7 +94,13 @@ node $T/shoot.ts --url http://localhost:5173 --out $E/before suppliers-edit=/col
 node $T/shoot.ts --url http://localhost:5173 --out $E/before --lang ar suppliers-edit-ar=/collections/suppliers/S1
 ```
 
-It logs in as the demo user and saves full-page PNGs at 1280×800. Shoot Arabic (`--lang ar`,
+Point the reviewer at the change: add `--mark "<label text>"` once per changed field or element
+(it outlines the whole field with a numbered badge; a Playwright selector such as `css=...` works
+too) and `--zoom` for a sharp close-up of the marked area next to the full shot. Use the same
+command before and after: marks not on the page are skipped, so in the "before" shot also mark
+the neighbouring element where the change will go (e.g. `--mark "Manager / owner"`). In Arabic,
+mark the Arabic label text. Refer to the badge numbers in the Evidence table.
+It logs in as the demo user and saves full-page PNGs at 1280×800 (2x). Shoot Arabic (`--lang ar`,
 right to left) too whenever user-facing text or layout changes. Add `--video` to record the visit
 as `session.webm`; for a flow with clicks or typing, write a short script that imports `open` and
 `login` from `$T/shoot.ts` and passes `videoDir` (keep it under `/tmp`, not in the repo). After
@@ -129,7 +135,8 @@ branch. Put the images in the PR's Evidence table, before and after side by side
 ```
 | Shows | Before | After |
 | --- | --- | --- |
-| Supplier edit form (en) | ![before](…/before-suppliers-edit.png) | ![after](…/after-suppliers-edit.png) |
+| Supplier edit form (en): ① certifications | ![before](…/before-suppliers-edit.png) | ![after](…/after-suppliers-edit.png) |
+| ① close-up | ![before](…/before-suppliers-edit-zoom.png) | ![after](…/after-suppliers-edit-zoom.png) |
 ```
 
 ## 3. Open the PR and report
