@@ -5,8 +5,11 @@
 // session (403), even public ones. Plain git reads of public repositories do work. So this script
 // serves the tarball endpoint locally from git clones and points bun at it with GITHUB_API_URL.
 //
+// The lockfile is restored afterwards: bun records integrity hashes of these locally built
+// tarballs, which would not match GitHub's own and must never be committed.
+//
 // Usage: bun .claude/issue-agent/install.ts [bun install args...]
-import { mkdtempSync, existsSync } from "node:fs";
+import { mkdtempSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -57,10 +60,12 @@ const server = Bun.serve({
   },
 });
 
+const lockfile = existsSync("bun.lock") ? readFileSync("bun.lock") : undefined;
 const install = Bun.spawn(["bun", "install", ...process.argv.slice(2)], {
   stdio: ["inherit", "inherit", "inherit"],
   env: { ...process.env, GITHUB_API_URL: `http://127.0.0.1:${server.port}` },
 });
 const code = await install.exited;
 server.stop(true);
+if (lockfile) writeFileSync("bun.lock", lockfile);
 process.exit(code);
