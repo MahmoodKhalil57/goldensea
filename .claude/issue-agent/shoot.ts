@@ -62,14 +62,12 @@ export async function highlight(page: Page, marks: string[], color = "#ff2d55"):
     else found.push(locator);
   }
   if (found.length === 0) return undefined;
-  await found[0]!.scrollIntoViewIfNeeded().catch(() => {});
-  await page.waitForTimeout(300);
-  const boxes: Box[] = [];
+  // Grow each match to its field: the nearest ancestor holding a control, through shadow roots,
+  // without growing past a field-sized box.
+  const fields = [];
   for (const locator of found)
-    boxes.push(
-      await locator.evaluate((el) => {
-        // Grow from the matched text to its field: the nearest ancestor holding a control,
-        // through shadow roots, without growing past a field-sized box.
+    fields.push(
+      await locator.evaluateHandle((el) => {
         const controls = "input,select,textarea,[role=combobox],[role=listbox],[role=switch],[contenteditable]";
         const up = (n: Element) => n.parentElement ?? ((n.getRootNode() as ShadowRoot).host || null);
         const hasControl = (n: Element) => !!(n.querySelector(controls) ?? n.shadowRoot?.querySelector(controls));
@@ -80,7 +78,18 @@ export async function highlight(page: Page, marks: string[], color = "#ff2d55"):
           best = n;
           if (hasControl(n)) break;
         }
-        const r = best.getBoundingClientRect();
+        return best;
+      }),
+    );
+  // Centre the first field (the app scrolls inside a panel), instantly, then let it settle so
+  // the shot isn't taken mid-scroll.
+  await fields[0]!.evaluate((el) => el.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" }));
+  await page.waitForTimeout(700);
+  const boxes: Box[] = [];
+  for (const field of fields)
+    boxes.push(
+      await field.evaluate((el) => {
+        const r = el.getBoundingClientRect();
         return { x: r.x, y: r.y, width: r.width, height: r.height };
       }),
     );
