@@ -39,22 +39,27 @@ worker ever works on a PR), builds it and marks it ready for review.
   - `output`: scripts, config, CLI or docs: the same command's output before and after.
 
   Screenshots and videos go to the `claude/evidence` branch (`.claude/issue-agent/evidence.sh`,
-  never merged), taken with `.claude/issue-agent/shoot.ts` against `bun run mock:dev`.
+  never merged), taken with `.claude/issue-agent/shoot.ts` from the deployed previews (below).
 
-- The worker works in four timed **legs**: implement, test, gather evidence, deploy. It commits
+- The worker works in four timed **legs**: implement, test, deploy, gather evidence. It commits
   and pushes in small steps to the draft PR. At the end of each leg it posts a leg report on the
-  PR: start and finish times, plus the commits, test results, evidence or preview link. A hidden
+  PR: start and finish times, plus the commits, test results, preview links or evidence. A hidden
   `<!-- claude-leg:<leg>:<start>:<end> -->` marker lets you time the legs. A leg that finds a
   problem (failing tests, evidence that shows a bug) posts a `↩️` report and goes back to
-  implement. Evidence is captured only once the tests pass. The PR is marked ready for review at
-  the end of the deploy leg; until then `approve` and `merge-ready` leave it alone.
-- In the deploy leg the worker publishes a **live preview** of the PR's mock app on GitHub Pages
-  and links it in the PR's Preview section:
-  `https://mahmoodkhalil57.github.io/goldensea/previews/pr-<pr>/index.html` (open that exact
-  link: the live app's service worker owns the rest of `/goldensea/`). If the Pages run fails it
-  starts a fresh one; a preview that never goes live is reported as `⚠️ No preview`, never linked.
-  Previews live in `previews/` on the `mock-build` branch; closed PRs' previews are dropped on the
-  next one. `mock-build` is deployed by a one-job workflow whose source is
+  implement. The PR is marked ready for review at the end of the evidence leg; until then
+  `approve` and `merge-ready` leave it alone.
+- Once its tests pass, the worker **deploys** before gathering evidence, so screenshots and
+  videos come from production builds on GitHub Pages, not the dev server it tested on:
+  - its HEAD as a **live preview**, linked in the PR's Preview section:
+    `https://mahmoodkhalil57.github.io/goldensea/previews/pr-<pr>/index.html` ("after"; open
+    that exact link: the live app's service worker owns the rest of `/goldensea/`);
+  - the base commit as `previews/base-<sha12>/` ("before"), built once per base commit and shared
+    by every PR on it.
+
+  If a Pages run fails it starts a fresh one; a preview that never goes live is reported as
+  `⚠️ No preview`, never linked, and the evidence then comes from the dev server. Previews live in
+  `previews/` on the `mock-build` branch; closed PRs' previews, and base previews no open PR uses,
+  are dropped on the next publish. `mock-build` is deployed by a one-job workflow whose source is
   `.github/pages-deploy.yml` here; shippy's `publish.ts` copies it into each build (edit it here,
   never on `mock-build`). For a PR not made by a worker, run `.claude/issue-agent/preview.sh <pr>`
   from its head commit.
