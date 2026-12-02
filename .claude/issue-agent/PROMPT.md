@@ -65,9 +65,9 @@ These are canned jobs, always run on haiku. Do exactly the job; don't fix anythi
 
 **Setup (all tasks).** Find the base commit as in section 2 and check it out: on a branch
 `claude/issue-<number>` for `task:format`, detached (`git checkout --detach <sha>`) for the test
-tasks. Run `bun install`. If it fails with 403 on `github.com/MahmoodKhalil57/<repo>`
-dependencies, attach each of those repositories to this session for read access (the
-`add_repo` tool) and run it again. If it still fails, report the failure as below and stop.
+tasks. Install dependencies with `bun .claude/issue-agent/install.ts`, not plain `bun install`: in a
+cloud session GitHub's tarball API refuses the `github:` dependencies (403), and the script
+serves them from git clones instead. If it fails, report the failure as below and stop.
 
 **`task:format`.** Run `bun run format`. If it changes files, commit them as
 `Format code (#<number>)` and open the PR as in section 3. If nothing changes, comment
