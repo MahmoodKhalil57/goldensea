@@ -283,6 +283,15 @@
                       "description": { "$t": "collections_directory_customers_0_1_0_tax_id_description" },
                       "placeholder": { "$t": "collections_directory_customers_0_1_0_tax_id_placeholder" }
                     }
+                  },
+                  {
+                    "name": "invoiceEmail",
+                    "type": "email",
+                    "label": { "$t": "collections_directory_customers_0_1_0_invoice_email_label" },
+                    "admin": {
+                      "description": { "$t": "collections_directory_customers_0_1_0_invoice_email_description" },
+                      "placeholder": { "$t": "collections_directory_customers_0_1_0_invoice_email_placeholder" }
+                    }
                   }
                 ]
               },
