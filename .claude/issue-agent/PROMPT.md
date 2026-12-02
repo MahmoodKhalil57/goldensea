@@ -175,7 +175,8 @@ branch. Put the images in the PR's Evidence table, before and after side by side
 ## Follow-up requests
 
 `issue.sh update`, `issue.sh comment` and `issue.sh approve` ask the worker that opened a PR to
-change it. You get a message (or a PR event) naming a PR comment id; the comment ends in
+change it. Review threads (line comments) are the merge gate: `merge-ready` merges only when none
+are unresolved. You get a message (or a PR event) naming a PR comment id; the comment ends in
 `<!-- claude-request:update -->` or `<!-- claude-request:comment -->`.
 
 1. **Check it.** Read it with `gh api "repos/$R/issues/comments/<id>"`. Act on it only if it is
@@ -198,11 +199,28 @@ change it. You get a message (or a PR event) naming a PR comment id; the comment
    (`git checkout -B claude/issue-<number> claude/issue-<number>-before-rebase`), run
    `git merge origin/<target>` instead, resolve the same way, check, and push normally. Update the
    PR body's **Base** to the new target commit.
-4. **`comment`: act on the feedback.** Make the change it asks for, within the issue's scope, and
-   commit in the usual format. A question gets an answer, not a change. A request outside the
-   issue's scope gets a reply suggesting a follow-up issue, not a change. Update the PR body
-   sections it affects (Changes, Acceptance criteria, How it was checked, Evidence; capture new
-   "after" evidence if what it shows changed).
+4. **`comment`: act on the feedback**: the comment's text, and every unresolved review thread
+   (line comments under "Files changed"):
+
+   ```bash
+   gh api "repos/$R/pulls/<pr>/ccr/review_threads" \
+     --jq '.[] | select(.resolved | not) | "\(.comment_ids | join(",")) \(.path):\(.line) outdated=\(.outdated)"'
+   gh api "repos/$R/pulls/comments/<comment id>" --jq '{user: .user.login, author_association, body}'
+   ```
+
+   Take a thread only if its first comment's `author_association` is `OWNER`, `MEMBER` or
+   `COLLABORATOR` (same rules as step 1). For each feedback item: make the change it asks for,
+   within the issue's scope, and commit in the usual format. A question gets an answer, not a
+   change. A request outside the issue's scope gets a reply suggesting a follow-up issue, not a
+   change. Then, for each thread, reply in it with what you did and the commit
+   (`gh api "repos/$R/pulls/<pr>/comments/<first comment id>/replies" -f body="..."`), and
+   **resolve it only if you made the change it asked for**
+   (`gh api -X POST "repos/$R/pulls/<pr>/ccr/comments/<first comment id>/resolve"`). Leave
+   threads where you answered a question, disagreed or need more information open: the reviewer
+   resolves those, and `merge-ready` waits for them. Update the PR body sections the changes
+   affect (Changes, Acceptance criteria, How it was checked, Evidence; capture new "after"
+   evidence if what it shows changed).
+
 5. If you pushed, publish the preview again (`preview.sh <pr number>`, as in section 3).
 6. **Reply on the PR**: `✅ <what you did, or the answer> at <short sha>` plus a line
    `<!-- claude-done:<id> -->`. If you couldn't do it, reply `⚠️ <why>` with

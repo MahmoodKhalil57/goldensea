@@ -28,11 +28,15 @@
 #                                    ask the PR's worker to rebase onto the latest target, resolve
 #                                    conflicts, rerun the checks and push; --automerge merges it
 #                                    once that is done (via merge-ready)
-#   issue.sh comment <pr> "feedback" [--new-session]   (or --body-file FILE)
-#                                    ask the PR's worker to act on review feedback and reply
+#   issue.sh comment <pr> ["feedback"] [--new-session]   (or --body-file FILE)
+#                                    ask the PR's worker to act on the feedback and on every
+#                                    unresolved review thread (line comments under "Files
+#                                    changed"), reply, and resolve the threads it fixed; with no
+#                                    feedback, just the threads
 #   issue.sh merge-ready [--method ...]
-#                                    merge every open `automerge` PR that is clean and has no
-#                                    unanswered request, then run spawn-ready
+#                                    merge every open `automerge` PR that is clean, has no
+#                                    unanswered request and no unresolved review thread, then run
+#                                    spawn-ready
 #
 # TYPE is one of feat fix docs style refactor perf test build ci chore; it becomes a type:TYPE
 # label and the type of the worker's commits and PR title.
@@ -112,6 +116,19 @@ pr_state() {
   done
   echo unknown
 }
+threads() { # <pr> [jq filter]: review threads [{resolved, outdated, path, line, comment_ids}]
+  # Claude cloud sessions: the proxy's REST endpoint (GraphQL is blocked there). Elsewhere: GraphQL.
+  local f=${2:-.}
+  gh api "repos/$R/pulls/$1/ccr/review_threads" --jq "$f" 2>/dev/null && return
+  gh api graphql -F owner="${R%%/*}" -F name="${R#*/}" -F n="$1" -f query='
+    query($owner: String!, $name: String!, $n: Int!) { repository(owner: $owner, name: $name) {
+      pullRequest(number: $n) { reviewThreads(first: 100) { nodes {
+        isResolved isOutdated path line comments(first: 100) { nodes { databaseId } } } } } } }' \
+    --jq "[.data.repository.pullRequest.reviewThreads.nodes[]
+           | {resolved: .isResolved, outdated: .isOutdated, path, line,
+              comment_ids: [.comments.nodes[].databaseId]}] | $f"
+}
+open_threads() { threads "$1" '[.[] | select(.resolved | not)] | length'; } # count
 pending_requests() { # request comment ids with no done reply
   gh api "repos/$R/issues/$1/comments?per_page=100" --jq '
     [.[] | .body] as $b
@@ -320,7 +337,11 @@ case $cmd in
         --automerge) auto=1; shift;;
         --new-session) fresh=1; shift;;
         --body-file) text=$(cat "$2"); shift 2;;
-        [0-9]*) [ -z "$pr" ] && [[ $1 =~ ^[0-9]+$ ]] || die "one PR number"; pr=$1; shift;;
+        [0-9]*)
+          if [ -z "$pr" ] && [[ $1 =~ ^[0-9]+$ ]]; then pr=$1
+          elif [ "$cmd" = comment ] && [ -n "$pr" ] && [ -z "$text" ]; then text=$1
+          else die "one PR number"; fi
+          shift;;
         -*) die "unknown option $1";;
         *) [ "$cmd" = comment ] && [ -z "$text" ] || die "unexpected $1"; text=$1; shift;;
       esac
@@ -340,13 +361,17 @@ case $cmd in
         gh api "repos/$R/issues/$pr/labels" -f 'labels[]=approved' --silent
         gh api -X DELETE "repos/$R/issues/$pr/labels/needs-review" --silent 2>/dev/null || true
         pending=$(pending_requests "$pr")
+        open=$(open_threads "$pr")
         st=$(pr_state "$pr")
-        if [ -z "$pending" ] && { [ "$st" = clean ] || [ "$st" = unstable ]; }; then
+        if [ -z "$pending" ] && [ "$open" = 0 ] && { [ "$st" = clean ] || [ "$st" = unstable ]; }; then
           merge_pr "$pr" "$method" && "$0" spawn-ready
         else
           gh api "repos/$R/issues/$pr/labels" -f 'labels[]=automerge' --silent
           if [ -n "$pending" ]; then
             echo "PR #$pr has unanswered requests ($pending): labelled automerge; run \`issue.sh merge-ready\` once the worker is done"
+          elif [ "$open" != 0 ]; then
+            echo "PR #$pr has $open unresolved review thread(s): asking its worker to address them; it merges with \`issue.sh merge-ready\` after"
+            request "$pr" comment "💬 **Review feedback**: address the $open unresolved review thread(s). It merges once they are resolved (\`automerge\`)." "$fresh"
           else
             echo "PR #$pr is $st: asking its worker to update the branch; it merges with \`issue.sh merge-ready\` after"
             base=$(pr_field "$pr" .base.ref)
@@ -358,14 +383,20 @@ case $cmd in
         base=$(pr_field "$pr" .base.ref)
         request "$pr" update "🔁 **Update the branch**: rebase it onto the latest \`$base\`, resolve any conflicts, rerun the checks and push.${auto:+ It merges once this is answered (\`automerge\`).}" "$fresh";;
       comment)
-        [ -n "$text" ] || die "usage: issue.sh comment <pr> \"feedback\" (or --body-file FILE)"
-        request "$pr" comment "💬 **Review feedback**"$'\n\n'"$text" "$fresh";;
+        open=$(open_threads "$pr")
+        [ -n "$text" ] || [ "$open" != 0 ] \
+          || die "PR #$pr has no unresolved review threads: give the feedback (issue.sh comment <pr> \"...\")"
+        body="💬 **Review feedback**"
+        [ -z "$text" ] || body+=$'\n\n'"$text"
+        [ "$open" = 0 ] || body+=$'\n\n'"Also address the $open unresolved review thread(s) under Files changed."
+        request "$pr" comment "$body" "$fresh";;
       merge-ready)
         merged=
         for p in $(gh api "repos/$R/issues?labels=automerge&state=open&per_page=100" \
                      --jq '.[] | select(.pull_request) | .number'); do
-          pending=$(pending_requests "$p"); st=$(pr_state "$p")
+          pending=$(pending_requests "$p"); open=$(open_threads "$p"); st=$(pr_state "$p")
           if [ -n "$pending" ]; then echo "#$p waits on its worker (requests $pending)"
+          elif [ "$open" != 0 ]; then echo "#$p has $open unresolved review thread(s): run \`issue.sh comment $p\`"
           elif [ "$st" != clean ] && [ "$st" != unstable ]; then echo "#$p is $st: run \`issue.sh update $p\`"
           else merge_pr "$p" "$method" && merged=1; fi
         done

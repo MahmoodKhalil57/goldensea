@@ -53,10 +53,15 @@ a PR that fixes it.
                                                  # if it conflicts: label automerge and ask for an update
   .claude/issue-agent/issue.sh update 11 --automerge   # rebase onto the latest target, resolve conflicts
   .claude/issue-agent/issue.sh comment 11 "Show certifications in the suppliers list too"
+  .claude/issue-agent/issue.sh comment 11        # just the unresolved review threads (line comments)
   .claude/issue-agent/issue.sh merge-ready       # merge automerge PRs that are clean and answered
   ```
 
-  `update` and `comment` post a request comment on the PR. **If the CLI prints a line starting
+  Review threads (line comments under "Files changed") are the merge gate: the worker replies in
+  each, resolves the ones it fixed, and leaves questions open for the reviewer; `approve` and
+  `merge-ready` won't merge while any is unresolved. (Turn on "Require conversation resolution
+  before merging" for `main` so GitHub's merge button agrees.) `update` and `comment` post a
+  request comment on the PR. **If the CLI prints a line starting
   with `CLAUDE_SEND `**, call the `send_message` tool (claude-code-remote) with its `session_id`
   and `message`, exactly as given. That wakes the same session that worked on the PR, and it
   messages you back when done; then run `issue.sh merge-ready` for `automerge` PRs. If that
