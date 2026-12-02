@@ -31,3 +31,14 @@ Fixes #<!-- issue number -->
 ## Out of scope and follow-ups
 
 <!-- What this PR deliberately leaves alone, and any follow-up issues. -->
+
+## Review guide
+
+<!-- For the reviewer: what to focus on for this change, and where in the diff. -->
+
+**Focus:**
+
+- [ ] It does what the issue asks, and every ticked acceptance criterion really holds
+- [ ] Nothing outside the issue's scope changed
+- [ ] The commands under "How it was checked" pass on this branch
+- [ ] Commits read `<type>(<scope>): <summary> (#n)` with `Why`, `What` and `Checked`

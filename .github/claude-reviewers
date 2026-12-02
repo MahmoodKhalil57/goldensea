@@ -1,0 +1,2 @@
+# GitHub logins asked to review Claude worker PRs, one per line (read by .claude/issue-agent/pr.sh).
+# Empty: the issue's author. A PR's own author can't be requested, so they are assigned instead.

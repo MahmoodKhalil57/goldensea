@@ -42,7 +42,10 @@ a PR that fixes it.
 - The worker always works on branch `claude/issue-<number>`. Its commits read
   `<type>(<scope>): <summary> (#<number>)` with `Why:`, `What:` and `Checked:` lines and `Refs`,
   `Base` and `Claude-Session` trailers (a `commit-msg` hook enforces this), and its PR fills in
-  `.github/pull_request_template.md`.
+  `.github/pull_request_template.md`, including a review guide for the reviewer. `pr.sh` labels
+  the PR (`claude`, `type:*`, `model:*`, `task:*`, `size:xs…xl`) and requests review from
+  `.github/claude-reviewers` or the issue's author; when that is the PR's own author, it assigns
+  them and adds `needs-review`.
 - The CLI labels the issue `claude`, `model:<model>-5.5` and `type:<type>`, then starts the
   worker.
 
