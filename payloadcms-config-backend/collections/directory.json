@@ -622,6 +622,33 @@
         }
       },
       {
+        "type": "row",
+        "fields": [
+          {
+            "name": "nextPort",
+            "type": "select",
+            "label": { "$t": "collections_directory_vessels_next_port_label" },
+            "options": { "$ref": "payloadcms-config-backend/collections/shared.json#/PORT_OPTIONS" },
+            "admin": {
+              "description": { "$t": "collections_directory_vessels_next_port_description" },
+              "placeholder": { "$t": "collections_directory_vessels_next_port_placeholder" }
+            }
+          },
+          {
+            "name": "nextPortEta",
+            "type": "date",
+            "label": { "$t": "collections_directory_vessels_next_port_eta_label" },
+            "admin": {
+              "date": {
+                "pickerAppearance": "dayAndTime"
+              },
+              "description": { "$t": "collections_directory_vessels_next_port_eta_description" },
+              "placeholder": { "$t": "collections_directory_vessels_next_port_eta_placeholder" }
+            }
+          }
+        ]
+      },
+      {
         "name": "notes",
         "type": "textarea",
         "label": { "$t": "collections_directory_vessels_notes_label" },

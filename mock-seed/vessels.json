@@ -5,7 +5,9 @@
     "imo": "9734512",
     "vesselType": "Bulk carrier",
     "customer": "nordvik",
-    "manager": "Nordvik Limassol"
+    "manager": "Nordvik Limassol",
+    "nextPort": "Port Said",
+    "nextPortEta": "2026-12-05T06:00:00.000Z"
   },
   {
     "id": "nordic-tern",
@@ -19,7 +21,9 @@
     "name": "MV Helios Star",
     "imo": "9811204",
     "vesselType": "Bulk carrier",
-    "customer": "helios"
+    "customer": "helios",
+    "nextPort": "Suez",
+    "nextPortEta": "2026-12-03T14:00:00.000Z"
   },
   {
     "id": "helios-dawn",
@@ -33,20 +37,26 @@
     "name": "MT Atlas Pearl",
     "imo": "9755001",
     "vesselType": "Tanker",
-    "customer": "atlas"
+    "customer": "atlas",
+    "nextPort": "Alexandria",
+    "nextPortEta": "2026-12-09T08:00:00.000Z"
   },
   {
     "id": "corallo",
     "name": "MV Corallo",
     "imo": "9700456",
     "vesselType": "General cargo",
-    "customer": "mare-nostrum"
+    "customer": "mare-nostrum",
+    "nextPort": "Damietta",
+    "nextPortEta": "2026-12-07T18:00:00.000Z"
   },
   {
     "id": "dos-falcon",
     "name": "DOS Falcon (rig support)",
     "imo": "9600777",
     "vesselType": "Offshore supply",
-    "customer": "delta-offshore"
+    "customer": "delta-offshore",
+    "nextPort": "Offshore",
+    "nextPortEta": "2026-12-04T10:00:00.000Z"
   }
 ]
