@@ -38,6 +38,23 @@ body:
         - [ ] 
     validations:
       required: true
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: Evidence
+      description: "Proof the worker attaches to its PR, from the base commit (before) and its branch (after). screenshots: UI, layout, copy, RTL. video: interaction, animation or several steps that stills can't show (also posted as a GIF). tests: readable tests, at least one per criterion, that fail before and pass after (logic, hooks, APIs). output: command, API or log output (scripts, config, CLI, docs)."
+      options: [screenshots, video, tests, output]
+    validations:
+      required: true
+  - type: textarea
+    id: evidence-of
+    attributes:
+      label: What to show
+      description: One checkbox per thing the reviewer should see, e.g. a screen and its languages, a flow, or a command.
+      value: |
+        - [ ] 
+    validations:
+      required: true
   - type: textarea
     id: plan
     attributes:

@@ -13,6 +13,7 @@ a PR that fixes it.
   --body "New contributors don't know how to run the demo." \
   --accept "README.md has a Getting started section with bun install and bun run mock:dev" \
   --accept "No other file changes" \
+  --evidence output --evidence-of "The README's new section, before and after" \
   --test-plan "bun run check" --out-of-scope "Other README sections"
 ```
 
@@ -23,6 +24,52 @@ a PR that fixes it.
   required; `--scope`, `--test-plan` and `--out-of-scope` keep the worker on target. The worker
   ticks the criteria in its PR. One issue per independent change; workers run in parallel and
   can't see each other.
+- Every issue asks for **evidence**, which the worker captures at the base commit (before) and
+  on its branch (after) and puts in its PR: `--evidence <kind>` plus one `--evidence-of` per
+  thing the reviewer should see (each becomes a checkbox in the issue). Pick the kind that makes
+  the change easiest to verify:
+  - `screenshots`: UI, layout, copy or RTL changes, e.g.
+    `--evidence-of "Supplier edit form, en and ar"`.
+  - `video`: interaction, animation or flows with several steps that stills can't show (posted as
+    a GIF too).
+  - `tests`: logic, hooks, APIs or data with nothing to look at: readable tests, at least one per
+    acceptance criterion, that fail before and pass after.
+  - `output`: scripts, config, CLI or docs: the same command's output before and after.
+
+  Screenshots and videos go to the `claude/evidence` branch (`.claude/issue-agent/evidence.sh`,
+  never merged), taken with `.claude/issue-agent/shoot.ts` against `bun run mock:dev`.
+
+- After its checks pass, the worker publishes a **live preview** of the PR's mock app on GitHub
+  Pages and links it in the PR's Preview section:
+  `https://mahmoodkhalil57.github.io/goldensea/previews/pr-<pr>/index.html` (open that exact
+  link: the live app's service worker owns the rest of `/goldensea/`). Previews live in
+  `previews/` on the `mock-build` branch; closed PRs' previews are dropped on the next one.
+  `mock-build` is deployed by a one-job workflow whose source is `.github/pages-deploy.yml` here;
+  shippy's `publish.ts` copies it into each build (edit it here, never on `mock-build`). For a
+  PR not made by a worker, run `.claude/issue-agent/preview.sh <pr>` from its head commit.
+- **Review a worker's PR** with these commands. The worker that opened it does the follow-up
+  work and replies on the PR. Merging is always yours, never the worker's:
+
+  ```bash
+  .claude/issue-agent/issue.sh approve 11        # approve and squash-merge it if clean, then spawn-ready;
+                                                 # if it conflicts: label automerge and ask for an update
+  .claude/issue-agent/issue.sh update 11 --automerge   # rebase onto the latest target, resolve conflicts
+  .claude/issue-agent/issue.sh comment 11 "Show certifications in the suppliers list too"
+  .claude/issue-agent/issue.sh comment 11        # just the unresolved review threads (line comments)
+  .claude/issue-agent/issue.sh merge-ready       # merge automerge PRs that are clean and answered
+  ```
+
+  Review threads (line comments under "Files changed") are the merge gate: the worker replies in
+  each, resolves the ones it fixed, and leaves questions open for the reviewer; `approve` and
+  `merge-ready` won't merge while any is unresolved. (Turn on "Require conversation resolution
+  before merging" for `main` so GitHub's merge button agrees.) `update` and `comment` post a
+  request comment on the PR. **If the CLI prints a line starting
+  with `CLAUDE_SEND `**, call the `send_message` tool (claude-code-remote) with its `session_id`
+  and `message`, exactly as given. That wakes the same session that worked on the PR, and it
+  messages you back when done; then run `issue.sh merge-ready` for `automerge` PRs. If that
+  session is gone (`send_message` fails), rerun the command with `--new-session` and start the
+  printed `CLAUDE_SPAWN` worker on the PR's branch.
+
 - For a larger piece of work, create an epic and make each issue a sub-issue of it; order them
   with `--blocked-by` (a worker starts only once its blockers are closed):
 
