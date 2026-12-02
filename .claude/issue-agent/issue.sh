@@ -447,7 +447,9 @@ case $cmd in
           merge_pr "$pr" "$method" && "$0" spawn-ready
         else
           gh api "repos/$R/issues/$pr/labels" -f 'labels[]=automerge' --silent
-          if [ -n "$pending" ]; then
+          if [ "$st" = draft ]; then
+            echo "PR #$pr is still a draft (its worker is mid-leg): labelled automerge; run \`issue.sh merge-ready\` once it is marked ready for review"
+          elif [ -n "$pending" ]; then
             echo "PR #$pr has unanswered requests ($pending): labelled automerge; run \`issue.sh merge-ready\` once the worker is done"
           elif [ "$open" != 0 ]; then
             echo "PR #$pr has $open unresolved review thread(s): asking its worker to address them; it merges with \`issue.sh merge-ready\` after"
@@ -476,7 +478,8 @@ case $cmd in
                      --jq '.[] | select(.pull_request) | .number'); do
           pending=$(echo $(pending_requests "$p") $(pending_requests "$(pr_issue "$p" 2>/dev/null || echo "$p")"))
           open=$(open_threads "$p"); st=$(pr_state "$p")
-          if [ -n "$pending" ]; then echo "#$p waits on its worker (requests $pending)"
+          if [ "$st" = draft ]; then echo "#$p is still a draft: its worker hasn't finished its legs"
+          elif [ -n "$pending" ]; then echo "#$p waits on its worker (requests $pending)"
           elif [ "$open" != 0 ]; then echo "#$p has $open unresolved review thread(s): run \`issue.sh comment $p\`"
           elif [ "$st" != clean ] && [ "$st" != unstable ]; then echo "#$p is $st: run \`issue.sh update $p\`"
           else merge_pr "$p" "$method" && merged=1; fi

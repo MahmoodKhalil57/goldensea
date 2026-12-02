@@ -39,6 +39,14 @@ a PR that fixes it.
   Screenshots and videos go to the `claude/evidence` branch (`.claude/issue-agent/evidence.sh`,
   never merged), taken with `.claude/issue-agent/shoot.ts` against `bun run mock:dev`.
 
+- The worker works in four timed **legs**: implement, test, gather evidence, deploy. It commits
+  and pushes in small steps and opens its PR as a **draft** after the first push. At the end of
+  each leg it posts a leg report on the PR: start and finish times, plus the commits, test
+  results, evidence or preview link. A hidden `<!-- claude-leg:<leg>:<start>:<end> -->` marker
+  lets you time the legs. A leg that finds a problem (failing tests, evidence that shows a bug)
+  posts a `↩️` report and goes back to implement. Evidence (before at the base, after at HEAD)
+  is captured only once the tests pass. The PR is marked ready for review at the end of the
+  deploy leg; until then `approve` and `merge-ready` leave it alone.
 - After its checks pass, the worker publishes a **live preview** of the PR's mock app on GitHub
   Pages and links it in the PR's Preview section:
   `https://mahmoodkhalil57.github.io/goldensea/previews/pr-<pr>/index.html` (open that exact
