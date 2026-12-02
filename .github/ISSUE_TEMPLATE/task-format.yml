@@ -1,0 +1,21 @@
+name: "Task: format (haiku)"
+description: "Runs `bun run format` (Prettier and lint fixes) and opens a PR with the result."
+title: "[format] bun run format"
+labels: ["claude", "model:haiku-5.5", "task:format"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Runs `bun run format` (Prettier and lint fixes) and opens a PR with the result. A Claude cloud session on **haiku-5.5** picks it up.
+        Created here in the web UI, nothing starts it automatically: run `.claude/issue-agent/issue.sh spawn <number>`.
+  - type: input
+    id: base
+    attributes:
+      label: Base commit
+      description: Commit, branch or tag to run on. Leave empty for the latest main.
+      placeholder: e.g. 3ad1cea or main
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional context for the run.
