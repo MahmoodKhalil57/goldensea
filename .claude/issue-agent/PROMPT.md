@@ -234,8 +234,10 @@ report with the preview link.
   (`$T` as in [Evidence](#evidence)). It builds the mock app at your branch's HEAD, publishes it
   to GitHub Pages under `previews/pr-<pr number>/`, waits until it is live, and fills the PR's
   Preview section with the link (about 3 minutes). A PR that changes only `*.md`, `.github/` or
-  `.claude/` files gets none. Run it again after you push more commits. If it fails, say so
-  in the Preview section; don't hold the PR back for it.
+  `.claude/` files gets none. Run it again after you push more commits. Only report a preview
+  as published if the script printed its link and exited 0. If it exits non-zero, say so in the
+  Preview section (`⚠️ No preview: <its last error line>`) and in the deploy leg report, whose
+  heading then starts with `⚠️` instead of `✅`; don't hold the PR back for it.
 - Mark it ready for review: `gh api -X POST "repos/$R/pulls/<pr>/ccr/ready_for_review"`. Then
   post the deploy leg report, and comment on the issue: `✅ PR ready for review: <pr url>`, plus
   the preview link if there is one.

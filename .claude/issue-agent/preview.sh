@@ -7,7 +7,8 @@
 # builds the mock app (`bun run mock:build`) with PREVIEW_BASE=/<repo>/previews/pr-<n>/, puts the
 # build in previews/pr-<n>/ on the mock-build branch (the one Pages serves; shippy's publish.ts
 # keeps previews/ when it publishes main), drops the previews of closed PRs, waits until Pages
-# serves the new build, and writes the link into the PR body's Preview section. Prints the link.
+# serves the new build (pushing a fresh deploy if GitHub's run fails), and writes the link into the
+# PR body's Preview section. Prints the link; exits non-zero, leaving the PR alone, if it never goes live.
 # A PR that only changes *.md, .github/ or .claude/ files gets no preview, unless --force.
 # It also writes main's .github/pages-deploy.yml to mock-build as .github/workflows/pages.yml
 # (PAGES_WORKFLOW_REF=<ref> reads another ref), so the deploy workflow follows main.
@@ -96,12 +97,29 @@ for try in 1 2 3 4 5; do
 done
 
 echo "pushed; waiting for GitHub Pages to serve it…"
-live=
-for _ in $(seq 60); do
+# The deploy run sometimes fails on GitHub's side ("Fetching artifact metadata failed"), and a
+# re-run can't recover (it finds the first attempt's artifact too). So when the run for our commit
+# fails, push an empty commit with the same message to start a fresh run, up to twice.
+live= redeploys=0
+for _ in $(seq 72); do
   if curl -fsL "${url%index.html}preview.json?t=$RANDOM" 2>/dev/null | grep -q "$head"; then live=1; break; fi
+  run=$(gh api "repos/$R/actions/runs?branch=$BRANCH&head_sha=$commit&per_page=1" \
+    --jq '.workflow_runs[0] | "\(.status) \(.conclusion)"' 2>/dev/null || true)
+  if [[ $run == "completed failure" || $run == "completed cancelled" ]]; then
+    [ "$redeploys" -lt 2 ] || die "the Pages deploy failed 3 times; see the $BRANCH runs under Actions"
+    redeploys=$((redeploys + 1))
+    echo "the Pages deploy failed; starting a fresh one ($redeploys/2)…"
+    git -C "$work/repo" fetch -q --depth 1 origin "$BRANCH" || die "can't fetch $BRANCH"
+    tip=$(git -C "$work/repo" rev-parse FETCH_HEAD)
+    commit=$(git -C "$work/repo" -c user.name="${GIT_AUTHOR_NAME:-Claude}" \
+      -c user.email="${GIT_AUTHOR_EMAIL:-noreply@anthropic.com}" \
+      commit-tree "$tip^{tree}" -p "$tip" -m "preview of #$n at ${head:0:12}" -m "Redeploy: the Pages run failed.")
+    git -C "$work/repo" push -q origin "$commit:refs/heads/$BRANCH" || die "could not push a redeploy to $BRANCH"
+  fi
   sleep 10
 done
-[ -n "$live" ] || echo "preview.sh: note: Pages hasn't served it after 10 minutes; the link may need a few more" >&2
+# Never link a preview that isn't live: the PR would point at a 404.
+[ -n "$live" ] || die "Pages hasn't served the preview after 12 minutes; the PR's Preview section is unchanged"
 
 # Fill the PR's Preview section (between the markers from .github/pull_request_template.md).
 block="<!-- preview:start -->
