@@ -15,6 +15,9 @@ a PR that fixes it.
   `--model opus` for features, refactors and anything spanning several files.
 - The issue body is all the worker sees: say what to change, why, and how to tell it is done.
   One issue per independent change; workers run in parallel and can't see each other.
+- The issue records the commit it was written against: your checked-out `HEAD` by default (it must
+  be pushed). If the issue is about other code than what you have checked out, pass
+  `--base <commit|branch|tag>`, or `--base none` to leave it out.
 - The CLI labels the issue `claude` and `model:<model>-5.5`, then starts the worker.
 
 **If the CLI prints a line starting with `CLAUDE_SPAWN `** (it does inside a Claude Code cloud

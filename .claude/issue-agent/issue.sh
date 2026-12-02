@@ -2,6 +2,7 @@
 # Claude issue CLI: create a task issue and start a cloud worker session that takes it on.
 #
 #   issue.sh new --model haiku|opus --title "..." [--body "..." | --body-file FILE | stdin]
+#                [--base REF|none]   commit the issue was written against (default: HEAD)
 #   issue.sh spawn <issue-number>     (start a worker for an existing issue, e.g. one made in the web UI)
 #
 # Side effect after `new` (and all of `spawn`), chosen by where this runs:
@@ -17,6 +18,16 @@ R=${REPO:-$(git -C "$DIR" remote get-url origin | sed -E 's#^.*github\.com[:/]##
 
 die() { echo "issue.sh: $*" >&2; exit 2; }
 model_id() { case $1 in opus|opus-5.5) echo claude-opus-5-5;; haiku|haiku-5.5) echo claude-haiku-5-5;; *) return 1;; esac; }
+# Resolve a ref to a commit that is on GitHub, so issue readers and workers can open it.
+resolve_base() {
+  local sha
+  sha=$(git -C "$DIR" rev-parse --verify -q "$1^{commit}") \
+    || sha=$(gh api "repos/$R/commits/$1" --jq .sha 2>/dev/null) \
+    || die "--base $1: no such commit, branch or tag"
+  gh api "repos/$R/commits/$sha" --silent 2>/dev/null \
+    || die "commit ${sha:0:12} is not on GitHub: push it, or pass --base <pushed ref> (or --base none)"
+  echo "$sha"
+}
 label_of() { case $1 in opus|opus-5.5) echo model:opus-5.5;; haiku|haiku-5.5) echo model:haiku-5.5;; esac; }
 
 spawn() {
@@ -48,13 +59,14 @@ spawn() {
 cmd=${1:-}; shift || true
 case $cmd in
   new)
-    model= title= body=
+    model= title= body= base=HEAD
     while [ $# -gt 0 ]; do
       case $1 in
         --model) model=$2; shift 2;;
         --title) title=$2; shift 2;;
         --body) body=$2; shift 2;;
         --body-file) body=$(cat "$2"); shift 2;;
+        --base) base=$2; shift 2;;
         *) die "unknown option $1";;
       esac
     done
@@ -62,10 +74,19 @@ case $cmd in
     [ -n "$title" ] || die "--title is required"
     [ -n "$body" ] || [ -t 0 ] || body=$(cat)
     [ -n "$body" ] || die "give the task with --body, --body-file or stdin"
+    if [ "$base" != none ]; then
+      sha=$(resolve_base "$base")
+      if [ "$base" = HEAD ]; then
+        base=$(git -C "$DIR" rev-parse --abbrev-ref HEAD)
+        git -C "$DIR" diff --quiet HEAD 2>/dev/null \
+          || echo "issue.sh: note: uncommitted changes are not part of base commit ${sha:0:12}" >&2
+      fi
+      body+=$'\n\n---\n'"Base commit: [\`${sha:0:12}\`](https://github.com/$R/commit/$sha) (\`$base\`)"$'\n'"<!-- claude-base:$sha -->"
+    fi
     n=$(gh api "repos/$R/issues" -f title="$title" -f body="$body" \
           -f 'labels[]=claude' -f "labels[]=$(label_of "$model")" --jq .number)
     echo "created https://github.com/$R/issues/$n"
     spawn "$n";;
   spawn) [ $# -eq 1 ] || die "usage: issue.sh spawn <issue-number>"; spawn "$1";;
-  *) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 2;;
+  *) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 2;;
 esac
