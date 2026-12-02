@@ -772,6 +772,34 @@
                 }
               },
               {
+                "name": "certifications",
+                "type": "select",
+                "label": { "$t": "collections_directory_suppliers_0_0_certifications_label" },
+                "hasMany": true,
+                "options": [
+                  {
+                    "value": "ISO 9001",
+                    "label": { "$t": "option_certification_iso_9001" }
+                  },
+                  {
+                    "value": "ISO 14001",
+                    "label": { "$t": "option_certification_iso_14001" }
+                  },
+                  {
+                    "value": "IMPA member",
+                    "label": { "$t": "option_certification_impa_member" }
+                  },
+                  {
+                    "value": "ISSA member",
+                    "label": { "$t": "option_certification_issa_member" }
+                  }
+                ],
+                "admin": {
+                  "description": { "$t": "collections_directory_suppliers_0_0_certifications_description" },
+                  "placeholder": { "$t": "collections_directory_suppliers_0_0_certifications_placeholder" }
+                }
+              },
+              {
                 "type": "row",
                 "fields": [
                   {
