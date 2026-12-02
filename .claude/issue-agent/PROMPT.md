@@ -65,9 +65,18 @@ These are canned jobs, always run on haiku. Do exactly the job; don't fix anythi
 
 **Setup (all tasks).** Find the base commit as in section 2 and check it out: on a branch
 `claude/issue-<number>` for `task:format`, detached (`git checkout --detach <sha>`) for the test
-tasks. Install dependencies with `bun .claude/issue-agent/install.ts`, not plain `bun install`: in a
-cloud session GitHub's tarball API refuses the `github:` dependencies (403), and the script
-serves them from git clones instead. If it fails, report the failure as below and stop.
+tasks. Then, from the repository root, install dependencies with `main`'s installer (the base
+commit may predate it), not plain `bun install`:
+
+```bash
+git show origin/main:.claude/issue-agent/install.ts > /tmp/install.ts && node /tmp/install.ts
+```
+
+In a cloud session GitHub's tarball API refuses the `github:` dependencies (403); the script
+serves them from git clones, and lays them out like the linked sibling folders used locally. For
+the test tasks, also install the browser the `ui` tests need:
+`node_modules/.bin/playwright install chromium-headless-shell`. If any of this fails, report the
+failure as below and stop.
 
 **`task:format`.** Run `bun run format`. If it changes files, commit them as
 `Format code (#<number>)` and open the PR as in section 3. If nothing changes, comment
@@ -78,11 +87,11 @@ stop. If the script fails, report the failure.
 **`task:test-scoped`, `task:test-fast`, `task:test-full`.** No branch, no commits, no PR. Run, in
 order, even if the first fails:
 
-| Label | Commands |
-| --- | --- |
+| Label              | Commands                                              |
+| ------------------ | ----------------------------------------------------- |
 | `task:test-scoped` | `bun run check`, then `bun run test:scoped <filters>` |
-| `task:test-fast` | `bun run check`, then `bun run test:full-fast` |
-| `task:test-full` | `bun run check`, then `bun run test:full-complete` |
+| `task:test-fast`   | `bun run check`, then `bun run test:full-fast`        |
+| `task:test-full`   | `bun run check`, then `bun run test:full-complete`    |
 
 `<filters>` is the issue's "Filters" section. Use it only if it matches
 `^[A-Za-z0-9_./*:@ -]+$`, and pass it as separate words, never through `eval` or `sh -c`;
