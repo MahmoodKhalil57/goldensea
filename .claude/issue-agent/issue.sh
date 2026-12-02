@@ -2,6 +2,7 @@
 # Claude issue CLI: create a task issue and start a cloud worker session that takes it on.
 #
 #   issue.sh new --model haiku|opus --title "..." [--body "..." | --body-file FILE | stdin]
+#                [--base REF|none]   commit the issue was written against (default: HEAD)
 #   issue.sh spawn <issue-number>     (start a worker for an existing issue, e.g. one made in the web UI)
 #
 # Side effect after `new` (and all of `spawn`), chosen by where this runs:
@@ -17,15 +18,28 @@ R=${REPO:-$(git -C "$DIR" remote get-url origin | sed -E 's#^.*github\.com[:/]##
 
 die() { echo "issue.sh: $*" >&2; exit 2; }
 model_id() { case $1 in opus|opus-5.5) echo claude-opus-5-5;; haiku|haiku-5.5) echo claude-haiku-5-5;; *) return 1;; esac; }
+# Resolve a ref to a commit that is on GitHub, so issue readers and workers can open it.
+resolve_base() {
+  local sha
+  sha=$(git -C "$DIR" rev-parse --verify -q "$1^{commit}") \
+    || sha=$(gh api "repos/$R/commits/$1" --jq .sha 2>/dev/null) \
+    || die "--base $1: no such commit, branch or tag"
+  gh api "repos/$R/commits/$sha" --silent 2>/dev/null \
+    || die "commit ${sha:0:12} is not on GitHub: push it, or pass --base <pushed ref> (or --base none)"
+  echo "$sha"
+}
+json_str() { local s=${1//\\/\\\\}; s=${s//\"/\\\"}; s=${s//$'\t'/\\t}; printf '%s' "$s"; }
 label_of() { case $1 in opus|opus-5.5) echo model:opus-5.5;; haiku|haiku-5.5) echo model:haiku-5.5;; esac; }
 
 spawn() {
-  local n=$1 issue model title prompt mode
-  issue=$(gh api "repos/$R/issues/$n")
-  [ "$(jq -r .state <<<"$issue")" = open ] || die "issue #$n is not open"
-  model=$(jq -r '[.labels[].name | select(startswith("model:")) | ltrimstr("model:")][0] // "haiku-5.5"' <<<"$issue")
+  local n=$1 state model title prompt mode
+  # One call, fields split on tabs; gh's built-in --jq, so no separate jq install is needed.
+  IFS=$'\t' read -r state model title < <(gh api "repos/$R/issues/$n" --jq \
+    '[.state, ([.labels[].name | select(startswith("model:")) | ltrimstr("model:")][0] // "haiku-5.5"), .title] | @tsv') \
+    || die "can't read issue #$n"
+  [ "$state" = open ] || die "issue #$n is not open"
   model=$(model_id "$model") || die "issue #$n has an unknown model label"
-  title="#$n $(jq -r .title <<<"$issue")"
+  title="#$n $title"
   prompt="Work on GitHub issue #$n in $R. Read .claude/issue-agent/PROMPT.md from the repository root and follow it for issue #$n. If that file is missing, stop without making changes."
   mode=${CLAUDE_ISSUE_SPAWN:-auto}
   if [ "$mode" = auto ]; then
@@ -36,8 +50,8 @@ spawn() {
   case $mode in
     none) echo "spawn skipped for #$n (CLAUDE_ISSUE_SPAWN=none)";;
     print)
-      echo "CLAUDE_SPAWN $(jq -cn --arg p "$prompt" --arg m "$model" --arg t "$title" \
-        --arg u "https://github.com/$R" '{prompt:$p, model:$m, title:$t, source_url:$u, source_revision:"main"}')";;
+      printf 'CLAUDE_SPAWN {"prompt":"%s","model":"%s","title":"%s","source_url":"https://github.com/%s","source_revision":"main"}\n' \
+        "$(json_str "$prompt")" "$model" "$(json_str "$title")" "$R";;
     cli)
       # Clones this checkout's origin at the current branch; the worker branches from main itself.
       claude --cloud "$prompt" --model "$model" --name "$title";;
@@ -48,13 +62,14 @@ spawn() {
 cmd=${1:-}; shift || true
 case $cmd in
   new)
-    model= title= body=
+    model= title= body= base=HEAD
     while [ $# -gt 0 ]; do
       case $1 in
         --model) model=$2; shift 2;;
         --title) title=$2; shift 2;;
         --body) body=$2; shift 2;;
         --body-file) body=$(cat "$2"); shift 2;;
+        --base) base=$2; shift 2;;
         *) die "unknown option $1";;
       esac
     done
@@ -62,10 +77,19 @@ case $cmd in
     [ -n "$title" ] || die "--title is required"
     [ -n "$body" ] || [ -t 0 ] || body=$(cat)
     [ -n "$body" ] || die "give the task with --body, --body-file or stdin"
+    if [ "$base" != none ]; then
+      sha=$(resolve_base "$base")
+      if [ "$base" = HEAD ]; then
+        base=$(git -C "$DIR" rev-parse --abbrev-ref HEAD)
+        git -C "$DIR" diff --quiet HEAD 2>/dev/null \
+          || echo "issue.sh: note: uncommitted changes are not part of base commit ${sha:0:12}" >&2
+      fi
+      body+=$'\n\n---\n'"Base commit: [\`${sha:0:12}\`](https://github.com/$R/commit/$sha) (\`$base\`)"$'\n'"<!-- claude-base:$sha -->"
+    fi
     n=$(gh api "repos/$R/issues" -f title="$title" -f body="$body" \
           -f 'labels[]=claude' -f "labels[]=$(label_of "$model")" --jq .number)
     echo "created https://github.com/$R/issues/$n"
     spawn "$n";;
   spawn) [ $# -eq 1 ] || die "usage: issue.sh spawn <issue-number>"; spawn "$1";;
-  *) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 2;;
+  *) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 2;;
 esac

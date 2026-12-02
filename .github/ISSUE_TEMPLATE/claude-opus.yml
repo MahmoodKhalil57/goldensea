@@ -20,3 +20,9 @@ body:
     attributes:
       label: Done when
       description: How to tell the change is finished (checks to run, files to touch, expected behaviour).
+  - type: input
+    id: base
+    attributes:
+      label: Base commit
+      description: Commit, branch or tag the issue was written against, so readers see the same code. Leave empty for main.
+      placeholder: e.g. 3ad1cea or main
