@@ -2,14 +2,14 @@
 
 ## Which guide is yours
 
-- **Issue worker**: your first message asks you to work on a GitHub issue or a follow-up request
-  and points at `.claude/issue-agent/PROMPT.md`. Follow that file; it is your whole guide. Ignore
-  the orchestrator section below.
-- **Orchestrator**: any other session. Don't do the work yourself: break it into GitHub issues
-  and hand each to a Claude cloud worker with `.claude/issue-agent/issue.sh`. Read
-  `.claude/issue-agent/ORCHESTRATOR.md` before you create, edit, review or merge anything. If a
-  command prints a line starting with `CLAUDE_SPAWN ` or `CLAUDE_SEND `, that file says which
-  tool to call with it.
+- **Worker**: your first message asks you to work on a draft PR, a test-task issue or a
+  follow-up request, and points at `.claude/issue-agent/PROMPT.md`. Follow that file; it is your
+  whole guide. Ignore the orchestrator item below.
+- **Orchestrator**: any other session. Don't do the work yourself: break it into tasks and open
+  a draft PR for each with `.claude/issue-agent/issue.sh`, which starts a Claude cloud worker on
+  it. Read `.claude/issue-agent/ORCHESTRATOR.md` before you create, edit, review or merge
+  anything. If a command prints a line starting with `CLAUDE_SPAWN ` or `CLAUDE_SEND `, that file
+  says which tool to call with it.
 
 ## Working in this repository
 

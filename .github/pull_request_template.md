@@ -1,26 +1,24 @@
-Fixes #<!-- issue number -->
+<!-- Fixes #<issue>, when this PR comes from an issue. -->
+
+<!-- spec:start -->
+
+## Task
+
+<!-- What to build: context, Type, Scope, Acceptance criteria, Evidence, Test plan, Out of scope
+     and the base commit. issue.sh writes it; the worker only ticks its checkboxes. -->
+<!-- spec:end -->
 
 ## Summary
 
-<!-- One or two sentences: what changed and why, in terms of the issue. -->
-
-## Base
-
-<!-- The commit this branch started from, e.g. `f597ff7` (`main`). -->
+<!-- One or two sentences: what changed and why, in terms of the Task. -->
 
 ## Changes
 
 -
 
-## Acceptance criteria
-
-<!-- Copied from the issue. Tick what this PR meets; say why for anything left unticked. -->
-
-- [ ]
-
 ## Evidence
 
-<!-- What the issue's Evidence section asks for, before (base commit) and after (this branch).
+<!-- What the Task's Evidence section asks for, before (base commit) and after (this branch).
      screenshots / video: one row per screen or flow, images from .claude/issue-agent/evidence.sh.
      tests: one row per acceptance criterion: test name, file:line, ❌ before / ✅ after.
      output: the same command before and after, in code blocks. -->
@@ -41,7 +39,7 @@ Fixes #<!-- issue number -->
 
 ## Out of scope and follow-ups
 
-<!-- What this PR deliberately leaves alone, and any follow-up issues. -->
+<!-- What this PR deliberately leaves alone, and any follow-up work. -->
 
 ## Preview
 
@@ -56,8 +54,8 @@ Fixes #<!-- issue number -->
 
 **Focus:**
 
-- [ ] It does what the issue asks, and every ticked acceptance criterion really holds
+- [ ] It does what the Task asks, and every ticked acceptance criterion really holds
 - [ ] The evidence shows each acceptance criterion holding, and "before" is really the base commit
-- [ ] Nothing outside the issue's scope changed
+- [ ] Nothing outside the Task's scope changed
 - [ ] The commands under "How it was checked" pass on this branch
 - [ ] Commits read `<type>(<scope>): <summary> (#n)` with `Why`, `What` and `Checked`

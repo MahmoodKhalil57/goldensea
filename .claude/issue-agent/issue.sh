@@ -1,24 +1,36 @@
 #!/usr/bin/env bash
-# Claude issue CLI: create a task issue and start a cloud worker session that takes it on.
+# Claude task CLI: open a draft PR for a task and start a cloud worker session that builds it.
+#
+# The PR is the task. `new` pushes a branch with an empty start commit on the base, opens a draft
+# PR whose Task section (between <!-- spec:start --> and <!-- spec:end -->) holds the spec, and
+# starts a worker that implements it in timed legs (implement, test, evidence, deploy) and marks it
+# ready for review. Issues are for what isn't ready to build: reports from outsiders (turn one
+# into a PR with `adopt`), epics, and test runs (`--task test-*`, which report on an issue).
 #
 #   issue.sh new --model haiku|opus --title "..." --type TYPE --accept "criterion" [--accept ...]
 #                --evidence KIND --evidence-of "what to show" [--evidence-of ...]
 #                [--scope AREA] [--test-plan "..."] [--out-of-scope "..."]
 #                [--body "..." | --body-file FILE | stdin]   context: what and why
-#                [--base REF|none]   commit the issue is about and the worker branches from
+#                [--base REF|none]   commit the task is about and the branch starts from
 #                                    (default: your checked-out HEAD; none = latest main)
-#                [--parent N]        make it a sub-issue of #N (e.g. an epic)
-#                [--blocked-by N]    repeatable; the worker starts only once #N is closed
-#   issue.sh new --task format|test-scoped|test-fast|test-full [--filters "..."] [--base REF|none]
-#                [--parent N] [--blocked-by N] [--body "notes"]
-#                                    canned haiku task (see .github/ISSUE_TEMPLATE/task-*.yml);
+#                [--parent N]        list the PR in epic issue #N
+#                [--blocked-by N]    repeatable; the worker starts only once #N (a PR or an
+#                                    issue) is merged or closed
+#   issue.sh adopt <issue> [any `new` option]
+#                                    turn an issue (e.g. an outsider's, or one from a template)
+#                                    into a draft PR that fixes it; title, context, model, type,
+#                                    criteria and evidence come from the issue unless given
+#   issue.sh new --task format [--base REF|none] [--body "notes"]     canned haiku PR
+#   issue.sh new --task test-scoped|test-fast|test-full [--filters "..."] [--base REF|none]
+#                [--blocked-by N] [--body "notes"]
+#                                    canned haiku test run: an issue with a pass/fail report, no PR;
 #                                    --filters is required for test-scoped
-#   issue.sh epic --title "..." [--body "..."]   parent issue for sub-issues; no worker
-#   issue.sh spawn <issue-number>    start a worker for an existing issue (e.g. from a template)
-#   issue.sh spawn-ready             start workers for every open `claude` issue that is
-#                                    unblocked, unassigned and not already being worked on
+#   issue.sh epic --title "..." [--body "..."]   issue that lists its PRs; no worker
+#   issue.sh spawn <pr|issue>        start a worker for a draft PR or a test-task issue
+#   issue.sh spawn-ready             start workers for every open `claude` draft PR and test-task
+#                                    issue that is unblocked, unassigned and not being worked on
 #
-# Reviewing a worker's PR (the worker that opened it does the follow-up work):
+# Reviewing a worker's PR (the worker that built it does the follow-up work):
 #   issue.sh approve <pr> [--method squash|merge|rebase]
 #                                    approve (or label `approved` where GitHub won't let you
 #                                    approve your own PR), merge it if it is clean, then start
@@ -33,18 +45,17 @@
 #                                    unresolved review thread (line comments under "Files
 #                                    changed"), reply, and resolve the threads it fixed; with no
 #                                    feedback, just the threads
-#   issue.sh edit <issue> [--title "..."] [--note "what changed"] [--accept "..."]...
+#   issue.sh edit <pr> [--title "..."] [--note "what changed"] [--accept "..."]...
 #                [--evidence-of "..."]... [--out-of-scope "..."] [--new-session]
-#                                    add a dated Update section to the issue (original text kept)
-#                                    and have its worker apply it: the PR's session, or the one
-#                                    still working on it; nothing to wake if no worker started
+#                                    add a dated Update to the PR's Task section (original kept)
+#                                    and have its worker apply it
 #   issue.sh merge-ready [--method ...]
 #                                    merge every open `automerge` PR that is clean, has no
 #                                    unanswered request and no unresolved review thread, then run
 #                                    spawn-ready
 #
 # TYPE is one of feat fix docs style refactor perf test build ci chore; it becomes a type:TYPE
-# label and the type of the worker's commits and PR title.
+# label and the type of the PR title and the worker's commits.
 #
 # KIND is the proof the worker attaches to its PR, before (base commit) and after (its branch):
 #   screenshots  the same screens, same size, before and after (UI, layout, copy, RTL)
@@ -55,22 +66,22 @@
 #   output       command, API or log output before and after (scripts, config, CLI, docs)
 # Each --evidence-of names one thing the reviewer should see, e.g. "supplier edit form, en and ar".
 #
-# Side effect after `new` (and all of `spawn`), chosen by where this runs:
+# Starting a worker (after new, adopt, spawn), chosen by where this runs:
 #   - inside a Claude Code cloud session ($CLAUDE_CODE_REMOTE=true): print one line
 #       CLAUDE_SPAWN {"prompt":...,"model":...,"title":...,"source_url":...,"source_revision":"main",
-#                     "outcome_branch":"claude/issue-<n>"}
+#                     "outcome_branch":"<the PR's branch>"}
 #     and the agent passes those fields to its create_session tool (see ORCHESTRATOR.md);
 #   - elsewhere, with the claude CLI signed in to claude.ai and a terminal: run `claude --cloud`;
-#   - set CLAUDE_ISSUE_SPAWN=print to always print, =none to only create the issue.
-# The worker claims the issue with claim.sh, so starting two workers for one issue is harmless.
+#   - set CLAUDE_ISSUE_SPAWN=print to always print, =none to only open the PR or issue.
+# The worker claims the PR (or issue) with claim.sh, so starting two workers for one is harmless.
 #
-# Requests (update, comment) are PR comments marked <!-- claude-request:<kind> -->; the worker
-# answers each with <!-- claude-done:<comment id> -->. To reach the worker, inside a cloud session
-# the CLI prints one line
+# Requests (update, comment, spec) are PR comments marked <!-- claude-request:<kind> -->; the
+# worker answers each with <!-- claude-done:<comment id> -->. To reach the worker, inside a cloud
+# session the CLI prints one line
 #   CLAUDE_SEND {"session_id":"session_...","message":...}
 # and the agent passes both fields to its send_message tool (see ORCHESTRATOR.md). The worker is the
-# session in the PR's latest Claude-Session commit trailer. If it is gone, rerun the command with
-# --new-session to start a fresh worker on the PR's branch instead (a CLAUDE_SPAWN line).
+# session in the PR's latest Claude-Session commit trailer, or the one holding its claim. If it is
+# gone, rerun the command with --new-session to start a fresh worker on the PR's branch instead.
 set -euo pipefail
 DIR=$(cd "$(dirname "$0")" && pwd)
 R=${REPO:-$(git -C "$DIR" remote get-url origin | sed -E 's#^.*github\.com[:/]##; s#\.git$##')}
@@ -93,20 +104,22 @@ json_str() { local s=${1//\\/\\\\}; s=${s//\"/\\\"}; s=${s//$'\t'/\\t}; printf '
 label_of() { case $1 in opus|opus-5.5) echo model:opus-5.5;; haiku|haiku-5.5) echo model:haiku-5.5;; esac; }
 
 TYPES="feat fix docs style refactor perf test build ci chore"
-issue_id() { gh api "repos/$R/issues/$1" --jq .id || die "no issue #$1"; }
+# Blockers are <!-- claude-blocked-by:N --> markers in the body; N (a PR or an issue) blocks
+# until it is closed, which for a PR includes merged.
 open_blockers() {
-  gh api "repos/$R/issues/$1/dependencies/blocked_by?per_page=100" \
-    --jq '[.[] | select(.state == "open") | "#\(.number)"] | join(" ")'
+  local b out=
+  for b in $(gh api "repos/$R/issues/$1" --jq '.body // "" | [scan("claude-blocked-by:([0-9]+)")[0]] | join(" ")'); do
+    [ "$(gh api "repos/$R/issues/$b" --jq .state 2>/dev/null)" = closed ] || out+=" #$b"
+  done
+  echo "${out# }"
+}
+slug() { # a branch-friendly slug of a title
+  tr '[:upper:]' '[:lower:]' <<<"$1" | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//' | cut -c1-40 | sed -E 's/-+$//'
 }
 
 # --- PR follow-ups -------------------------------------------------------------------------------
 MERGE_METHODS="squash merge rebase"
 pr_field() { gh api "repos/$R/pulls/$1" --jq "$2"; }
-pr_issue() { # the issue a worker PR is for, from its claude/issue-<n> branch
-  local ref; ref=$(pr_field "$1" .head.ref)
-  [[ $ref =~ ^claude/issue-([0-9]+)$ ]] || die "PR #$1 is not a worker PR (branch $ref)"
-  echo "${BASH_REMATCH[1]}"
-}
 pr_session() { # the last worker session that committed to the PR
   gh api "repos/$R/pulls/$1/commits?per_page=100" --jq '.[].commit.message' \
     | sed -n 's#^Claude-Session: https://claude.ai/code/\(session_[A-Za-z0-9]*\).*#\1#p' | tail -1
@@ -141,16 +154,16 @@ pending_requests() { # request comment ids with no done reply
        | select(. as $id | $b | map(test("<!-- claude-done:\($id) -->")) | any | not)] | join(" ")'
 }
 merge_pr() { # <pr> <method>
-  local pr=$1 method=$2 title msg ref issue word
+  local pr=$1 method=$2 title msg issue word
   # GitHub's squash style: the PR title plus (#<pr>), so the commit on main links its PR.
   title="$(pr_field "$pr" .title) (#$pr)"
-  # The squash commit keeps each commit's Why/What/Checked body and trailers.
-  msg=$(gh api "repos/$R/pulls/$pr/commits?per_page=100" --jq '.[].commit.message | split("\n")[1:] | join("\n")')
-  # ...and says which issue it closes, so main's history closes and links the issue on its own
-  # (a cherry-pick, or a squash outside the PR), not only through the PR's "Fixes #n".
-  ref=$(pr_field "$pr" .head.ref)
-  if [[ $ref =~ ^claude/issue-([0-9]+)$ ]]; then issue=${BASH_REMATCH[1]}
-  else issue=$(pr_field "$pr" '.body // "" | capture("(?i)\\b(fix(es|ed)?|close[sd]?|resolve[sd]?) #(?<n>[0-9]+)").n // ""'); fi
+  # The squash commit keeps each commit's Why/What/Checked body and trailers (not the empty
+  # start commit's).
+  msg=$(gh api "repos/$R/pulls/$pr/commits?per_page=100" --jq '.[].commit.message
+    | select(startswith("chore(claude): start ") | not) | split("\n")[1:] | join("\n")')
+  # ...and says which issue it closes (an adopted issue's "Fixes #n" in the PR body), so main's
+  # history closes and links the issue on its own, not only through the PR.
+  issue=$(pr_field "$pr" '.body // "" | capture("(?i)\\b(fix(es|ed)?|close[sd]?|resolve[sd]?) #(?<n>[0-9]+)").n // ""')
   if [ -n "$issue" ]; then
     word=Closes
     [ -z "$(pr_field "$pr" '[.labels[].name | select(. == "type:fix")][0] // ""')" ] || word=Fixes
@@ -169,33 +182,29 @@ claim_session() { # <issue>: the session holding the issue's claim (lowest unrel
            | select(.s as $s | $rel | index($s) | not)]
     | min_by(.id) | .s // "" | sub("^cse_"; "session_")'
 }
-open_pr_of() { # <issue>: the open worker PR for it, if any
-  gh api "repos/$R/pulls?state=open&head=${R%%/*}:claude/issue-$1" --jq '.[0].number // ""'
-}
 request() { # <pr> <kind> <comment body> <new-session?>: post a request on the PR and reach the worker
   local pr=$1 kind=$2 text=$3 fresh=$4 id
   id=$(gh api "repos/$R/issues/$pr/comments" -f body="$text"$'\n\n'"<!-- claude-request:$kind -->" --jq .id)
   echo "posted the $kind request on https://github.com/$R/pull/$pr (comment $id)"
-  reach "$(pr_issue "$pr")" "$pr" "$id" "$kind" "$fresh"
+  reach "$pr" "$id" "$kind" "$fresh"
 }
-reach() { # <issue> <pr or ""> <comment id> <kind> <new-session?>: wake the worker for a request
-  local n=$1 pr=$2 id=$3 kind=$4 fresh=$5 sid me msg prompt where
-  where="issue #$n"; [ -z "$pr" ] || where="PR #$pr (issue #$n)"
+reach() { # <pr> <comment id> <kind> <new-session?>: wake the PR's worker for a request
+  local pr=$1 id=$2 kind=$3 fresh=$4 sid me msg prompt ref
   me=${CLAUDE_CODE_REMOTE_SESSION_ID:+session_${CLAUDE_CODE_REMOTE_SESSION_ID#cse_}}
-  msg="Follow-up request on $where: handle comment $id as .claude/issue-agent/PROMPT.md says under \"Follow-up requests\" (read it from origin/main)."
+  msg="Follow-up request on PR #$pr: handle comment $id as .claude/issue-agent/PROMPT.md says under \"Follow-up requests\" (read it from origin/main)."
   [ -z "$me" ] || msg+=" When it is done, send a one-line message to session $me saying so."
   if [ "$fresh" = 1 ]; then
-    [ -n "$pr" ] || die "#$n has no PR yet: a fresh worker can't continue it; release its claim and run issue.sh spawn $n"
-    prompt="Continue PR #$pr in $R (issue #$n) on its branch claude/issue-$n: read .claude/issue-agent/PROMPT.md from origin/main and follow \"Follow-up requests\" for comment $id. If that file is missing, stop without making changes."
+    ref=$(pr_field "$pr" .head.ref)
+    prompt="Continue PR #$pr in $R on its branch $ref: read .claude/issue-agent/PROMPT.md from origin/main and follow \"Follow-up requests\" for comment $id. If that file is missing, stop without making changes."
     [ -z "$me" ] || prompt+=" When it is done, send a one-line message to session $me saying so."
-    printf 'CLAUDE_SPAWN {"prompt":"%s","model":"%s","title":"%s","source_url":"https://github.com/%s","source_revision":"claude/issue-%s","outcome_branch":"claude/issue-%s"}\n' \
-      "$(json_str "$prompt")" "$(model_id "$(gh api "repos/$R/issues/$n" --jq '[.labels[].name | select(startswith("model:")) | ltrimstr("model:")][0] // "haiku-5.5"')")" \
-      "$(json_str "#$n follow-up: $kind")" "$R" "$n" "$n"
+    printf 'CLAUDE_SPAWN {"prompt":"%s","model":"%s","title":"%s","source_url":"https://github.com/%s","source_revision":"%s","outcome_branch":"%s"}\n' \
+      "$(json_str "$prompt")" "$(model_id "$(gh api "repos/$R/issues/$pr" --jq '[.labels[].name | select(startswith("model:")) | ltrimstr("model:")][0] // "haiku-5.5"')")" \
+      "$(json_str "#$pr follow-up: $kind")" "$R" "$ref" "$ref"
     return
   fi
-  # The worker that last committed to the PR, or (no PR yet) the one holding the claim.
-  if [ -n "$pr" ]; then sid=$(pr_session "$pr"); else sid=$(claim_session "$n"); fi
-  [ -n "$sid" ] || die "no worker session found for $where: rerun with --new-session"
+  # The worker that last committed to the PR, or the one holding its claim.
+  sid=$(pr_session "$pr"); [ -n "$sid" ] || sid=$(claim_session "$pr")
+  [ -n "$sid" ] || die "no worker session found for PR #$pr: rerun with --new-session"
   if [ "${CLAUDE_CODE_REMOTE:-}" = true ] || [ "${CLAUDE_ISSUE_SPAWN:-}" = print ]; then
     printf 'CLAUDE_SEND {"session_id":"%s","message":"%s"}\n' "$sid" "$(json_str "$msg")"
   else
@@ -205,21 +214,30 @@ reach() { # <issue> <pr or ""> <comment id> <kind> <new-session?>: wake the work
   fi
 }
 
-spawn() {
-  local n=$1 state model title prompt mode blockers
+spawn() { # <pr or test-task issue>
+  local n=$1 state model title prompt mode blockers kind ref branch=
   blockers=$(open_blockers "$n")
   if [ -n "$blockers" ]; then
-    echo "#$n waits on $blockers: run \`issue.sh spawn-ready\` once they are closed"
+    echo "#$n waits on $blockers: run \`issue.sh spawn-ready\` once they are merged or closed"
     return 0
   fi
   # One call, fields split on tabs; gh's built-in --jq, so no separate jq install is needed.
-  IFS=$'\t' read -r state model title < <(gh api "repos/$R/issues/$n" --jq \
-    '[.state, ([.labels[].name | select(startswith("model:")) | ltrimstr("model:")][0] // "haiku-5.5"), .title] | @tsv') \
-    || die "can't read issue #$n"
-  [ "$state" = open ] || die "issue #$n is not open"
-  model=$(model_id "$model") || die "issue #$n has an unknown model label"
+  IFS=$'\t' read -r state model title kind < <(gh api "repos/$R/issues/$n" --jq \
+    '[.state, ([.labels[].name | select(startswith("model:")) | ltrimstr("model:")][0] // "haiku-5.5"), .title,
+      (if .pull_request then "pr" elif ([.labels[].name | select(startswith("task:test-"))] | length) > 0 then "test" else "issue" end)] | @tsv') \
+    || die "can't read #$n"
+  [ "$state" = open ] || die "#$n is not open"
+  model=$(model_id "$model") || die "#$n has an unknown model label"
+  case $kind in
+    pr)
+      ref=$(pr_field "$n" .head.ref); branch=$ref
+      prompt="Work on draft PR #$n in $R on its branch $ref. Read .claude/issue-agent/PROMPT.md from the repository root and follow it for PR #$n. If that file is missing, stop without making changes.";;
+    test)
+      branch="claude/test-$n"
+      prompt="Run test-task issue #$n in $R. Read .claude/issue-agent/PROMPT.md from the repository root and follow its Test tasks section for issue #$n. If that file is missing, stop without making changes.";;
+    *) die "#$n is an issue, not a draft PR: turn it into one with \`issue.sh adopt $n\`";;
+  esac
   title="#$n $title"
-  prompt="Work on GitHub issue #$n in $R on branch claude/issue-$n. Read .claude/issue-agent/PROMPT.md from the repository root and follow it for issue #$n. If that file is missing, stop without making changes."
   mode=${CLAUDE_ISSUE_SPAWN:-auto}
   if [ "$mode" = auto ]; then
     if [ "${CLAUDE_CODE_REMOTE:-}" = true ]; then mode=print
@@ -229,21 +247,22 @@ spawn() {
   case $mode in
     none) echo "spawn skipped for #$n (CLAUDE_ISSUE_SPAWN=none)";;
     print)
-      printf 'CLAUDE_SPAWN {"prompt":"%s","model":"%s","title":"%s","source_url":"https://github.com/%s","source_revision":"main","outcome_branch":"claude/issue-%s"}\n' \
-        "$(json_str "$prompt")" "$model" "$(json_str "$title")" "$R" "$n";;
-    cli)
-      # Clones this checkout's origin at the current branch; PROMPT.md has the worker create
-      # claude/issue-<n> from the issue's base commit itself.
-      claude --cloud "$prompt" --model "$model" --name "$title";;
+      # source_revision main: the worker reads main's PROMPT.md, then checks out the PR's branch.
+      printf 'CLAUDE_SPAWN {"prompt":"%s","model":"%s","title":"%s","source_url":"https://github.com/%s","source_revision":"main","outcome_branch":"%s"}\n' \
+        "$(json_str "$prompt")" "$model" "$(json_str "$title")" "$R" "$branch";;
+    cli) claude --cloud "$prompt" --model "$model" --name "$title";;
     *) die "CLAUDE_ISSUE_SPAWN must be auto, print, cli or none";;
   esac
 }
 
 cmd=${1:-}; shift || true
 case $cmd in
-  new)
-    model= title= body= base=HEAD task= filters= type= scope= plan= out= parent= evidence=
+  new | adopt)
+    model= title= body= base=HEAD task= filters= type= scope= plan= out= parent= evidence= from=
     accept=() blocked=() shows=()
+    if [ "$cmd" = adopt ]; then
+      [[ ${1:-} =~ ^[0-9]+$ ]] || die "usage: issue.sh adopt <issue> [new options]"; from=$1; shift
+    fi
     while [ $# -gt 0 ]; do
       case $1 in
         --model) model=$2; shift 2;;
@@ -265,12 +284,31 @@ case $cmd in
         *) die "unknown option $1";;
       esac
     done
+    has() { [[ $body == *"### $1"* ]]; } # the context already has this section (an adopted issue)
+    if [ -n "$from" ]; then
+      [ -z "$task" ] || die "adopt takes no --task"
+      IFS=$'\t' read -r istate ititle imodel itype < <(gh api "repos/$R/issues/$from" --jq \
+        '[.state, .title, ([.labels[].name | select(startswith("model:")) | ltrimstr("model:")][0] // ""),
+          ([.labels[].name | select(startswith("type:")) | ltrimstr("type:")][0] // "")] | @tsv') || die "no issue #$from"
+      [ "$istate" = open ] || die "issue #$from is not open"
+      [ -z "$(gh api "repos/$R/issues/$from" --jq '.pull_request // empty | .url')" ] || die "#$from is already a PR"
+      title=${title:-${ititle#\[claude\] }}
+      model=${model:-${imodel%-5.5}}
+      ibody=$(gh api "repos/$R/issues/$from" --jq '.body // ""')
+      # A template issue states its type in a "### Type" section.
+      [ -n "$type" ] || type=${itype:-$(sed -n '/^### Type$/,/^### /{/^[a-z]\+$/p}' <<<"$ibody" | head -1)}
+      [ -n "$scope" ] || scope=$(sed -n '/^### Scope$/,/^### /{/^[a-z0-9._\/-]\+$/p}' <<<"$ibody" | head -1)
+      [ -n "$evidence" ] || evidence=$(sed -n '/^### Evidence$/,/^### /{/^\(screenshots\|video\|tests\|output\)/p}' <<<"$ibody" | head -1 | cut -d' ' -f1)
+      # Its body is the context; a template's own Base commit section is replaced by our footer.
+      ibody=$(sed '/^### Base commit$/,$d' <<<"$ibody")
+      body="${body:+$body$'\n\n'}$ibody"
+    fi
     if [ -n "$task" ]; then
       # Canned tasks always run on haiku; the title and body come from the task.
       [ -z "$model" ] || [ "$model" = haiku ] || die "--task runs on haiku only"
       model=haiku
       case $task in
-        format) title=${title:-"[format] bun run format"}; desc="Run \`bun run format\` and open a PR with the result.";;
+        format) title=${title:-"apply bun run format"}; desc="Run \`bun run format\` and commit the result.";;
         test-scoped)
           [[ $filters =~ ^[A-Za-z0-9_./*:@\ -]+$ ]] || die "--filters is required: letters, digits, spaces and . / _ - * : @"
           title=${title:-"[test-scoped] $filters"}
@@ -285,6 +323,7 @@ case $cmd in
       case $task in format) type=style;; *) type=test;; esac
       [ "$task" != test-scoped ] || body+=$'\n\n### Filters\n\n'"$filters"
       [ -z "$notes" ] || body+=$'\n\n### Notes\n\n'"$notes"
+      [ "$task" = format ] || [ -z "$parent" ] || die "--parent goes with PRs, not test runs"
     else
       [ -z "$filters" ] || die "--filters only goes with --task test-scoped"
       model_id "$model" >/dev/null || die "--model must be haiku or opus"
@@ -293,7 +332,7 @@ case $cmd in
       [ -n "$body" ] || die "give the context with --body, --body-file or stdin"
       [[ " $TYPES " == *" $type "* ]] || die "--type is required: one of $TYPES"
       [[ -z $scope || $scope =~ ^[a-z0-9._/-]+$ ]] || die "--scope: lowercase letters, digits and . _ / - only"
-      [ ${#accept[@]} -gt 0 ] || die "give at least one --accept criterion: how to tell it is done"
+      [ ${#accept[@]} -gt 0 ] || has "Acceptance criteria" || die "give at least one --accept criterion: how to tell it is done"
       case $evidence in
         screenshots) proof="Screenshots of the same screens at the same size, at the base commit (before) and on the branch (after).";;
         video) proof="A recording of the flow at the base commit (before) and on the branch (after), each also as a GIF.";;
@@ -301,45 +340,88 @@ case $cmd in
         output) proof="The output of the same commands or requests at the base commit (before) and on the branch (after).";;
         *) die "--evidence is required: screenshots, video, tests or output (see issue.sh help)";;
       esac
-      [ ${#shows[@]} -gt 0 ] || die "give at least one --evidence-of: what the reviewer should see"
-      body+=$'\n\n### Type\n\n'"$type"
-      [ -z "$scope" ] || body+=$'\n\n### Scope\n\n'"$scope"
-      body+=$'\n\n### Acceptance criteria\n'
-      for a in "${accept[@]}"; do body+=$'\n'"- [ ] $a"; done
-      body+=$'\n\n### Evidence\n\n'"**$evidence**: $proof"$'\n'
-      for e in "${shows[@]}"; do body+=$'\n'"- [ ] $e"; done
+      [ ${#shows[@]} -gt 0 ] || has "What to show" || has "Evidence" || die "give at least one --evidence-of: what the reviewer should see"
+      has "Type" || body+=$'\n\n### Type\n\n'"$type"
+      [ -z "$scope" ] || has "Scope" || body+=$'\n\n### Scope\n\n'"$scope"
+      if [ ${#accept[@]} -gt 0 ]; then
+        body+=$'\n\n### Acceptance criteria\n'
+        for a in "${accept[@]}"; do body+=$'\n'"- [ ] $a"; done
+      fi
+      if ! has "Evidence"; then
+        body+=$'\n\n### Evidence\n\n'"**$evidence**: $proof"$'\n'
+        for e in "${shows[@]}"; do body+=$'\n'"- [ ] $e"; done
+      elif [ ${#shows[@]} -gt 0 ]; then
+        body+=$'\n\n### Also show\n'
+        for e in "${shows[@]}"; do body+=$'\n'"- [ ] $e"; done
+      fi
       [ -z "$plan" ] || body+=$'\n\n### Test plan\n\n'"$plan"
       [ -z "$out" ] || body+=$'\n\n### Out of scope\n\n'"$out"
     fi
     for b in ${parent:+"$parent"} "${blocked[@]}"; do
-      [[ $b =~ ^[0-9]+$ ]] || die "--parent and --blocked-by take issue numbers"
+      [[ $b =~ ^[0-9]+$ ]] || die "--parent and --blocked-by take PR or issue numbers"
     done
-    if [ "$base" != none ]; then
-      sha=$(resolve_base "$base")
-      if [ "$base" = HEAD ]; then
-        base=$(git -C "$DIR" rev-parse --abbrev-ref HEAD)
-        git -C "$DIR" diff --quiet HEAD 2>/dev/null \
-          || echo "issue.sh: note: uncommitted changes are not part of base commit ${sha:0:12}" >&2
-      fi
-      body+=$'\n\n---\n'"Base commit: [\`${sha:0:12}\`](https://github.com/$R/commit/$sha) (\`$base\`)"$'\n'"<!-- claude-base:$sha -->"
-      # A base on a pushed branch other than main: the worker's PR targets that branch.
-      if [ "$base" != main ] && gh api "repos/$R/branches/$base" --silent 2>/dev/null; then
-        body+=$'\n'"<!-- claude-base-branch:$base -->"
-      fi
+    for b in "${blocked[@]}"; do body+=$'\n\n'"Blocked by #$b"$'\n'"<!-- claude-blocked-by:$b -->"; done
+    [ -z "$parent" ] || body+=$'\n\n'"Part of #$parent"
+    target=main
+    [ "$base" != none ] || base=main
+    sha=$(resolve_base "$base")
+    if [ "$base" = HEAD ]; then
+      base=$(git -C "$DIR" rev-parse --abbrev-ref HEAD)
+      git -C "$DIR" diff --quiet HEAD 2>/dev/null \
+        || echo "issue.sh: note: uncommitted changes are not part of base commit ${sha:0:12}" >&2
     fi
-    n=$(gh api "repos/$R/issues" -f title="$title" -f body="$body" \
-          -f 'labels[]=claude' -f "labels[]=$(label_of "$model")" \
-          -f "labels[]=type:$type" ${task:+-f "labels[]=task:$task"} \
-          ${evidence:+-f "labels[]=evidence:$evidence"} --jq .number)
-    echo "created https://github.com/$R/issues/$n"
-    if [ -n "$parent" ]; then
-      gh api "repos/$R/issues/$parent/sub_issues" -F sub_issue_id="$(issue_id "$n")" --silent \
-        && echo "  sub-issue of #$parent" || echo "issue.sh: could not make #$n a sub-issue of #$parent" >&2
+    body+=$'\n\n---\n'"Base commit: [\`${sha:0:12}\`](https://github.com/$R/commit/$sha) (\`$base\`)"$'\n'"<!-- claude-base:$sha -->"
+    # A base on a pushed branch other than main: the PR targets that branch.
+    if [ "$base" != main ] && gh api "repos/$R/branches/$base" --silent 2>/dev/null; then
+      body+=$'\n'"<!-- claude-base-branch:$base -->"; target=$base
     fi
-    for b in "${blocked[@]}"; do
-      gh api "repos/$R/issues/$n/dependencies/blocked_by" -F issue_id="$(issue_id "$b")" --silent \
-        && echo "  blocked by #$b" || echo "issue.sh: could not mark #$n blocked by #$b" >&2
+    labels=(-f 'labels[]=claude' -f "labels[]=$(label_of "$model")" -f "labels[]=type:$type")
+    [ -z "$task" ] || labels+=(-f "labels[]=task:$task")
+    [ -z "$evidence" ] || labels+=(-f "labels[]=evidence:$evidence")
+
+    if [[ $task == test-* ]]; then # a test run reports on an issue: no branch, no PR
+      n=$(gh api "repos/$R/issues" -f title="$title" -f body="$body" "${labels[@]}" --jq .number)
+      echo "created https://github.com/$R/issues/$n"
+      spawn "$n"; exit
+    fi
+
+    # The PR: a branch with an empty start commit on the base, and a draft PR whose Task section
+    # is the spec, inside the PR template.
+    branch="claude/$type-$(slug "$title")"
+    i=1; b0=$branch
+    while gh api "repos/$R/branches/$branch" --silent 2>/dev/null; do i=$((i + 1)); branch="$b0-$i"; done
+    git -C "$DIR" cat-file -e "$sha^{commit}" 2>/dev/null || git -C "$DIR" fetch -q origin "$sha" \
+      || die "can't fetch base commit ${sha:0:12}"
+    start=$(git -C "$DIR" -c user.name="${GIT_AUTHOR_NAME:-Claude}" -c user.email="${GIT_AUTHOR_EMAIL:-noreply@anthropic.com}" \
+      commit-tree "$sha^{tree}" -p "$sha" -m "chore(claude): start $title" \
+      -m "Empty commit that lets issue.sh open the draft PR before any work exists; the squash merge drops it.")
+    for try in 1 2 3 4; do
+      git -C "$DIR" push -q origin "$start:refs/heads/$branch" && break
+      [ "$try" = 4 ] && die "could not push $branch"
+      sleep $((try * 2))
     done
+    tpl=$(cat "$DIR/../../.github/pull_request_template.md" 2>/dev/null || git -C "$DIR" show "origin/main:.github/pull_request_template.md")
+    [[ $tpl == *"<!-- spec:start -->"*"<!-- spec:end -->"* ]] || die ".github/pull_request_template.md has no spec markers"
+    spec="<!-- spec:start -->"$'\n'"## Task"$'\n\n'"$body"$'\n'"<!-- spec:end -->"
+    prbody="${tpl%%<!-- spec:start -->*}$spec${tpl#*<!-- spec:end -->}"
+    fixes="<!-- Fixes #<issue>, when this PR comes from an issue. -->"
+    if [ -n "$from" ]; then prbody=${prbody/"$fixes"/"Fixes #$from"}
+    else prbody=${prbody/"$fixes"$'\n\n'/}; fi
+    prtitle="$type${scope:+($scope)}: $title"
+    n=$(gh api "repos/$R/pulls" -f title="$prtitle" -f head="$branch" -f base="$target" \
+          -f body="$prbody" -F draft=true --jq .number) || die "could not open the PR (branch $branch is pushed)"
+    gh api "repos/$R/issues/$n/labels" "${labels[@]}" --silent
+    echo "opened draft PR https://github.com/$R/pull/$n ($branch)"
+    if [ -n "$from" ]; then
+      gh api "repos/$R/issues/$from/comments" -f body="🛠️ Draft PR #$n will fix this." --silent
+      gh api "repos/$R/issues/$from/labels" -f 'labels[]=claude-adopted' --silent
+    fi
+    if [ -n "$parent" ]; then # list it in the epic, where GitHub shows each PR's state
+      ebody=$(gh api "repos/$R/issues/$parent" --jq '.body // ""')
+      [[ $ebody == *"### PRs"* ]] || ebody+=$'\n\n### PRs\n'
+      gh api -X PATCH "repos/$R/issues/$parent" -f body="$ebody"$'\n'"- [ ] #$n" --silent \
+        && echo "  listed in epic #$parent" || echo "issue.sh: could not list #$n in #$parent" >&2
+    fi
     spawn "$n";;
   epic)
     title= body=
@@ -352,17 +434,21 @@ case $cmd in
       esac
     done
     [ -n "$title" ] || die "--title is required"
-    n=$(gh api "repos/$R/issues" -f title="$title" -f body="${body:-Tracks its sub-issues.}" \
+    n=$(gh api "repos/$R/issues" -f title="$title" -f body="${body:-Tracks its PRs.}" \
           -f 'labels[]=epic' --jq .number)
-    echo "created epic https://github.com/$R/issues/$n (add sub-issues with --parent $n)";;
+    echo "created epic https://github.com/$R/issues/$n (add PRs with --parent $n)";;
   spawn-ready)
-    # Open `claude` issues nobody is on: not claude-working, unassigned (test reports and
-    # "nothing to do" results assign the author), and not blocked.
-    for n in $(gh api "repos/$R/issues?labels=claude&state=open&assignee=none&per_page=100" \
-                 --jq '.[] | select(.pull_request | not)
-                       | select([.labels[].name] | index("claude-working") | not) | .number'); do
-      spawn "$n"
-    done;;
+    # Open `claude` draft PRs and test-task issues nobody is on: not claude-working, unassigned
+    # (test reports and "nothing to do" results assign the author), and not blocked. Other
+    # issues wait for `issue.sh adopt`.
+    gh api "repos/$R/issues?labels=claude&state=open&assignee=none&per_page=100" --jq '.[]
+      | select([.labels[].name] | (index("claude-working") or index("claude-adopted")) | not)
+      | [.number, (if .pull_request then "pr" elif ([.labels[].name | select(startswith("task:test-"))] | length) > 0 then "test" else "issue" end)] | @tsv' \
+    | while IFS=$'\t' read -r n kind; do
+        if [ "$kind" = issue ]; then echo "#$n is an issue: turn it into a PR with \`issue.sh adopt $n\`"
+        elif [ "$kind" = pr ] && [ "$(pr_field "$n" .draft)" != true ]; then continue
+        else spawn "$n"; fi
+      done;;
   edit)
     n= title= note= scope_out= fresh=
     adds=() shows=()
@@ -374,13 +460,13 @@ case $cmd in
         --evidence-of) shows+=("$2"); shift 2;;
         --out-of-scope) scope_out=$2; shift 2;;
         --new-session) fresh=1; shift;;
-        [0-9]*) [ -z "$n" ] && [[ $1 =~ ^[0-9]+$ ]] || die "one issue number"; n=$1; shift;;
+        [0-9]*) [ -z "$n" ] && [[ $1 =~ ^[0-9]+$ ]] || die "one PR number"; n=$1; shift;;
         *) die "unknown option $1";;
       esac
     done
-    [ -n "$n" ] || die "usage: issue.sh edit <issue> [--title ...] [--note ...] [--accept ...] [--evidence-of ...]"
+    [ -n "$n" ] || die "usage: issue.sh edit <pr> [--title ...] [--note ...] [--accept ...] [--evidence-of ...]"
     [ -n "$title$note$scope_out" ] || [ ${#adds[@]} -gt 0 ] || [ ${#shows[@]} -gt 0 ] || die "nothing to change"
-    [ "$(gh api "repos/$R/issues/$n" --jq .state)" = open ] || die "issue #$n is not open"
+    [ "$(pr_field "$n" .state 2>/dev/null)" = open ] || die "#$n is not an open PR (edit an issue on GitHub, or adopt it first)"
     update="### Update $(date -u +%Y-%m-%d)"
     [ -z "$title" ] || update+=$'\n\n'"Retitled: $title"
     [ -z "$note" ] || update+=$'\n\n'"$note"
@@ -393,21 +479,21 @@ case $cmd in
       for e in "${shows[@]}"; do update+=$'\n'"- [ ] $e"; done
     fi
     [ -z "$scope_out" ] || update+=$'\n\n'"Also out of scope: $scope_out"
-    body=$(gh api "repos/$R/issues/$n" --jq '.body // ""')
-    # Keep the base-commit footer last.
-    foot=$'\n---\nBase commit:'
-    if [[ $body == *"$foot"* ]]; then body="${body%%"$foot"*}"$'\n\n'"$update"$'\n'"$foot${body#*"$foot"}"
-    else body+=$'\n\n'"$update"; fi
-    gh api -X PATCH "repos/$R/issues/$n" -f body="$body" ${title:+-f title="$title"} --silent
-    echo "updated https://github.com/$R/issues/$n"
-    pr=$(open_pr_of "$n")
-    working=$(gh api "repos/$R/issues/$n" --jq '[.labels[].name] | index("claude-working") != null')
-    if [ -z "$pr" ] && [ "$working" != true ]; then
-      echo "no worker on #$n yet: the one that picks it up reads the updated issue"; exit 0
+    body=$(pr_field "$n" '.body // ""')
+    [[ $body == *"<!-- spec:end -->"* ]] || die "PR #$n has no Task section (<!-- spec:start/end -->)"
+    # Inside the Task section, before its base-commit footer.
+    foot=$'\n---\nBase commit:'; spec=${body%%<!-- spec:end -->*}
+    if [[ $spec == *"$foot"* ]]; then body="${spec%%"$foot"*}"$'\n\n'"$update"$'\n'"$foot${spec#*"$foot"}<!-- spec:end -->${body#*<!-- spec:end -->}"
+    else body="$spec$update"$'\n'"<!-- spec:end -->${body#*<!-- spec:end -->}"; fi
+    if [ -n "$title" ]; then # keep the PR title's type(scope): prefix
+      old=$(pr_field "$n" .title); prefix=${old%%: *}
+      gh api -X PATCH "repos/$R/pulls/$n" -f body="$body" -f title="$prefix: $title" --silent
+    else gh api -X PATCH "repos/$R/pulls/$n" -f body="$body" --silent; fi
+    echo "updated the Task section of https://github.com/$R/pull/$n"
+    if [ "$(pr_field "$n" '[.labels[].name] | index("claude-working") != null')" != true ] && [ -z "$(pr_session "$n")" ]; then
+      echo "no worker on #$n yet: the one that picks it up reads the updated Task section"; exit 0
     fi
-    id=$(gh api "repos/$R/issues/$n/comments" -f body="✏️ **Issue updated**: apply the latest Update section${pr:+ to PR #$pr}."$'\n\n'"<!-- claude-request:issue -->" --jq .id)
-    echo "posted the issue request on #$n (comment $id)"
-    reach "$n" "$pr" "$id" issue "$fresh";;
+    request "$n" spec "✏️ **Task updated**: apply the latest Update in the Task section." "$fresh";;
   approve | update | comment | merge-ready)
     method=squash pr= auto= fresh= text=
     while [ $# -gt 0 ]; do
@@ -439,8 +525,7 @@ case $cmd in
         fi
         gh api "repos/$R/issues/$pr/labels" -f 'labels[]=approved' --silent
         gh api -X DELETE "repos/$R/issues/$pr/labels/needs-review" --silent 2>/dev/null || true
-        pending=$(pending_requests "$pr") ipending=$(pending_requests "$(pr_issue "$pr" 2>/dev/null || echo "$pr")")
-        pending=$(echo $pending $ipending)
+        pending=$(pending_requests "$pr")
         open=$(open_threads "$pr")
         st=$(pr_state "$pr")
         if [ -z "$pending" ] && [ "$open" = 0 ] && { [ "$st" = clean ] || [ "$st" = unstable ]; }; then
@@ -476,7 +561,7 @@ case $cmd in
         merged=
         for p in $(gh api "repos/$R/issues?labels=automerge&state=open&per_page=100" \
                      --jq '.[] | select(.pull_request) | .number'); do
-          pending=$(echo $(pending_requests "$p") $(pending_requests "$(pr_issue "$p" 2>/dev/null || echo "$p")"))
+          pending=$(pending_requests "$p")
           open=$(open_threads "$p"); st=$(pr_state "$p")
           if [ "$st" = draft ]; then echo "#$p is still a draft: its worker hasn't finished its legs"
           elif [ -n "$pending" ]; then echo "#$p waits on its worker (requests $pending)"
@@ -486,6 +571,6 @@ case $cmd in
         done
         [ -z "$merged" ] || "$0" spawn-ready;;
     esac;;
-  spawn) [ $# -eq 1 ] || die "usage: issue.sh spawn <issue-number>"; spawn "$1";;
+  spawn) [ $# -eq 1 ] || die "usage: issue.sh spawn <pr|issue>"; spawn "$1";;
   *) awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; exit 2;;
 esac

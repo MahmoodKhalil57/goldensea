@@ -1,14 +1,15 @@
 #!/bin/sh
-# commit-msg hook for Claude issue workers; claim.sh installs it with the issue's details in
-# $(git rev-parse --git-path claude-issue.env). Every commit on an issue must read:
+# commit-msg hook for Claude workers; claim.sh installs it with the PR's number (ISSUE, for an
+# older PR made from an issue: that issue's) in $(git rev-parse --git-path claude-issue.env).
+# Every commit must read:
 #
-#   <type>(<scope>): <summary> (#<issue>)
+#   <type>(<scope>): <summary> (#<number>)
 #
-#   Why: <the problem, in terms of the issue>
+#   Why: <the problem, in terms of the task>
 #   What: <what changed>
 #   Checked: <commands run, and their result>
 #
-# The hook appends " (#<issue>)" to the subject if missing, rejects anything else that doesn't
+# The hook appends " (#<number>)" to the subject if missing, rejects anything else that doesn't
 # match, and adds the Refs, Base and Claude-Session trailers.
 msg=$1
 state=$(git rev-parse --git-path claude-issue.env)
@@ -26,7 +27,7 @@ commit-msg: $1
 Expected:
   <type>(<scope>): <summary> (#$ISSUE)
 
-  Why: <the problem, in terms of issue #$ISSUE>
+  Why: <the problem, in terms of #$ISSUE>
   What: <what changed>
   Checked: <commands run, and their result>
 
