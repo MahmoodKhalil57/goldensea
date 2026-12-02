@@ -57,6 +57,8 @@ a PR that fixes it.
   .claude/issue-agent/issue.sh comment 11 "Show certifications in the suppliers list too"
   .claude/issue-agent/issue.sh comment 11        # just the unresolved review threads (line comments)
   .claude/issue-agent/issue.sh merge-ready       # merge automerge PRs that are clean and answered
+  .claude/issue-agent/issue.sh edit 18 --note "Also show it in the supplier list" \
+    --accept "The suppliers list has a Minimum order column"      # update the issue; its worker updates the PR
   ```
 
   The squash commit on `main` is titled `<PR title> (#<pr>)`, keeps every commit's Why/What/Checked
@@ -66,7 +68,9 @@ a PR that fixes it.
   each, resolves the ones it fixed, and leaves questions open for the reviewer; `approve` and
   `merge-ready` won't merge while any is unresolved. (Turn on "Require conversation resolution
   before merging" for `main` so GitHub's merge button agrees.) `update` and `comment` post a
-  request comment on the PR. **If the CLI prints a line starting
+  request comment on the PR. `edit` appends a dated Update section to the issue (the original
+  text stays) and asks the issue's worker to apply it: the session behind its PR, or the one
+  still working on it; with no worker yet, the next one simply reads the updated issue. **If the CLI prints a line starting
   with `CLAUDE_SEND `**, call the `send_message` tool (claude-code-remote) with its `session_id`
   and `message`, exactly as given. That wakes the same session that worked on the PR, and it
   messages you back when done; then run `issue.sh merge-ready` for `automerge` PRs. If that

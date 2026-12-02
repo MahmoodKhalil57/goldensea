@@ -33,6 +33,11 @@
 #                                    unresolved review thread (line comments under "Files
 #                                    changed"), reply, and resolve the threads it fixed; with no
 #                                    feedback, just the threads
+#   issue.sh edit <issue> [--title "..."] [--note "what changed"] [--accept "..."]...
+#                [--evidence-of "..."]... [--out-of-scope "..."] [--new-session]
+#                                    add a dated Update section to the issue (original text kept)
+#                                    and have its worker apply it: the PR's session, or the one
+#                                    still working on it; nothing to wake if no worker started
 #   issue.sh merge-ready [--method ...]
 #                                    merge every open `automerge` PR that is clean, has no
 #                                    unanswered request and no unresolved review thread, then run
@@ -155,24 +160,42 @@ merge_pr() { # <pr> <method>
     -f commit_message="$msg" --jq '"merged #'"$pr"' as \(.sha[0:12])"' || return 1
   gh api -X DELETE "repos/$R/issues/$pr/labels/automerge" --silent 2>/dev/null || true
 }
-request() { # <pr> <kind> <comment body> <new-session?>: post a request and reach the worker
-  local pr=$1 kind=$2 text=$3 fresh=$4 n id sid me msg prompt
-  n=$(pr_issue "$pr")
+claim_session() { # <issue>: the session holding the issue's claim (lowest unreleased claim)
+  gh api "repos/$R/issues/$1/comments?per_page=100" --jq '
+    [.[] | .body] as $b
+    | ([$b[] | capture("claude-release:(?<s>[^ ]+) -->").s]) as $rel
+    | [.[] | select(.body | test("claude-claim:"))
+           | {id, s: (.body | capture("claude-claim:(?<s>[^ ]+) -->").s)}
+           | select(.s as $s | $rel | index($s) | not)]
+    | min_by(.id) | .s // "" | sub("^cse_"; "session_")'
+}
+open_pr_of() { # <issue>: the open worker PR for it, if any
+  gh api "repos/$R/pulls?state=open&head=${R%%/*}:claude/issue-$1" --jq '.[0].number // ""'
+}
+request() { # <pr> <kind> <comment body> <new-session?>: post a request on the PR and reach the worker
+  local pr=$1 kind=$2 text=$3 fresh=$4 id
   id=$(gh api "repos/$R/issues/$pr/comments" -f body="$text"$'\n\n'"<!-- claude-request:$kind -->" --jq .id)
   echo "posted the $kind request on https://github.com/$R/pull/$pr (comment $id)"
+  reach "$(pr_issue "$pr")" "$pr" "$id" "$kind" "$fresh"
+}
+reach() { # <issue> <pr or ""> <comment id> <kind> <new-session?>: wake the worker for a request
+  local n=$1 pr=$2 id=$3 kind=$4 fresh=$5 sid me msg prompt where
+  where="issue #$n"; [ -z "$pr" ] || where="PR #$pr (issue #$n)"
   me=${CLAUDE_CODE_REMOTE_SESSION_ID:+session_${CLAUDE_CODE_REMOTE_SESSION_ID#cse_}}
-  msg="Follow-up request on PR #$pr (issue #$n): handle PR comment $id as .claude/issue-agent/PROMPT.md says under \"Follow-up requests\" (read it from origin/main)."
+  msg="Follow-up request on $where: handle comment $id as .claude/issue-agent/PROMPT.md says under \"Follow-up requests\" (read it from origin/main)."
   [ -z "$me" ] || msg+=" When it is done, send a one-line message to session $me saying so."
   if [ "$fresh" = 1 ]; then
-    prompt="Continue PR #$pr in $R (issue #$n) on its branch claude/issue-$n: read .claude/issue-agent/PROMPT.md from origin/main and follow \"Follow-up requests\" for PR comment $id. If that file is missing, stop without making changes."
+    [ -n "$pr" ] || die "#$n has no PR yet: a fresh worker can't continue it; release its claim and run issue.sh spawn $n"
+    prompt="Continue PR #$pr in $R (issue #$n) on its branch claude/issue-$n: read .claude/issue-agent/PROMPT.md from origin/main and follow \"Follow-up requests\" for comment $id. If that file is missing, stop without making changes."
     [ -z "$me" ] || prompt+=" When it is done, send a one-line message to session $me saying so."
     printf 'CLAUDE_SPAWN {"prompt":"%s","model":"%s","title":"%s","source_url":"https://github.com/%s","source_revision":"claude/issue-%s","outcome_branch":"claude/issue-%s"}\n' \
       "$(json_str "$prompt")" "$(model_id "$(gh api "repos/$R/issues/$n" --jq '[.labels[].name | select(startswith("model:")) | ltrimstr("model:")][0] // "haiku-5.5"')")" \
-      "$(json_str "#$n follow-up: PR #$pr $kind")" "$R" "$n" "$n"
+      "$(json_str "#$n follow-up: $kind")" "$R" "$n" "$n"
     return
   fi
-  sid=$(pr_session "$pr")
-  [ -n "$sid" ] || die "no Claude-Session trailer on PR #$pr's commits: rerun with --new-session"
+  # The worker that last committed to the PR, or (no PR yet) the one holding the claim.
+  if [ -n "$pr" ]; then sid=$(pr_session "$pr"); else sid=$(claim_session "$n"); fi
+  [ -n "$sid" ] || die "no worker session found for $where: rerun with --new-session"
   if [ "${CLAUDE_CODE_REMOTE:-}" = true ] || [ "${CLAUDE_ISSUE_SPAWN:-}" = print ]; then
     printf 'CLAUDE_SEND {"session_id":"%s","message":"%s"}\n' "$sid" "$(json_str "$msg")"
   else
@@ -340,6 +363,51 @@ case $cmd in
                        | select([.labels[].name] | index("claude-working") | not) | .number'); do
       spawn "$n"
     done;;
+  edit)
+    n= title= note= scope_out= fresh=
+    adds=() shows=()
+    while [ $# -gt 0 ]; do
+      case $1 in
+        --title) title=$2; shift 2;;
+        --note) note=$2; shift 2;;
+        --accept) adds+=("$2"); shift 2;;
+        --evidence-of) shows+=("$2"); shift 2;;
+        --out-of-scope) scope_out=$2; shift 2;;
+        --new-session) fresh=1; shift;;
+        [0-9]*) [ -z "$n" ] && [[ $1 =~ ^[0-9]+$ ]] || die "one issue number"; n=$1; shift;;
+        *) die "unknown option $1";;
+      esac
+    done
+    [ -n "$n" ] || die "usage: issue.sh edit <issue> [--title ...] [--note ...] [--accept ...] [--evidence-of ...]"
+    [ -n "$title$note$scope_out" ] || [ ${#adds[@]} -gt 0 ] || [ ${#shows[@]} -gt 0 ] || die "nothing to change"
+    [ "$(gh api "repos/$R/issues/$n" --jq .state)" = open ] || die "issue #$n is not open"
+    update="### Update $(date -u +%Y-%m-%d)"
+    [ -z "$title" ] || update+=$'\n\n'"Retitled: $title"
+    [ -z "$note" ] || update+=$'\n\n'"$note"
+    if [ ${#adds[@]} -gt 0 ]; then
+      update+=$'\n\n'"Added acceptance criteria:"$'\n'
+      for a in "${adds[@]}"; do update+=$'\n'"- [ ] $a"; done
+    fi
+    if [ ${#shows[@]} -gt 0 ]; then
+      update+=$'\n\n'"Added evidence:"$'\n'
+      for e in "${shows[@]}"; do update+=$'\n'"- [ ] $e"; done
+    fi
+    [ -z "$scope_out" ] || update+=$'\n\n'"Also out of scope: $scope_out"
+    body=$(gh api "repos/$R/issues/$n" --jq '.body // ""')
+    # Keep the base-commit footer last.
+    foot=$'\n---\nBase commit:'
+    if [[ $body == *"$foot"* ]]; then body="${body%%"$foot"*}"$'\n\n'"$update"$'\n'"$foot${body#*"$foot"}"
+    else body+=$'\n\n'"$update"; fi
+    gh api -X PATCH "repos/$R/issues/$n" -f body="$body" ${title:+-f title="$title"} --silent
+    echo "updated https://github.com/$R/issues/$n"
+    pr=$(open_pr_of "$n")
+    working=$(gh api "repos/$R/issues/$n" --jq '[.labels[].name] | index("claude-working") != null')
+    if [ -z "$pr" ] && [ "$working" != true ]; then
+      echo "no worker on #$n yet: the one that picks it up reads the updated issue"; exit 0
+    fi
+    id=$(gh api "repos/$R/issues/$n/comments" -f body="✏️ **Issue updated**: apply the latest Update section${pr:+ to PR #$pr}."$'\n\n'"<!-- claude-request:issue -->" --jq .id)
+    echo "posted the issue request on #$n (comment $id)"
+    reach "$n" "$pr" "$id" issue "$fresh";;
   approve | update | comment | merge-ready)
     method=squash pr= auto= fresh= text=
     while [ $# -gt 0 ]; do
@@ -371,7 +439,8 @@ case $cmd in
         fi
         gh api "repos/$R/issues/$pr/labels" -f 'labels[]=approved' --silent
         gh api -X DELETE "repos/$R/issues/$pr/labels/needs-review" --silent 2>/dev/null || true
-        pending=$(pending_requests "$pr")
+        pending=$(pending_requests "$pr") ipending=$(pending_requests "$(pr_issue "$pr" 2>/dev/null || echo "$pr")")
+        pending=$(echo $pending $ipending)
         open=$(open_threads "$pr")
         st=$(pr_state "$pr")
         if [ -z "$pending" ] && [ "$open" = 0 ] && { [ "$st" = clean ] || [ "$st" = unstable ]; }; then
@@ -405,7 +474,8 @@ case $cmd in
         merged=
         for p in $(gh api "repos/$R/issues?labels=automerge&state=open&per_page=100" \
                      --jq '.[] | select(.pull_request) | .number'); do
-          pending=$(pending_requests "$p"); open=$(open_threads "$p"); st=$(pr_state "$p")
+          pending=$(echo $(pending_requests "$p") $(pending_requests "$(pr_issue "$p" 2>/dev/null || echo "$p")"))
+          open=$(open_threads "$p"); st=$(pr_state "$p")
           if [ -n "$pending" ]; then echo "#$p waits on its worker (requests $pending)"
           elif [ "$open" != 0 ]; then echo "#$p has $open unresolved review thread(s): run \`issue.sh comment $p\`"
           elif [ "$st" != clean ] && [ "$st" != unstable ]; then echo "#$p is $st: run \`issue.sh update $p\`"
