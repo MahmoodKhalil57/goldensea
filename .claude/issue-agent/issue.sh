@@ -2,12 +2,14 @@
 # Claude issue CLI: create a task issue and start a cloud worker session that takes it on.
 #
 #   issue.sh new --model haiku|opus --title "..." [--body "..." | --body-file FILE | stdin]
-#                [--base REF|none]   commit the issue was written against (default: HEAD)
+#                [--base REF|none]   commit the issue is about and the worker branches from
+#                                    (default: your checked-out HEAD; none = latest main)
 #   issue.sh spawn <issue-number>     (start a worker for an existing issue, e.g. one made in the web UI)
 #
 # Side effect after `new` (and all of `spawn`), chosen by where this runs:
 #   - inside a Claude Code cloud session ($CLAUDE_CODE_REMOTE=true): print one line
-#       CLAUDE_SPAWN {"prompt":...,"model":...,"title":...,"source_url":...,"source_revision":"main"}
+#       CLAUDE_SPAWN {"prompt":...,"model":...,"title":...,"source_url":...,"source_revision":"main",
+#                     "outcome_branch":"claude/issue-<n>"}
 #     and the agent passes those fields to its create_session tool (see CLAUDE.md);
 #   - elsewhere, with the claude CLI signed in to claude.ai and a terminal: run `claude --cloud`;
 #   - set CLAUDE_ISSUE_SPAWN=print to always print, =none to only create the issue.
@@ -21,7 +23,9 @@ model_id() { case $1 in opus|opus-5.5) echo claude-opus-5-5;; haiku|haiku-5.5) e
 # Resolve a ref to a commit that is on GitHub, so issue readers and workers can open it.
 resolve_base() {
   local sha
-  sha=$(git -C "$DIR" rev-parse --verify -q "$1^{commit}") \
+  # A branch name means that branch as it is on GitHub now, not a possibly stale local copy.
+  { [ "$1" != HEAD ] && sha=$(gh api "repos/$R/branches/$1" --jq .commit.sha 2>/dev/null); } \
+    || sha=$(git -C "$DIR" rev-parse --verify -q "$1^{commit}") \
     || sha=$(gh api "repos/$R/commits/$1" --jq .sha 2>/dev/null) \
     || die "--base $1: no such commit, branch or tag"
   gh api "repos/$R/commits/$sha" --silent 2>/dev/null \
@@ -40,7 +44,7 @@ spawn() {
   [ "$state" = open ] || die "issue #$n is not open"
   model=$(model_id "$model") || die "issue #$n has an unknown model label"
   title="#$n $title"
-  prompt="Work on GitHub issue #$n in $R. Read .claude/issue-agent/PROMPT.md from the repository root and follow it for issue #$n. If that file is missing, stop without making changes."
+  prompt="Work on GitHub issue #$n in $R on branch claude/issue-$n. Read .claude/issue-agent/PROMPT.md from the repository root and follow it for issue #$n. If that file is missing, stop without making changes."
   mode=${CLAUDE_ISSUE_SPAWN:-auto}
   if [ "$mode" = auto ]; then
     if [ "${CLAUDE_CODE_REMOTE:-}" = true ]; then mode=print
@@ -50,10 +54,11 @@ spawn() {
   case $mode in
     none) echo "spawn skipped for #$n (CLAUDE_ISSUE_SPAWN=none)";;
     print)
-      printf 'CLAUDE_SPAWN {"prompt":"%s","model":"%s","title":"%s","source_url":"https://github.com/%s","source_revision":"main"}\n' \
-        "$(json_str "$prompt")" "$model" "$(json_str "$title")" "$R";;
+      printf 'CLAUDE_SPAWN {"prompt":"%s","model":"%s","title":"%s","source_url":"https://github.com/%s","source_revision":"main","outcome_branch":"claude/issue-%s"}\n' \
+        "$(json_str "$prompt")" "$model" "$(json_str "$title")" "$R" "$n";;
     cli)
-      # Clones this checkout's origin at the current branch; the worker branches from main itself.
+      # Clones this checkout's origin at the current branch; PROMPT.md has the worker create
+      # claude/issue-<n> from the issue's base commit itself.
       claude --cloud "$prompt" --model "$model" --name "$title";;
     *) die "CLAUDE_ISSUE_SPAWN must be auto, print, cli or none";;
   esac
@@ -85,11 +90,15 @@ case $cmd in
           || echo "issue.sh: note: uncommitted changes are not part of base commit ${sha:0:12}" >&2
       fi
       body+=$'\n\n---\n'"Base commit: [\`${sha:0:12}\`](https://github.com/$R/commit/$sha) (\`$base\`)"$'\n'"<!-- claude-base:$sha -->"
+      # A base on a pushed branch other than main: the worker's PR targets that branch.
+      if [ "$base" != main ] && gh api "repos/$R/branches/$base" --silent 2>/dev/null; then
+        body+=$'\n'"<!-- claude-base-branch:$base -->"
+      fi
     fi
     n=$(gh api "repos/$R/issues" -f title="$title" -f body="$body" \
           -f 'labels[]=claude' -f "labels[]=$(label_of "$model")" --jq .number)
     echo "created https://github.com/$R/issues/$n"
     spawn "$n";;
   spawn) [ $# -eq 1 ] || die "usage: issue.sh spawn <issue-number>"; spawn "$1";;
-  *) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 2;;
+  *) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 2;;
 esac

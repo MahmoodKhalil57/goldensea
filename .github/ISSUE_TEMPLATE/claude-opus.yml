@@ -24,5 +24,5 @@ body:
     id: base
     attributes:
       label: Base commit
-      description: Commit, branch or tag the issue was written against, so readers see the same code. Leave empty for main.
+      description: Commit, branch or tag the issue is about; the worker branches from it (and a PR on a non-main branch targets that branch). Leave empty for the latest main.
       placeholder: e.g. 3ad1cea or main
