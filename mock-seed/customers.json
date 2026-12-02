@@ -11,6 +11,7 @@
     "currency": "USD",
     "paymentTermsDays": 60,
     "billingEntity": "Nordvik Ship Management AS",
+    "documentLanguage": "en",
     "portPreferences": ["Port Said", "Suez", "Alexandria"],
     "accountOwner": "ky",
     "registration": {
@@ -30,6 +31,7 @@
     "contactRule": "allowed",
     "currency": "USD",
     "paymentTermsDays": 30,
+    "documentLanguage": "en",
     "portPreferences": ["Suez"],
     "accountOwner": "sa",
     "fleetSize": 2
@@ -45,6 +47,7 @@
     "contactRule": "allowed",
     "currency": "EUR",
     "paymentTermsDays": 60,
+    "documentLanguage": "en",
     "portPreferences": ["Damietta"],
     "accountOwner": "sa",
     "fleetSize": 3
@@ -60,6 +63,7 @@
     "contactRule": "do-not-chase",
     "currency": "USD",
     "paymentTermsDays": 45,
+    "documentLanguage": "en",
     "portPreferences": ["Alexandria"],
     "accountOwner": "ky",
     "registration": {
@@ -79,6 +83,7 @@
     "contactRule": "allowed",
     "currency": "EGP",
     "paymentTermsDays": 90,
+    "documentLanguage": "ar",
     "portPreferences": ["Abu Qir"],
     "accountOwner": "ah",
     "fleetSize": 5
