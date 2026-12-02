@@ -9,7 +9,7 @@
 # when ffmpeg is installed, since GitHub shows GIFs inline in a PR but not videos from a branch.
 set -euo pipefail
 DIR=$(cd "$(dirname "$0")" && pwd)
-R=${REPO:-$(git -C "$DIR" remote get-url origin | sed -E 's#^.*github\.com[:/]##; s#\.git$##')}
+R=${REPO:-$( { git remote get-url origin 2>/dev/null || git -C "$DIR" remote get-url origin; } | sed -E 's#^.*github\.com[:/]##; s#\.git$##')}
 BRANCH=${EVIDENCE_BRANCH:-claude/evidence}
 [ $# -ge 2 ] || { echo "usage: evidence.sh <pr-number> <file>..." >&2; exit 2; }
 n=$1; shift
@@ -17,7 +17,7 @@ n=$1; shift
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 git -C "$work" init -q
-git -C "$work" remote add origin "$(git -C "$DIR" remote get-url origin)"
+git -C "$work" remote add origin "$(git remote get-url origin 2>/dev/null || git -C "$DIR" remote get-url origin)"
 if git -C "$work" fetch -q --depth 1 origin "$BRANCH" 2>/dev/null; then
   git -C "$work" checkout -q -B "$BRANCH" FETCH_HEAD
 else

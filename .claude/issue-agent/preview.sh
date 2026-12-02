@@ -22,7 +22,7 @@
 # handles reloads and deep links under pr-<n>/.
 set -euo pipefail
 DIR=$(cd "$(dirname "$0")" && pwd)
-ORIGIN=$(git -C "$DIR" remote get-url origin)
+ORIGIN=$(git remote get-url origin 2>/dev/null || git -C "$DIR" remote get-url origin) # the checkout it runs in; works from a copy
 R=${REPO:-$(sed -E 's#^.*github\.com[:/]##; s#\.git$##' <<<"$ORIGIN")}
 BRANCH=${PAGES_BRANCH:-mock-build}
 die() { echo "preview.sh: $*" >&2; exit 1; }
