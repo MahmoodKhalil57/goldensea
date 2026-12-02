@@ -34,7 +34,8 @@ Fixes #<!-- issue number -->
 
 ## Review guide
 
-<!-- For the reviewer: what to focus on for this change, and where in the diff. -->
+<!-- For the reviewer: what to focus on for this change, and where in the diff. The author
+     leaves the checklist unticked; the reviewer ticks it. -->
 
 **Focus:**
 
