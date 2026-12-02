@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Upload PR evidence to the claude/evidence branch and print Markdown that embeds it.
 #
-#   evidence.sh <issue-number> <file>...    e.g. evidence.sh 10 before/edit.png after/edit.png
+#   evidence.sh <pr-number> <file>...    e.g. evidence.sh 10 before/edit.png after/edit.png
 #
 # Files land in issue-<n>/<parent-dir>-<name> on the claude/evidence branch, which holds only
 # evidence and is never merged (EVIDENCE_BRANCH=... picks another; it is created if missing).
@@ -11,7 +11,7 @@ set -euo pipefail
 DIR=$(cd "$(dirname "$0")" && pwd)
 R=${REPO:-$(git -C "$DIR" remote get-url origin | sed -E 's#^.*github\.com[:/]##; s#\.git$##')}
 BRANCH=${EVIDENCE_BRANCH:-claude/evidence}
-[ $# -ge 2 ] || { echo "usage: evidence.sh <issue-number> <file>..." >&2; exit 2; }
+[ $# -ge 2 ] || { echo "usage: evidence.sh <pr-number> <file>..." >&2; exit 2; }
 n=$1; shift
 
 work=$(mktemp -d)
@@ -52,13 +52,13 @@ for f in "$@"; do
 done
 
 git -C "$work" add "issue-$n"
-# Evidence commits are bookkeeping, not issue work: skip the issue's commit-msg hook.
+# Evidence commits are bookkeeping, not PR work: skip the issue's commit-msg hook.
 git -C "$work" -c core.hooksPath=/dev/null -c user.name="${GIT_AUTHOR_NAME:-Claude}" \
   -c user.email="${GIT_AUTHOR_EMAIL:-noreply@anthropic.com}" \
   commit -q -m "chore(evidence): attach evidence for #$n" -m "Files: $*"
 for try in 1 2 3 4; do
   git -C "$work" push -q origin "HEAD:refs/heads/$BRANCH" && break
-  [ "$try" = 4 ] && { echo "evidence.sh: could not push to $BRANCH (try EVIDENCE_BRANCH=claude/issue-$n-evidence)" >&2; exit 1; }
+  [ "$try" = 4 ] && { echo "evidence.sh: could not push to $BRANCH (try EVIDENCE_BRANCH=claude/evidence-$n)" >&2; exit 1; }
   sleep $((try * 2)) # another worker pushed first, or the network blipped: replay on top
   git -C "$work" fetch -q --depth 1 origin "$BRANCH" && git -C "$work" rebase -q FETCH_HEAD || true
 done

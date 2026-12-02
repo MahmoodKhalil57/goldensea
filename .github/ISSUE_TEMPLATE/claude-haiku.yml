@@ -1,14 +1,13 @@
 name: Claude task (haiku-5.5)
-description: "Small, well-defined changes: docs, copy, config tweaks, one-file fixes. A Claude cloud session on haiku-5.5 picks it up."
+description: "Small, well-defined changes: docs, copy, config tweaks, one-file fixes. The orchestrator turns it into a draft PR that a Claude cloud session on haiku-5.5 builds."
 title: "[claude] "
 labels: ["claude", "model:haiku-5.5"]
 body:
   - type: markdown
     attributes:
       value: |
-        Created with `.claude/issue-agent/issue.sh`, a Claude cloud session on **haiku-5.5** claims this issue and opens a PR.
-        Created here in the web UI, nothing starts it automatically: run `.claude/issue-agent/issue.sh spawn <number>`.
-        Use **Relationships** on the right for a parent issue or "blocked by"; a worker waits for its blockers to close.
+        A Claude session on **haiku-5.5** builds this once the orchestrator turns it into a draft PR:
+        `.claude/issue-agent/issue.sh adopt <number>` (the PR says `Fixes #<number>` and closes this issue when it merges).
   - type: textarea
     id: task
     attributes:
