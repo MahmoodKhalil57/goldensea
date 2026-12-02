@@ -3,6 +3,8 @@
 `.claude/issue-agent/issue.sh` started this cloud session to work on **one** issue labeled
 `claude`, guarded by a claim lock so no two sessions work on the same issue. All paths below are
 relative to the repository root. Your working tree may not be on `main`; that is fine.
+You are the worker: `CLAUDE.md` points the orchestrator at `ORCHESTRATOR.md`, which is not for
+you. Don't open issues or start other workers.
 Throughout, `R` is `owner/name` of this repository:
 `R=$(git remote get-url origin | sed -E 's#^.*github\.com[:/]##; s#\.git$##')`.
 
