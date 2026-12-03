@@ -37,9 +37,11 @@ add() { # <local file> <name in the folder>
 
 for f in "$@"; do
   [ -f "$f" ] || { echo "evidence.sh: no file $f" >&2; exit 2; }
-  # before/edit.png -> before-edit.png, so before and after shots of one screen don't collide.
+  # before/edit.png -> before-edit.png, so before and after shots of one screen don't collide;
+  # before/before-edit.png stays before-edit.png.
   parent=$(basename "$(dirname "$f")")
-  name=$(basename "$f"); [ "$parent" = . ] || name="$parent-$name"
+  name=$(basename "$f")
+  [ "$parent" = . ] || [[ $name == "$parent-"* ]] || name="$parent-$name"
   add "$f" "$name"
   case $f in
     *.webm | *.mp4)
