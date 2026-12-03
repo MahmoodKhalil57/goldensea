@@ -6,6 +6,8 @@
 # (.claude/issue-agent/preview.sh) write it from main too. Edit it on main.
 # A push from preview.sh ("preview of #<pr> at <sha>") also records a preview-pr-<pr> deployment
 # on the PR's head commit, so the PR's Deployments box links the live preview (same job, seconds).
+# Every run also retires the preview-pr-<pr> deployments of closed PRs (marks them inactive and
+# deletes them); `preview.sh --prune` (issue.sh prune-previews) starts a run for that on its own.
 # Needs Settings > Pages > Source: "GitHub Actions".
 name: Pages
 on:
@@ -17,6 +19,7 @@ permissions:
   pages: write
   id-token: write
   deployments: write
+  pull-requests: read # to tell which previews' PRs are closed
 concurrency:
   group: pages
   cancel-in-progress: false # let a deploy finish; GitHub keeps only the newest queued run
@@ -51,3 +54,17 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" -f state=success \
             -f environment_url="${SITE%/}/previews/pr-$pr/index.html" \
             -f log_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --silent
+      - name: Retire closed PRs' preview deployments
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The PR's own state decides; a hiccup on one deployment never fails the deploy.
+          gh api "repos/$GITHUB_REPOSITORY/deployments?per_page=100" \
+            --jq '.[] | select(.environment | startswith("preview-pr-")) | "\(.id) \(.environment | ltrimstr("preview-pr-"))"' |
+            while read -r id pr; do
+              [ "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq .state 2>/dev/null)" = closed ] || continue
+              gh api -X POST "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" -f state=inactive --silent || continue
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/deployments/$id" --silent \
+                && echo "retired deployment $id of closed PR #$pr" || true
+            done
