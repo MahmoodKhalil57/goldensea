@@ -1,4 +1,5 @@
 {
   "validators_fields_imo": "IMO numbers have 7 digits.",
+  "validators_fields_call_sign": "Call signs have 4 to 7 capital letters and digits, with no spaces or symbols.",
   "validators_fields_client_hidden": "Supplier RFQs never carry the client's identity."
 }

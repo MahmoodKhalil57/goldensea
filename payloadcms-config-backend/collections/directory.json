@@ -541,6 +541,16 @@
               "placeholder": { "$t": "collections_directory_vessels_0_imo_placeholder" }
             },
             "validate": "#backend.collections.directory.vesselsImoValidate"
+          },
+          {
+            "name": "callSign",
+            "type": "text",
+            "label": { "$t": "collections_directory_vessels_0_call_sign_label" },
+            "admin": {
+              "description": { "$t": "collections_directory_vessels_0_call_sign_description" },
+              "placeholder": { "$t": "collections_directory_vessels_0_call_sign_placeholder" }
+            },
+            "validate": "#backend.collections.directory.vesselsCallSignValidate"
           }
         ]
       },

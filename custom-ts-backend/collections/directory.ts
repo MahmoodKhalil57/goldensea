@@ -44,6 +44,11 @@ export const vesselsImoValidate: At<
   ["fields", number, { type: "row" }, "fields", number, { type: "text" }, "validate"]
 > = field(fields.imo);
 
+export const vesselsCallSignValidate: At<
+  CollectionConfig,
+  ["fields", number, { type: "row" }, "fields", number, { type: "text" }, "validate"]
+> = field(fields.callSign);
+
 export const suppliersAfterChange: At<CollectionConfig, ["hooks", "afterChange", number]> = async ({
   doc,
   previousDoc,
