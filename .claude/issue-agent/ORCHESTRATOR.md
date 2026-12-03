@@ -56,6 +56,9 @@ worker ever works on a PR), builds it and marks it ready for review.
   - the base commit as `previews/base-<sha12>/` ("before"), built once per base commit and shared
     by every PR on it.
 
+  `approve` and `merge-ready` run `issue.sh prune-previews` after merging; run it yourself after
+  closing a PR without merging. It builds nothing, pushes nothing when nothing is stale, and the
+  deploy it starts retires closed PRs' `preview-pr-<n>` deployments (every Pages run does that).
   If a Pages run fails it starts a fresh one; a preview that never goes live is reported as
   `⚠️ No preview`, never linked, and the evidence then comes from the dev server. Previews live in
   `previews/` on the `mock-build` branch; closed PRs' previews, and base previews no open PR uses,
@@ -96,6 +99,7 @@ never the worker's:
 .claude/issue-agent/issue.sh comment 11 "Show certifications in the suppliers list too"
 .claude/issue-agent/issue.sh comment 11        # just the unresolved review threads (line comments)
 .claude/issue-agent/issue.sh merge-ready       # merge automerge PRs that are clean and answered
+.claude/issue-agent/issue.sh prune-previews    # drop closed PRs' previews and retire their deployments
 .claude/issue-agent/issue.sh edit 11 --note "Also show it in the supplier list" \
   --accept "The suppliers list has a Minimum order column"      # change the Task; the worker follows
 ```

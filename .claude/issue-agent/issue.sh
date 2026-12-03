@@ -53,6 +53,10 @@
 #                                    merge every open `automerge` PR that is clean, has no
 #                                    unanswered request and no unresolved review thread, then run
 #                                    spawn-ready
+#   issue.sh prune-previews          drop the Pages previews of closed PRs (and base previews no
+#                                    open PR uses) and retire their deployments; no build, and no
+#                                    commit when nothing is stale. approve and merge-ready run it
+#                                    after merging
 #
 # TYPE is one of feat fix docs style refactor perf test build ci chore; it becomes a type:TYPE
 # label and the type of the PR title and the worker's commits.
@@ -529,7 +533,7 @@ case $cmd in
         open=$(open_threads "$pr")
         st=$(pr_state "$pr")
         if [ -z "$pending" ] && [ "$open" = 0 ] && { [ "$st" = clean ] || [ "$st" = unstable ]; }; then
-          merge_pr "$pr" "$method" && "$0" spawn-ready
+          merge_pr "$pr" "$method" && { "$0" prune-previews || true; "$0" spawn-ready; }
         else
           gh api "repos/$R/issues/$pr/labels" -f 'labels[]=automerge' --silent
           if [ "$st" = draft ]; then
@@ -569,8 +573,9 @@ case $cmd in
           elif [ "$st" != clean ] && [ "$st" != unstable ]; then echo "#$p is $st: run \`issue.sh update $p\`"
           else merge_pr "$p" "$method" && merged=1; fi
         done
-        [ -z "$merged" ] || "$0" spawn-ready;;
+        [ -z "$merged" ] || { "$0" prune-previews || true; "$0" spawn-ready; };;
     esac;;
   spawn) [ $# -eq 1 ] || die "usage: issue.sh spawn <pr|issue>"; spawn "$1";;
+  prune-previews) (cd "$DIR" && bash ./preview.sh --prune);;
   *) awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; exit 2;;
 esac

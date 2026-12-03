@@ -78,13 +78,19 @@ type Box = { x: number; y: number; width: number; height: number };
  * or a Playwright selector (css=, text=, role=, xpath=).
  */
 export async function highlight(page: Page, marks: string[], color = "#ff2d55"): Promise<Box | undefined> {
+  // Each mark keeps its number from its place in `marks`, so a mark missing from the page (a new
+  // field, in the "before" shot) doesn't renumber the others: ② is the same thing in both shots.
   const found = [];
-  for (const mark of marks) {
+  const numbers: number[] = [];
+  for (const [i, mark] of marks.entries()) {
     const locator = /^(css|text|role|xpath)=/.test(mark)
       ? page.locator(mark).first()
       : page.getByText(mark, { exact: false }).first();
     if ((await locator.count()) === 0) console.warn(`shoot.ts: mark not on this page: ${mark}`);
-    else found.push(locator);
+    else {
+      found.push(locator);
+      numbers.push(i + 1);
+    }
   }
   if (found.length === 0) return undefined;
   // Grow each match to its field: the nearest ancestor holding a control, through shadow roots,
@@ -119,7 +125,7 @@ export async function highlight(page: Page, marks: string[], color = "#ff2d55"):
       }),
     );
   await page.evaluate(
-    ({ boxes, color }) => {
+    ({ boxes, numbers, color }) => {
       const layer = document.createElement("div");
       layer.id = "shoot-marks";
       layer.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:2147483647";
@@ -128,13 +134,13 @@ export async function highlight(page: Page, marks: string[], color = "#ff2d55"):
         const ring = document.createElement("div");
         ring.style.cssText = `position:fixed;left:${b.x - pad}px;top:${b.y - pad}px;width:${b.width + 2 * pad}px;height:${b.height + 2 * pad}px;border:3px solid ${color};border-radius:10px;box-shadow:0 0 0 4px ${color}33`;
         const badge = document.createElement("div");
-        badge.textContent = String(i + 1);
+        badge.textContent = String(numbers[i]);
         badge.style.cssText = `position:fixed;left:${b.x - pad - 12}px;top:${b.y - pad - 12}px;width:24px;height:24px;border-radius:50%;background:${color};color:#fff;font:700 14px/24px system-ui,sans-serif;text-align:center;box-shadow:0 1px 3px #0006`;
         layer.append(ring, badge);
       });
       document.body.append(layer);
     },
-    { boxes, color },
+    { boxes, numbers, color },
   );
   const viewport = page.viewportSize() ?? { width: 1280, height: 800 };
   const pad = 48;
