@@ -1,0 +1,195 @@
+{
+  "id": "directory/supplier-websites",
+  "initial": "start",
+  "description": "Supplier websites",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Supplier websites",
+      "description": "Buyers check a supplier's catalogue and certificates on its website before sending an RFQ.\nA supplier's website is a secure web address: https:// and a domain, with no spaces."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I save the supplier \"Delta Marine Stores\" with the website \"<website>\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I save the supplier \"Delta Marine Stores\" with the website \"<website>\""
+          }
+        },
+        "When I save the supplier \"Delta Marine Stores\" with the website \"deltamarine.example\" in Arabic": {
+          "target": "6",
+          "meta": {
+            "keyword": "When ",
+            "text": "I save the supplier \"Delta Marine Stores\" with the website \"deltamarine.example\" in Arabic"
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the supplier \"Delta Marine Stores\" has Website \"<website>\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the supplier \"Delta Marine Stores\" has Website \"<website>\""
+          }
+        },
+        "Then the website is refused with \"Enter a secure web address that starts with https:// and has a domain, e.g. https://deltamarine.example.\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the website is refused with \"Enter a secure web address that starts with https:// and has a domain, e.g. https://deltamarine.example.\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A supplier's website is saved when it is a secure web address": {
+          "target": "A supplier's website is saved when it is a secure web address",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the supplier \"Delta Marine Stores\" has Website \"https://deltamarine.example\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the supplier \"Delta Marine Stores\" has Website \"https://deltamarine.example\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A supplier's website is refused when it is not a secure web address": {
+          "target": "A supplier's website is refused when it is not a secure web address",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "6": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the website is refused with \"أدخل عنوان ويب آمنًا يبدأ بـ https:// ويتضمن نطاقًا، مثل https://deltamarine.example.\"": {
+          "target": "7",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the website is refused with \"أدخل عنوان ويب آمنًا يبدأ بـ https:// ويتضمن نطاقًا، مثل https://deltamarine.example.\""
+          }
+        }
+      }
+    },
+    "7": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ The website message is translated into Arabic": {
+          "target": "The website message is translated into Arabic",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Karim Youssef\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Karim Youssef\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "A supplier's website is saved when it is a secure web address": {
+      "type": "final",
+      "meta": {
+        "label": "A supplier's website is saved when it is a secure web address",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "A supplier's website is saved when it is a secure web address",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["website"],
+              "rows": [["https://deltamarine.example"], ["https://www.vecom-group.com/marine"]]
+            }
+          ]
+        }
+      }
+    },
+    "A supplier's website is refused when it is not a secure web address": {
+      "type": "final",
+      "meta": {
+        "label": "A supplier's website is refused when it is not a secure web address",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "A supplier's website is refused when it is not a secure web address",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["website"],
+              "rows": [
+                ["http://deltamarine.example"],
+                ["deltamarine.example"],
+                ["https://delta marine.example"],
+                ["https://"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "The website message is translated into Arabic": {
+      "type": "final",
+      "meta": {
+        "label": "The website message is translated into Arabic",
+        "scenario": {
+          "keyword": "Scenario",
+          "name": "The website message is translated into Arabic"
+        }
+      }
+    }
+  }
+}
