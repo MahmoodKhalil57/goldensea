@@ -4,6 +4,10 @@
 #   preview.sh <pr-number> [--force]
 #   preview.sh --base           the checked-out commit as previews/base-<sha12>/, for "before"
 #                               evidence: built once per commit and shared by every PR on it
+#   preview.sh --prune          no build: drop the previews of closed PRs and base previews no
+#                               open PR uses, in one commit (or none, when nothing is stale).
+#                               The deploy that commit starts also retires closed PRs'
+#                               preview-pr-<n> deployments (the workflow does that on every run)
 #
 # Run from the repository checked out at the PR's head commit, with dependencies installed. It
 # builds the mock app (`bun run mock:build`) with PREVIEW_BASE=/<repo>/previews/pr-<n>/, puts the
@@ -28,12 +32,65 @@ BRANCH=${PAGES_BRANCH:-mock-build}
 die() { echo "preview.sh: $*" >&2; exit 1; }
 root=$(git rev-parse --show-toplevel)
 cd "$root"
+
+g() { GIT_INDEX_FILE="$work/index" git -C "$work/repo" "$@"; }
+# Remove stale previews from the index of commit $1 (read into it already), keeping previews/$2.
+prune_index() {
+  local parent=$1 keep=$2 old bases
+  for old in $(git -C "$work/repo" ls-tree --name-only "$parent" previews/ | sed -n 's#^previews/pr-\([0-9]*\)$#\1#p'); do
+    [ "previews/pr-$old" != "previews/$keep" ] && [ "$(gh api "repos/$R/pulls/$old" --jq .state 2>/dev/null)" = closed ] \
+      && g rm -r -q --cached "previews/pr-$old" && echo "removed the preview of closed PR #$old"
+  done
+  # Base previews stay while an open PR is based on their commit.
+  bases=$(gh api "repos/$R/pulls?state=open&per_page=100" --jq '[.[].body // "" | scan("claude-base:([0-9a-f]{12})")[0]] | join(" ")' 2>/dev/null) \
+    || bases=all
+  for old in $(git -C "$work/repo" ls-tree --name-only "$parent" previews/ | sed -n 's#^previews/base-\([0-9a-f]*\)$#\1#p'); do
+    [ "$bases" = all ] || [ "previews/base-$old" = "previews/$keep" ] || [[ " $bases " == *" $old "* ]] \
+      || { g rm -r -q --cached "previews/base-$old" && echo "removed the unused base preview $old"; }
+  done
+  return 0
+}
+# The deploy workflow comes from main (see the header): its blob, written into each commit.
+workflow_blob() {
+  local ref=${PAGES_WORKFLOW_REF:-origin/main} wf
+  [ "$ref" != origin/main ] || git -C "$root" fetch -q origin main 2>/dev/null || true
+  wf=$(git -C "$root" show "$ref:.github/pages-deploy.yml" 2>/dev/null) || return 0
+  printf '%s\n' "$wf" | git -C "$work/repo" hash-object -w --stdin
+}
+
+if [ "${1:-}" = --prune ]; then
+  work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
+  git init -q "$work/repo"; git -C "$work/repo" remote add origin "$ORIGIN"
+  wf_blob=$(workflow_blob)
+  # Closed PRs whose preview deployment is still listed: the workflow retires them on its next run.
+  stale=$(gh api "repos/$R/deployments?per_page=100" --jq '[.[] | .environment | select(startswith("preview-pr-")) | ltrimstr("preview-pr-")] | unique | .[]' 2>/dev/null \
+    | while read -r p; do [ "$(gh api "repos/$R/pulls/$p" --jq .state 2>/dev/null)" = closed ] && echo "#$p"; done | paste -sd' ' -)
+  for try in 1 2 3 4 5; do
+    git -C "$work/repo" fetch -q --depth 1 origin "$BRANCH" || die "can't fetch $BRANCH"
+    parent=$(git -C "$work/repo" rev-parse FETCH_HEAD)
+    g read-tree "$parent"
+    removed=$(prune_index "$parent" "")
+    [ -z "$removed" ] || echo "$removed"
+    [ -z "$wf_blob" ] || g update-index --add --cacheinfo "100644,$wf_blob,.github/workflows/pages.yml"
+    tree=$(g write-tree)
+    if [ "$tree" = "$(git -C "$work/repo" rev-parse "$parent^{tree}")" ] && [ -z "$stale" ]; then
+      echo "nothing to prune: every preview on $BRANCH has an open PR, and no closed PR has a deployment"; exit 0
+    fi
+    [ -z "$stale" ] || echo "retiring the deployments of closed PRs $stale in the deploy this starts"
+    commit=$(git -C "$work/repo" -c user.name="${GIT_AUTHOR_NAME:-Claude}" \
+      -c user.email="${GIT_AUTHOR_EMAIL:-noreply@anthropic.com}" \
+      commit-tree "$tree" -p "$parent" -m "prune previews" -m "${removed:-No preview folders to drop.}")
+    git -C "$work/repo" push -q origin "$commit:refs/heads/$BRANCH" && { echo "pushed ${commit:0:12} to $BRANCH"; exit 0; }
+    [ "$try" = 5 ] && die "could not push to $BRANCH"
+    sleep $((try * 3))
+  done
+fi
 head=$(git rev-parse HEAD)
 owner=${R%%/*} name=${R#*/}
 if [ "${1:-}" = --base ]; then
   n= force=--force dir="base-${head:0:12}"
 else
-  [[ ${1:-} =~ ^[0-9]+$ ]] || { echo "usage: preview.sh <pr-number> [--force] | preview.sh --base" >&2; exit 2; }
+  [[ ${1:-} =~ ^[0-9]+$ ]] || { echo "usage: preview.sh <pr-number> [--force] | --base | --prune" >&2; exit 2; }
   n=$1 force=${2:-} dir="pr-$1"
 fi
 prefix="/$name/previews/$dir/"
@@ -75,18 +132,11 @@ printf '{"pr":%s,"sha":"%s"}\n' "${n:-null}" "$head" >mock/preview.json
   --include='*.txt' --include='*.map' || die "refusing to publish: an OpenAI key is in the files above"
 
 # Commit the build as previews/pr-<n>/ on top of the branch as it is on GitHub, and push.
-g() { GIT_INDEX_FILE="$work/index" git -C "$work/repo" "$@"; }
 git init -q "$work/repo"
 git -C "$work/repo" remote add origin "$ORIGIN"
 build=$(GIT_INDEX_FILE="$work/build.index" git -C "$work/repo" --work-tree="$root/mock" add -A -f . \
   && GIT_INDEX_FILE="$work/build.index" git -C "$work/repo" write-tree)
-# The deploy workflow comes from main (see the header).
-wf_ref=${PAGES_WORKFLOW_REF:-origin/main}
-[ "$wf_ref" != origin/main ] || git -C "$root" fetch -q origin main 2>/dev/null || true
-wf_blob=
-if wf=$(git -C "$root" show "$wf_ref:.github/pages-deploy.yml" 2>/dev/null); then
-  wf_blob=$(printf '%s\n' "$wf" | git -C "$work/repo" hash-object -w --stdin)
-fi
+wf_blob=$(workflow_blob)
 # "preview of #<n>" lets the deploy workflow record a PR's deployment.
 if [ -n "$n" ]; then msg="preview of #$n at ${head:0:12}"; else msg="base preview at ${head:0:12}"; fi
 for try in 1 2 3 4 5; do
@@ -94,17 +144,7 @@ for try in 1 2 3 4 5; do
   parent=$(git -C "$work/repo" rev-parse FETCH_HEAD)
   g read-tree "$parent"
   g rm -r -q --cached --ignore-unmatch "previews/$dir"
-  for old in $(git -C "$work/repo" ls-tree --name-only "$parent" previews/ | sed -n 's#^previews/pr-\([0-9]*\)$#\1#p'); do
-    [ "$old" != "$n" ] && [ "$(gh api "repos/$R/pulls/$old" --jq .state 2>/dev/null)" = closed ] \
-      && g rm -r -q --cached "previews/pr-$old" && echo "removed the preview of closed PR #$old"
-  done
-  # Base previews stay while an open PR is based on their commit.
-  bases=$(gh api "repos/$R/pulls?state=open&per_page=100" --jq '[.[].body // "" | scan("claude-base:([0-9a-f]{12})")[0]] | join(" ")' 2>/dev/null) \
-    || bases=all
-  for old in $(git -C "$work/repo" ls-tree --name-only "$parent" previews/ | sed -n 's#^previews/base-\([0-9a-f]*\)$#\1#p'); do
-    [ "$bases" = all ] || [ "previews/base-$old" = "previews/$dir" ] || [[ " $bases " == *" $old "* ]] \
-      || { g rm -r -q --cached "previews/base-$old" && echo "removed the unused base preview $old"; }
-  done
+  prune_index "$parent" "$dir"
   g read-tree --prefix="previews/$dir/" "$build"
   [ -z "$wf_blob" ] || g update-index --add --cacheinfo "100644,$wf_blob,.github/workflows/pages.yml"
   commit=$(git -C "$work/repo" -c user.name="${GIT_AUTHOR_NAME:-Claude}" \
