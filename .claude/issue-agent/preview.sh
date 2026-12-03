@@ -64,7 +64,7 @@ if [ "${1:-}" = --prune ]; then
   wf_blob=$(workflow_blob)
   # Closed PRs whose preview deployment is still listed: the workflow retires them on its next run.
   stale=$(gh api "repos/$R/deployments?per_page=100" --jq '[.[] | .environment | select(startswith("preview-pr-")) | ltrimstr("preview-pr-")] | unique | .[]' 2>/dev/null \
-    | while read -r p; do [ "$(gh api "repos/$R/pulls/$p" --jq .state 2>/dev/null)" = closed ] && echo "#$p"; done | paste -sd' ' -)
+    | while read -r p; do [ "$(gh api "repos/$R/pulls/$p" --jq .state 2>/dev/null)" = closed ] && echo "#$p" || true; done | paste -sd" " -)
   for try in 1 2 3 4 5; do
     git -C "$work/repo" fetch -q --depth 1 origin "$BRANCH" || die "can't fetch $BRANCH"
     parent=$(git -C "$work/repo" rev-parse FETCH_HEAD)
