@@ -41,14 +41,23 @@ prune_index() {
     [ "previews/pr-$old" != "previews/$keep" ] && [ "$(gh api "repos/$R/pulls/$old" --jq .state 2>/dev/null)" = closed ] \
       && g rm -r -q --cached "previews/pr-$old" && echo "removed the preview of closed PR #$old"
   done
-  # Base previews stay while an open PR is based on their commit.
-  bases=$(gh api "repos/$R/pulls?state=open&per_page=100" --jq '[.[].body // "" | scan("claude-base:([0-9a-f]{12})")[0]] | join(" ")' 2>/dev/null) \
-    || bases=all
+  # Base previews stay while an open PR is based on their commit: the parent of the PR's first
+  # commit (the start commit's parent is the base), plus any claude-base marker in its body.
+  # If GitHub can't be asked, keep them all.
+  bases=$(open_bases) || bases=all
   for old in $(git -C "$work/repo" ls-tree --name-only "$parent" previews/ | sed -n 's#^previews/base-\([0-9a-f]*\)$#\1#p'); do
     [ "$bases" = all ] || [ "previews/base-$old" = "previews/$keep" ] || [[ " $bases " == *" $old "* ]] \
       || { g rm -r -q --cached "previews/base-$old" && echo "removed the unused base preview $old"; }
   done
   return 0
+}
+open_bases() { # the 12-character base commits of open PRs, space-separated
+  local p out=
+  for p in $(gh api "repos/$R/pulls?state=open&per_page=100" --jq '.[].number'); do
+    out+=" $(gh api "repos/$R/pulls/$p/commits?per_page=1" --jq '.[0].parents[0].sha[0:12]')" || return 1
+    out+=" $(gh api "repos/$R/pulls/$p" --jq '[.body // "" | scan("claude-base:([0-9a-f]{12})")[0]] | join(" ")')" || return 1
+  done
+  echo "$out"
 }
 # The deploy workflow comes from main (see the header): its blob, written into each commit.
 workflow_blob() {
