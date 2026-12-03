@@ -9,7 +9,8 @@
     "onTime": 94,
     "terms": "30 days",
     "contact": "Hany S. · +20 10 0000 1101",
-    "kind": "local"
+    "kind": "local",
+    "website": "https://deltamarine.example"
   },
   {
     "id": "S2",
@@ -21,7 +22,8 @@
     "onTime": 88,
     "terms": "15 days",
     "contact": "Mona A. · +20 10 0000 1102",
-    "kind": "local"
+    "kind": "local",
+    "website": "https://suez-industrial.example"
   },
   {
     "id": "S3",
@@ -45,7 +47,8 @@
     "onTime": 97,
     "terms": "30 days",
     "contact": "Rania F. · +20 10 0000 1104",
-    "kind": "local"
+    "kind": "local",
+    "website": "https://nilesafety.example"
   },
   {
     "id": "S5",
@@ -71,7 +74,8 @@
     "onTime": 91,
     "compliance": 100,
     "terms": "45 days",
-    "currency": "EUR"
+    "currency": "EUR",
+    "website": "https://www.vecom-group.com/marine"
   },
   {
     "id": "GS",
@@ -95,7 +99,8 @@
     "contact": "Amr N. · sales@nile-lube.example",
     "emailDomain": "nile-lube.example",
     "kind": "local",
-    "currency": "EGP"
+    "currency": "EGP",
+    "website": "https://nile-lube.example"
   },
   {
     "id": "S12",
@@ -110,7 +115,8 @@
     "contact": "Mona K. · rfq@redsea-safety.example",
     "emailDomain": "redsea-safety.example",
     "kind": "local",
-    "currency": "EGP"
+    "currency": "EGP",
+    "website": "https://redsea-safety.example"
   },
   {
     "id": "S13",
