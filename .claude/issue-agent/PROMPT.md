@@ -196,8 +196,13 @@ It logs in as the demo user and saves full-page PNGs at 1280×800 (2x). Shoot Ar
 right to left) too whenever user-facing text or layout changes. Add `--video` to record the visit
 as `session.webm`; for a flow with clicks or typing, write a short script that imports `open` and
 `login` (and `at`, to build a path under the preview) from `$T/shoot.ts` and passes `videoDir`
-(keep it under `/tmp`, not in the repo). A screen that doesn't exist before (a new page) gets
-"— (new)" as its before. A close-up crops to the marked fields: if what matters sits next to them
+(keep it under `/tmp`, not in the repo). Only a page that doesn't exist at the base (a new route) gets "— (new)" as its before. A new
+field, button or message on an existing screen still gets a "before" shot of that screen, taken
+the same way: same path, clicks and marks (the marks that aren't there yet are skipped, and the
+rest keep their numbers, so ② is the same field in both shots). When the "after" shows a state
+you can't reach at the base, such as a validation message for a field that doesn't exist yet,
+shoot the base in the nearest state (the same form, saved with the same other values) and say in
+the row what it shows: e.g. "the form saves without a call sign check". A close-up crops to the marked fields: if what matters sits next to them
 (a validation message, a tooltip), also mark it (e.g. `--mark "css=[role=alert]"`).
 
 **`tests`.** The tests are the evidence, so write them for a reader: one or more per acceptance
