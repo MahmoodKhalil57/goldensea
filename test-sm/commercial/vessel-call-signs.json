@@ -1,0 +1,151 @@
+{
+  "id": "commercial/vessel-call-signs",
+  "initial": "start",
+  "description": "Vessel call signs",
+  "meta": {
+    "feature": {
+      "keyword": "Feature",
+      "name": "Vessel call signs",
+      "description": "Agents and port control identify a ship on the radio by its call sign, so each vessel records it next to its IMO number.\nA call sign has 4 to 7 capital letters and digits, with no spaces or symbols."
+    },
+    "background": {
+      "keyword": "Background"
+    }
+  },
+  "states": {
+    "1": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "When I set the call sign of vessel \"MV Aurora Crest\" to \"<call sign>\"": {
+          "target": "2",
+          "meta": {
+            "keyword": "When ",
+            "text": "I set the call sign of vessel \"MV Aurora Crest\" to \"<call sign>\""
+          }
+        }
+      }
+    },
+    "2": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Then the vessel \"MV Aurora Crest\" has call sign \"<call sign>\"": {
+          "target": "3",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the vessel \"MV Aurora Crest\" has call sign \"<call sign>\""
+          }
+        },
+        "Then the field \"callSign\" is refused with \"Call signs have 4 to 7 capital letters and digits, with no spaces or symbols.\"": {
+          "target": "4",
+          "meta": {
+            "keyword": "Then ",
+            "text": "the field \"callSign\" is refused with \"Call signs have 4 to 7 capital letters and digits, with no spaces or symbols.\""
+          }
+        }
+      }
+    },
+    "3": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A well-formed call sign is saved on the vessel": {
+          "target": "A well-formed call sign is saved on the vessel",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "4": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "And the vessel \"MV Aurora Crest\" has call sign \"9HA4521\"": {
+          "target": "5",
+          "meta": {
+            "keyword": "And ",
+            "text": "the vessel \"MV Aurora Crest\" has call sign \"9HA4521\""
+          }
+        }
+      }
+    },
+    "5": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "✓ A malformed call sign is refused": {
+          "target": "A malformed call sign is refused",
+          "meta": {
+            "end": true,
+            "label": ""
+          }
+        }
+      }
+    },
+    "start": {
+      "meta": {
+        "label": ""
+      },
+      "on": {
+        "Given I am signed in as \"Soaad Amer\"": {
+          "target": "1",
+          "meta": {
+            "keyword": "Given ",
+            "text": "I am signed in as \"Soaad Amer\"",
+            "background": true
+          }
+        }
+      }
+    },
+    "A well-formed call sign is saved on the vessel": {
+      "type": "final",
+      "meta": {
+        "label": "A well-formed call sign is saved on the vessel",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "A well-formed call sign is saved on the vessel",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["call sign"],
+              "rows": [["9HA4521"], ["V7AB3"]]
+            }
+          ]
+        }
+      }
+    },
+    "A malformed call sign is refused": {
+      "type": "final",
+      "meta": {
+        "label": "A malformed call sign is refused",
+        "scenario": {
+          "keyword": "Scenario Outline",
+          "name": "A malformed call sign is refused",
+          "examples": [
+            {
+              "keyword": "Examples",
+              "name": "",
+              "header": ["call sign", "why"],
+              "rows": [
+                ["9ha4521", "lowercase"],
+                ["9HA 4521", "a space"],
+                ["9HA-4521", "a symbol"],
+                ["V7A", "too short"],
+                ["9HA45210", "too long"]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

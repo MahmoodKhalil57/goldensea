@@ -416,3 +416,19 @@ Then("the search finds at least one approval", (world: BusinessWorld) => {
   expect(world.reply?.status).toBe(200);
   expect((world.reply!.body as { totalDocs: number }).totalDocs).toBeGreaterThan(0);
 });
+
+When(
+  "I set the call sign of vessel {string} to {string}",
+  async (world: BusinessWorld, name: string, callSign: string) => {
+    const vessel = await world.record(collectionNamed("vessels"), name);
+    await world.send("PATCH", `/vessels/${vessel.id}`, { callSign });
+  },
+);
+
+type FieldErrors = { errors?: { data?: { errors?: { path: string; message: string }[] } }[] };
+
+Then("the field {string} is refused with {string}", (world: BusinessWorld, path: string, message: string) => {
+  expect(world.reply?.status).toBe(400);
+  const errors = (world.reply?.body as FieldErrors).errors?.[0]?.data?.errors ?? [];
+  expect(errors.find((e) => e.path === path)?.message).toBe(message);
+});
