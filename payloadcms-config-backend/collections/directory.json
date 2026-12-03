@@ -815,6 +815,16 @@
                 }
               },
               {
+                "name": "website",
+                "type": "text",
+                "label": { "$t": "collections_directory_suppliers_0_0_website_label" },
+                "admin": {
+                  "description": { "$t": "collections_directory_suppliers_0_0_website_description" },
+                  "placeholder": { "$t": "collections_directory_suppliers_0_0_website_placeholder" }
+                },
+                "validate": "#backend.collections.directory.suppliersWebsiteValidate"
+              },
+              {
                 "name": "contacts",
                 "type": "array",
                 "label": { "$t": "collections_directory_contacts_field_label" },
